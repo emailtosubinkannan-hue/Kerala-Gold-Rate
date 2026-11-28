@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/sitemap.xml
+Sitemap: https://keralagoldrates.in/sitemap.xml
