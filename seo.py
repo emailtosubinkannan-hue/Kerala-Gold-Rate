@@ -163,6 +163,23 @@ def write_if_changed(path, content):
     return True
 
 
+INFO_PAGES = ["about.html", "contact.html", "privacy.html"]
+
+
+def info_pages(base):
+    """Keep each info page's canonical address in step with the site address (custom domain)."""
+    changed = False
+    for name in INFO_PAGES:
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        new = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{base}{name}">', text, count=1)
+        changed |= write_if_changed(path, new)
+    return changed
+
+
 def refresh(data=None):
     if data is None:
         with open(os.path.join(ROOT, "data.json"), encoding="utf-8") as f:
@@ -185,7 +202,11 @@ def refresh(data=None):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"  <url>\n    <loc>{base}</loc>\n    <lastmod>{date}</lastmod>\n"
-        "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n")
+        "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
+                  for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
+        + "</urlset>\n")
+    changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),
         f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
     return changed

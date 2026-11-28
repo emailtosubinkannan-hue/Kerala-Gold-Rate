@@ -159,7 +159,8 @@ input:focus-visible,button:focus-visible,.tabs a:focus-visible{outline:2px solid
 .ct{display:grid;grid-template-columns:1.7fr .8fr .5fr 1fr;gap:6px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .ct.h{color:var(--muted);font-size:11.5px;font-weight:600;margin-top:10px}.ct span:nth-child(n+2){text-align:right}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary{cursor:pointer;font-weight:600;padding:8px 0}
-.foot{position:relative;z-index:1}.foot-in{max-width:560px;margin:0 auto;padding:0 16px 40px}.foot p{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot{position:relative;z-index:1}.foot-in{max-width:560px;margin:0 auto;padding:0 16px 40px}.fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px}.fl a{color:var(--gold);font-weight:600}
+.foot p{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 
 /* ===== layouts: phone (default above) / tablet / desktop ===== */
 .brand,.d-only{display:none}
@@ -196,7 +197,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
  .blk>.card,.blk>.calc-in{flex:1}
  .b-daily,.b-monthly,.b-yearly{grid-column:span 2}
  h2{font-size:26px;margin-top:44px}
- .foot-in{max-width:1180px;padding:0 32px 72px}.foot p{text-align:center}
+ .foot-in{max-width:1180px;padding:0 32px 72px}.foot p{text-align:center}.fl{justify-content:center}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
  .cols>.col>.sec:first-child{margin-top:0;padding-top:0;border-top:0}
  .calc-in{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
@@ -212,6 +213,25 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .b-daily .row>span:first-child,.b-monthly .row>span:first-child,.b-yearly .row>span:first-child{white-space:nowrap}
 .b-daily .row>span:last-child,.b-monthly .row>span:last-child,.b-yearly .row>span:last-child{margin-left:auto}}
 
+/* ===== karat selector ===== */
+.kt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.kt button{width:auto;margin-top:0;box-shadow:none;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;min-height:34px}
+.kt button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
+.kt button.gstb{border-style:dashed}
+.kt button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero .kt{margin-top:12px}
+.hero .kt button{background:rgba(246,235,203,.08);color:var(--hero-ink);border-color:rgba(246,235,203,.35)}
+.hero .kt button[aria-pressed=true]{background:var(--zari2);color:#3A2A05;border-color:var(--zari2)}
+.wtb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px}
+.wtb th{font-weight:600;color:var(--muted);font-size:12px;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+.wtb td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.wtb th:first-child,.wtb td:first-child{text-align:left;padding-left:0;white-space:nowrap}
+.wtb tr:last-child td{border-bottom:0}.wtb .sel{background:rgba(200,150,46,.13);font-weight:700}
+.wtb small{display:block;font-weight:400;font-size:11px}.wtb .u{color:#d63a3a}.wtb .d{color:#2e9e4f}.wtb .z{color:var(--muted)}
+.wtb tr.pvr td:first-child{font-weight:700}
+.cl2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:760px){.cl2{grid-template-columns:1fr 1fr}}
+.kg li{margin:6px 0}.kg ul{padding-left:20px;margin:6px 0}
 /* ===== gulf ===== */
 .gk{display:flex;gap:6px;margin:4px 0 12px}
 .gk button{font:600 13px system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
@@ -307,6 +327,7 @@ html.loading main{visibility:hidden}
 <div class="gm"><b id="r22">—</b> <span data-i18n>per gram</span></div>
 <div class="chg" id="hchg"></div>
 <div class="sub" id="latest"></div>
+<div class="kt" data-gst="1"></div>
 </div>
 </div>
 <div class="zari" aria-hidden="true"></div>
@@ -349,6 +370,17 @@ html.loading main{visibility:hidden}
 <h2 id="s-yearly" data-i18n>Yearly comparison</h2>
 <div class="card"><div id="ychart"></div><div id="ystats" style="margin-top:8px"></div>
 <div class="leg" data-i18n-html="yearly_leg">22K price per gram, average of each month over the last 12 months. The thick bar behind each point is that month's low to high; the dashed line is the overall average. The axis is scaled to the range, not from zero. Each month uses every daily rate we have for it. Months with no data stay empty. Hover or tap a month to see its amount.</div></div>
+</section>
+
+<section class="blk b-weights">
+<h2 id="s-weights" data-i18n>Gold rate by weight</h2>
+<div class="card" id="wt" hidden>
+<div class="kt" data-gst="1"></div>
+<div id="wtbl"></div>
+<div class="sub-h" data-i18n>Last 10 days, per gram</div>
+<div id="wdays"></div>
+<div class="leg" data-i18n-html="wt_leg">Prices for each weight, worked out from today’s rate. 22K is the rate announced in Kerala. 24K and 18K are scaled by purity (24/22 and 18/22), the way shops do it. The small figure under each price is the change since the previous day. Switch on GST to see prices with 3% GST added. Making charges are not included.</div>
+</div>
 </section>
 
 <section class="blk b-day">
@@ -408,7 +440,7 @@ html.loading main{visibility:hidden}
 <h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2>
 <div class="card" id="gu" hidden>
 <div class="gd" id="gusum"></div>
-<div class="gk" role="group" aria-label="Karat"><button type="button" data-k="22" aria-pressed="true">22K</button><button type="button" data-k="24" aria-pressed="false">24K</button><button type="button" data-k="18" aria-pressed="false">18K</button></div>
+<div class="kt"></div>
 <div class="gcs" id="gcs"></div>
 <div class="leg" id="gunote"></div>
 <div class="leg" data-i18n-html="gu_leg"><b>How to read this.</b> Each card shows the gold price in the country’s currency, then the same amount converted to rupees at today’s dollar-rupee rate, then the Kerala rate for the same weight and purity. The saving is Kerala minus the Gulf price. It covers the price of the gold only. It leaves out the 5% VAT (UAE), making charges, bank or exchange fees, and Indian customs duty on gold you bring in. Gold jewellery brought home is duty-free only up to a limit (as reported in 2026: 20 g for men and 40 g for women who lived abroad for over a year; coins and bars are not covered), and the rules can change, so check Indian customs before you buy.</div>
@@ -449,6 +481,34 @@ html.loading main{visibility:hidden}
 </div>
 <div class="card" id="res" hidden></div>
 </div>
+<div class="cl2">
+<div class="card">
+<div class="sub-h" style="margin-top:0" data-i18n>What can my budget buy?</div>
+<label for="bud" data-i18n>Your budget (₹)</label>
+<input id="bud" type="number" inputmode="decimal" step="any" data-i18n-ph placeholder="e.g. 100000">
+<div id="budr" aria-live="polite"></div>
+</div>
+<div class="card">
+<div class="sub-h" style="margin-top:0" data-i18n>Gold loan estimate</div>
+<label for="lw" data-i18n>Gold weight (g)</label>
+<input id="lw" type="number" inputmode="decimal" step="any">
+<label for="ltv" data-i18n>Loan-to-value (%)</label>
+<input id="ltv" type="number" inputmode="decimal" step="any" value="75">
+<label for="lint" data-i18n>Interest (% a year)</label>
+<input id="lint" type="number" inputmode="decimal" step="any" value="12">
+<label for="lmo" data-i18n>Months</label>
+<input id="lmo" type="number" inputmode="numeric" step="1" value="12">
+<div id="loanr" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="blk b-kerala kg">
+<h2 id="s-kerala" data-i18n>Buying gold in Kerala</h2>
+<div class="card">
+<div class="gd" data-i18n-html="kg_1"><b>One rate across Kerala.</b> Jewellers in Thiruvananthapuram, Kollam, Pathanamthitta, Alappuzha, Kottayam, Idukki, Kochi (Ernakulam), Thrissur, Palakkad, Malappuram, Kozhikode, Wayanad, Kannur and Kasaragod usually follow the same daily rate. What differs from shop to shop is the making charge, offers and the buy-back terms.</div>
+<ul data-i18n-html="kg_2"><li><b>Busy buying times:</b> Akshaya Tritiya, Vishu, Onam and the wedding season. Shops are crowded and designs sell out, so plan ahead.</li><li><b>Check the hallmark:</b> look for the BIS hallmark with the 6-character HUID code, and ask for a proper bill that lists weight, purity, rate and making charge.</li><li><b>Compare making charges,</b> not only the rate. A few percent in making can cost more than a small daily change in price.</li><li><b>Ask about exchange and buy-back,</b> including how much is deducted when you sell the jewellery back.</li><li><b>Spread large purchases.</b> Buying in parts over several weeks, as the buying strategy section suggests, reduces the risk of buying at a short-term peak.</li></ul>
+</div>
 </section>
 
 <section class="blk b-faq">
@@ -467,7 +527,8 @@ html.loading main{visibility:hidden}
 </section>
 
 </main>
-<footer class="foot"><div class="foot-in"><p data-i18n-html="foot">Rates are collected from public Kerala gold-rate sites several times a day. Your jeweller’s final price can differ, and making charges, GST and hallmarking are extra.</p></div></footer>
+<footer class="foot"><div class="foot-in"><p data-i18n-html="foot">Rates are collected from public Kerala gold-rate sites several times a day. Your jeweller’s final price can differ, and making charges, GST and hallmarking are extra.</p>
+<nav class="fl" aria-label="More"><a href="about.html" data-i18n>About</a><a href="about.html#sources" data-i18n>Data sources</a><a href="contact.html" data-i18n>Contact</a><a href="privacy.html" data-i18n>Privacy</a></nav></div></footer>
 <script>
 var $=function(i){return document.getElementById(i)};
 var fmt=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2});
@@ -808,10 +869,41 @@ var ML={
 "Local prices are estimated from the world gold price (US$ {0} per ounce, {1}) and each currency’s dollar rate, so shop rates can differ by a few percent. Converted at ₹{2} per US dollar.":"പ്രാദേശിക വിലകൾ ലോക സ്വർണവിലയിൽ (ഔൺസിന് US$ {0}, {1}) നിന്നും ഓരോ കറൻസിയുടെ ഡോളർ നിരക്കിൽ നിന്നും കണക്കാക്കിയതാണ്; അതിനാൽ കടയിലെ നിരക്ക് ഏതാനും ശതമാനം വ്യത്യാസപ്പെടാം. ഒരു യുഎസ് ഡോളറിന് ₹{2} നിരക്കിൽ മാറ്റിയത്.",
 "Gulf rates are not available right now. They will appear here after the next update.":"ഗൾഫ് നിരക്കുകൾ ഇപ്പോൾ ലഭ്യമല്ല. അടുത്ത അപ്ഡേറ്റിനു ശേഷം ഇവിടെ കാണാം.",
 "#gu_leg":"<b>ഇത് എങ്ങനെ വായിക്കാം.</b> ഓരോ കാർഡിലും ആ രാജ്യത്തെ കറൻസിയിലെ സ്വർണവില, അതേ തുക ഇന്നത്തെ ഡോളർ–രൂപ നിരക്കിൽ രൂപയിലേക്ക് മാറ്റിയത്, അതേ തൂക്കത്തിനും പരിശുദ്ധിക്കുമുള്ള കേരള നിരക്ക് എന്നിവ കാണാം. ലാഭം = കേരള വില − ഗൾഫ് വില. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; 5% VAT (യുഎഇ), പണിക്കൂലി, ബാങ്ക്/എക്സ്ചേഞ്ച് ഫീസ്, കൊണ്ടുവരുന്ന സ്വർണത്തിന് ഇന്ത്യൻ കസ്റ്റംസ് തീരുവ എന്നിവ ഉൾപ്പെടുന്നില്ല. വിദേശത്ത് നിന്ന് കൊണ്ടുവരുന്ന സ്വർണാഭരണങ്ങൾക്ക് ഒരു പരിധി വരെ മാത്രമേ തീരുവ ഒഴിവുള്ളൂ (2026-ലെ റിപ്പോർട്ടുകൾ പ്രകാരം: ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ച പുരുഷന്മാർക്ക് 20 ഗ്രാം, സ്ത്രീകൾക്ക് 40 ഗ്രാം; നാണയങ്ങളും ബാറുകളും ഇതിൽ ഉൾപ്പെടില്ല). നിയമങ്ങൾ മാറാം, അതിനാൽ വാങ്ങുന്നതിന് മുമ്പ് ഇന്ത്യൻ കസ്റ്റംസ് പരിശോധിക്കുക.",
-"{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} more for the gold itself ({4}).":"ഇന്നത്തെ വിനിമയ നിരക്കിൽ യുഎഇയിൽ {0} സ്വർണത്തിന് പവന് ഏകദേശം {1} ആണ്; കേരളത്തിൽ {2}. സ്വർണത്തിന്റെ വിലയിൽ മാത്രം {3} കൂടുതൽ ({4})."
+"{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} more for the gold itself ({4}).":"ഇന്നത്തെ വിനിമയ നിരക്കിൽ യുഎഇയിൽ {0} സ്വർണത്തിന് പവന് ഏകദേശം {1} ആണ്; കേരളത്തിൽ {2}. സ്വർണത്തിന്റെ വിലയിൽ മാത്രം {3} കൂടുതൽ ({4}).",
+"About":"ഞങ്ങളെക്കുറിച്ച്",
+"Data sources":"വിവര സ്രോതസ്സുകൾ",
+"Contact":"ബന്ധപ്പെടാൻ",
+"Privacy":"സ്വകാര്യത",
+"Add 3% GST":"GST 3% ചേർക്കുക",
+"Prices include 3% GST.":"വിലകളിൽ 3% GST ഉൾപ്പെടുന്നു.",
+"Gold rate by weight":"തൂക്കം അനുസരിച്ചുള്ള സ്വർണവില",
+"Weight":"തൂക്കം",
+"{0} g":"{0} ഗ്രാം",
+"{0} g ({1} pavan)":"{0} ഗ്രാം ({1} പവൻ)",
+"Last 10 days, per gram":"കഴിഞ്ഞ 10 ദിവസം, ഗ്രാമിന്",
+"#wt_leg":"ഓരോ തൂക്കത്തിനുമുള്ള വില ഇന്നത്തെ നിരക്കിൽ നിന്ന് കണക്കാക്കിയതാണ്. 22K ആണ് കേരളത്തിൽ പ്രഖ്യാപിക്കുന്ന നിരക്ക്. 24K, 18K എന്നിവ കടകൾ ചെയ്യുന്നതുപോലെ പരിശുദ്ധി അനുപാതത്തിൽ (24/22, 18/22) കണക്കാക്കിയതാണ്. ഓരോ വിലയുടെയും താഴെയുള്ള ചെറിയ സംഖ്യ തലേദിവസത്തെ അപേക്ഷിച്ചുള്ള മാറ്റമാണ്. 3% GST ഉൾപ്പെടുത്തിയ വില കാണാൻ GST ഓണാക്കുക. പണിക്കൂലി ഉൾപ്പെടുന്നില്ല.",
+"What can my budget buy?":"എന്റെ ബജറ്റിന് എത്ര സ്വർണം കിട്ടും?",
+"Your budget (₹)":"നിങ്ങളുടെ ബജറ്റ് (₹)",
+"Gold loan estimate":"സ്വർണപ്പണയ വായ്പ കണക്ക്",
+"Gold weight (g)":"സ്വർണത്തിന്റെ തൂക്കം (ഗ്രാം)",
+"Loan-to-value (%)":"വായ്പ-മൂല്യ അനുപാതം (%)",
+"Interest (% a year)":"പലിശ (വർഷത്തിൽ %)",
+"Months":"മാസം",
+"Loan you can get":"ലഭിക്കാവുന്ന വായ്പ",
+"Interest per month":"മാസ പലിശ",
+"Monthly EMI for {0} months":"{0} മാസത്തേക്കുള്ള പ്രതിമാസ EMI",
+"Estimate only. Lenders set their own gold value, loan-to-value and interest, and may charge fees.":"ഇത് ഏകദേശ കണക്ക് മാത്രമാണ്. സ്വർണത്തിന്റെ മൂല്യം, വായ്പ-മൂല്യ അനുപാതം, പലിശ എന്നിവ വായ്പ നൽകുന്നവർ സ്വന്തമായി നിശ്ചയിക്കും, ഫീസും ഈടാക്കാം.",
+"Buying gold in Kerala":"കേരളത്തിൽ സ്വർണം വാങ്ങുമ്പോൾ",
+"#kg_1":"<b>കേരളത്തിലുടനീളം ഒരേ നിരക്ക്.</b> തിരുവനന്തപുരം, കൊല്ലം, പത്തനംതിട്ട, ആലപ്പുഴ, കോട്ടയം, ഇടുക്കി, കൊച്ചി (എറണാകുളം), തൃശൂർ, പാലക്കാട്, മലപ്പുറം, കോഴിക്കോട്, വയനാട്, കണ്ണൂർ, കാസർകോട് എന്നിവിടങ്ങളിലെ ജ്വല്ലറികൾ സാധാരണയായി ഒരേ ദിവസ നിരക്കാണ് പിന്തുടരുന്നത്. കടകൾ തമ്മിൽ വ്യത്യാസപ്പെടുന്നത് പണിക്കൂലി, ഓഫറുകൾ, തിരികെ വാങ്ങൽ വ്യവസ്ഥകൾ എന്നിവയാണ്.",
+"#kg_2":"<li><b>തിരക്കേറിയ വാങ്ങൽ സമയങ്ങൾ:</b> അക്ഷയതൃതീയ, വിഷു, ഓണം, വിവാഹ സീസൺ. കടകളിൽ തിരക്കുണ്ടാകും, ഡിസൈനുകൾ തീർന്നുപോകാം; അതിനാൽ മുൻകൂട്ടി തീരുമാനിക്കുക.</li><li><b>ഹാൾമാർക്ക് പരിശോധിക്കുക:</b> 6 അക്ഷരങ്ങളുള്ള HUID കോഡോടുകൂടിയ BIS ഹാൾമാർക്ക് നോക്കുക, തൂക്കം, പരിശുദ്ധി, നിരക്ക്, പണിക്കൂലി എന്നിവ രേഖപ്പെടുത്തിയ ബിൽ ആവശ്യപ്പെടുക.</li><li><b>നിരക്ക് മാത്രമല്ല, പണിക്കൂലിയും താരതമ്യം ചെയ്യുക.</b> പണിക്കൂലിയിലെ ഏതാനും ശതമാനം, ദിവസ വിലയിലെ ചെറിയ മാറ്റത്തേക്കാൾ കൂടുതൽ ചെലവാകാം.</li><li><b>മാറ്റിവാങ്ങലിനെയും തിരികെ വാങ്ങലിനെയും കുറിച്ച് ചോദിക്കുക,</b> ആഭരണം തിരികെ നൽകുമ്പോൾ എത്ര കുറയ്ക്കും എന്നതും.</li><li><b>വലിയ വാങ്ങലുകൾ പല തവണയായി ചെയ്യുക.</b> വാങ്ങൽ തന്ത്രം വിഭാഗം പറയുന്നതുപോലെ ആഴ്ചകളിലായി വാങ്ങുന്നത്, ഹ്രസ്വകാല ഉയർന്ന വിലയിൽ വാങ്ങാനുള്ള അപകടം കുറയ്ക്കും.</li>"
 };
 var MON_ML=['ജനു','ഫെബ്','മാർ','ഏപ്രി','മേയ്','ജൂൺ','ജൂലൈ','ഓഗ','സെപ്','ഒക്ടോ','നവം','ഡിസം'];
-function tr(s){var o=(LANG==='ml'&&ML[s])||s,i;for(i=1;i<arguments.length;i++)o=o.split('{'+(i-1)+'}').join(arguments[i]);return o}
+/* ---- purity (18K / 22K / 24K) and GST: every figure on the page follows these two choices ---- */
+var KT=22,GST=false,FK=1,KLBL='22K';
+try{var sk=+localStorage.getItem('kgr_karat');if(sk==18||sk==24)KT=sk;GST=localStorage.getItem('kgr_gst')==='1'}catch(e){}
+function setFK(){FK=KT/22*(GST?1.03:1);KLBL=KT+'K'}setFK();
+function ksub(s){return KLBL==='22K'?s:s.split('22K').join(KLBL)}
+function tr(s){var o=(LANG==='ml'&&ML[s])||s,i;for(i=1;i<arguments.length;i++)o=o.split('{'+(i-1)+'}').join(arguments[i]);return ksub(o)}
 function lc(s){return LANG==='en'?s.toLowerCase():s}
 function uc(s){return LANG==='en'?s.toUpperCase():s}
 var T0=document.title;
@@ -846,17 +938,17 @@ function load(){
  .catch(function(){ready();$('upd').innerHTML='<span class="warn">'+tr('Could not load the rates (data.json). Open this page from its web address, not as a file.')+'</span>'})}
 
 function prep(d){
- var t=d.today,l=latest(t);rate=l?Number(l[1]):0;TODAYD=t.date;
+ var t=d.today,l=latest(t);rate=l?Number(l[1])*FK:0;TODAYD=t.date;
  var keys=Object.keys(d.days).sort().filter(function(k){return k<t.date});
  var h=keys.slice(-7);HK=h;
- HIST=h.map(function(k){return Number(d.days[k])});
+ HIST=h.map(function(k){return Number(d.days[k])*FK});
  DAYS=h.map(function(k){return String(+k.slice(8))});
  var mk=keys.filter(function(k){return k.slice(0,7)===t.date.slice(0,7)});
- MONTH=mk.map(function(k){return Number(d.days[k])});
+ MONTH=mk.map(function(k){return Number(d.days[k])*FK});
  MDAYS=mk.map(function(k){return +k.slice(8)});
  MLABEL=MON[+t.date.slice(5,7)-1]+' '+t.date.slice(0,4);
  /* yearly: every day we have for the last 12 months (including today), grouped by month */
- var ad={},ak;for(ak in d.days)ad[ak]=Number(d.days[ak]);if(rate>0)ad[t.date]=rate;AD=ad;
+ var ad={},ak;for(ak in d.days)ad[ak]=Number(d.days[ak])*FK;if(rate>0)ad[t.date]=rate;AD=ad;
  var cy=+t.date.slice(0,4),cm=+t.date.slice(5,7),sm=cm-11,sy=cy;if(sm<1){sm+=12;sy-=1}
  var sk=sy+'-'+('0'+sm).slice(-2),ek=t.date.slice(0,7),g={};YALL=[];
  Object.keys(ad).sort().forEach(function(k){var mk=k.slice(0,7);if(mk<sk||mk>ek||!(ad[k]>0))return;(g[mk]=g[mk]||[]).push(k);YALL.push({k:k,v:ad[k]})});
@@ -869,7 +961,8 @@ function render(d){
  var up=$('upd'),now=new Date(),iso=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
  up.textContent=tr('Rate for {0}. Updates automatically.',dlabel(t.date));
  if(t.date<iso){var s=document.createElement('span');s.className='warn';s.textContent=tr(' Today’s rate is not available yet, so this is the latest ({0}).',dlabel(t.date));up.appendChild(s)}
- $('latest').textContent=l?tr('Based on the {0} rate.',tr(l[0])):tr('No rate available');
+ $('latest').textContent=(l?tr('Based on the {0} rate.',tr(l[0])):tr('No rate available'))+(GST?' '+tr('Prices include 3% GST.'):'');
+ var cf=document.querySelector('.coin .cf');if(cf)cf.textContent=KLBL;
  $('r22').textContent=rate>0?f0.format(rate):'—';
  $('nbp').textContent=rate>0?tr('{0} /g · 22K',f0.format(rate)):'';
  $('rp').textContent=rate>0?f0.format(rate*8):'—';
@@ -881,7 +974,7 @@ function render(d){
  var ld=$('lead');
  if(ld)ld.textContent=rate>0?tr(t.date<iso?'Latest Kerala gold rate ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).':'Kerala gold rate today ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).',dlabel(t.date),f0.format(rate),f0.format(rate*8)):'';
  setTitle();
- computeMA();guide();chart();mchart();ychart();analysis();globalSec();gulfSec();dayHist();strategy();ready()}
+ computeMA();guide();chart();mchart();ychart();analysis();globalSec();gulfSec();dayHist();weightSec();budget();loan();ktSync();strategy();ready()}
 
 function stats(){var all=HIST.concat([rate]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
  return{all:all,mn:mn,mx:mx,p:mx>mn?(rate-mn)/(mx-mn):0.5,avg:HIST.reduce(function(a,b){return a+b},0)/HIST.length}}
@@ -1117,7 +1210,7 @@ function analysis(){
  var T=[];
  T.push(tr('The overall signal is {0}: {1} of {2} indicators point up, {3} point down and {4} are neutral.','<b class="'+vt[1]+'">'+lc(vt[0])+'</b>',m.bull,S.length,m.bear,m.neu));
  if(m.c7!==null&&m.c30!==null&&m.c90!==null)T.push(tr('Price is {0} over 7 days, {1} over 30 days and {2} over 90 days.',pcs(m.c7),pcs(m.c30),pcs(m.c90)));
- T.push(tr('It is {0}% below the high since {1} ({2} on {3}).',Math.abs((P/m.ra.hi-1)*100).toFixed(1),m.since,f0.format(m.ra.hi),dlabel(m.ra.hk)));if(GL)T.push(tr('The global backdrop is {0}. {1}','<b class="'+GL.vt[1]+'">'+lc(GL.vt[0])+'</b>','<a href="#s-global">'+tr('See global drivers')+'</a>'));T.push(tr('{0} for what to do.','<a href="#s-strategy">'+tr('See the buying strategy')+'</a>'));
+ T.push(tr('It is {0}% below the high since {1} ({2} on {3}).',Math.abs((P/m.ra.hi-1)*100).toFixed(1),m.since,f0.format(m.ra.hi),dlabel(m.ra.hk)));if(GL)T.push(tr('The global backdrop is {0}. {1}','<b class="'+GL.vt[1]+'">'+lc(GL.vt[0])+'</b>','<a href="#s-global">'+tr('See global drivers')+'</a>.'));T.push(tr('{0} for what to do.','<a href="#s-strategy">'+tr('See the buying strategy')+'</a>'));
  $('msum').innerHTML=T.join(' ');
 
  /* short vs long term */
@@ -1192,7 +1285,7 @@ function analysis(){
 function dl(n){return(n>0?'+':n<0?'−':'')+f0.format(Math.abs(n))}
 function dayHist(){
  var box=$('dh'),t=DATA.today,S=DATA.slots||{},sl={},k,i;
- for(k in S)sl[k]=S[k];sl[t.date]={m:t.m,a:t.a,e:t.e};
+ for(k in S){sl[k]={};['m','a','e'].forEach(function(x){if(S[k][x]>0)sl[k][x]=S[k][x]*FK})}sl[t.date]={};['m','a','e'].forEach(function(x){if(t[x]>0)sl[t.date][x]=t[x]*FK});
  var nm=[['m','Morning','vs yesterday'],['a','Afternoon','vs morning'],['e','Evening','vs afternoon']];
  var ks=Object.keys(sl).filter(function(d){var q=sl[d];return q&&(q.m>0||q.a>0||q.e>0)}).sort().reverse().slice(0,14);
  $('s-day').hidden=!ks.length;if(!ks.length){box.hidden=true;return}box.hidden=false;
@@ -1214,6 +1307,61 @@ function dayHist(){
  $('dtbl').innerHTML=o+'</table>'}
 
 
+
+/* ===== karat + GST selector, rate by weight, last 10 days, budget and gold-loan calculators ===== */
+function ktInit(){
+ var gs=document.querySelectorAll('.kt'),i;
+ for(i=0;i<gs.length;i++){var g=gs[i],h='';[24,22,18].forEach(function(k){h+='<button type="button" data-kk="'+k+'" aria-pressed="false">'+k+'K</button>'});
+  if(g.hasAttribute('data-gst'))h+='<button type="button" class="gstb" data-gstb aria-pressed="false"></button>';
+  g.innerHTML=h;g.setAttribute('role','group');g.setAttribute('aria-label','Gold purity')}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.kt button');if(!b)return;
+  if(b.hasAttribute('data-kk'))KT=+b.getAttribute('data-kk');else GST=!GST;
+  try{localStorage.setItem('kgr_karat',String(KT));localStorage.setItem('kgr_gst',GST?'1':'0')}catch(e){}
+  setFK();applyStatic();if(DATA){prep(DATA);render(DATA);showCalc()}})}
+function ktSync(){
+ var bs=document.querySelectorAll('.kt button'),i,b;
+ for(i=0;i<bs.length;i++){b=bs[i];
+  if(b.hasAttribute('data-kk'))b.setAttribute('aria-pressed',String(+b.getAttribute('data-kk')===KT));
+  else{b.setAttribute('aria-pressed',String(GST));b.textContent=tr('Add 3% GST')}}}
+function wd(n){return(n>0?'▲ ':n<0?'▼ ':'')+f0.format(Math.abs(n))}
+function weightSec(){
+ var box=$('wt');if(!(rate>0)||!DATA){box.hidden=true;$('s-weights').hidden=true;return}
+ box.hidden=false;$('s-weights').hidden=false;
+ var gf=GST?1.03:1,base=rate/FK,prevRaw=HIST.length?HIST[HIST.length-1]/FK:null,ks=[24,22,18],W=[1,2,4,8,10,16,24,40,80,100],o='<table class="wtb"><tr><th>'+tr('Weight')+'</th>';
+ ks.forEach(function(k){o+='<th'+(k===KT?' class="sel"':'')+'>'+k+'K</th>'});o+='</tr>';
+ W.forEach(function(w){var pv=w%8===0;
+  o+='<tr'+(w===8?' class="pvr"':'')+'><td>'+(pv?tr('{0} g ({1} pavan)',w,w/8):tr('{0} g',w))+'</td>';
+  ks.forEach(function(k){var v=base*k/22*gf*w,ch='';
+   if(prevRaw!==null){var df=(base-prevRaw)*k/22*gf*w;ch='<small class="'+(df>0.5?'u':df<-0.5?'d':'z')+'">'+(Math.abs(df)<0.5?'–':wd(df))+'</small>'}
+   o+='<td'+(k===KT?' class="sel"':'')+'>'+f0.format(v)+ch+'</td>'});o+='</tr>'});
+ $('wtbl').innerHTML=o+'</table>';
+ /* last 10 days, per gram, all three purities, with the change from the day before */
+ var keys=Object.keys(AD).filter(function(k){return AD[k]>0}).sort().slice(-11).reverse(),t='<table class="wtb"><tr><th>'+tr('Date')+'</th>';
+ ks.forEach(function(k){t+='<th'+(k===KT?' class="sel"':'')+'>'+k+'K</th>'});t+='</tr>';
+ keys.slice(0,10).forEach(function(d,i){var r=AD[d]/FK,pr=keys[i+1]!==undefined?AD[keys[i+1]]/FK:null;
+  t+='<tr><td>'+(d===TODAYD?tr('Today'):dshort(d))+'</td>';
+  ks.forEach(function(k){var v=r*k/22*gf,ch='';
+   if(pr!==null){var df=(r-pr)*k/22*gf;ch='<small class="'+(df>0.5?'u':df<-0.5?'d':'z')+'">'+(Math.abs(df)<0.5?'–':wd(df))+'</small>'}
+   t+='<td'+(k===KT?' class="sel"':'')+'>'+f0.format(v)+ch+'</td>'});t+='</tr>'});
+ $('wdays').innerHTML=t+'</table>'}
+function budget(){
+ var v=parseFloat($('bud').value),out=$('budr');
+ if(!(v>0)||!(rate>0)){out.innerHTML='';return}
+ var gf=GST?1.03:1,base=rate/FK,h='';
+ [24,22,18].forEach(function(k){var p=base*k/22*gf,g=v/p;h+='<div class="row'+(k===KT?' tot':'')+'"><span>'+k+'K</span><span>'+tr('{0} g ({1} pavan)',g.toFixed(2),(g/8).toFixed(2))+'</span></div>'});
+ out.innerHTML=h+(GST?'<div class="leg">'+tr('Prices include 3% GST.')+'</div>':'')}
+function loan(){
+ var w=parseFloat($('lw').value),ltv=parseFloat($('ltv').value),ir=parseFloat($('lint').value),mo=parseInt($('lmo').value,10),out=$('loanr');
+ if(!(w>0)||!(rate>0)||!(ltv>0)||!(mo>0)){out.innerHTML='';return}
+ var val=rate/(GST?1.03:1)*w,amt=val*Math.min(ltv,100)/100,i=(ir>0?ir:0)/1200,mi=amt*i,emi=i>0?amt*i*Math.pow(1+i,mo)/(Math.pow(1+i,mo)-1):amt/mo;
+ out.innerHTML='<div class="row"><span>'+tr('Gold value (22K)')+'</span><span>'+f0.format(val)+'</span></div>'+
+  '<div class="row tot"><span>'+tr('Loan you can get')+'</span><span>'+f0.format(amt)+'</span></div>'+
+  '<div class="row"><span>'+tr('Interest per month')+'</span><span>'+f0.format(mi)+'</span></div>'+
+  '<div class="row"><span>'+tr('Monthly EMI for {0} months',mo)+'</span><span>'+f0.format(emi)+'</span></div>'+
+  '<div class="leg">'+tr('Estimate only. Lenders set their own gold value, loan-to-value and interest, and may charge fees.')+'</div>'}
+['bud'].forEach(function(i){$(i).oninput=budget});['lw','ltv','lint','lmo'].forEach(function(i){$(i).oninput=loan});
+ktInit();
+
 /* ===== Gulf shop rates: local currency, converted to rupees, compared with Kerala ===== */
 var GULFK=22,GCO=[['AE','UAE','AED',3.6725,2],['SA','Saudi Arabia','SAR',3.75,2],['QA','Qatar','QAR',3.64,2],['KW','Kuwait','KWD',.307,3],['OM','Oman','OMR',.3845,3],['BH','Bahrain','BHD',.376,3]];
 function gulfSec(){
@@ -1222,8 +1370,8 @@ function gulfSec(){
   if(gk.length&&fk.length&&dnum(TODAYD)-dnum(gk[gk.length-1])<=7&&dnum(TODAYD)-dnum(fk[fk.length-1])<=10){ok2=true;gl=Number(g.gold[gk[gk.length-1]]);fl=Number(g.usdinr[fk[fk.length-1]])}}
  if(!ok2){box.hidden=true;no.hidden=!(rate>0);$('gu0t').textContent=tr('Gulf rates are not available right now. They will appear here after the next update.');return}
  no.hidden=true;box.hidden=false;
- var K=GULFK,pub=g.gulf&&g.gulf.r&&g.gulf.date&&dnum(TODAYD)-dnum(g.gulf.date)<=3?g.gulf.r:null;
- var kerala=rate*K/22,nd=function(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+ var K=KT,pub=g.gulf&&g.gulf.r&&g.gulf.date&&dnum(TODAYD)-dnum(g.gulf.date)<=3?g.gulf.r:null;
+ var kerala=rate/FK*K/22,nd=function(v,d){return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
  var h='',used=0,first=null;
  GCO.forEach(function(c){
   var peg=c[3],d=c[4],loc=gl/31.1035*peg*K/24,src='est';
@@ -1237,8 +1385,7 @@ function gulfSec(){
    '<div class="sv'+(sv>=0?'':' no')+'">'+(sv>=0?tr('Cheaper than Kerala by {0} per pavan ({1})',f0.format(sv*8),Math.abs(pc).toFixed(1)+'%'):tr('Costlier than Kerala by {0} per pavan ({1})',f0.format(-sv*8),Math.abs(pc).toFixed(1)+'%'))+
    '<small>'+tr('{0} per gram',f0.format(Math.abs(sv)))+' · '+(src==='pub'?tr('shop rate'):tr('estimate from world price'))+'</small></div></div>'});
  $('gcs').innerHTML=h;
- var bs=document.querySelectorAll('.gk button'),i;for(i=0;i<bs.length;i++){bs[i].setAttribute('aria-pressed',String(+bs[i].getAttribute('data-k')===K));bs[i].onclick=function(){GULFK=+this.getAttribute('data-k');gulfSec()}}
- $('gusum').innerHTML=tr(first.sv>=0?'{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} less for the gold itself ({4}).':'{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} more for the gold itself ({4}).',K+'K',f0.format((kerala-first.sv)*8),f0.format(kerala*8),'<b>'+f0.format(Math.abs(first.sv8))+'</b>',Math.abs(first.pc).toFixed(1)+'%');
+  $('gusum').innerHTML=tr(first.sv>=0?'{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} less for the gold itself ({4}).':'{0} gold in the UAE costs about {1} per pavan at today’s exchange rate, against {2} in Kerala. That is {3} more for the gold itself ({4}).',K+'K',f0.format((kerala-first.sv)*8),f0.format(kerala*8),'<b>'+f0.format(Math.abs(first.sv8))+'</b>',Math.abs(first.pc).toFixed(1)+'%');
  var dd=pub?(g.gulf.date):null;
  $('gunote').textContent=used?tr('Local prices: shop rates from {0} ({1}); other values are estimated from the world gold price. Converted at ₹{2} per US dollar.',g.gulf.src||'—',dshort(dd),fl.toFixed(2)):tr('Local prices are estimated from the world gold price (US$ {0} per ounce, {1}) and each currency’s dollar rate, so shop rates can differ by a few percent. Converted at ₹{2} per US dollar.',Math.round(gl).toLocaleString('en-US'),dshort(gk[gk.length-1]),fl.toFixed(2))}
 
@@ -1291,7 +1438,7 @@ function globalSec(){
   T.push(tr('Over 30 days international gold moved {0} in dollars and the dollar-rupee rate {1} ({2}), so gold in rupees moved {3}.',pcs(G.g30),pcs(G.f30),rupeeWord(G.f30),pcs(gr)))}
  if(Math.abs(G.lead)>=.3)T.push(tr(G.lead>0?'World gold is about {0}% higher in rupees than when today’s Kerala rate was set, which points to a higher next rate.':'World gold is about {0}% lower in rupees than when today’s Kerala rate was set, which points to a lower next rate.',Math.abs(G.lead).toFixed(1)));
  $('gsum').innerHTML=T.join(' ');
- var usd=function(v){return'$'+Math.round(v).toLocaleString('en-US')},prem=(P/(G.par*22/24)-1)*100;
+ var usd=function(v){return'$'+Math.round(v).toLocaleString('en-US')},prem=(P/FK/(G.par*22/24)-1)*100;
  $('ghz').innerHTML='<div>'+tr('Gold, per ounce')+'<b>'+usd(G.gl)+'</b><small>'+tr('{0} over 30 days',G.g30===null?'—':pcs(G.g30))+'</small></div>'+
   '<div>'+tr('Dollar-rupee rate')+'<b>₹'+G.fl.toFixed(2)+'</b><small>'+tr('{0} over 30 days',G.f30===null?'—':pcs(G.f30))+'</small></div>'+
   '<div>'+tr('Gold in ₹ per gram (24K)')+'<b>'+f0.format(G.par)+'</b><small>'+tr('Kerala premium over world price: {0}',pcs(prem))+'</small></div>';
@@ -1378,7 +1525,7 @@ function strategy(){
 
 function showCalc(){
  if(!LASTCALC||!(rate>0))return;var w=LASTCALC.w,mp=LASTCALC.mp;
- var g=rate*w,mk=g*mp/100,gst=(g+mk)*0.03,t=g+mk+gst;
+ var g=rate/(GST?1.03:1)*w,mk=g*mp/100,gst=(g+mk)*0.03,t=g+mk+gst;
  var r=$('res');r.hidden=false;
  r.innerHTML='<div class="row"><span>'+tr('Gold value (22K)')+'</span><span>'+fmt.format(g)+'</span></div>'+
  '<div class="row"><span>'+tr('Making ({0}%)',mp)+'</span><span>'+fmt.format(mk)+'</span></div>'+
@@ -1441,7 +1588,7 @@ function applyStatic(){
  var els=document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-ph]'),i,e,k,v;
  for(i=0;i<els.length;i++){e=els[i];
   if(e.hasAttribute('data-i18n-ph')){if(e._en===undefined)e._en=e.getAttribute('placeholder');e.setAttribute('placeholder',tr(e._en))}
-  else if(e.hasAttribute('data-i18n-html')){if(e._en===undefined)e._en=e.innerHTML;k='#'+e.getAttribute('data-i18n-html');e.innerHTML=(LANG==='ml'&&ML[k])||e._en}
+  else if(e.hasAttribute('data-i18n-html')){if(e._en===undefined)e._en=e.innerHTML;k='#'+e.getAttribute('data-i18n-html');v=(LANG==='ml'&&ML[k])||e._en;e.innerHTML=/^faq/.test(k.slice(1))?v:ksub(v)}
   else{if(e._en===undefined)e._en=e.textContent.trim();e.textContent=tr(e._en)}}
  var ml=LANG==='ml';
  $('hml').textContent=ml?'Kerala Gold Rate':'';
