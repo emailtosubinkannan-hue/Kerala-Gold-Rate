@@ -330,6 +330,18 @@ html.loading main{visibility:hidden}
 .mk-i{display:flex;align-items:baseline;gap:6px;padding:8px 16px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.09);font-variant-numeric:tabular-nums}
 .mk-i .n{color:var(--hero-mute)}.mk-i b{font-weight:600}.mk-i .as{color:var(--hero-mute);font-size:12px}
 .mu{color:#58E08F}.md{color:#FF9A92}
+/* ===== last 30 days chart ===== */
+.rng{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+.rng>div{border-radius:14px;padding:12px 14px;min-width:0}
+.rng span{display:block;font-size:14px;font-weight:600}
+.rng b{display:block;font:700 26px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rh{background:rgba(214,58,58,.10);color:#c8352f}.rl{background:rgba(46,158,79,.12);color:#23894a}
+#tchart{position:relative}#tchart svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+#tchart text{fill:var(--text);opacity:.62;font-size:11px}#tchart .hl{opacity:1;font-weight:700;font-size:12px}
+#tchart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+#tchart .tl{fill:none;stroke:#22b35e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#tchart .cur{stroke:#22b35e;stroke-width:1;stroke-dasharray:2 2}#tchart .curd{fill:var(--bg);stroke:#22b35e;stroke-width:2}
+@media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -375,6 +387,15 @@ html.loading main{visibility:hidden}
 <p class="lead" id="lead">Kerala gold rate today (29 Nov 2026): 22K gold is ₹11,720 per gram and ₹93,760 per pavan (8 g).</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
+
+<section class="blk b-30" id="b30" hidden>
+<h2 id="s-30" data-i18n>Last 30 days</h2>
+<div class="card"><div class="sub-h" id="t30t"></div>
+<div class="rng"><div class="rh"><span data-i18n>Range high</span><b id="r30h">—</b></div><div class="rl"><span data-i18n>Range low</span><b id="r30l">—</b></div></div>
+<div id="tchart"></div>
+<div class="leg" data-i18n>22K price per pavan (8 g) for the last 30 days. Hover or tap the chart to see each day’s amount.</div>
+</div>
+</section>
 
 <section class="blk b-guide">
 <h2 id="s-guide" data-i18n>Purchasing guide</h2>
@@ -599,6 +620,10 @@ var ML={
 "Install app":"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
 "Not now":"ഇപ്പോൾ വേണ്ട",
 "Got it":"ശരി",
+"Last 30 days (22K · 1 pavan)":"കഴിഞ്ഞ 30 ദിവസം (22K · 1 പവൻ)",
+"Range high":"ഉയർന്ന വില",
+"Range low":"കുറഞ്ഞ വില",
+"22K price per pavan (8 g) for the last 30 days. Hover or tap the chart to see each day’s amount.":"കഴിഞ്ഞ 30 ദിവസത്തെ 22K സ്വർണവില പവന് (8 ഗ്രാം). ഓരോ ദിവസത്തെയും വില കാണാൻ ചാർട്ടിൽ തൊടുക.",
 "Live market":"തത്സമയ വിപണി",
 "Updated {0} IST":"അപ്ഡേറ്റ് {0} IST",
 "{0} Karat Gold (1 pavan / sovereign, 8 g)":"{0} കാരറ്റ് സ്വർണം (1 പവൻ / സോവറിൻ, 8 ഗ്രാം)",
@@ -1055,7 +1080,7 @@ function render(d){
  var ld=$('lead');
  if(ld)ld.textContent=rate>0?tr(t.date<iso?'Latest Kerala gold rate ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).':'Kerala gold rate today ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).',dlabel(t.date),f0.format(rate),f0.format(rate*8)):'';
  setTitle();
- computeMA();guide();chart();mchart();ychart();analysis();globalSec();gulfSec();dayHist();weightSec();budget();loan();ktSync();strategy();ready()}
+ computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();weightSec();budget();loan();ktSync();strategy();ready()}
 
 function stats(){var all=HIST.concat([rate]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
  return{all:all,mn:mn,mx:mx,p:mx>mn?(rate-mn)/(mx-mn):0.5,avg:HIST.reduce(function(a,b){return a+b},0)/HIST.length}}
@@ -1090,6 +1115,50 @@ function chart(){var el=$('chart');if(!ok()){el.innerHTML='';return}
   hp.push({x:L+i*bw+4+(bw-8)/2,y:y(v[i]),t:tipP(last2?tr('Today · {0}',dlabel(TODAYD)):dlabel(HK[i]),v[i],pv,'{0} vs previous day')})}
  attach(el,W,H,hp)}
 
+/* ===== last 30 days: rolling 22K price per pavan, smooth line, range cards ===== */
+function mono(p){var n=p.length,dx=[],m=[],t=[],i,d;
+ for(i=0;i<n-1;i++){dx[i]=p[i+1][0]-p[i][0];m[i]=(p[i+1][1]-p[i][1])/dx[i]}
+ t[0]=m[0];t[n-1]=m[n-2];
+ for(i=1;i<n-1;i++)t[i]=(m[i-1]*m[i]<=0)?0:(m[i-1]+m[i])/2;
+ for(i=0;i<n-1;i++){if(m[i]===0){t[i]=t[i+1]=0}else{var a=t[i]/m[i],b=t[i+1]/m[i],s=a*a+b*b;if(s>9){var k=3/Math.sqrt(s);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}}}
+ d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
+ for(i=0;i<n-1;i++){var hh=dx[i]/3;d+='C'+(p[i][0]+hh).toFixed(1)+','+(p[i][1]+t[i]*hh).toFixed(1)+' '+(p[i+1][0]-hh).toFixed(1)+','+(p[i+1][1]-t[i+1]*hh).toFixed(1)+' '+p[i+1][0].toFixed(1)+','+p[i+1][1].toFixed(1)}
+ return d}
+function t30(){
+ var box=$('b30'),el=$('tchart');
+ if(!(rate>0)||!TODAYD){box.hidden=true;return}
+ var td=new Date(TODAYD+'T00:00:00Z'),cut=new Date(td.getTime()-29*864e5),ck=cut.toISOString().slice(0,10),
+  ks=Object.keys(AD).sort().filter(function(k){return k>=ck&&k<=TODAYD&&AD[k]>0});
+ if(ks.length<2){box.hidden=true;return}
+ box.hidden=false;
+ var v=ks.map(function(k){return AD[k]*8}),dn=ks.map(function(k){return Math.round((new Date(k+'T00:00:00Z')-cut)/864e5)}),
+  n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),i,k;
+ $('t30t').textContent=tr('Last 30 days (22K · 1 pavan)');
+ $('r30h').textContent=f0.format(mx);$('r30l').textContent=f0.format(mn);
+ var W=Math.max(300,Math.min(900,el.clientWidth||340)),H=Math.round(Math.max(210,Math.min(320,W*.48))),L=56,R=14,T=26,B=30,
+  rg=Math.max(mx-mn,1),nice=[100,200,250,500,1000,2000,2500,5000,10000],step=nice[nice.length-1];
+ for(i=0;i<nice.length;i++){if(nice[i]>=rg/4){step=nice[i];break}}
+ var lo=Math.floor((mn-rg*.06)/step)*step,hi=Math.ceil((mx+rg*.06)/step)*step,span=dn[n-1]-dn[0]||1,d0=dn[0];
+ var x=function(d){return L+(W-L-R)*(d-d0)/span},y=function(q){return T+(H-T-B)*(1-(q-lo)/(hi-lo))};
+ var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+tr('Last 30 days (22K · 1 pavan)')+'"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22b35e" stop-opacity=".30"/><stop offset="1" stop-color="#22b35e" stop-opacity="0"/></linearGradient></defs>';
+ for(k=lo;k<=hi+0.001;k+=step)o+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(k).toFixed(1)+'" y2="'+y(k).toFixed(1)+'"/><text x="'+(L-8)+'" y="'+(y(k)+4).toFixed(1)+'" text-anchor="end">'+Math.round(k).toLocaleString('en-IN')+'</text>';
+ var mi=+TODAYD.slice(5,7)-1,tkd=[];
+ var tstep=Math.max(4,Math.ceil(58/((W-L-R)/span)));
+ for(i=dn[n-1];i>=d0;i-=tstep)tkd.push(i);
+ tkd.forEach(function(d){var dt=new Date(cut.getTime()+d*864e5),lab=d===dn[n-1]?tr('Today'):dt.getUTCDate()+' '+MON[dt.getUTCMonth()];
+  o+='<line class="gl" x1="'+x(d).toFixed(1)+'" x2="'+x(d).toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'"/><text x="'+x(d).toFixed(1)+'" y="'+(H-9)+'" text-anchor="'+(d===dn[n-1]?'end':d===d0?'start':'middle')+'">'+lab+'</text>'});
+ var pp=v.map(function(q,j){return[x(dn[j]),y(q)]}),ln=mono(pp);
+ o+='<path d="'+ln+' L'+pp[n-1][0].toFixed(1)+','+(H-B)+' L'+pp[0][0].toFixed(1)+','+(H-B)+' Z" fill="url(#tg)"/><path class="tl" d="'+ln+'"/>';
+ var imx=v.lastIndexOf(mx),imn=v.lastIndexOf(mn),an=function(j){return j>n*.85?'end':j<n*.1?'start':'middle'};
+ o+='<circle cx="'+pp[imx][0].toFixed(1)+'" cy="'+pp[imx][1].toFixed(1)+'" r="5" fill="#d63a3a"/><text class="hl" fill="#d63a3a" style="fill:#d63a3a" x="'+pp[imx][0].toFixed(1)+'" y="'+(pp[imx][1]-10).toFixed(1)+'" text-anchor="'+an(imx)+'">'+tr('High')+'</text>';
+ o+='<circle cx="'+pp[imn][0].toFixed(1)+'" cy="'+pp[imn][1].toFixed(1)+'" r="5" fill="#23894a"/><text class="hl" style="fill:#23894a" x="'+pp[imn][0].toFixed(1)+'" y="'+(pp[imn][1]+18).toFixed(1)+'" text-anchor="'+an(imn)+'">'+tr('Low')+'</text>';
+ o+='<line class="cur" y1="'+T+'" y2="'+(H-B)+'" style="display:none"/><circle class="curd" r="5" style="display:none"/>';
+ el.innerHTML=o+'</svg><div class="tip" hidden></div>';
+ var hp=[];for(i=0;i<n;i++){var dt=new Date(cut.getTime()+dn[i]*864e5),dl=dt.getUTCDate()+' '+MON[dt.getUTCMonth()]+' '+dt.getUTCFullYear(),
+  pv=i>0?(v[i]-v[i-1])/8:null;
+  hp.push({x:pp[i][0],y:pp[i][1],t:tipP(i===n-1?tr('Today · {0}',dl):dl,v[i]/8,pv,'{0} vs previous day')})}
+ attach(el,W,H,hp)}
+var t30w=0;window.addEventListener('resize',function(){var w=window.innerWidth;if(w===t30w)return;t30w=w;clearTimeout(t30w._t);t30w._t=setTimeout(function(){if(typeof t30==='function'&&rate>0)t30()},150)});
 function mchart(){var el=$('mchart'),st=$('mstats');
  if(!(rate>0)||MONTH.length<1){el.innerHTML='<div class="leg">'+tr('The monthly chart appears once there are at least two days of rates this month.')+'</div>';st.innerHTML='';return}
  var td=+TODAYD.slice(8),dd=MDAYS.concat([td]),v=MONTH.concat([rate]),n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),sum=0,i,k;
