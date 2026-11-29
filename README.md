@@ -86,3 +86,7 @@ After this it runs on its own.
 - `seo.py` keeps the page title, description, share tags, structured data, the rate summary sentence and the FAQ in step with `data.json`, and writes `sitemap.xml` and `robots.txt`. The bot runs it after every new rate. To run it by hand: `python3 seo.py`.
 - The site address used in those files is taken from a file named `CNAME` (a custom domain). With no `CNAME`, the GitHub Pages address is used.
 - To move to a custom domain: add a `CNAME` file containing only the domain (for example `keralagoldrate.in`), run `python3 seo.py`, commit, then set the same domain in the repository's Settings > Pages and tick "Enforce HTTPS".
+
+## City and Malayalam pages
+
+`pages_gen.py` (called from `seo.py`) writes `ml/index.html`, `gold-rate-<city>.html` and `ml/gold-rate-<city>.html` for 8 cities from `data.json` after every new rate. Edit the `CITIES` list there to add a city. The Malayalam wording in it still needs a native reader.

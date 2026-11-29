@@ -16,6 +16,8 @@ import json
 import os
 import re
 
+import pages_gen
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GITHUB_URL = "https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -103,6 +105,9 @@ def head_block(base, rate, date, updated):
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
         f'<link rel="canonical" href="{base}">',
+        f'<link rel="alternate" hreflang="en-IN" href="{base}">',
+        f'<link rel="alternate" hreflang="ml-IN" href="{base}ml/">',
+        f'<link rel="alternate" hreflang="x-default" href="{base}">',
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Kerala Gold Rate">',
@@ -197,7 +202,12 @@ def refresh(data=None):
     text = swap(text, "SEO", head_block(base, rate, date, updated))
     text = swap(text, "LEAD", f'<p class="lead" id="lead">{esc(lead_text(rate, date))}</p>')
     text = swap(text, "FAQ", faq_block())
+    text = swap(text, "CITIES", pages_gen.cities_nav(base))
     changed = write_if_changed(path, text)
+    for rel, content in pages_gen.all_pages(base, rate, date, updated, data.get("days", {})).items():
+        full = os.path.join(ROOT, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        changed |= write_if_changed(full, content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -205,6 +215,8 @@ def refresh(data=None):
         "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
+        + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{date}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+                  for u in pages_gen.page_urls(base))
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),

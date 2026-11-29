@@ -37,5 +37,6 @@ jobs:
           git config user.name "gold-rate-bot"
           git config user.email "gold-rate-bot@users.noreply.github.com"
           git add data.json index.html sitemap.xml robots.txt
+          git add gold-rate-*.html ml/
           if [ -f global.json ]; then git add global.json; fi
           git diff --staged --quiet || (git commit -m "Update gold rate" && git pull --rebase origin main && git push)

@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Static pages for search engines: a Malayalam home page and one page per big Kerala city,
+in English and in Malayalam. They are rebuilt from data.json by seo.refresh(), so the rate
+on every page is today's rate.
+
+  ml/index.html                    Malayalam home page         https://<site>/ml/
+  gold-rate-<city>.html            English city pages          https://<site>/gold-rate-kochi.html
+  ml/gold-rate-<city>.html         Malayalam city pages
+
+Kerala has one daily rate for the whole state, so every city page shows the same rate. Each
+page earns its place by giving what a searcher in that city needs: the rate for 18K, 22K and
+24K, prices for common weights with an example bill, and the last 10 days.
+Malayalam text was written with automated help and is still being checked by a native reader.
+"""
+import html
+import json
+
+MONTHS = {
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "ml": ["ജനു", "ഫെബ്രു", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്റ്റം", "ഒക്ടോ", "നവം", "ഡിസം"],
+}
+
+# slug, English, Malayalam, district English, district Malayalam, Malayalam "of/in X" (genitive), "in X" (locative)
+CITIES = [
+    ("kochi", "Kochi", "കൊച്ചി", "Ernakulam", "എറണാകുളം", "കൊച്ചിയിലെ", "കൊച്ചിയിൽ"),
+    ("thiruvananthapuram", "Thiruvananthapuram", "തിരുവനന്തപുരം", "Thiruvananthapuram", "തിരുവനന്തപുരം", "തിരുവനന്തപുരത്തെ", "തിരുവനന്തപുരത്ത്"),
+    ("kozhikode", "Kozhikode", "കോഴിക്കോട്", "Kozhikode", "കോഴിക്കോട്", "കോഴിക്കോട്ടെ", "കോഴിക്കോട്ട്"),
+    ("thrissur", "Thrissur", "തൃശൂർ", "Thrissur", "തൃശൂർ", "തൃശൂരിലെ", "തൃശൂരിൽ"),
+    ("kollam", "Kollam", "കൊല്ലം", "Kollam", "കൊല്ലം", "കൊല്ലത്തെ", "കൊല്ലത്ത്"),
+    ("kannur", "Kannur", "കണ്ണൂർ", "Kannur", "കണ്ണൂർ", "കണ്ണൂരിലെ", "കണ്ണൂരിൽ"),
+    ("palakkad", "Palakkad", "പാലക്കാട്", "Palakkad", "പാലക്കാട്", "പാലക്കാട്ടെ", "പാലക്കാട്ട്"),
+    ("malappuram", "Malappuram", "മലപ്പുറം", "Malappuram", "മലപ്പുറം", "മലപ്പുറത്തെ", "മലപ്പുറത്ത്"),
+]
+
+WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
+KARATS = [22, 24, 18]
+MAKING = 0.10   # example making charge
+GST = 0.03
+
+
+def inr(n):
+    s = str(int(round(n)))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        parts.insert(0, head)
+    return ",".join(parts + [tail])
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def dlabel(date, lang):
+    y, m, d = date.split("-")
+    return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
+
+
+def bill(rate, grams):
+    """Gold value and an example bill with 10% making charge and 3% GST."""
+    gold = rate * grams
+    return gold, gold * (1 + MAKING) * (1 + GST)
+
+
+# ---------------------------------------------------------------- text
+TX = {
+    "en": {
+        "lang": "en-IN", "locale": "en_IN",
+        "nav": ["Home", "About", "Contact", "Privacy"],
+        "other": "മലയാളം", "brand": "Kerala Gold Rate",
+        "home_h1": "Kerala Gold Rate Today",
+        "city_h1": "Gold Rate in {c} Today",
+        "home_title": "Kerala Gold Rate Today: 22K ₹{g}/g, ₹{p}/Pavan",
+        "city_title": "Gold Rate in {c} Today: 22K ₹{g}/g, ₹{p}/Pavan",
+        "home_desc": "Kerala gold rate today ({d}): 22K ₹{g}/gram, ₹{p}/pavan; 24K ₹{g24}, 18K ₹{g18}. Prices for common weights, last 10 days and an example jewellery bill.",
+        "city_desc": "Gold rate in {c} today ({d}): 22K ₹{g}/gram, ₹{p}/pavan; 24K ₹{g24}, 18K ₹{g18}. Prices for common weights, last 10 days and an example jewellery bill.",
+        "lead": "{where} gold rate on {d}: 22K gold is ₹{g} per gram and ₹{p} per pavan (8 g).",
+        "where_home": "Kerala", "where_city": "{c}",
+        "per_g": "per gram", "per_p": "per pavan (8 g)",
+        "up": "Up ₹{n} per gram since {d}.", "down": "Down ₹{n} per gram since {d}.", "same": "Unchanged since {d}.",
+        "h_pur": "Rate by purity", "pur_cols": ["Purity", "Per gram", "Per pavan (8 g)"],
+        "pur_note": "22K is what Kerala jewellers use for ornaments. 24K is almost pure gold (coins and bars). 18K is used for jewellery set with stones.",
+        "h_wt": "22K gold price for common weights",
+        "wt_cols": ["Weight", "Gold value", "Example bill*"],
+        "wt_lbl": {"": "{n} g", "p1": "8 g (1 pavan)", "p2": "16 g (2 pavan)", "p3": "24 g (3 pavan)", "p5": "40 g (5 pavan)"},
+        "wt_note": "*Example only: gold value plus a 10% making charge, then 3% GST on both. Real making charges depend on the design and the shop, and a small hallmarking fee is extra.",
+        "h_hist": "Last 10 days", "hist_cols": ["Date", "22K per gram", "Change"],
+        "h_note": "About this rate",
+        "city_note": "{c} is in {dist} district. Most jewellers in Kerala follow the one daily rate announced by the state’s gold traders’ association, so the 22K rate in {c} is the same as in the rest of the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
+        "home_note": "Most jewellers in Kerala follow the one daily rate announced by the state’s gold traders’ association, so the rate is usually the same across the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
+        "src": "Rates are collected automatically from public Kerala gold-rate websites several times a day and are indicative. See <a href=\"{p}about.html#sources\">data sources</a>.",
+        "cta": "Open the full Kerala gold rate page",
+        "cta_sub": "Charts, buying guide, international gold, Gulf rates and a price calculator.",
+        "h_faq": "Questions",
+        "faq_city": [
+            ("What is the gold rate in {c} today?",
+             "On {d}, 22K gold in {c} is ₹{g} per gram and ₹{p} per pavan (8 g). 24K is ₹{g24} per gram and 18K is ₹{g18} per gram."),
+            ("Is the gold rate in {c} different from other Kerala cities?",
+             "Usually not. Kerala jewellers mostly follow one daily rate announced by the state’s gold traders’ association. Making charges, discounts and offers are what change from shop to shop."),
+            ("How much does one pavan of gold cost in {c}?",
+             "One pavan is 8 grams. At today’s rate the gold alone costs ₹{p}. With a 10% making charge and 3% GST the example bill is about ₹{pb}. Your jeweller’s making charge decides the real amount."),
+            ("Why is the jeweller’s bill higher than the gold rate?",
+             "The rate is the price of the gold only. The bill adds making charges, 3% GST on the gold and making charges, and a small hallmarking fee."),
+        ],
+        "faq_home": [
+            ("What is the gold rate in Kerala today?",
+             "On {d}, 22K gold in Kerala is ₹{g} per gram and ₹{p} per pavan (8 g). 24K is ₹{g24} per gram and 18K is ₹{g18} per gram."),
+            ("How many grams are in one pavan?",
+             "One pavan is 8 grams. Multiply the per-gram rate by 8 to get the price of one pavan."),
+            ("Is the gold rate the same in every Kerala city?",
+             "Usually yes. Kerala jewellers mostly follow one daily rate announced by the state’s gold traders’ association. Making charges and discounts differ from shop to shop."),
+            ("Why is the jeweller’s bill higher than the gold rate?",
+             "The rate is the price of the gold only. The bill adds making charges, 3% GST on the gold and making charges, and a small hallmarking fee."),
+        ],
+        "h_cities": "Gold rate in other Kerala cities",
+        "foot": "Kerala Gold Rate is an independent, free site with no ads. Rates are indicative: your jeweller’s final price can differ, and making charges, GST and hallmarking are extra. Not financial advice.",
+        "bc_home": "Kerala Gold Rate",
+    },
+    "ml": {
+        "lang": "ml-IN", "locale": "ml_IN",
+        "nav": ["ഹോം", "ഞങ്ങളെക്കുറിച്ച്", "ബന്ധപ്പെടുക", "സ്വകാര്യത"],
+        "other": "English", "brand": "കേരള സ്വർണവില",
+        "home_h1": "ഇന്നത്തെ കേരള സ്വർണവില",
+        "city_h1": "{cl} ഇന്നത്തെ സ്വർണവില",
+        "home_title": "ഇന്നത്തെ സ്വർണവില കേരളം: 22K ഗ്രാമിന് ₹{g}, പവന് ₹{p}",
+        "city_title": "{c} ഇന്നത്തെ സ്വർണവില: 22K ഗ്രാമിന് ₹{g}, പവന് ₹{p}",
+        "home_desc": "ഇന്നത്തെ കേരള സ്വർണവില ({d}): 22K ഗ്രാമിന് ₹{g}, പവന് ₹{p}; 24K ₹{g24}, 18K ₹{g18}. വിവിധ തൂക്കത്തിലെ വില, കഴിഞ്ഞ 10 ദിവസം, ഉദാഹരണ ബിൽ.",
+        "city_desc": "{c} ഇന്നത്തെ സ്വർണവില ({d}): 22K ഗ്രാമിന് ₹{g}, പവന് ₹{p}; 24K ₹{g24}, 18K ₹{g18}. വിവിധ തൂക്കത്തിലെ വില, കഴിഞ്ഞ 10 ദിവസം, ഉദാഹരണ ബിൽ.",
+        "lead": "{d}-ലെ {where} സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹{g}, പവന് (8 ഗ്രാം) ₹{p}.",
+        "where_home": "കേരളത്തിലെ", "where_city": "{cl}",
+        "per_g": "ഗ്രാമിന്", "per_p": "പവന് (8 ഗ്രാം)",
+        "up": "{d}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് ₹{n} കൂടി.", "down": "{d}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് ₹{n} കുറഞ്ഞു.", "same": "{d}-നെ അപേക്ഷിച്ച് മാറ്റമില്ല.",
+        "h_pur": "പരിശുദ്ധി അനുസരിച്ചുള്ള വില", "pur_cols": ["പരിശുദ്ധി", "ഗ്രാമിന്", "പവന് (8 ഗ്രാം)"],
+        "pur_note": "ആഭരണങ്ങൾക്ക് കേരളത്തിലെ ജ്വല്ലറികൾ 22K ആണ് ഉപയോഗിക്കുന്നത്. 24K ഏതാണ്ട് ശുദ്ധ സ്വർണമാണ് (നാണയങ്ങളും ബാറുകളും). കല്ലുകൾ പതിച്ച ആഭരണങ്ങൾക്ക് 18K ഉപയോഗിക്കുന്നു.",
+        "h_wt": "വിവിധ തൂക്കത്തിലെ 22K സ്വർണവില",
+        "wt_cols": ["തൂക്കം", "സ്വർണത്തിന്റെ വില", "ഉദാഹരണ ബിൽ*"],
+        "wt_lbl": {"": "{n} ഗ്രാം", "p1": "8 ഗ്രാം (1 പവൻ)", "p2": "16 ഗ്രാം (2 പവൻ)", "p3": "24 ഗ്രാം (3 പവൻ)", "p5": "40 ഗ്രാം (5 പവൻ)"},
+        "wt_note": "*ഉദാഹരണം മാത്രം: സ്വർണത്തിന്റെ വിലയും 10% പണിക്കൂലിയും കൂട്ടി, രണ്ടിനും 3% ജിഎസ്ടി ചേർത്തത്. യഥാർത്ഥ പണിക്കൂലി ഡിസൈനും കടയും അനുസരിച്ച് മാറും; ഹാൾമാർക്കിങ് ഫീസ് വേറെ.",
+        "h_hist": "കഴിഞ്ഞ 10 ദിവസം", "hist_cols": ["തീയതി", "22K ഗ്രാമിന്", "മാറ്റം"],
+        "h_note": "ഈ വിലയെക്കുറിച്ച്",
+        "city_note": "{c} {dist} ജില്ലയിലാണ്. കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും സംസ്ഥാനത്തെ സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ {cl} 22K വില സംസ്ഥാനത്തെ മറ്റിടങ്ങളിലേതിന് തുല്യമാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
+        "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും സംസ്ഥാനത്തെ സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
+        "src": "വില പൊതുവായ കേരള സ്വർണവില വെബ്സൈറ്റുകളിൽ നിന്ന് ദിവസം പല തവണ സ്വയമേവ ശേഖരിക്കുന്നതാണ്; ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
+        "cta": "പൂർണ്ണ കേരള സ്വർണവില പേജ് തുറക്കുക",
+        "cta_sub": "ചാർട്ടുകൾ, വാങ്ങൽ ഗൈഡ്, അന്താരാഷ്ട്ര സ്വർണവില, ഗൾഫ് വിലകൾ, വില കണക്കാക്കുന്ന കാൽക്കുലേറ്റർ.",
+        "h_faq": "സംശയങ്ങൾ",
+        "faq_city": [
+            ("{cl} ഇന്നത്തെ സ്വർണവില എത്രയാണ്?",
+             "{d}-ന് {cn} 22K സ്വർണത്തിന് ഗ്രാമിന് ₹{g}, പവന് (8 ഗ്രാം) ₹{p}. 24K ഗ്രാമിന് ₹{g24}, 18K ഗ്രാമിന് ₹{g18}."),
+            ("{cl} സ്വർണവില കേരളത്തിലെ മറ്റ് നഗരങ്ങളിലേതിൽ നിന്ന് വ്യത്യസ്തമാണോ?",
+             "സാധാരണയായി അല്ല. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. കടകൾ തമ്മിൽ മാറുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയാണ്."),
+            ("{cn} ഒരു പവൻ സ്വർണത്തിന് എത്ര രൂപയാകും?",
+             "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഇന്നത്തെ വിലയിൽ സ്വർണത്തിന് മാത്രം ₹{p}. 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ ഉദാഹരണ ബിൽ ഏകദേശം ₹{pb}. യഥാർത്ഥ തുക ജ്വല്ലറിയുടെ പണിക്കൂലി അനുസരിച്ചിരിക്കും."),
+            ("സ്വർണവിലയെക്കാൾ ജ്വല്ലറി ബിൽ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
+             "വില സ്വർണത്തിന്റേത് മാത്രമാണ്. ബില്ലിൽ പണിക്കൂലി, സ്വർണത്തിനും പണിക്കൂലിക്കും 3% ജിഎസ്ടി, ചെറിയ ഹാൾമാർക്കിങ് ഫീസ് എന്നിവ ചേരുന്നു."),
+        ],
+        "faq_home": [
+            ("ഇന്നത്തെ കേരള സ്വർണവില എത്രയാണ്?",
+             "{d}-ന് കേരളത്തിൽ 22K സ്വർണത്തിന് ഗ്രാമിന് ₹{g}, പവന് (8 ഗ്രാം) ₹{p}. 24K ഗ്രാമിന് ₹{g24}, 18K ഗ്രാമിന് ₹{g18}."),
+            ("ഒരു പവൻ എത്ര ഗ്രാമാണ്?",
+             "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഒരു പവന്റെ വില കിട്ടാൻ ഗ്രാം വിലയെ 8 കൊണ്ട് ഗുണിക്കുക."),
+            ("കേരളത്തിലെ എല്ലാ നഗരങ്ങളിലും സ്വർണവില ഒന്നുതന്നെയാണോ?",
+             "സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. പണിക്കൂലിയും ഡിസ്കൗണ്ടും കടകൾ തമ്മിൽ മാറും."),
+            ("സ്വർണവിലയെക്കാൾ ജ്വല്ലറി ബിൽ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
+             "വില സ്വർണത്തിന്റേത് മാത്രമാണ്. ബില്ലിൽ പണിക്കൂലി, സ്വർണത്തിനും പണിക്കൂലിക്കും 3% ജിഎസ്ടി, ചെറിയ ഹാൾമാർക്കിങ് ഫീസ് എന്നിവ ചേരുന്നു."),
+        ],
+        "h_cities": "കേരളത്തിലെ മറ്റ് നഗരങ്ങളിലെ സ്വർണവില",
+        "foot": "കേരള സ്വർണവില പരസ്യങ്ങളില്ലാത്ത, സ്വതന്ത്രവും സൗജന്യവുമായ സൈറ്റാണ്. വില ഏകദേശമാണ്: ജ്വല്ലറിയുടെ അന്തിമ വില വ്യത്യാസപ്പെടാം; പണിക്കൂലി, ജിഎസ്ടി, ഹാൾമാർക്കിങ് എന്നിവ അധികമാണ്. സാമ്പത്തിക ഉപദേശമല്ല.",
+        "bc_home": "കേരള സ്വർണവില",
+    },
+}
+
+
+def _urls(base, lang, slug=None):
+    if lang == "en":
+        return base + (f"gold-rate-{slug}.html" if slug else "")
+    return base + "ml/" + (f"gold-rate-{slug}.html" if slug else "")
+
+
+def _path(lang, slug=None):
+    d = "" if lang == "en" else "ml/"
+    return d + (f"gold-rate-{slug}.html" if slug else ("index.html" if lang == "ml" else "index.html"))
+
+
+def build_page(base, lang, city, rate, date, updated, days):
+    t = TX[lang]
+    other = "ml" if lang == "en" else "en"
+    pre = "" if lang == "en" else "../"
+    slug = city[0] if city else None
+    cname = (city[1] if lang == "en" else city[2]) if city else None
+    dist = (city[3] if lang == "en" else city[4]) if city else None
+    r24, r18 = rate * 24 / 22, rate * 18 / 22
+    g, p = inr(rate), inr(rate * 8)
+    f = {"c": cname or "", "cl": (city[5] if city else ""), "cn": (city[6] if city else ""), "d": dlabel(date, lang), "g": g, "p": p, "g24": inr(r24), "g18": inr(r18),
+         "pb": inr(bill(rate, 8)[1]), "dist": dist or ""}
+    url = _urls(base, lang, slug)
+    other_url = _urls(base, other, slug)
+    title = (t["city_title"] if city else t["home_title"]).format(**f)
+    desc = (t["city_desc"] if city else t["home_desc"]).format(**f)
+    h1 = (t["city_h1"] if city else t["home_h1"]).format(**f)
+    where = (t["where_city"] if city else t["where_home"]).format(**f)
+    lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
+    faqs = [(q.format(**f), a.format(**f)) for q, a in (t["faq_city"] if city else t["faq_home"])]
+
+    # change versus the previous saved day
+    ds = sorted(days.items())
+    prev = [(d_, v) for d_, v in ds if d_ < date]
+    change = ""
+    if prev:
+        pd, pv = prev[-1]
+        diff = round(rate - pv)
+        key = "up" if diff > 0 else "down" if diff < 0 else "same"
+        change = t[key].format(n=inr(abs(diff)), d=dlabel(pd, lang))
+
+    ld_faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": t["bc_home"], "item": _urls(base, lang)}]
+    if city:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": h1, "item": url})
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+         "inLanguage": t["lang"], "dateModified": updated, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
+        {"@type": "FAQPage", "mainEntity": ld_faq},
+    ]}
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    # tables
+    pur = "".join(
+        f"<tr><td>{k}K</td><td>₹{inr(rate * k / 22)}</td><td>₹{inr(rate * k / 22 * 8)}</td></tr>" for k in KARATS)
+    wt = ""
+    for n, tag in WEIGHTS:
+        gold, b = bill(rate, n)
+        lbl = t["wt_lbl"][tag].format(n=n)
+        wt += f"<tr><td>{lbl}</td><td>₹{inr(gold)}</td><td>₹{inr(b)}</td></tr>"
+    hist = ""
+    last = ds[-10:][::-1]
+    for i, (d_, v) in enumerate(last):
+        j = len(ds) - 1 - i
+        pv = ds[j - 1][1] if j > 0 else None
+        if pv is None:
+            ch = "–"
+        else:
+            df = v - pv
+            ch = "–" if df == 0 else ("+" if df > 0 else "−") + "₹" + inr(abs(df))
+        hist += f"<tr><td>{dlabel(d_, lang)}</td><td>₹{inr(v)}</td><td>{ch}</td></tr>"
+
+    city_links = "".join(
+        f'<li><a href="{("" if lang == "en" else "")}gold-rate-{c[0]}.html">{c[1] if lang == "en" else c[2]}</a></li>'
+        for c in CITIES if c[0] != slug)
+    note = (t["city_note"] if city else t["home_note"]).format(**f)
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
+    nav_names = t["nav"]
+    home_href = "./" if lang == "en" else "./"
+    cur = ' aria-current="page"' if not city else ""
+    oprefix = "" if lang == "en" else "../"
+    nav = (f'<a href="{home_href}"{cur}>{nav_names[0]}</a>'
+           f'<a href="{pre}about.html">{nav_names[1]}</a><a href="{pre}contact.html">{nav_names[2]}</a>'
+           f'<a href="{pre}privacy.html">{nav_names[3]}</a>'
+           f'<a href="{oprefix}{_rel_other(other, slug)}" hreflang="{TX[other]["lang"]}" lang="{TX[other]["lang"]}">{t["other"]}</a>')
+    hl = {"en": base + (f"gold-rate-{slug}.html" if slug else ""), "ml": base + "ml/" + (f"gold-rate-{slug}.html" if slug else "")}
+    en_alt = hl["en"]
+    ml_alt = hl["ml"]
+    head = [
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>{esc(title)}</title>",
+        f'<meta name="description" content="{esc(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<link rel="alternate" hreflang="en-IN" href="{en_alt}">',
+        f'<link rel="alternate" hreflang="ml-IN" href="{ml_alt}">',
+        f'<link rel="alternate" hreflang="x-default" href="{en_alt}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+        '<meta name="theme-color" content="#0E3B2E">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Kerala Gold Rate">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{base}og-image.png">',
+        f'<meta property="og:locale" content="{t["locale"]}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
+        f'<link rel="stylesheet" href="{pre}pages.css">',
+        f'<script type="application/ld+json">{ld_json}</script>',
+    ]
+    setlang = f"try{{localStorage.setItem('kgr_lang','{lang}')}}catch(e){{}}"
+    body = f"""<header class="top"><div class="top-in"><a class="brand" href="./">{t["brand"]}</a><nav aria-label="Pages">{nav}</nav></div><div class="zari" aria-hidden="true"></div></header>
+<main class="page">
+<h1>{esc(h1)}</h1>
+<p class="lead">{esc(lead)}</p>
+<div class="rate-card"><div><span class="rk">22K {t["per_g"]}</span><span class="rv">₹{g}</span></div><div><span class="rk">22K {t["per_p"]}</span><span class="rv">₹{p}</span></div></div>
+<p class="small">{esc(change)}</p>
+
+<h2>{t["h_pur"]}</h2>
+<table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
+<p>{t["pur_note"]}</p>
+
+<h2>{t["h_wt"]}</h2>
+<table class="rt"><tr><th>{t["wt_cols"][0]}</th><th>{t["wt_cols"][1]}</th><th>{t["wt_cols"][2]}</th></tr>{wt}</table>
+<p class="small">{t["wt_note"]}</p>
+
+<h2>{t["h_hist"]}</h2>
+<table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
+
+<div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
+
+<h2>{t["h_note"]}</h2>
+<p>{esc(note)}</p>
+<p class="small">{t["src"].format(p=pre)}</p>
+
+<h2>{t["h_faq"]}</h2>
+<div class="faq">{faq_html}</div>
+
+<h2>{t["h_cities"]}</h2>
+<ul class="cities">{city_links}</ul>
+</main>
+<footer><div class="foot-in"><p>{t["foot"]}</p></div></footer>"""
+    doc = f'<!doctype html>\n<html lang="{t["lang"]}">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"
+    return doc
+
+
+def _rel_other(other, slug):
+    """Path from the site root to the other-language version of this page."""
+    if other == "ml":
+        return "ml/" + (f"gold-rate-{slug}.html" if slug else "")
+    return f"gold-rate-{slug}.html" if slug else ""
+
+
+def all_pages(base, rate, date, updated, days):
+    """Return {relative path: html} for every generated page."""
+    out = {}
+    for lang in ("en", "ml"):
+        if lang == "ml":
+            out["ml/index.html"] = build_page(base, "ml", None, rate, date, updated, days)
+        for c in CITIES:
+            out[_path(lang, c[0])] = build_page(base, lang, c, rate, date, updated, days)
+    return out
+
+
+def page_urls(base):
+    urls = [base + "ml/"]
+    for c in CITIES:
+        urls.append(base + f"gold-rate-{c[0]}.html")
+        urls.append(base + f"ml/gold-rate-{c[0]}.html")
+    return urls
+
+
+def cities_nav(base):
+    """Footer links on the home page (static HTML so crawlers find every page)."""
+    links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]}</a>' for c in CITIES)
+    return ('<nav class="fl" aria-label="Gold rate by city">' + links +
+            '<a href="ml/" lang="ml">മലയാളത്തിൽ</a></nav>')
