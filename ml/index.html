@@ -176,7 +176,6 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 /* ===== layouts: phone (default above) / tablet / desktop ===== */
 .brand,.d-only{display:none}
 .blk{min-width:0}
-.dd{display:contents}
 .cols{display:block}
 .calc-in{display:block}
 @media (min-width:640px){
@@ -208,7 +207,6 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
  .blk{grid-column:span 6;display:flex;flex-direction:column}
  .blk>.card,.blk>.calc-in{flex:1}
  .b-daily,.b-monthly,.b-yearly{grid-column:span 2}
- .dd{grid-column:span 2;display:flex;flex-direction:column}.dd>.blk{grid-column:auto}.dd>.b-daily{flex:0 0 auto}.dd>.b-day{flex:1}
  h2{font-size:26px;margin-top:44px}
  .foot-in{max-width:1180px;padding:0 32px 72px}.foot p{text-align:center}.fl{justify-content:center}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
@@ -340,6 +338,10 @@ html.loading main{visibility:hidden}
 .mk-i .n{color:var(--hero-mute)}.mk-i b{font-weight:600}.mk-i .as{color:var(--hero-mute);font-size:12px}
 .mu{color:#58E08F}.md{color:#FF9A92}
 /* ===== last 30 days chart ===== */
+#dh[hidden]{display:none}
+@media (min-width:1000px){#dh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0 40px;align-content:start}
+#dh>:nth-child(1){grid-column:1;grid-row:1}#dh>:nth-child(2){grid-column:1;grid-row:2;align-self:start}
+#dh>:nth-child(3){grid-column:2;grid-row:1}#dh>:nth-child(4){grid-column:2;grid-row:2}#dh>:nth-child(5){grid-column:1/-1;grid-row:3}}
 .rng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 12px}
 .rng>div{border-radius:14px;padding:12px 14px;min-width:0}
 .rng span{display:block;font-size:14px;font-weight:600}
@@ -395,7 +397,7 @@ html.loading main{visibility:hidden}
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>Live market</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a href="#s-day" data-i18n>History</a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
+<a href="#today" data-i18n>Today</a><a href="#s-day" data-i18n>History</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
 <button type="button" class="lgt" id="lgt" aria-label="Language"></button>
 </div></nav>
 <main>
@@ -413,24 +415,6 @@ html.loading main{visibility:hidden}
 </div>
 </section>
 
-<section class="blk b-guide">
-<h2 id="s-guide" data-i18n>Purchasing guide</h2>
-<div class="card" id="guide" hidden>
-<div class="lights"><div class="light l-green" id="lg"></div><div class="light l-orange" id="lo"></div><div class="light l-red" id="lr"></div></div>
-<div class="gt" id="gt"></div>
-<div class="gd" id="gd"></div>
-<div class="leg" id="gr"></div>
-<div class="leg" data-i18n-html="guide_leg"><b>Green</b>: favourable to buy now. <b>Orange</b>: buy in parts. <b>Red</b>: better to wait. A rule-based guide from the price history on this page, not financial advice.</div>
-</div>
-</section>
-
-<div class="dd">
-<section class="blk b-daily">
-<h2 id="s-daily" data-i18n>Daily comparison</h2>
-<div class="card"><div id="chart"></div>
-<div class="leg" data-i18n-html="daily_leg">22K price per gram, last 7 days vs today. Dashed line = 7-day average. Bars are scaled to the recent range, not from zero. Hover or tap a bar to see its amount.</div></div>
-</section>
-
 <section class="blk b-day">
 <h2 id="s-day" data-i18n>Day history</h2>
 <div class="card" id="dh" hidden>
@@ -442,7 +426,22 @@ html.loading main{visibility:hidden}
 </div>
 </section>
 
+<section class="blk b-guide">
+<h2 id="s-guide" data-i18n>Purchasing guide</h2>
+<div class="card" id="guide" hidden>
+<div class="lights"><div class="light l-green" id="lg"></div><div class="light l-orange" id="lo"></div><div class="light l-red" id="lr"></div></div>
+<div class="gt" id="gt"></div>
+<div class="gd" id="gd"></div>
+<div class="leg" id="gr"></div>
+<div class="leg" data-i18n-html="guide_leg"><b>Green</b>: favourable to buy now. <b>Orange</b>: buy in parts. <b>Red</b>: better to wait. A rule-based guide from the price history on this page, not financial advice.</div>
 </div>
+</section>
+
+<section class="blk b-daily">
+<h2 id="s-daily" data-i18n>Daily comparison</h2>
+<div class="card"><div id="chart"></div>
+<div class="leg" data-i18n-html="daily_leg">22K price per gram, last 7 days vs today. Dashed line = 7-day average. Bars are scaled to the recent range, not from zero. Hover or tap a bar to see its amount.</div></div>
+</section>
 
 <section class="blk b-monthly">
 <h2 id="s-monthly" data-i18n>Monthly comparison</h2>
