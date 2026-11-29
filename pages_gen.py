@@ -336,8 +336,6 @@ def all_pages(base, rate, date, updated, days):
     """Return {relative path: html} for every generated page."""
     out = {}
     for lang in ("en", "ml"):
-        if lang == "ml":
-            out["ml/index.html"] = build_page(base, "ml", None, rate, date, updated, days)
         for c in CITIES:
             out[_path(lang, c[0])] = build_page(base, lang, c, rate, date, updated, days)
     return out
@@ -351,8 +349,12 @@ def page_urls(base):
     return urls
 
 
-def cities_nav(base):
+def cities_nav(base, lang="en"):
     """Footer links on the home page (static HTML so crawlers find every page)."""
+    if lang == "ml":
+        links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[2]}</a>' for c in CITIES)
+        return ('<nav class="fl" aria-label="നഗരം അനുസരിച്ചുള്ള സ്വർണവില">' + links +
+                '<a href="../" lang="en" hreflang="en-IN">English</a></nav>')
     links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]}</a>' for c in CITIES)
     return ('<nav class="fl" aria-label="Gold rate by city">' + links +
-            '<a href="ml/" lang="ml">മലയാളത്തിൽ</a></nav>')
+            '<a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>')

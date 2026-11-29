@@ -82,29 +82,40 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def head_block(base, rate, date, updated):
+def head_block(base, rate, date, updated, lang="en", faqs=None):
+    """The <head> SEO block. lang="ml" makes the Malayalam copy of the home page (ml/index.html)."""
+    ml = lang == "ml"
     g, p = inr(rate), inr(rate * 8)
-    title = f"Kerala Gold Rate Today: 22K ₹{g}/g, ₹{p}/Pavan"
-    desc = (f"Kerala gold rate today ({label(date)}): 22K ₹{g}/gram, ₹{p}/pavan. "
-            "Daily, monthly and yearly charts, buy-or-wait signal, price calculator. English and Malayalam.")
-    img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
+    if ml:
+        t = pages_gen.TX["ml"]
+        f = {"d": pages_gen.dlabel(date, "ml"), "g": g, "p": p, "g24": inr(rate * 24 / 22), "g18": inr(rate * 18 / 22)}
+        title, desc = t["home_title"].format(**f), t["home_desc"].format(**f)
+        url, pre, loc, alt_loc, inlang = base + "ml/", "../", "ml_IN", "en_IN", "ml-IN"
+        img_alt = "ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും"
+        site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
+    else:
+        title = f"Kerala Gold Rate Today: 22K ₹{g}/g, ₹{p}/Pavan"
+        desc = (f"Kerala gold rate today ({label(date)}): 22K ₹{g}/gram, ₹{p}/pavan. "
+                "Daily, monthly and yearly charts, buy-or-wait signal, price calculator. English and Malayalam.")
+        url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
+        img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
+        site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
     faq_ld = [{"@type": "Question", "name": q,
-               "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]
+               "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (faqs or FAQ)]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": base + "#website", "url": base, "name": "Kerala Gold Rate",
-         "description": "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide.",
-         "inLanguage": ["en-IN", "ml-IN"]},
-        {"@type": "WebPage", "@id": base + "#webpage", "url": base, "name": title, "description": desc,
-         "isPartOf": {"@id": base + "#website"}, "inLanguage": "en-IN", "dateModified": updated,
+         "description": site_desc, "inLanguage": ["en-IN", "ml-IN"]},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+         "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated,
          "primaryImageOfPage": {"@type": "ImageObject", "url": base + "og-image.png", "width": 1200, "height": 630},
          "about": {"@type": "Thing", "name": "Gold price in Kerala"}},
-        {"@type": "FAQPage", "@id": base + "#faq", "isPartOf": {"@id": base + "#webpage"}, "mainEntity": faq_ld},
+        {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": faq_ld},
     ]}
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     lines = [
         f"<title>{esc(title)}</title>",
         f'<meta name="description" content="{esc(desc)}">',
-        f'<link rel="canonical" href="{base}">',
+        f'<link rel="canonical" href="{url}">',
         f'<link rel="alternate" hreflang="en-IN" href="{base}">',
         f'<link rel="alternate" hreflang="ml-IN" href="{base}ml/">',
         f'<link rel="alternate" hreflang="x-default" href="{base}">',
@@ -113,22 +124,22 @@ def head_block(base, rate, date, updated):
         '<meta property="og:site_name" content="Kerala Gold Rate">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
-        f'<meta property="og:url" content="{base}">',
+        f'<meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{base}og-image.png">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{esc(img_alt)}">',
-        '<meta property="og:locale" content="en_IN">',
-        '<meta property="og:locale:alternate" content="ml_IN">',
+        f'<meta property="og:locale" content="{loc}">',
+        f'<meta property="og:locale:alternate" content="{alt_loc}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(title)}">',
         f'<meta name="twitter:description" content="{esc(desc)}">',
         f'<meta name="twitter:image" content="{base}og-image.png">',
         f'<meta name="twitter:image:alt" content="{esc(img_alt)}">',
-        '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
-        '<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">',
-        '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
-        '<link rel="manifest" href="manifest.webmanifest">',
+        f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
+        f'<link rel="icon" href="{pre}icon-192.png" sizes="192x192" type="image/png">',
+        f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
+        f'<link rel="manifest" href="{pre}manifest.webmanifest">',
         f'<script type="application/ld+json">{ld_json}</script>',
     ]
     return "\n".join(lines)
@@ -139,12 +150,61 @@ def lead_text(rate, date):
             f"and ₹{inr(rate * 8)} per pavan (8 g).")
 
 
-def faq_block():
+def faq_block(faqs=None, ml=False):
     out = []
-    for i, (q, a) in enumerate(FAQ, 1):
-        out.append(f'<details><summary data-i18n-html="faq{i}_q">{html.escape(q, quote=False)}</summary>'
-                   f'<div class="gd" data-i18n-html="faq{i}_a">{html.escape(a, quote=False)}</div></details>')
+    for i, (q, a) in enumerate(faqs or FAQ, 1):
+        out.append(f'<details><summary data-i18n-html="faq{i}_q">{html.escape(q, quote=False) if not ml else q}</summary>'
+                   f'<div class="gd" data-i18n-html="faq{i}_a">{html.escape(a, quote=False) if not ml else a}</div></details>')
     return "\n".join(out)
+
+
+def ml_faqs(text):
+    """The Malayalam FAQ strings already stored in index.html's ML dictionary (keys '#faqN_q' / '#faqN_a')."""
+    out = []
+    for n in range(1, len(FAQ) + 1):
+        pair = []
+        for k in "qa":
+            m = re.search(r'"#faq%d_%s":("(?:[^"\\]|\\.)*")' % (n, k), text)
+            if not m:
+                return None
+            pair.append(json.loads(m.group(1)))
+        out.append(tuple(pair))
+    return out
+
+
+def ml_copy(text, base, rate, date, updated):
+    """Build ml/index.html: the very same page, opened in Malayalam, one folder deeper."""
+    faqs = ml_faqs(text)
+    if not faqs:
+        return None
+    # 1) point every relative address one folder up (the data files, icons, info pages)
+    def up(m):
+        v = m.group(2)
+        if v.startswith(("#", "/", "../", "http:", "https:", "data:", "mailto:", "tel:", "javascript:")):
+            return m.group(0)
+        return f'{m.group(1)}="../{v}"'
+    out = re.sub(r'\b(href|src)="([^"]*)"', up, text)
+    out = out.replace("fetch('global.json?'", "fetch('../global.json?'").replace("fetch('data.json?'", "fetch('../data.json?'")
+    # 2) open in Malayalam, never ask for the language, and make the language button go to the English page
+    out = out.replace('<html lang="en">', '<html lang="ml">', 1)
+    out = re.sub(r"<script>try\{var _l=localStorage\.getItem\(\"kgr_lang\"\).*?</script>",
+                 '<script>document.documentElement.lang="ml"</script>', out, count=1, flags=re.S)
+    old = "setLang(st==='ml'?'ml':'en',false);"
+    new = "setLang('ml',false);"
+    assert old in out
+    out = out.replace(old, new, 1)
+    old = "$('lgt').onclick=function(){setLang(LANG==='ml'?'en':'ml',true)};"
+    new = "$('lgt').onclick=function(){try{localStorage.setItem('kgr_lang','en')}catch(e){}location.href='../'};"
+    assert old in out
+    out = out.replace(old, new, 1)
+    # 3) Malayalam text that crawlers can read without running the script
+    out = swap(out, "SEO", head_block(base, rate, date, updated, "ml", faqs))
+    t = pages_gen.TX["ml"]
+    lead = t["lead"].format(where=t["where_home"], d=pages_gen.dlabel(date, "ml"), g=inr(rate), p=inr(rate * 8))
+    out = swap(out, "LEAD", f'<p class="lead" id="lead">{esc(lead)}</p>')
+    out = swap(out, "FAQ", faq_block(faqs, ml=True))
+    out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
+    return out
 
 
 def swap(text, name, new):
@@ -204,6 +264,10 @@ def refresh(data=None):
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     changed = write_if_changed(path, text)
+    mltext = ml_copy(text, base, rate, date, updated)
+    if mltext:
+        os.makedirs(os.path.join(ROOT, "ml"), exist_ok=True)
+        changed |= write_if_changed(os.path.join(ROOT, "ml", "index.html"), mltext)
     for rel, content in pages_gen.all_pages(base, rate, date, updated, data.get("days", {})).items():
         full = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
