@@ -1091,7 +1091,7 @@ function render(d){
  if(tm){var tt=document.querySelector('#stamp time');if(tt){tt.setAttribute('datetime',d.updated);tt.textContent=dlabel(tm.d)+', '+tm.t+' IST'}}
  if(t.date<iso){var s=document.createElement('span');s.className='warn';s.textContent=tr(' Today’s rate is not available yet, so this is the latest ({0}).',dlabel(t.date));up.appendChild(s)}
  var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
- $('vn').textContent=vok?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):tr('The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.');
+ $('vn').textContent=vok?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):'';
  $('latest').textContent=(l?tr('Based on the {0} rate.',tr(l[0])):tr('No rate available'))+(GST?' '+tr('Prices include 3% GST.'):'');
  var cf=document.querySelector('.coin .cf');if(cf)cf.textContent=KLBL;
  count($('r22'),rate>0?rate:0);
