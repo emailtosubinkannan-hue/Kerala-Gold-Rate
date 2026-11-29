@@ -22,6 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും">
+<meta property="og:updated_time" content="2026-11-29T18:36+05:30">
 <meta property="og:locale" content="ml_IN">
 <meta property="og:locale:alternate" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,6 +80,7 @@ main{position:relative;z-index:1}
 .hero h1{font:600 26px/1.15 var(--serif);margin:2px 0 4px;color:var(--hero-ink)}
 .hero .sub{color:var(--hero-mute);font-size:13px;margin:0}
 .hero .warn{color:#FFB4A8}
+.stamp{margin:4px 0 16px;font-size:13px;color:var(--muted)}
 .vf{display:none;align-items:center;gap:7px;margin:12px 0 0;padding:6px 13px 6px 9px;border-radius:999px;background:rgba(46,158,79,.16);border:1px solid rgba(120,214,150,.55);color:#C9F2D6;font-size:13.5px;font-weight:600;line-height:1.2}
 .vf.on{display:inline-flex}
 .vf svg{width:17px;height:17px;flex:none}
@@ -393,6 +395,7 @@ html.loading main{visibility:hidden}
 <main>
 <!--LEAD:start-->
 <p class="lead" id="lead">29 നവം 2026-ലെ കേരളത്തിലെ സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹11,720, പവന് (8 ഗ്രാം) ₹93,760.</p>
+<p class="stamp" id="stamp">അവസാനം പുതുക്കിയത്: <time datetime="2026-11-29T18:36+05:30">29 നവം 2026, 6:36 PM IST</time></p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
 
@@ -627,6 +630,8 @@ var ML={
 "Use this site like an app. No download needed.":"ഈ സൈറ്റ് ഒരു ആപ്പ് പോലെ ഉപയോഗിക്കാം. ഡൗൺലോഡ് വേണ്ട.",
 "Install app":"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
 "Not now":"ഇപ്പോൾ വേണ്ട",
+"Last updated {0} IST.":"അവസാനം പുതുക്കിയത്: {0} IST.",
+"Last updated":"അവസാനം പുതുക്കിയത്",
 "Verified AKGSMA Board Rate":"സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്",
 "22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.":"22K ആണ് AKGSMA കേരള ബോർഡിന്റെ ഔദ്യോഗിക നിരക്ക്. മറ്റ് കാരറ്റുകൾ ഇതിൽ നിന്ന് കണക്കാക്കുന്നതാണ്.",
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
@@ -1026,6 +1031,7 @@ var T0=document.title;
 function setTitle(){document.title=LANG==='ml'?(rate>0?tr('Kerala Gold Rate Today: 22K {0}/g, {1}/pavan',f0.format(rate),f0.format(rate*8)):tr('Kerala Gold Rate')):T0}
 var rate=0,HIST=[],DAYS=[],MONTH=[],MDAYS=[],TODAYD='',MLABEL='',YM=[],YALL=[],HK=[],AD={};
 function dlabel(k){var p=k.split('-');return(+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
+function stamp(u){var m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(u||'');if(!m)return null;var h=+m[2];return{d:m[1],t:(h%12||12)+':'+m[3]+' '+(h<12?'AM':'PM')}}
 function latest(t){if(t.e>0)return['evening',t.e];if(t.a>0)return['afternoon',t.a];if(t.m>0)return['morning',t.m];return null}
 function sgn(n){return(n>=0?'+':'−')+fmt.format(Math.abs(n))}
 
@@ -1076,6 +1082,9 @@ function render(d){
  var t=d.today,l=latest(t);
  var up=$('upd'),now=new Date(),iso=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
  up.textContent=tr('Rate for {0}. Updates automatically.',dlabel(t.date));
+ var tm=d.updated?stamp(d.updated):null;
+ if(tm){up.appendChild(document.createTextNode(' '+tr('Last updated {0} IST.',tm.t)));
+  var sp=$('stamp');if(sp)sp.innerHTML=tr('Last updated')+': <time datetime="'+d.updated+'">'+dlabel(tm.d)+', '+tm.t+' IST</time>'}
  if(t.date<iso){var s=document.createElement('span');s.className='warn';s.textContent=tr(' Today’s rate is not available yet, so this is the latest ({0}).',dlabel(t.date));up.appendChild(s)}
  var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');
  $('vn').textContent=vok?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):tr('The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.');

@@ -14,6 +14,7 @@ Malayalam text was written with automated help and is still being checked by a n
 """
 import html
 import json
+from datetime import datetime, timedelta, timezone
 
 MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -59,6 +60,22 @@ def esc(s):
 def dlabel(date, lang):
     y, m, d = date.split("-")
     return f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
+
+
+IST_TZ = timezone(timedelta(hours=5, minutes=30))
+STAMP_LABEL = {"en": "Last updated", "ml": "അവസാനം പുതുക്കിയത്"}
+
+
+def stamp_html(updated, lang="en"):
+    """Visible, crawlable 'Last updated' line with a machine-readable <time> (Indian Standard Time)."""
+    try:
+        dt = datetime.fromisoformat(updated).astimezone(IST_TZ)
+    except Exception:
+        return ""
+    h = dt.hour % 12 or 12
+    text = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
+    return (f'<p class="stamp" id="stamp">{STAMP_LABEL[lang]}: '
+            f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time></p>')
 
 
 def bill(rate, grams):
@@ -283,6 +300,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{base}og-image.png">',
         f'<meta property="og:locale" content="{t["locale"]}">',
+        f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
@@ -294,6 +312,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <main class="page">
 <h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p>
+{stamp_html(updated, lang)}
 <div class="rate-card"><div><span class="rk">22K {t["per_g"]}</span><span class="rv">₹{g}</span></div><div><span class="rk">22K {t["per_p"]}</span><span class="rv">₹{p}</span></div></div>
 <p class="small">{esc(change)}</p>
 

@@ -131,6 +131,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{esc(img_alt)}">',
+        f'<meta property="og:updated_time" content="{esc(updated)}">',
         f'<meta property="og:locale" content="{loc}">',
         f'<meta property="og:locale:alternate" content="{alt_loc}">',
         '<meta name="twitter:card" content="summary_large_image">',
@@ -206,7 +207,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "SEO", head_block(base, rate, date, updated, "ml", faqs))
     t = pages_gen.TX["ml"]
     lead = t["lead"].format(where=t["where_home"], d=pages_gen.dlabel(date, "ml"), g=inr(rate), p=inr(rate * 8))
-    out = swap(out, "LEAD", f'<p class="lead" id="lead">{esc(lead)}</p>')
+    out = swap(out, "LEAD", f'<p class="lead" id="lead">{esc(lead)}</p>\n' + pages_gen.stamp_html(updated, "ml"))
     out = swap(out, "FAQ", faq_block(faqs, ml=True))
     out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
     return out
@@ -265,7 +266,7 @@ def refresh(data=None):
     with open(path, encoding="utf-8") as f:
         text = f.read()
     text = swap(text, "SEO", head_block(base, rate, date, updated))
-    text = swap(text, "LEAD", f'<p class="lead" id="lead">{esc(lead_text(rate, date))}</p>')
+    text = swap(text, "LEAD", f'<p class="lead" id="lead">{esc(lead_text(rate, date))}</p>\n' + pages_gen.stamp_html(updated, "en"))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     changed = write_if_changed(path, text)
@@ -280,11 +281,11 @@ def refresh(data=None):
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url>\n    <loc>{base}</loc>\n    <lastmod>{date}</lastmod>\n"
+        f"  <url>\n    <loc>{base}</loc>\n    <lastmod>{updated}</lastmod>\n"
         "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
-        + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{date}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
                   for u in pages_gen.page_urls(base))
         + "</urlset>\n")
     changed |= info_pages(base)
