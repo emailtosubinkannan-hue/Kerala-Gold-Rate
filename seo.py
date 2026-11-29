@@ -104,7 +104,9 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (faqs or FAQ)]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": base + "#website", "url": base, "name": "Kerala Gold Rate",
-         "description": site_desc, "inLanguage": ["en-IN", "ml-IN"]},
+         "description": site_desc, "inLanguage": ["en-IN", "ml-IN"], "publisher": {"@id": base + "#org"}},
+        {"@type": "Organization", "@id": base + "#org", "name": "Kerala Gold Rate", "url": base,
+         "logo": {"@type": "ImageObject", "url": base + "icon-512.png", "width": 512, "height": 512}},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
          "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated,
          "primaryImageOfPage": {"@type": "ImageObject", "url": base + "og-image.png", "width": 1200, "height": 630},

@@ -46,6 +46,44 @@ def parse_keralagoldrates_com(html):
     return num(m.group(1)) if m else None
 
 
+AKGSMA_URL = "https://akgsma.com/"
+
+
+def parse_akgsma(html):
+    """The official board rate page: 'Today's Rate (DD/MM/YYYY)', '22K916 (1gm) - ₹ 11720', '18K750 ...'.
+    Returns {"date": "YYYY-MM-DD", "r22": int, "r18": int or None}, or None when the page has no 22K rate."""
+    text = strip_tags(html)
+    d = re.search(r"Today.?s\s+Rate\s*\(\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*\)", text)
+    m22 = re.search(r"22K\s*916[^₹\d]*(?:\(1\s*gm\))?[^₹]*₹\s*([\d,]+)", text)
+    if not (d and m22):
+        return None
+    m18 = re.search(r"18K\s*750[^₹]*₹\s*([\d,]+)", text)
+    return {"date": "%04d-%02d-%02d" % (int(d.group(3)), int(d.group(2)), int(d.group(1))),
+            "r22": num(m22.group(1)), "r18": num(m18.group(1)) if m18 else None}
+
+
+def fetch_akgsma(previous):
+    """Read akgsma.com. Returns the parsed rate, or None if it cannot be read or looks wrong."""
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(AKGSMA_URL, headers=UA)
+            html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+            off = parse_akgsma(html)
+        except Exception as exc:
+            print(f"{AKGSMA_URL}: failed ({exc})")
+            off = None
+        if off:
+            r = off["r22"]
+            if not (3000 <= r <= 100000) or (previous and abs(r - previous) / previous > 0.15):
+                print(f"{AKGSMA_URL}: rate {r} looks wrong, ignored")
+                return None
+            print(f"{AKGSMA_URL}: dated {off['date']}, 22K = {r}/g, 18K = {off['r18']}/g")
+            return off
+        if attempt == 0:
+            time.sleep(10)
+    return None
+
+
 SOURCES = [
     ("https://keralagold.org/", parse_keralagold_org),
     ("https://keralagoldrates.com/", parse_keralagoldrates_com),
@@ -81,8 +119,15 @@ def main():
 
     days = data["days"]
     previous = days[max(days)] if days else None
-    rate = None
-    for attempt in range(3):  # the rate sites can lag or time out: try a few times
+    now = datetime.now(IST)
+    today = now.strftime("%Y-%m-%d")
+    rate, verified, r18 = None, False, None
+    off = fetch_akgsma(previous)
+    if off and off["date"] == today:
+        rate, verified, r18 = off["r22"], True, off["r18"]  # the AKGSMA board rate for today
+    elif off:
+        print(f"akgsma.com still shows the rate of {off['date']}, not {today}; using the other sources")
+    for attempt in range(3 if rate is None else 0):  # the rate sites can lag or time out: try a few times
         rate = fetch_rate(previous)
         if rate is not None:
             break
@@ -93,16 +138,20 @@ def main():
         print("No valid rate found. data.json left unchanged.")
         sys.exit(1)
 
-    now = datetime.now(IST)
-    today = now.strftime("%Y-%m-%d")
     slot = "m" if now.hour < 12 else "a" if now.hour < 17 else "e"
 
     if data["today"].get("date") != today:
         data["today"] = {"date": today, "m": None, "a": None, "e": None}
-    elif data["today"].get(slot) == rate and days.get(today) == rate:
+    elif data["today"].get(slot) == rate and days.get(today) == rate and bool(data["today"].get("v")) == verified:
         print(f"Rate unchanged ({rate}); nothing to save.")
         return
     data["today"][slot] = rate
+    # v: this rate was read from akgsma.com (the official board), dated today
+    data["today"]["v"] = verified
+    if verified and r18:
+        data["today"]["r18"] = r18
+    else:
+        data["today"].pop("r18", None)
     days[today] = rate
     # keep every day's morning / afternoon / evening rates, so the page can show how a day moved
     slots = data.setdefault("slots", {})
@@ -114,7 +163,7 @@ def main():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")
-    print(f"Saved {today} ({slot}): {rate}")
+    print(f"Saved {today} ({slot}): {rate}" + (" [AKGSMA verified]" if verified else ""))
     try:  # refresh the title, description and summary text that search engines read
         import seo
         seo.refresh(data)

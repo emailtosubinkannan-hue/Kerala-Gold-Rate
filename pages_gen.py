@@ -290,7 +290,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         f'<script type="application/ld+json">{ld_json}</script>',
     ]
     setlang = f"try{{localStorage.setItem('kgr_lang','{lang}')}}catch(e){{}}"
-    body = f"""<header class="top"><div class="top-in"><a class="brand" href="./">{t["brand"]}</a><nav aria-label="Pages">{nav}</nav></div><div class="zari" aria-hidden="true"></div></header>
+    body = f"""<header class="top"><div class="top-in"><a class="brand" href="./"><img src="{pre}logo-mark.svg" width="30" height="30" alt=""><span>{t["brand"]}</span></a><nav aria-label="Pages">{nav}</nav></div><div class="zari" aria-hidden="true"></div></header>
 <main class="page">
 <h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p>
