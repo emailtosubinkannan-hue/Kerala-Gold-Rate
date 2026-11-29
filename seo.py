@@ -207,7 +207,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "SEO", head_block(base, rate, date, updated, "ml", faqs))
     t = pages_gen.TX["ml"]
     lead = t["lead"].format(where=t["where_home"], d=pages_gen.dlabel(date, "ml"), g=inr(rate), p=inr(rate * 8))
-    out = swap(out, "LEAD", f'<p class="lead" id="lead">{esc(lead)}</p>')
+    out = swap(out, "LEAD", f'<p class="lead sr" id="lead">{esc(lead)}</p>')
     out = swap(out, "STAMP", pages_gen.stamp_html(updated, "ml", short=True))
     out = swap(out, "FAQ", faq_block(faqs, ml=True))
     out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
@@ -267,7 +267,7 @@ def refresh(data=None):
     with open(path, encoding="utf-8") as f:
         text = f.read()
     text = swap(text, "SEO", head_block(base, rate, date, updated))
-    text = swap(text, "LEAD", f'<p class="lead" id="lead">{esc(lead_text(rate, date))}</p>')
+    text = swap(text, "LEAD", f'<p class="lead sr" id="lead">{esc(lead_text(rate, date))}</p>')
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "CITIES", pages_gen.cities_nav(base))

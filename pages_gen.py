@@ -81,8 +81,7 @@ def stamp_html(updated, lang="en", short=False):
     h = dt.hour % 12 or 12
     text = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
     return (f'<p class="stamp" id="stamp">{STAMP_LABEL[lang]}: '
-            f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time>. '
-            f'{SRC_LABEL[lang]}: <a href="https://akgsma.com/" rel="noopener" target="_blank">{"AKGSMA" if short else html.escape(SRC_NAME[lang], quote=False)}</a>.</p>')
+            f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time></p>')
 
 
 def bill(rate, grams):

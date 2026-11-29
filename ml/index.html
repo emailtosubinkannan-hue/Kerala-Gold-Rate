@@ -80,8 +80,8 @@ main{position:relative;z-index:1}
 .hero h1{font:600 26px/1.15 var(--serif);margin:2px 0 4px;color:var(--hero-ink)}
 .hero .sub{color:var(--hero-mute);font-size:13px;margin:0}
 .hero .warn{color:#FFB4A8}
-.stamp{margin:6px 0 0;font-size:13px;color:var(--hero-mute)}
-.stamp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.hero .stamp{margin:0 0 6px;font-size:13px;color:var(--hero-mute)}
+.sr{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .vf{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 13px 6px 9px;border-radius:999px;background:rgba(46,158,79,.16);border:1px solid rgba(120,214,150,.55);color:#C9F2D6;font-size:13.5px;font-weight:600;line-height:1.2}
 .vf:not(.on){background:rgba(235,203,120,.14);border-color:rgba(235,203,120,.5);color:#F3E2B0}
 .vf:not(.on) svg{display:none}
@@ -372,6 +372,9 @@ html.loading main{visibility:hidden}
 <div class="coin" aria-hidden="true"><div class="cw"><i class="cf">22K</i><i class="cb">₹</i></div></div>
 <div class="hero-in">
 <div class="h-title">
+<!--STAMP:start-->
+<p class="stamp" id="stamp">അവസാനം പുതുക്കിയത്: <time datetime="2026-11-29T18:36+05:30">29 നവം 2026, 6:36 PM IST</time></p>
+<!--STAMP:end-->
 <div class="ml" id="hml" lang="en"></div>
 <h1 id="hh1">Kerala Gold Rate Today</h1>
 <div class="sub" id="upd" data-i18n>Loading rates…</div>
@@ -381,9 +384,6 @@ html.loading main{visibility:hidden}
 <div class="pv-l" id="pvl">22 Karat Gold (1 pavan / sovereign, 8 g)</div>
 <div class="pv" id="rp">—</div>
 <div class="gm"><b id="r22">—</b> <span data-i18n>per gram</span></div>
-<!--STAMP:start-->
-<p class="stamp" id="stamp">അവസാനം പുതുക്കിയത്: <time datetime="2026-11-29T18:36+05:30">29 നവം 2026, 6:36 PM IST</time>. സ്രോതസ്സ്: <a href="https://akgsma.com/" rel="noopener" target="_blank">AKGSMA</a>.</p>
-<!--STAMP:end-->
 <div class="chg" id="hchg"></div>
 <div class="sub" id="latest"></div>
 <div class="kt" data-gst="1"></div>
@@ -400,7 +400,7 @@ html.loading main{visibility:hidden}
 </div></nav>
 <main>
 <!--LEAD:start-->
-<p class="lead" id="lead">29 നവം 2026-ലെ കേരളത്തിലെ സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹11,720, പവന് (8 ഗ്രാം) ₹93,760.</p>
+<p class="lead sr" id="lead">29 നവം 2026-ലെ കേരളത്തിലെ സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹11,720, പവന് (8 ഗ്രാം) ₹93,760.</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
 
