@@ -168,6 +168,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 /* ===== layouts: phone (default above) / tablet / desktop ===== */
 .brand,.d-only{display:none}
 .blk{min-width:0}
+.dd{display:contents}
 .cols{display:block}
 .calc-in{display:block}
 @media (min-width:640px){
@@ -199,6 +200,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
  .blk{grid-column:span 6;display:flex;flex-direction:column}
  .blk>.card,.blk>.calc-in{flex:1}
  .b-daily,.b-monthly,.b-yearly{grid-column:span 2}
+ .dd{grid-column:span 2;display:flex;flex-direction:column}.dd>.blk{grid-column:auto}.dd>.b-daily{flex:0 0 auto}.dd>.b-day{flex:1}
  h2{font-size:26px;margin-top:44px}
  .foot-in{max-width:1180px;padding:0 32px 72px}.foot p{text-align:center}.fl{justify-content:center}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
@@ -337,7 +339,7 @@ html.loading main{visibility:hidden}
 </header>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-day" data-i18n>History</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
+<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a href="#s-day" data-i18n>History</a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
 <button type="button" class="lgt" id="lgt" aria-label="Language"></button>
 </div></nav>
 <main>
@@ -357,11 +359,25 @@ html.loading main{visibility:hidden}
 </div>
 </section>
 
+<div class="dd">
 <section class="blk b-daily">
 <h2 id="s-daily" data-i18n>Daily comparison</h2>
 <div class="card"><div id="chart"></div>
 <div class="leg" data-i18n-html="daily_leg">22K price per gram, last 7 days vs today. Dashed line = 7-day average. Bars are scaled to the recent range, not from zero. Hover or tap a bar to see its amount.</div></div>
 </section>
+
+<section class="blk b-day">
+<h2 id="s-day" data-i18n>Day history</h2>
+<div class="card" id="dh" hidden>
+<div class="sub-h" data-i18n>Today, step by step</div>
+<div class="hz" id="dtoday"></div>
+<div class="sub-h" data-i18n>Last 14 days</div>
+<div id="dtbl"></div>
+<div class="leg" data-i18n-html="day_leg">Each day’s rate as announced in the morning, afternoon and evening, so you can see how the price moved within the day. “—” means no rate was saved for that time. Earlier days fill in from now on.</div>
+</div>
+</section>
+
+</div>
 
 <section class="blk b-monthly">
 <h2 id="s-monthly" data-i18n>Monthly comparison</h2>
@@ -383,17 +399,6 @@ html.loading main{visibility:hidden}
 <div class="sub-h" data-i18n>Last 10 days, per gram</div>
 <div id="wdays"></div>
 <div class="leg" data-i18n-html="wt_leg">Prices for each weight, worked out from today’s rate. 22K is the rate announced in Kerala. 24K and 18K are scaled by purity (24/22 and 18/22), the way shops do it. The small figure under each price is the change since the previous day. Switch on GST to see prices with 3% GST added. Making charges are not included.</div>
-</div>
-</section>
-
-<section class="blk b-day">
-<h2 id="s-day" data-i18n>Day history</h2>
-<div class="card" id="dh" hidden>
-<div class="sub-h" data-i18n>Today, step by step</div>
-<div class="hz" id="dtoday"></div>
-<div class="sub-h" data-i18n>Last 14 days</div>
-<div id="dtbl"></div>
-<div class="leg" data-i18n-html="day_leg">Each day’s rate as announced in the morning, afternoon and evening, so you can see how the price moved within the day. “—” means no rate was saved for that time. Earlier days fill in from now on.</div>
 </div>
 </section>
 
