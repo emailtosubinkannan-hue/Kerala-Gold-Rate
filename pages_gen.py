@@ -64,6 +64,12 @@ def dlabel(date, lang):
 
 IST_TZ = timezone(timedelta(hours=5, minutes=30))
 STAMP_LABEL = {"en": "Last updated", "ml": "അവസാനം പുതുക്കിയത്"}
+SRC_LABEL = {"en": "Source", "ml": "സ്രോതസ്സ്"}
+SRC_NAME = {"en": "All Kerala Gold & Silver Merchants Association (AKGSMA)",
+            "ml": "ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA)"}
+BASED_ON = {"@type": "WebPage", "name": "AKGSMA daily gold rate", "url": "https://akgsma.com/",
+            "publisher": {"@type": "Organization", "name": "All Kerala Gold & Silver Merchants Association",
+                          "alternateName": "AKGSMA", "url": "https://akgsma.com/"}}
 
 
 def stamp_html(updated, lang="en"):
@@ -75,7 +81,8 @@ def stamp_html(updated, lang="en"):
     h = dt.hour % 12 or 12
     text = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
     return (f'<p class="stamp" id="stamp">{STAMP_LABEL[lang]}: '
-            f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time></p>')
+            f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time>. '
+            f'{SRC_LABEL[lang]}: <a href="https://akgsma.com/" rel="noopener" target="_blank">{html.escape(SRC_NAME[lang], quote=False)}</a>.</p>')
 
 
 def bill(rate, grams):
@@ -108,8 +115,8 @@ TX = {
         "wt_note": "*Example only: gold value plus a 10% making charge, then 3% GST on both. Real making charges depend on the design and the shop, and a small hallmarking fee is extra.",
         "h_hist": "Last 10 days", "hist_cols": ["Date", "22K per gram", "Change"],
         "h_note": "About this rate",
-        "city_note": "{c} is in {dist} district. Most jewellers in Kerala follow the one daily rate announced by the state’s gold traders’ association, so the 22K rate in {c} is the same as in the rest of the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
-        "home_note": "Most jewellers in Kerala follow the one daily rate announced by the state’s gold traders’ association, so the rate is usually the same across the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
+        "city_note": "{c} is in {dist} district. Most jewellers in Kerala follow the one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the 22K rate in {c} is the same as in the rest of the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
+        "home_note": "Most jewellers in Kerala follow the one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the rate is usually the same across the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
         "src": "Rates are collected automatically from public Kerala gold-rate websites several times a day and are indicative. See <a href=\"{p}about.html#sources\">data sources</a>.",
         "cta": "Open the full Kerala gold rate page",
         "cta_sub": "Charts, buying guide, international gold, Gulf rates and a price calculator.",
@@ -118,7 +125,7 @@ TX = {
             ("What is the gold rate in {c} today?",
              "On {d}, 22K gold in {c} is ₹{g} per gram and ₹{p} per pavan (8 g). 24K is ₹{g24} per gram and 18K is ₹{g18} per gram."),
             ("Is the gold rate in {c} different from other Kerala cities?",
-             "Usually not. Kerala jewellers mostly follow one daily rate announced by the state’s gold traders’ association. Making charges, discounts and offers are what change from shop to shop."),
+             "Usually not. Kerala jewellers mostly follow one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA). Making charges, discounts and offers are what change from shop to shop."),
             ("How much does one pavan of gold cost in {c}?",
              "One pavan is 8 grams. At today’s rate the gold alone costs ₹{p}. With a 10% making charge and 3% GST the example bill is about ₹{pb}. Your jeweller’s making charge decides the real amount."),
             ("Why is the jeweller’s bill higher than the gold rate?",
@@ -130,7 +137,7 @@ TX = {
             ("How many grams are in one pavan?",
              "One pavan is 8 grams. Multiply the per-gram rate by 8 to get the price of one pavan."),
             ("Is the gold rate the same in every Kerala city?",
-             "Usually yes. Kerala jewellers mostly follow one daily rate announced by the state’s gold traders’ association. Making charges and discounts differ from shop to shop."),
+             "Usually yes. Kerala jewellers mostly follow one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA). Making charges and discounts differ from shop to shop."),
             ("Why is the jeweller’s bill higher than the gold rate?",
              "The rate is the price of the gold only. The bill adds making charges, 3% GST on the gold and making charges, and a small hallmarking fee."),
         ],
@@ -160,8 +167,8 @@ TX = {
         "wt_note": "*ഉദാഹരണം മാത്രം: സ്വർണത്തിന്റെ വിലയും 10% പണിക്കൂലിയും കൂട്ടി, രണ്ടിനും 3% ജിഎസ്ടി ചേർത്തത്. യഥാർത്ഥ പണിക്കൂലി ഡിസൈനും കടയും അനുസരിച്ച് മാറും; ഹാൾമാർക്കിങ് ഫീസ് വേറെ.",
         "h_hist": "കഴിഞ്ഞ 10 ദിവസം", "hist_cols": ["തീയതി", "22K ഗ്രാമിന്", "മാറ്റം"],
         "h_note": "ഈ വിലയെക്കുറിച്ച്",
-        "city_note": "{c} {dist} ജില്ലയിലാണ്. കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും സംസ്ഥാനത്തെ സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ {cl} 22K വില സംസ്ഥാനത്തെ മറ്റിടങ്ങളിലേതിന് തുല്യമാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
-        "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും സംസ്ഥാനത്തെ സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
+        "city_note": "{c} {dist} ജില്ലയിലാണ്. കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ {cl} 22K വില സംസ്ഥാനത്തെ മറ്റിടങ്ങളിലേതിന് തുല്യമാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
+        "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "src": "വില പൊതുവായ കേരള സ്വർണവില വെബ്സൈറ്റുകളിൽ നിന്ന് ദിവസം പല തവണ സ്വയമേവ ശേഖരിക്കുന്നതാണ്; ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
         "cta": "പൂർണ്ണ കേരള സ്വർണവില പേജ് തുറക്കുക",
         "cta_sub": "ചാർട്ടുകൾ, വാങ്ങൽ ഗൈഡ്, അന്താരാഷ്ട്ര സ്വർണവില, ഗൾഫ് വിലകൾ, വില കണക്കാക്കുന്ന കാൽക്കുലേറ്റർ.",
@@ -170,7 +177,7 @@ TX = {
             ("{cl} ഇന്നത്തെ സ്വർണവില എത്രയാണ്?",
              "{d}-ന് {cn} 22K സ്വർണത്തിന് ഗ്രാമിന് ₹{g}, പവന് (8 ഗ്രാം) ₹{p}. 24K ഗ്രാമിന് ₹{g24}, 18K ഗ്രാമിന് ₹{g18}."),
             ("{cl} സ്വർണവില കേരളത്തിലെ മറ്റ് നഗരങ്ങളിലേതിൽ നിന്ന് വ്യത്യസ്തമാണോ?",
-             "സാധാരണയായി അല്ല. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. കടകൾ തമ്മിൽ മാറുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയാണ്."),
+             "സാധാരണയായി അല്ല. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. കടകൾ തമ്മിൽ മാറുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയാണ്."),
             ("{cn} ഒരു പവൻ സ്വർണത്തിന് എത്ര രൂപയാകും?",
              "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഇന്നത്തെ വിലയിൽ സ്വർണത്തിന് മാത്രം ₹{p}. 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ ഉദാഹരണ ബിൽ ഏകദേശം ₹{pb}. യഥാർത്ഥ തുക ജ്വല്ലറിയുടെ പണിക്കൂലി അനുസരിച്ചിരിക്കും."),
             ("സ്വർണവിലയെക്കാൾ ജ്വല്ലറി ബിൽ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
@@ -182,7 +189,7 @@ TX = {
             ("ഒരു പവൻ എത്ര ഗ്രാമാണ്?",
              "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഒരു പവന്റെ വില കിട്ടാൻ ഗ്രാം വിലയെ 8 കൊണ്ട് ഗുണിക്കുക."),
             ("കേരളത്തിലെ എല്ലാ നഗരങ്ങളിലും സ്വർണവില ഒന്നുതന്നെയാണോ?",
-             "സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും സ്വർണവ്യാപാരി സംഘടന പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. പണിക്കൂലിയും ഡിസ്കൗണ്ടും കടകൾ തമ്മിൽ മാറും."),
+             "സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്. പണിക്കൂലിയും ഡിസ്കൗണ്ടും കടകൾ തമ്മിൽ മാറും."),
             ("സ്വർണവിലയെക്കാൾ ജ്വല്ലറി ബിൽ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
              "വില സ്വർണത്തിന്റേത് മാത്രമാണ്. ബില്ലിൽ പണിക്കൂലി, സ്വർണത്തിനും പണിക്കൂലിക്കും 3% ജിഎസ്ടി, ചെറിയ ഹാൾമാർക്കിങ് ഫീസ് എന്നിവ ചേരുന്നു."),
         ],
@@ -240,7 +247,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         crumbs.append({"@type": "ListItem", "position": 2, "name": h1, "item": url})
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
-         "inLanguage": t["lang"], "dateModified": updated, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
+         "inLanguage": t["lang"], "dateModified": updated, "isBasedOn": BASED_ON, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
         {"@type": "BreadcrumbList", "itemListElement": crumbs},
         {"@type": "FAQPage", "mainEntity": ld_faq},
     ]}

@@ -32,12 +32,11 @@ FAQ = [
     ("Why does the gold rate change?",
      "Kerala rates follow international gold prices and the dollar-rupee exchange rate, and are also affected by import duty and local demand. The day’s rate is usually announced in the morning and can be revised later the same day when markets move sharply."),
     ("Is the gold rate the same in every Kerala jeweller?",
-     "Most jewellers in Kerala follow the daily rate announced by the state’s gold traders’ association, so the gold rate is usually the same across the state. Making charges and discounts differ from shop to shop."),
+     "Most jewellers in Kerala follow the daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the gold rate is usually the same across the state. Making charges and discounts differ from shop to shop."),
     ("Is it a good time to buy gold today?",
      "See the purchasing guide, market analysis, global drivers and buying strategy on this page. They use the last year of 22K prices to show the trend, momentum, support and resistance, add international gold, the dollar-rupee rate and recent gold headlines, and suggest whether to buy now, buy in parts or wait. It is a rule-based guide, not financial advice."),
     ("Where do these rates come from?",
-     "The rates are collected automatically from public Kerala gold-rate websites several times a day, and the charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
-]
+     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),]
 
 
 def base_url():
@@ -108,7 +107,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         {"@type": "Organization", "@id": base + "#org", "name": "Kerala Gold Rate", "url": base,
          "logo": {"@type": "ImageObject", "url": base + "icon-512.png", "width": 512, "height": 512}},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
-         "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated,
+         "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated, "isBasedOn": pages_gen.BASED_ON,
          "primaryImageOfPage": {"@type": "ImageObject", "url": base + "og-image.png", "width": 1200, "height": 630},
          "about": {"@type": "Thing", "name": "Gold price in Kerala"}},
         {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": faq_ld},
