@@ -397,7 +397,7 @@ html.loading main{visibility:hidden}
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>Live market</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-day" data-i18n>History</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
+<a href="#today" data-i18n>Today</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a href="#s-guide" data-i18n>Guide</a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
 <button type="button" class="lgt" id="lgt" aria-label="Language"></button>
 </div></nav>
 <main>
@@ -426,17 +426,6 @@ html.loading main{visibility:hidden}
 </div>
 </section>
 
-<section class="blk b-guide">
-<h2 id="s-guide" data-i18n>Purchasing guide</h2>
-<div class="card" id="guide" hidden>
-<div class="lights"><div class="light l-green" id="lg"></div><div class="light l-orange" id="lo"></div><div class="light l-red" id="lr"></div></div>
-<div class="gt" id="gt"></div>
-<div class="gd" id="gd"></div>
-<div class="leg" id="gr"></div>
-<div class="leg" data-i18n-html="guide_leg"><b>Green</b>: favourable to buy now. <b>Orange</b>: buy in parts. <b>Red</b>: better to wait. A rule-based guide from the price history on this page, not financial advice.</div>
-</div>
-</section>
-
 <section class="blk b-daily">
 <h2 id="s-daily" data-i18n>Daily comparison</h2>
 <div class="card"><div id="chart"></div>
@@ -453,6 +442,17 @@ html.loading main{visibility:hidden}
 <h2 id="s-yearly" data-i18n>Yearly comparison</h2>
 <div class="card"><div id="ychart"></div><div id="ystats" style="margin-top:8px"></div>
 <div class="leg" data-i18n-html="yearly_leg">22K price per gram, average of each month over the last 12 months. The thick bar behind each point is that month's low to high; the dashed line is the overall average. The axis is scaled to the range, not from zero. Each month uses every daily rate we have for it. Months with no data stay empty. Hover or tap a month to see its amount.</div></div>
+</section>
+
+<section class="blk b-guide">
+<h2 id="s-guide" data-i18n>Purchasing guide</h2>
+<div class="card" id="guide" hidden>
+<div class="lights"><div class="light l-green" id="lg"></div><div class="light l-orange" id="lo"></div><div class="light l-red" id="lr"></div></div>
+<div class="gt" id="gt"></div>
+<div class="gd" id="gd"></div>
+<div class="leg" id="gr"></div>
+<div class="leg" data-i18n-html="guide_leg"><b>Green</b>: favourable to buy now. <b>Orange</b>: buy in parts. <b>Red</b>: better to wait. A rule-based guide from the price history on this page, not financial advice.</div>
+</div>
 </section>
 
 <section class="blk b-weights">
