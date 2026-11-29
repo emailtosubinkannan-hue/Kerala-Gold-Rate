@@ -638,6 +638,8 @@ var ML={
 "Use this site like an app. No download needed.":"ഈ സൈറ്റ് ഒരു ആപ്പ് പോലെ ഉപയോഗിക്കാം. ഡൗൺലോഡ് വേണ്ട.",
 "Install app":"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
 "Not now":"ഇപ്പോൾ വേണ്ട",
+"Open the rate in one tap":"ഒറ്റ ടാപ്പിൽ നിരക്ക് കാണാം",
+"You check the gold rate often. Add the app to your home screen.":"നിങ്ങൾ സ്വർണവില പതിവായി നോക്കാറുണ്ട്. ആപ്പ് ഹോം സ്ക്രീനിൽ ചേർക്കൂ.",
 "Last updated":"അവസാനം പുതുക്കിയത്",
 "Verified AKGSMA Board Rate":"സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്",
 "AKGSMA Board Rate":"AKGSMA ബോർഡ് നിരക്ക്",
@@ -1827,29 +1829,40 @@ mkLoad();setInterval(mkLoad,300000);
  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
  function snoozed(){try{return Date.now()<(+localStorage.getItem(KEY)||0)}catch(e){return false}}
  function snooze(d){try{localStorage.setItem(KEY,String(Date.now()+d*864e5))}catch(e){}}
+ var help=false,fl=$('inst-f');
  function hide(){box.hidden=true}
+ /* regular visitor = has opened the site on 3 or more different days */
+ var VK='kgr_vd',today=new Date().toISOString().slice(0,10),vd={n:0,last:''};
+ try{vd=JSON.parse(localStorage.getItem(VK))||vd}catch(e){}
+ if(vd.last!==today){vd.n=(vd.n||0)+1;vd.last=today;try{localStorage.setItem(VK,JSON.stringify(vd))}catch(e){}}
+ var regular=vd.n>=3;
+ function later(){/* how long to leave a visitor alone after Not now: regulars are asked again sooner */
+  var c=0;try{c=+localStorage.getItem(KEY+'_n')||0;localStorage.setItem(KEY+'_n',String(c+1))}catch(e){}
+  return c>=5?30:regular?2:5}
  function show(){
-  if(!scrolled||standalone()||snoozed()||(!dp&&!ios))return;
+  if(!(scrolled||regular)||standalone()||snoozed()||(!dp&&!ios))return;
   if(/\bask\b/.test(document.documentElement.className)){if(++tries<12)setTimeout(show,3000);return}
+  if(regular&&!help){$('inst-t').textContent=tr('Open the rate in one tap');$('inst-s').textContent=tr('You check the gold rate often. Add the app to your home screen.')}
   if(!dp){$('inst-s').setAttribute('data-ios','1');$('inst-s').textContent=tr('On iPhone: tap the Share button, then Add to Home Screen.');$('inst-go').textContent=tr('Got it')}
   box.hidden=false}
  function onScroll(){if(scrolled)return;var y=window.pageYOffset||document.documentElement.scrollTop||0;if(y>320){scrolled=true;window.removeEventListener('scroll',onScroll);setTimeout(show,400)}}
  window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
+ if(regular)setTimeout(show,4000);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(regular)setTimeout(show,2500);else show()});
  window.addEventListener('appinstalled',function(){hide();snooze(365)});
  $('inst-go').onclick=function(){
-  if(dp){var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(c){snooze(c&&c.outcome==='accepted'?365:14)}).catch(function(){})}
+  if(dp){var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(c){snooze(c&&c.outcome==='accepted'?365:later())}).catch(function(){})}
   else{hide();if(!help)snooze(30);help=false}};
  /* footer link: always there, so the app can be installed even after the banner was closed */
- var help=false,fl=$('inst-f');
+
  fl.hidden=standalone();
  fl.onclick=function(e){e.preventDefault();
-  if(dp){var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(c){snooze(c&&c.outcome==='accepted'?365:14)}).catch(function(){});return}
+  if(dp){var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(c){snooze(c&&c.outcome==='accepted'?365:later())}).catch(function(){});return}
   help=true;$('inst-s').setAttribute('data-ios','1');
   $('inst-s').textContent=tr(ios?'On iPhone: tap the Share button, then Add to Home Screen.':'To install: open your browser menu, then tap Install app or Add to Home screen.');
   $('inst-go').textContent=tr('Got it');box.hidden=false};
- $('inst-no').onclick=function(){hide();snooze(7)};
- $('inst-x').onclick=function(){hide();snooze(7)};
+ $('inst-no').onclick=function(){hide();snooze(later())};
+ $('inst-x').onclick=function(){hide();snooze(later())};
  $('inst-x').setAttribute('aria-label',tr('Close'));
 })();
 load();
