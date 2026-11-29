@@ -32,6 +32,9 @@ jobs:
         continue-on-error: true
         # a manual run always refreshes; scheduled runs refresh at most every 2.5 hours
         run: python update_global.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      - name: Fetch market strip
+        continue-on-error: true
+        run: python update_market.py
       - name: Commit data
         run: |
           git config user.name "gold-rate-bot"
@@ -39,4 +42,5 @@ jobs:
           git add data.json index.html sitemap.xml robots.txt
           git add gold-rate-*.html ml/
           if [ -f global.json ]; then git add global.json; fi
+          if [ -f market.json ]; then git add market.json; fi
           git diff --staged --quiet || (git commit -m "Update gold rate" && git pull --rebase origin main && git push)
