@@ -331,7 +331,7 @@ html.loading main{visibility:hidden}
 .mk-i .n{color:var(--hero-mute)}.mk-i b{font-weight:600}.mk-i .as{color:var(--hero-mute);font-size:12px}
 .mu{color:#58E08F}.md{color:#FF9A92}
 /* ===== last 30 days chart ===== */
-.rng{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}
+.rng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 12px}
 .rng>div{border-radius:14px;padding:12px 14px;min-width:0}
 .rng span{display:block;font-size:14px;font-weight:600}
 .rng b{display:block;font:700 26px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -341,7 +341,9 @@ html.loading main{visibility:hidden}
 #tchart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
 #tchart .tl{fill:none;stroke:#22b35e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 #tchart .cur{stroke:#22b35e;stroke-width:1;stroke-dasharray:2 2}#tchart .curd{fill:var(--bg);stroke:#22b35e;stroke-width:2}
-@media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}}
+.rtd{background:rgba(200,150,46,.14);color:var(--gold)}.rtd small{display:block;font-size:12.5px;margin-top:2px;opacity:.9}
+@media (max-width:640px){.rng{grid-template-columns:1fr 1fr}.rtd{grid-column:1/-1}}
+@media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}.rtd b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -391,7 +393,7 @@ html.loading main{visibility:hidden}
 <section class="blk b-30" id="b30" hidden>
 <h2 id="s-30" data-i18n>Last 30 days</h2>
 <div class="card"><div class="sub-h" id="t30t"></div>
-<div class="rng"><div class="rh"><span data-i18n>Range high</span><b id="r30h">—</b></div><div class="rl"><span data-i18n>Range low</span><b id="r30l">—</b></div></div>
+<div class="rng"><div class="rtd"><span data-i18n>Today</span><b id="r30t">—</b><small id="r30c"></small></div><div class="rh"><span data-i18n>Range high</span><b id="r30h">—</b></div><div class="rl"><span data-i18n>Range low</span><b id="r30l">—</b></div></div>
 <div id="tchart"></div>
 <div class="leg" data-i18n>22K price per pavan (8 g) for the last 30 days. Hover or tap the chart to see each day’s amount.</div>
 </div>
@@ -1135,6 +1137,9 @@ function t30(){
   n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),i,k;
  $('t30t').textContent=tr('Last 30 days (22K · 1 pavan)');
  $('r30h').textContent=f0.format(mx);$('r30l').textContent=f0.format(mn);
+ $('r30t').textContent=f0.format(rate*8);
+ var dv=HIST.length?(rate-HIST[HIST.length-1])*8:0;
+ $('r30c').textContent=HIST.length?(Math.round(dv)===0?tr('No change since yesterday'):tr('{0} vs previous day',(dv>0?'▲ ':'▼ ')+f0.format(Math.abs(dv)))):'';
  var W=Math.max(300,Math.min(900,el.clientWidth||340)),H=Math.round(Math.max(210,Math.min(320,W*.48))),L=56,R=14,T=26,B=30,
   rg=Math.max(mx-mn,1),nice=[100,200,250,500,1000,2000,2500,5000,10000],step=nice[nice.length-1];
  for(i=0;i<nice.length;i++){if(nice[i]>=rg/4){step=nice[i];break}}
@@ -1152,6 +1157,8 @@ function t30(){
  var imx=v.lastIndexOf(mx),imn=v.lastIndexOf(mn),an=function(j){return j>n*.85?'end':j<n*.1?'start':'middle'};
  o+='<circle cx="'+pp[imx][0].toFixed(1)+'" cy="'+pp[imx][1].toFixed(1)+'" r="5" fill="#d63a3a"/><text class="hl" fill="#d63a3a" style="fill:#d63a3a" x="'+pp[imx][0].toFixed(1)+'" y="'+(pp[imx][1]-10).toFixed(1)+'" text-anchor="'+an(imx)+'">'+tr('High')+'</text>';
  o+='<circle cx="'+pp[imn][0].toFixed(1)+'" cy="'+pp[imn][1].toFixed(1)+'" r="5" fill="#23894a"/><text class="hl" style="fill:#23894a" x="'+pp[imn][0].toFixed(1)+'" y="'+(pp[imn][1]+18).toFixed(1)+'" text-anchor="'+an(imn)+'">'+tr('Low')+'</text>';
+ var ex=pp[n-1][0],ey=pp[n-1][1];
+ o+='<circle cx="'+ex.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="6" fill="var(--gold)" stroke="var(--card)" stroke-width="2"/><text class="hl" style="fill:var(--gold)" x="'+ex.toFixed(1)+'" y="'+(ey-12).toFixed(1)+'" text-anchor="end">'+tr('Today')+' '+f0.format(v[n-1])+'</text>';
  o+='<line class="cur" y1="'+T+'" y2="'+(H-B)+'" style="display:none"/><circle class="curd" r="5" style="display:none"/>';
  el.innerHTML=o+'</svg><div class="tip" hidden></div>';
  var hp=[];for(i=0;i<n;i++){var dt=new Date(cut.getTime()+dn[i]*864e5),dl=dt.getUTCDate()+' '+MON[dt.getUTCMonth()]+' '+dt.getUTCFullYear(),
