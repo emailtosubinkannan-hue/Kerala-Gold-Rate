@@ -80,7 +80,8 @@ main{position:relative;z-index:1}
 .hero h1{font:600 26px/1.15 var(--serif);margin:2px 0 4px;color:var(--hero-ink)}
 .hero .sub{color:var(--hero-mute);font-size:13px;margin:0}
 .hero .warn{color:#FFB4A8}
-.stamp{margin:4px 0 16px;font-size:13px;color:var(--muted)}
+.stamp{margin:6px 0 0;font-size:13px;color:var(--hero-mute)}
+.stamp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .vf{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 13px 6px 9px;border-radius:999px;background:rgba(46,158,79,.16);border:1px solid rgba(120,214,150,.55);color:#C9F2D6;font-size:13.5px;font-weight:600;line-height:1.2}
 .vf:not(.on){background:rgba(235,203,120,.14);border-color:rgba(235,203,120,.5);color:#F3E2B0}
 .vf:not(.on) svg{display:none}
@@ -380,6 +381,9 @@ html.loading main{visibility:hidden}
 <div class="pv-l" id="pvl">22 Karat Gold (1 pavan / sovereign, 8 g)</div>
 <div class="pv" id="rp">—</div>
 <div class="gm"><b id="r22">—</b> <span data-i18n>per gram</span></div>
+<!--STAMP:start-->
+<p class="stamp" id="stamp">Last updated: <time datetime="2026-11-29T18:36+05:30">29 Nov 2026, 6:36 PM IST</time>. Source: <a href="https://akgsma.com/" rel="noopener" target="_blank">AKGSMA</a>.</p>
+<!--STAMP:end-->
 <div class="chg" id="hchg"></div>
 <div class="sub" id="latest"></div>
 <div class="kt" data-gst="1"></div>
@@ -397,7 +401,6 @@ html.loading main{visibility:hidden}
 <main>
 <!--LEAD:start-->
 <p class="lead" id="lead">Kerala gold rate today (29 Nov 2026): 22K gold is ₹11,720 per gram and ₹93,760 per pavan (8 g).</p>
-<p class="stamp" id="stamp">Last updated: <time datetime="2026-11-29T18:36+05:30">29 Nov 2026, 6:36 PM IST</time>. Source: <a href="https://akgsma.com/" rel="noopener" target="_blank">All Kerala Gold &amp; Silver Merchants Association (AKGSMA)</a>.</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
 
@@ -632,7 +635,6 @@ var ML={
 "Use this site like an app. No download needed.":"ഈ സൈറ്റ് ഒരു ആപ്പ് പോലെ ഉപയോഗിക്കാം. ഡൗൺലോഡ് വേണ്ട.",
 "Install app":"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
 "Not now":"ഇപ്പോൾ വേണ്ട",
-"Last updated {0} IST.":"അവസാനം പുതുക്കിയത്: {0} IST.",
 "Last updated":"അവസാനം പുതുക്കിയത്",
 "Verified AKGSMA Board Rate":"സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്",
 "AKGSMA Board Rate":"AKGSMA ബോർഡ് നിരക്ക്",
@@ -1086,8 +1088,7 @@ function render(d){
  var up=$('upd'),now=new Date(),iso=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
  up.textContent=tr('Rate for {0}. Updates automatically.',dlabel(t.date));
  var tm=d.updated?stamp(d.updated):null;
- if(tm){up.appendChild(document.createTextNode(' '+tr('Last updated {0} IST.',tm.t)));
-  var tt=document.querySelector('#stamp time');if(tt){tt.setAttribute('datetime',d.updated);tt.textContent=dlabel(tm.d)+', '+tm.t+' IST'}}
+ if(tm){var tt=document.querySelector('#stamp time');if(tt){tt.setAttribute('datetime',d.updated);tt.textContent=dlabel(tm.d)+', '+tm.t+' IST'}}
  if(t.date<iso){var s=document.createElement('span');s.className='warn';s.textContent=tr(' Today’s rate is not available yet, so this is the latest ({0}).',dlabel(t.date));up.appendChild(s)}
  var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
  $('vn').textContent=vok?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):tr('The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.');

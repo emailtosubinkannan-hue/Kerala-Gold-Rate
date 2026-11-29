@@ -72,7 +72,7 @@ BASED_ON = {"@type": "WebPage", "name": "AKGSMA daily gold rate", "url": "https:
                           "alternateName": "AKGSMA", "url": "https://akgsma.com/"}}
 
 
-def stamp_html(updated, lang="en"):
+def stamp_html(updated, lang="en", short=False):
     """Visible, crawlable 'Last updated' line with a machine-readable <time> (Indian Standard Time)."""
     try:
         dt = datetime.fromisoformat(updated).astimezone(IST_TZ)
@@ -82,7 +82,7 @@ def stamp_html(updated, lang="en"):
     text = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
     return (f'<p class="stamp" id="stamp">{STAMP_LABEL[lang]}: '
             f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time>. '
-            f'{SRC_LABEL[lang]}: <a href="https://akgsma.com/" rel="noopener" target="_blank">{html.escape(SRC_NAME[lang], quote=False)}</a>.</p>')
+            f'{SRC_LABEL[lang]}: <a href="https://akgsma.com/" rel="noopener" target="_blank">{"AKGSMA" if short else html.escape(SRC_NAME[lang], quote=False)}</a>.</p>')
 
 
 def bill(rate, grams):
