@@ -81,8 +81,10 @@ main{position:relative;z-index:1}
 .hero .sub{color:var(--hero-mute);font-size:13px;margin:0}
 .hero .warn{color:#FFB4A8}
 .stamp{margin:4px 0 16px;font-size:13px;color:var(--muted)}
-.vf{display:none;align-items:center;gap:7px;margin:12px 0 0;padding:6px 13px 6px 9px;border-radius:999px;background:rgba(46,158,79,.16);border:1px solid rgba(120,214,150,.55);color:#C9F2D6;font-size:13.5px;font-weight:600;line-height:1.2}
-.vf.on{display:inline-flex}
+.vf{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:6px 13px 6px 9px;border-radius:999px;background:rgba(46,158,79,.16);border:1px solid rgba(120,214,150,.55);color:#C9F2D6;font-size:13.5px;font-weight:600;line-height:1.2}
+.vf:not(.on){background:rgba(235,203,120,.14);border-color:rgba(235,203,120,.5);color:#F3E2B0}
+.vf:not(.on) svg{display:none}
+.vf:not(.on){padding-left:13px}
 .vf svg{width:17px;height:17px;flex:none}
 .vn{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--hero-mute);max-width:44ch}
 .pv-l{margin-top:22px;color:var(--hero-mute);font-size:14px}
@@ -372,7 +374,7 @@ html.loading main{visibility:hidden}
 <div class="ml" id="hml" lang="en"></div>
 <h1 id="hh1">Kerala Gold Rate Today</h1>
 <div class="sub" id="upd" data-i18n>Loading rates…</div>
-<div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n>Verified AKGSMA Board Rate</span></div>
+<div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">Verified AKGSMA Board Rate</span></div>
 </div>
 <div class="h-price">
 <div class="pv-l" id="pvl">22 Karat Gold (1 pavan / sovereign, 8 g)</div>
@@ -633,6 +635,7 @@ var ML={
 "Last updated {0} IST.":"അവസാനം പുതുക്കിയത്: {0} IST.",
 "Last updated":"അവസാനം പുതുക്കിയത്",
 "Verified AKGSMA Board Rate":"സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്",
+"AKGSMA Board Rate":"AKGSMA ബോർഡ് നിരക്ക്",
 "22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.":"22K ആണ് AKGSMA കേരള ബോർഡിന്റെ ഔദ്യോഗിക നിരക്ക്. മറ്റ് കാരറ്റുകൾ ഇതിൽ നിന്ന് കണക്കാക്കുന്നതാണ്.",
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
 "Got it":"ശരി",
@@ -1086,7 +1089,7 @@ function render(d){
  if(tm){up.appendChild(document.createTextNode(' '+tr('Last updated {0} IST.',tm.t)));
   var sp=$('stamp');if(sp)sp.innerHTML=tr('Last updated')+': <time datetime="'+d.updated+'">'+dlabel(tm.d)+', '+tm.t+' IST</time>'}
  if(t.date<iso){var s=document.createElement('span');s.className='warn';s.textContent=tr(' Today’s rate is not available yet, so this is the latest ({0}).',dlabel(t.date));up.appendChild(s)}
- var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');
+ var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
  $('vn').textContent=vok?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):tr('The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.');
  $('latest').textContent=(l?tr('Based on the {0} rate.',tr(l[0])):tr('No rate available'))+(GST?' '+tr('Prices include 3% GST.'):'');
  var cf=document.querySelector('.coin .cf');if(cf)cf.textContent=KLBL;
