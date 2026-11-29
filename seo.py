@@ -184,7 +184,9 @@ def ml_copy(text, base, rate, date, updated):
             return m.group(0)
         return f'{m.group(1)}="../{v}"'
     out = re.sub(r'\b(href|src)="([^"]*)"', up, text)
+    out = out.replace("register('sw.js')", "register('../sw.js',{scope:'../'})")
     out = out.replace("fetch('global.json?'", "fetch('../global.json?'").replace("fetch('data.json?'", "fetch('../data.json?'")
+    out = out.replace("register('sw.js')", "register('../sw.js')")
     # 2) open in Malayalam, never ask for the language, and make the language button go to the English page
     out = out.replace('<html lang="en">', '<html lang="ml">', 1)
     out = re.sub(r"<script>try\{var _l=localStorage\.getItem\(\"kgr_lang\"\).*?</script>",
