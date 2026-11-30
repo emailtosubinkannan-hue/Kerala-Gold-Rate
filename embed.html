@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerala gold rate widget</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://keralagoldrates.in/widget.html">
+<style>
+:root{--bg:#0E3B2E;--ink:#F6EBCB;--mute:#A9C4B5;--gold:#EBCB78;--line:rgba(235,203,120,.35);--up:#FFB4A8;--down:#9FE0B4}
+html[data-theme=light]{--bg:#FBFCF8;--ink:#18261F;--mute:#5B695F;--gold:#8F6608;--line:#D9DFD0;--up:#B3261E;--down:#1B7A3E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}
+a{color:inherit;text-decoration:none}
+.w{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:0}
+.t{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--gold)}
+.t img{width:22px;height:22px}
+.k{margin-top:6px;color:var(--mute);font-size:13px}
+.p{font:700 34px/1.1 Georgia,"Times New Roman",serif;margin:2px 0}
+.p small{font:500 14px system-ui,sans-serif;color:var(--mute)}
+.m{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+.c.up{color:var(--up)}.c.down{color:var(--down)}
+.f{margin-top:8px;font-size:12px;color:var(--mute)}
+.f a{color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<a class="w" id="w" href="https://keralagoldrates.in/" target="_blank" rel="noopener">
+<div><div class="t"><img src="icon-192.png" alt="" width="22" height="22"><span>Kerala Gold Rate</span></div>
+<div class="k">22K gold, per gram</div>
+<div class="p" id="g">&mdash;</div>
+<div class="m"><span id="v">&nbsp;</span><span class="c" id="c"></span></div></div>
+<div class="f" id="d">Updated daily · keralagoldrates.in</div>
+</a>
+<script>
+(function(){
+ var q=location.search.match(/theme=(dark|light)/);if(q)document.documentElement.setAttribute('data-theme',q[1]);
+ var $=function(i){return document.getElementById(i)},f=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+ function last(o){return o?(o.e||o.a||o.m||0):0}
+ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var t=d.today||{},sl=d.slots||{},r=last(t)||last(sl[t.date]);if(!r)return;
+  var ds=Object.keys(sl).sort(),prev=0;for(var i=ds.length-1;i>=0;i--){if(ds[i]<t.date){prev=last(sl[ds[i]]);break}}
+  $('g').innerHTML='₹'+f.format(r)+' <small>/g</small>';
+  $('v').textContent='₹'+f.format(r*8)+' per pavan';
+  if(prev){var x=r-prev,c=$('c');c.textContent=x===0?'No change':(x>0?'▲ ':'▼ ')+'₹'+f.format(Math.abs(x));c.className='c '+(x>0?'up':x<0?'down':'')}
+  var p=t.date.split('-'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  $('d').textContent='Rate for '+(+p[2])+' '+M[+p[1]-1]+' '+p[0]+' · keralagoldrates.in';
+ }).catch(function(){});
+})();
+</script>
+</body>
+</html>

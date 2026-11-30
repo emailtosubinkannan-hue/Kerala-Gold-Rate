@@ -235,7 +235,7 @@ def write_if_changed(path, content):
     return True
 
 
-INFO_PAGES = ["about.html", "contact.html", "privacy.html"]
+INFO_PAGES = ["about.html", "contact.html", "privacy.html", "widget.html"]
 
 
 def info_pages(base):

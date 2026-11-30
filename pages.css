@@ -47,3 +47,5 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 @media (max-width:420px){.rv{font-size:25px}}
 
 .stamp{margin:4px 0 14px;font-size:13px;color:var(--muted,#5C7468)}
+
+.code{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);resize:vertical}
