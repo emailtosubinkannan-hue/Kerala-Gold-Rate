@@ -330,6 +330,27 @@ html.loading main{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#inst{animation:none}}
 .ask #inst{display:none}
 @media (min-width:700px){#inst{left:auto;right:24px;bottom:16px;max-width:520px;border:1px solid rgba(235,203,120,.45);border-radius:16px;padding-bottom:12px}}
+/* ===== rate notification: bell + card ===== */
+.tabs .tr{position:sticky;right:0;flex:none;display:flex;align-items:center;gap:8px;margin:auto -6px auto 8px;background:var(--bg);box-shadow:-14px 0 10px 2px var(--bg),6px 0 0 0 var(--bg)}
+.tabs .tr .lgt{position:static;margin:0;box-shadow:none}
+.bell{position:relative;width:40px;height:40px;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.bell[hidden]{display:none}
+.bell .bo{display:none}.bell.off .bo{display:block}
+.bell .bd{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#E8730C;border:2px solid var(--bg);box-sizing:content-box;display:none}
+.bell.off .bd{display:block}
+@media (min-width:1000px){.tabs .tr{position:static;margin:auto 0 auto 16px;box-shadow:none}}
+.nt{margin:16px 0 4px;padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--card);border:1px solid rgba(226,150,30,.5);border-radius:18px;grid-column:1/-1}
+.nt[hidden]{display:none}
+.nt .ni{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:#F5A31A;color:#2A1D00}
+.nt .ni .bo{display:none}
+.nt .nh{font:600 17px/1.3 var(--serif,Georgia,serif);color:var(--text)}
+.nt p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.nt .na{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nt .na button{width:auto;margin:0;padding:10px 18px;font-size:15px;border-radius:999px;box-shadow:none}
+.nt .nb1{background:#F5A31A;color:#2A1D00}
+.nt .nb2{background:transparent;color:var(--text);border:1px solid var(--line)}
+.nt .nx{width:32px;height:32px;margin:-6px -6px 0 0;padding:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;font-size:22px;line-height:1}
+.nt.done .na,.nt.done .nx{display:none}
 /* ===== live market strip ===== */
 .mk{display:flex;align-items:stretch;background:#0A2E23;color:#F6EBCB;border-bottom:1px solid rgba(235,203,120,.25);font-size:13px;overflow:hidden;position:relative;z-index:1}
 .mk[hidden]{display:none}
@@ -405,13 +426,19 @@ html.loading main{visibility:hidden}
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
 <a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
-<button type="button" class="lgt" id="lgt" aria-label="Language"></button>
+<span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" aria-label="Language"></button></span>
 </div></nav>
 <main>
 <!--LEAD:start-->
 <p class="lead sr" id="lead">30 നവം 2026-ലെ കേരളത്തിലെ സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹11,745, പവന് (8 ഗ്രാം) ₹93,960.</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
+<section class="nt" id="nt" role="region" aria-labelledby="nt-t" hidden>
+<div class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg></div>
+<div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification each morning with the new Kerala rate. No sign-up.</p>
+<div class="na"><button type="button" class="nb1" id="nt-go" data-i18n>Notify me</button><button type="button" class="nb2" id="nt-no" data-i18n>Not now</button></div></div>
+<button type="button" class="nx" id="nt-x" aria-label="Close">&times;</button>
+</section>
 
 <section class="blk b-30" id="b30" hidden>
 <h2 id="s-30" data-i18n>Last 30 days</h2>
@@ -649,6 +676,16 @@ var ML={
 "22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.":"22K ആണ് AKGSMA കേരള ബോർഡിന്റെ ഔദ്യോഗിക നിരക്ക്. മറ്റ് കാരറ്റുകൾ ഇതിൽ നിന്ന് കണക്കാക്കുന്നതാണ്.",
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
 "Got it":"ശരി",
+"Get tomorrow's gold rate":"നാളത്തെ സ്വർണവില അറിയൂ",
+"One free notification each morning with the new Kerala rate. No sign-up.":"ഓരോ രാവിലെയും പുതിയ കേരള നിരക്കുമായി ഒരു സൗജന്യ അറിയിപ്പ്. സൈൻ-അപ്പ് വേണ്ട.",
+"Notify me":"അറിയിക്കൂ",
+"Turn on rate notifications":"വില അറിയിപ്പുകൾ ഓണാക്കുക",
+"Rate notifications are on. Tap to turn off":"വില അറിയിപ്പുകൾ ഓണാണ്. ഓഫാക്കാൻ ടാപ്പ് ചെയ്യുക",
+"Notifications are on":"അറിയിപ്പുകൾ ഓണാണ്",
+"Notifications are blocked":"അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു",
+"Allow notifications for this site in your browser settings, then tap the bell again.":"ബ്രൗസർ ക്രമീകരണത്തിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിച്ച ശേഷം വീണ്ടും മണിയിൽ ടാപ്പ് ചെയ്യുക.",
+"You will get the new Kerala gold rate each morning.":"ഓരോ രാവിലെയും പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
+"We will alert you when the rate changes. For alerts while the site is closed, add the app to your home screen.":"വില മാറുമ്പോൾ അറിയിക്കും. സൈറ്റ് അടച്ചിരിക്കുമ്പോഴും അറിയിപ്പ് ലഭിക്കാൻ ആപ്പ് ഹോം സ്ക്രീനിൽ ചേർക്കുക.",
 "916 Hallmark":"916 ഹാൾമാർക്ക്",
 "Last 30 days (22K · 1 pavan)":"കഴിഞ്ഞ 30 ദിവസം (22K · 1 പവൻ)",
 "Range high":"ഉയർന്ന വില",
@@ -1829,7 +1866,47 @@ mkLoad();setInterval(mkLoad,300000);
 /* ===== install banner and offline support ===== */
 (function(){
  var KEY='kgr_inst',scrolled=false,dp=null,box=$('inst'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream,tries=0;
- if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})})}
+ /* ===== rate notification ===== */
+(function(){
+ var KEY='kgr_nt',SNZ='kgr_nt_z';
+ var okEnv='Notification' in window&&'serviceWorker' in navigator;
+ var bell=$('bell'),card=$('nt');
+ if(!okEnv||!bell||!card)return;
+ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+ var granted=function(){return Notification.permission==='granted'};
+ var on=function(){return granted()&&ls(KEY)==='1'};
+ function swSend(m){return navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage(m);return r}).catch(function(){})}
+ function seen(){swSend({type:'seen',lang:(typeof LANG!=='undefined'?LANG:'en')})}
+ function paint(){
+  bell.hidden=false;
+  var o=!on();bell.className='bell'+(o?' off':'');
+  bell.setAttribute('aria-label',tr(o?'Turn on rate notifications':'Rate notifications are on. Tap to turn off'));
+  var snz=+ls(SNZ)||0;
+  card.hidden=!(o&&Notification.permission!=='denied'&&Date.now()>snz)}
+ function say(t){card.hidden=false;card.className='nt done';$('nt-t').textContent=tr('Notifications are on');$('nt-s').textContent=t;setTimeout(function(){card.hidden=true},9000)}
+ function periodic(){
+  return navigator.serviceWorker.ready.then(function(r){
+   if(!r.periodicSync)return false;
+   return r.periodicSync.register('kgr-rate',{minInterval:6*3600*1000}).then(function(){return true},function(){return false})}).catch(function(){return false})}
+ function enable(){
+  if(Notification.permission==='denied'){card.hidden=false;card.className='nt done';$('nt-t').textContent=tr('Notifications are blocked');$('nt-s').textContent=tr('Allow notifications for this site in your browser settings, then tap the bell again.');setTimeout(function(){card.hidden=true},9000);return}
+  var ask=Notification.permission==='granted'?Promise.resolve('granted'):Notification.requestPermission();
+  Promise.resolve(ask).then(function(p){
+   if(p!=='granted'){paint();return}
+   ls(KEY,'1');seen();
+   periodic().then(function(ok){paint();say(ok?tr('You will get the new Kerala gold rate each morning.'):tr('We will alert you when the rate changes. For alerts while the site is closed, add the app to your home screen.'))})})}
+ function disable(){
+  ls(KEY,null);
+  navigator.serviceWorker.ready.then(function(r){if(r.periodicSync&&r.periodicSync.unregister)r.periodicSync.unregister('kgr-rate')}).catch(function(){});
+  paint()}
+ bell.onclick=function(){on()?disable():enable()};
+ $('nt-go').onclick=enable;
+ $('nt-no').onclick=$('nt-x').onclick=function(){ls(SNZ,String(Date.now()+3*864e5));card.hidden=true};
+ paint();
+ if(on()){seen();periodic()}
+ window.kgrNtPaint=paint;
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})})}
  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
  function snoozed(){try{return Date.now()<(+localStorage.getItem(KEY)||0)}catch(e){return false}}
  function snooze(d){try{localStorage.setItem(KEY,String(Date.now()+d*864e5))}catch(e){}}
