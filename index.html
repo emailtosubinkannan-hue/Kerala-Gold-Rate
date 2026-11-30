@@ -93,6 +93,8 @@ main{position:relative;z-index:1}
 .vf svg{width:17px;height:17px;flex:none}
 .vn{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--hero-mute);max-width:44ch}
 .pv-l{margin-top:22px;color:var(--hero-mute);font-size:14px}
+.hm{display:inline-block;margin:10px 0 2px;padding:4px 12px;border-radius:999px;border:1px solid rgba(235,190,90,.6);background:rgba(200,140,30,.2);color:#F6DB8E;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+html[lang=ml] .hm{letter-spacing:0}
 .pv{font:600 clamp(46px,15vw,68px)/1.05 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;color:var(--hero-ink)}
 .gm{font-size:16px;margin-top:2px}.gm b{font:600 22px var(--serif);color:var(--zari2);font-variant-numeric:lining-nums tabular-nums}
 .zari::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);transform:translateX(-110%);animation:sheen 6s ease-in-out infinite}
@@ -388,6 +390,7 @@ html.loading main{visibility:hidden}
 </div>
 <div class="h-price">
 <div class="pv-l" id="pvl">22 Karat Gold (1 pavan / sovereign, 8 g)</div>
+<span class="hm" id="hm" data-i18n>916 Hallmark</span>
 <div class="pv" id="rp">—</div>
 <div class="gm"><b id="r22">—</b> <span data-i18n>per gram</span></div>
 <div class="chg" id="hchg"></div>
@@ -646,6 +649,7 @@ var ML={
 "22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.":"22K ആണ് AKGSMA കേരള ബോർഡിന്റെ ഔദ്യോഗിക നിരക്ക്. മറ്റ് കാരറ്റുകൾ ഇതിൽ നിന്ന് കണക്കാക്കുന്നതാണ്.",
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
 "Got it":"ശരി",
+"916 Hallmark":"916 ഹാൾമാർക്ക്",
 "Last 30 days (22K · 1 pavan)":"കഴിഞ്ഞ 30 ദിവസം (22K · 1 പവൻ)",
 "Range high":"ഉയർന്ന വില",
 "Range low":"കുറഞ്ഞ വില",
