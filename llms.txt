@@ -1,0 +1,18 @@
+# Kerala Gold Rate
+
+> Free, ad-free website showing today's Kerala 22K gold rate per gram and per pavan (8 g), with charts, history, a buying guide and a jewellery price calculator. English and Malayalam.
+
+The 22K rate is the daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA) when it is available. Until AKGSMA posts the day's rate, the latest rate from public Kerala gold-rate websites is shown. The site is independent and not connected to AKGSMA. Rates are indicative; making charges, GST and hallmarking are extra. Updated several times a day.
+
+## Main pages
+- [Gold rate today in Kerala](https://keralagoldrates.in/): 22K, 24K and 18K rates, daily/monthly/yearly charts, buy-or-wait guide, calculator, Gulf currency rates
+- [Malayalam version](https://keralagoldrates.in/ml/): ഇന്നത്തെ സ്വർണവില
+- [Kerala gold rate history](https://keralagoldrates.in/gold-rate-history.html): monthly average, highest and lowest 22K price since 2025
+- [Free website widget](https://keralagoldrates.in/widget.html): embed today's rate on another site
+- [About and data sources](https://keralagoldrates.in/about.html)
+
+## City pages
+- [Kochi](https://keralagoldrates.in/gold-rate-kochi.html), [Thiruvananthapuram](https://keralagoldrates.in/gold-rate-thiruvananthapuram.html), [Kozhikode](https://keralagoldrates.in/gold-rate-kozhikode.html), [Thrissur](https://keralagoldrates.in/gold-rate-thrissur.html), [Kollam](https://keralagoldrates.in/gold-rate-kollam.html), [Kannur](https://keralagoldrates.in/gold-rate-kannur.html), [Palakkad](https://keralagoldrates.in/gold-rate-palakkad.html), [Malappuram](https://keralagoldrates.in/gold-rate-malappuram.html)
+
+## Data
+- [data.json](https://keralagoldrates.in/data.json): saved daily 22K rates per gram (JSON)

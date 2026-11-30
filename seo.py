@@ -50,6 +50,11 @@ FAQ = [
 ]
 
 
+def date_short(date):
+    y, m, d = date.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]}"
+
+
 def base_url():
     try:
         with open(os.path.join(ROOT, "CNAME"), encoding="utf-8") as f:
@@ -104,7 +109,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         img_alt = "ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും"
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
-        title = f"Kerala Gold Rate Today: 22K ₹{g}/g, ₹{p}/Pavan"
+        title = f"Kerala Gold Rate Today ({date_short(date)}): 22K ₹{g}/g, ₹{p}/Pavan"
         desc = (f"Kerala gold rate today ({label(date)}): 22K ₹{g}/gram, ₹{p}/pavan. "
                 "Daily, monthly and yearly charts, buy-or-wait signal, price calculator. English and Malayalam.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
@@ -280,6 +285,7 @@ def refresh(data=None):
     text = swap(text, "LEAD", f'<p class="lead sr" id="lead">{esc(lead_text(rate, date))}</p>')
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
+    text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)

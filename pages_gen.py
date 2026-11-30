@@ -332,6 +332,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
+<p class="small"><a href="{pre}gold-rate-history.html">{"2025 മുതലുള്ള കേരള സ്വർണവില ചരിത്രം" if lang == "ml" else "Full Kerala gold rate history since 2025"}</a></p>
 
 <div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
 
@@ -383,3 +384,35 @@ def cities_nav(base, lang="en"):
     links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]}</a>' for c in CITIES)
     return ('<nav class="fl" aria-label="Gold rate by city">' + links +
             '<a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>')
+
+
+def home_rates_html(rate, r18, date, days):
+    """Static (no JavaScript) tables for the home page: all karats today and the last 10 days of the 22K rate."""
+    r24 = rate * 24 / 22
+    r18 = r18 or rate * 18 / 22
+    rows = ""
+    for k, r, tag in ((24, r24, ""), (22, rate, ' <small>916 Hallmark</small>'), (18, r18, "")):
+        cls = ' class="sel"' if k == 22 else ""
+        rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
+    ds = sorted(days.items())
+    hist = ""
+    last = ds[-10:][::-1]
+    for i, (d_, v) in enumerate(last):
+        j = len(ds) - 1 - i
+        pv = ds[j - 1][1] if j > 0 else None
+        if pv is None:
+            ch = "\u2013"
+        else:
+            df = v - pv
+            ch = "\u2013" if df == 0 else ("+" if df > 0 else "\u2212") + "\u20b9" + inr(abs(df))
+        hist += f"<tr><td>{dlabel(d_, 'en')}</td><td>\u20b9{inr(v)}</td><td>\u20b9{inr(v * 8)}</td><td>{ch}</td></tr>"
+    return (
+        '<div class="card">'
+        f'<div class="sub-h" data-i18n>Today, by karat</div>'
+        '<table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
+        f'{rows}</table>'
+        '<div class="sub-h" data-i18n>Last 10 days (22K)</div>'
+        '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
+        f'{hist}</table>'
+        '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
+        '</div>')
