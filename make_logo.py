@@ -83,15 +83,42 @@ def flat(map_inner, lettering):
     """Flat coin seen from the front: a thick orange-gold rim band round a lighter gold face."""
     c = ('<circle cx="50" cy="50" r="48" fill="url(#ring)"/><circle cx="50" cy="50" r="47.5" fill="none" stroke="#C9780F" stroke-width=".9" opacity=".8"/>'
          '<circle cx="50" cy="50" r="46.6" fill="none" stroke="#FFE08A" stroke-width=".7" opacity=".65"/>'
-         '<circle cx="50" cy="50" r="39.3" fill="url(#facef)"/><circle cx="50" cy="50" r="39.6" fill="none" stroke="#B8740F" stroke-width="1" opacity=".75"/>'
-         '<circle cx="50" cy="50" r="38.6" fill="none" stroke="#FFE9A6" stroke-width=".7" opacity=".8"/>')
+         '<circle cx="50" cy="50" r="37.8" fill="url(#facef)"/><circle cx="50" cy="50" r="38.1" fill="none" stroke="#B8740F" stroke-width="1.1" opacity=".8"/>'
+         '<circle cx="50" cy="50" r="37.1" fill="none" stroke="#FFE9A6" stroke-width=".7" opacity=".8"/>')
     if lettering:
         f = 'font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="5.2" letter-spacing="1.3" fill="#6B3F06"'
-        c += ('<defs><path id="ta" d="M8.1 50A41.9 41.9 0 0 1 91.9 50"/><path id="tb" d="M4.3 50A45.7 45.7 0 0 0 95.7 50"/></defs>'
+        c += ('<defs><path id="ta" d="M9 50A41 41 0 0 1 91 50"/><path id="tb" d="M5.3 50A44.7 44.7 0 0 0 94.7 50"/></defs>'
               '<text %s text-anchor="middle"><textPath href="#ta" startOffset="50%%">KERALA GOLD RATE</textPath></text>'
               '<text %s text-anchor="middle"><textPath href="#tb" startOffset="50%%">22K • 916</textPath></text>'
-              '<circle cx="6.2" cy="50" r="1.2" fill="#6B3F06"/><circle cx="93.8" cy="50" r="1.2" fill="#6B3F06"/>') % (f, f)
+              '<circle cx="7.1" cy="50" r="1.2" fill="#6B3F06"/><circle cx="92.9" cy="50" r="1.2" fill="#6B3F06"/>') % (f, f)
     return c + map_inner
+
+
+# the coin is turned slightly: its face moves up-left and the reeded edge shows to the lower right
+CX, CY, R, K = 44.0, 44.0, 43.2, 9.0   # face centre and radius after scaling, and the thickness (offset) of the coin
+
+
+def thick(face):
+    sc = R / 48.0
+    px, py = -math.sqrt(.5), math.sqrt(.5)          # across the edge
+    dx, dy = math.sqrt(.5), math.sqrt(.5)           # along the thickness
+    a = (CX - R * px, CY - R * py)
+    b = (CX + R * px, CY + R * py)
+    poly = "M%.2f %.2fL%.2f %.2fL%.2f %.2fL%.2f %.2fZ" % (a[0], a[1], b[0], b[1], b[0] + K, b[1] + K, a[0] + K, a[1] + K)
+    shape = '<circle cx="%.2f" cy="%.2f" r="%g"/><path d="%s"/>' % (CX + K, CY + K, R, poly)
+    lines = ""
+    t = -R + .8
+    while t < R:
+        h = math.sqrt(max(R * R - t * t, 0))
+        x0, y0 = CX + t * px, CY + t * py
+        lines += '<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f"/>' % (x0, y0, x0 + K + dx * h, y0 + K + dy * h)
+        t += 1.9
+    grad = ('<linearGradient id="edg" gradientUnits="userSpaceOnUse" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f">'
+            '<stop offset="0" stop-color="#FFD25A"/><stop offset=".3" stop-color="#E39A1E"/><stop offset=".62" stop-color="#9A5A08"/>'
+            '<stop offset="1" stop-color="#D98F1A"/></linearGradient>') % (CX - R * px, CY - R * py, CX + R * px, CY + R * py)
+    return ('<defs>%s<clipPath id="edc">%s</clipPath></defs><g clip-path="url(#edc)"><rect width="100" height="100" fill="url(#edg)"/>'
+            '<g stroke="#5A3304" stroke-width=".6" opacity=".45">%s</g></g>'
+            '<g transform="translate(%g %g) scale(%.4f) translate(-50 -50)">%s</g>') % (grad, shape, lines, CX, CY, sc, face)
 
 
 def pressed_map(scale):
@@ -101,11 +128,11 @@ def pressed_map(scale):
 
 
 def coin_full():
-    return flat(pressed_map(12.2), True)
+    return thick(flat(pressed_map(11.6), True))
 
 
 def coin_simple(big=False):
-    return flat('<path d="%s" fill="#8A5508"/>' % kpath(14.0 if big else 13.2), False)
+    return thick(flat('<path d="%s" fill="#8A5508"/>' % kpath(13.4 if big else 12.6), False))
 
 
 def svg(inner, vb="0 0 100 100", extra=""):
@@ -113,7 +140,7 @@ def svg(inner, vb="0 0 100 100", extra=""):
 
 
 def tile(inner, scale):
-    return svg('<rect width="100" height="100" fill="url(#bg)"/><g transform="translate(50 50) scale(%s) translate(-50 -50)">%s</g>' % (scale, inner))
+    return svg('<rect width="100" height="100" fill="url(#bg)"/><g transform="translate(50 50) scale(%s) translate(-48.5 -48.5)">%s</g>' % (scale, inner))
 
 
 def lockup():
