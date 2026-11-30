@@ -401,7 +401,7 @@ html.loading main{visibility:hidden}
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>Live market</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a href="#s-guide" data-i18n>Guide</a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
+<a href="#today" data-i18n>Today</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a href="#s-guide" data-i18n>Guide</a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
 <button type="button" class="lgt" id="lgt" aria-label="Language"></button>
 </div></nav>
 <main>
@@ -470,6 +470,18 @@ html.loading main{visibility:hidden}
 </div>
 </section>
 
+<section class="blk b-gulf">
+<h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2>
+<div class="card" id="gu" hidden>
+<div class="gd" id="gusum"></div>
+<div class="kt"></div>
+<div class="gcs" id="gcs"></div>
+<div class="leg" id="gunote"></div>
+<div class="leg" data-i18n-html="gu_leg"><b>How to read this.</b> Each card shows the gold price in the country’s currency, then the same amount converted to rupees at today’s dollar-rupee rate, then the Kerala rate for the same weight and purity. The saving is Kerala minus the Gulf price. It covers the price of the gold only. It leaves out the 5% VAT (UAE), making charges, bank or exchange fees, and Indian customs duty on gold you bring in. Gold jewellery brought home is duty-free only up to a limit (as reported in 2026: 20 g for men and 40 g for women who lived abroad for over a year; coins and bars are not covered), and the rules can change, so check Indian customs before you buy.</div>
+</div>
+<div class="card" id="gu0" hidden><div class="gd" id="gu0t"></div></div>
+</section>
+
 <section class="blk b-analysis">
 <h2 id="s-analysis" data-i18n>Market analysis</h2>
 <div class="card" id="ma" hidden>
@@ -510,18 +522,6 @@ html.loading main{visibility:hidden}
 <div class="leg" id="gfoot"></div>
 </div>
 <div class="card" id="gl0" hidden><div class="gd" id="gl0t"></div></div>
-</section>
-
-<section class="blk b-gulf">
-<h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2>
-<div class="card" id="gu" hidden>
-<div class="gd" id="gusum"></div>
-<div class="kt"></div>
-<div class="gcs" id="gcs"></div>
-<div class="leg" id="gunote"></div>
-<div class="leg" data-i18n-html="gu_leg"><b>How to read this.</b> Each card shows the gold price in the country’s currency, then the same amount converted to rupees at today’s dollar-rupee rate, then the Kerala rate for the same weight and purity. The saving is Kerala minus the Gulf price. It covers the price of the gold only. It leaves out the 5% VAT (UAE), making charges, bank or exchange fees, and Indian customs duty on gold you bring in. Gold jewellery brought home is duty-free only up to a limit (as reported in 2026: 20 g for men and 40 g for women who lived abroad for over a year; coins and bars are not covered), and the rules can change, so check Indian customs before you buy.</div>
-</div>
-<div class="card" id="gu0" hidden><div class="gd" id="gu0t"></div></div>
 </section>
 
 <section class="blk b-strategy">
