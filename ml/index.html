@@ -330,6 +330,10 @@ html.loading main{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#inst{animation:none}}
 .ask #inst{display:none}
 @media (min-width:700px){#inst{left:auto;right:24px;bottom:16px;max-width:520px;border:1px solid rgba(235,203,120,.45);border-radius:16px;padding-bottom:12px}}
+.topi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#0A2E23;color:#CFE0D5;font-size:13px;border-bottom:1px solid rgba(235,203,120,.25);position:relative;z-index:2}
+.topi[hidden]{display:none}
+.topi .tib{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:linear-gradient(180deg,#F6D775,#E2A92A);color:#2A1D00;font:700 14px/1.2 system-ui,"Noto Sans Malayalam",sans-serif;text-decoration:none;white-space:nowrap}
+@media (min-width:1000px){.topi{padding:8px 32px;justify-content:flex-end;gap:16px}}
 /* ===== rate notification: bell + card ===== */
 .tabs .tr{position:sticky;right:0;flex:none;display:flex;align-items:center;gap:8px;margin:auto -6px auto 8px;background:var(--bg);box-shadow:-14px 0 10px 2px var(--bg),6px 0 0 0 var(--bg)}
 .tabs .tr .lgt{position:static;margin:0;box-shadow:none}
@@ -396,6 +400,7 @@ html.loading main{visibility:hidden}
 </div>
 </div>
 <canvas id="bgdust" aria-hidden="true"></canvas>
+<div class="topi" id="topi" hidden><span data-i18n>Free app · no download</span><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>Install app</span></a></div>
 <header class="hero" id="today">
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="coin" aria-hidden="true"><div class="cw"><i class="cf">22K</i><i class="cb">₹</i></div></div>
@@ -666,6 +671,7 @@ var ML={
 /* ---- static text (key = English text) ---- */
 "Install Kerala Gold Rate":"കേരള സ്വർണവില ഇൻസ്റ്റാൾ ചെയ്യൂ",
 "Use this site like an app. No download needed.":"ഈ സൈറ്റ് ഒരു ആപ്പ് പോലെ ഉപയോഗിക്കാം. ഡൗൺലോഡ് വേണ്ട.",
+"Free app · no download":"സൗജന്യ ആപ്പ്",
 "Install app":"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
 "Not now":"ഇപ്പോൾ വേണ്ട",
 "Open the rate in one tap":"ഒറ്റ ടാപ്പിൽ നിരക്ക് കാണാം",
@@ -1937,7 +1943,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  /* footer link: always there, so the app can be installed even after the banner was closed */
 
  fl.hidden=standalone();
- fl.onclick=function(e){e.preventDefault();
+ $('topi').hidden=standalone();
+ fl.onclick=$('inst-top').onclick=function(e){e.preventDefault();
   if(dp){var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(c){snooze(c&&c.outcome==='accepted'?365:later())}).catch(function(){});return}
   help=true;$('inst-s').setAttribute('data-ios','1');
   $('inst-s').textContent=tr(ios?'On iPhone: tap the Share button, then Add to Home Screen.':'To install: open your browser menu, then tap Install app or Add to Home screen.');
