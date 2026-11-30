@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Builds the Kerala Gold Rate logo files. Run by hand after changing the design; the site does not need it.
 
-The mark: a gold coin with a rupee sign on a dark centre, a reeded edge and lettering round the rim
-(KERALA GOLD RATE on top, 22K • 916 below). Gold and deep green are the colours of the site.
+The mark: a thick gold coin (you can see its reeded edge) with the map of Kerala pressed into the face and
+lettering round the rim (KERALA GOLD RATE on top, 22K • 916 below). Gold and deep green are the colours of the site.
 
   logo-coin.svg        the full coin with rim lettering (large sizes)
-  logo-mark.svg        simplified coin, no rim text (header, small sizes)
-  favicon.svg          simplified coin, bigger rupee sign (browser tab)
+  logo-mark.svg        simplified coin, dark map, no rim text (header, small sizes)
+  favicon.svg          simplified coin, bigger map (browser tab)
   logo.svg             simplified coin + name, for light backgrounds
   icon-192.png, icon-512.png            transparent coin (app icon, search-result logo)
   icon-maskable-512.png, apple-touch-icon.png   coin on a green square (no transparency allowed)
@@ -48,36 +48,92 @@ def base():
             '<circle cx="50" cy="50" r="43.4" fill="none" stroke="#8A5A0F" stroke-width=".9" opacity=".6"/>')
 
 
-def rupee(scale):
-    """The rupee sign drawn as paths, so it looks the same on every device (no font needed)."""
-    return ('<g transform="translate(50 50) scale(%g) translate(-50 -54)" fill="none" stroke="url(#glu)" stroke-width="4.8" stroke-linejoin="round">'
-            '<path d="M34 33.5H66M34 44H66" stroke-linecap="butt"/>'
-            '<path d="M38 33.5H49C64 33.5 64 54 49 54H38" stroke-linecap="butt"/>'
-            '<path d="M39 54L58 75.5" stroke-linecap="round"/></g>') % scale
+# Approximate outline of Kerala (lon, lat), clockwise from the north-west coast
+PTS = [(74.87, 12.79), (74.90, 12.55), (74.95, 12.30), (75.08, 12.10), (75.20, 11.92), (75.38, 11.85), (75.55, 11.68), (75.72, 11.40),
+       (75.80, 11.12), (75.92, 10.78), (76.05, 10.55), (76.17, 10.25), (76.24, 9.97), (76.30, 9.65), (76.33, 9.45), (76.45, 9.10),
+       (76.55, 8.90), (76.72, 8.73), (76.88, 8.55), (77.00, 8.40), (77.04, 8.22), (77.14, 8.20), (77.22, 8.34), (77.18, 8.55),
+       (77.10, 8.72), (77.15, 8.92), (77.22, 9.08), (77.17, 9.27), (77.20, 9.47), (77.24, 9.66), (77.33, 9.84), (77.38, 10.12),
+       (77.25, 10.30), (77.02, 10.36), (76.86, 10.46), (76.80, 10.62), (76.88, 10.80), (76.70, 10.92), (76.62, 11.12), (76.55, 11.35),
+       (76.45, 11.50), (76.43, 11.64), (76.30, 11.76), (76.12, 11.88), (75.98, 11.96), (75.80, 11.95), (75.70, 12.05), (75.55, 12.15),
+       (75.45, 12.35), (75.30, 12.50), (75.15, 12.65), (75.00, 12.76)]
+
+
+def chaikin(p, n=2):
+    for _ in range(n):
+        q = []
+        for k in range(len(p)):
+            a, b = p[k], p[(k + 1) % len(p)]
+            q += [(.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]), (.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1])]
+        p = q
+    return p
+
+
+def kpath(scale):
+    lon0, lat0 = 76.14, 10.48
+    return "M" + " L".join("%.2f %.2f" % (50 + (lo - lon0) * .984 * scale, 50 + (lat0 - la) * scale) for lo, la in chaikin(PTS)) + "Z"
+
+
+def pressed_map(scale):
+    d = kpath(scale)
+    return ('<path d="%s" transform="translate(.8 .9)" fill="#FFF4C8"/><path d="%s" transform="translate(-.6 -.7)" fill="#8F5F0E"/>'
+            '<path d="%s" fill="#D1A03C"/>') % (d, d, d)
 
 
 SHEEN = ('<path d="M14 36A40 40 0 0 1 50 9" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>'
          '<path d="M22 28A32 32 0 0 1 40 17" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/>')
 
 
-def coin_full():
+def face_full():
     f = 'font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="6.4" letter-spacing="1.5" fill="#5A3A08"'
     return (base() +
             '<defs><path id="ta" d="M15.2 50A34.8 34.8 0 0 1 84.8 50"/><path id="tb" d="M10.4 50A39.6 39.6 0 0 0 89.6 50"/></defs>'
             '<text %s text-anchor="middle"><textPath href="#ta" startOffset="50%%">KERALA GOLD RATE</textPath></text>'
             '<text %s text-anchor="middle"><textPath href="#tb" startOffset="50%%">22K • 916</textPath></text>'
             '<circle cx="12.8" cy="50" r="1.5" fill="#5A3A08"/><circle cx="87.2" cy="50" r="1.5" fill="#5A3A08"/>'
-            '<circle cx="50" cy="50" r="30.5" fill="url(#dark)"/><circle cx="50" cy="50" r="30.5" fill="none" stroke="url(#gl)" stroke-width="1.6"/>'
-            '<circle cx="50" cy="50" r="26.8" fill="none" stroke="#C58A22" stroke-width=".8" stroke-dasharray="1.6 2.2" opacity=".9"/>'
-            + ticks(21, 25, 36, .8, "#C58A22", .55) + rupee(.82) + SHEEN) % (f, f)
+            '<circle cx="50" cy="50" r="30.5" fill="none" stroke="#8A5A0F" stroke-width=".8" opacity=".5"/>'
+            '<circle cx="50" cy="50" r="29.6" fill="none" stroke="#FFF4C8" stroke-width=".8" opacity=".7"/>'
+            + pressed_map(10.6) + SHEEN) % (f, f)
+
+
+def face_simple(big=False):
+    """No rim text; the map is dark so it stays clear at 16-48 px."""
+    return base() + '<path d="%s" fill="#6B4309"/>' % kpath(15.0 if big else 14.0) + SHEEN
+
+
+# the coin is shown slightly from the side: its face moves up-left and the reeded edge shows to the lower right
+CX, CY, R, K = 46.0, 46.0, 43.7, 5.5   # face centre / radius after scaling, and the thickness (offset) of the coin
+
+
+def thick(face):
+    sc = R / 48.0
+    c1 = (CX + K, CY + K)
+    px, py = -math.sqrt(.5), math.sqrt(.5)          # across the edge
+    dx, dy = math.sqrt(.5), math.sqrt(.5)           # along the thickness
+    a = (CX - R * px, CY - R * py)
+    b = (CX + R * px, CY + R * py)
+    poly = "M%.2f %.2fL%.2f %.2fL%.2f %.2fL%.2f %.2fZ" % (a[0], a[1], b[0], b[1], b[0] + K, b[1] + K, a[0] + K, a[1] + K)
+    shape = '<circle cx="%.2f" cy="%.2f" r="%g"/><path d="%s"/>' % (c1[0], c1[1], R, poly)
+    lines = ""
+    t = -R + .8
+    while t < R:
+        h = math.sqrt(max(R * R - t * t, 0))
+        x0, y0 = CX + t * px, CY + t * py
+        lines += '<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f"/>' % (x0, y0, x0 + K + dx * h, y0 + K + dy * h)
+        t += 2.1
+    grad = ('<linearGradient id="edg" gradientUnits="userSpaceOnUse" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f">'
+            '<stop offset="0" stop-color="#F0CB72"/><stop offset=".45" stop-color="#9A6A14"/><stop offset=".75" stop-color="#7A4E0C"/>'
+            '<stop offset="1" stop-color="#C48A22"/></linearGradient>') % (CX - R * px, CY - R * py, CX + R * px, CY + R * py)
+    return ('<defs>%s<clipPath id="edc">%s</clipPath></defs><g clip-path="url(#edc)"><rect width="100" height="100" fill="url(#edg)"/>'
+            '<g stroke="#4A2D05" stroke-width=".6" opacity=".4">%s</g></g>'
+            '<g transform="translate(%g %g) scale(%.4f) translate(-50 -50)">%s</g>') % (grad, shape, lines, CX, CY, sc, face)
+
+
+def coin_full():
+    return thick(face_full())
 
 
 def coin_simple(big=False):
-    """No rim text and fewer details, so it stays clear at 16-48 px."""
-    r = 33 if big else 31
-    return (base() +
-            '<circle cx="50" cy="50" r="%g" fill="url(#dark)"/><circle cx="50" cy="50" r="%g" fill="none" stroke="url(#gl)" stroke-width="2.2"/>' % (r, r)
-            + rupee(1.0 if big else .92) + SHEEN)
+    return thick(face_simple(big))
 
 
 def svg(inner, vb="0 0 100 100", extra=""):
@@ -85,7 +141,7 @@ def svg(inner, vb="0 0 100 100", extra=""):
 
 
 def tile(inner, scale):
-    return svg('<rect width="100" height="100" fill="url(#bg)"/><g transform="translate(50 50) scale(%s) translate(-50 -50)">%s</g>' % (scale, inner))
+    return svg('<rect width="100" height="100" fill="url(#bg)"/><g transform="translate(50 50) scale(%s) translate(-48.7 -48.7)">%s</g>' % (scale, inner))
 
 
 def lockup():
