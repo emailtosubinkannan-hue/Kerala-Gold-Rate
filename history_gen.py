@@ -1,0 +1,157 @@
+"""Builds gold-rate-history.html: Kerala 22K price history from the saved daily rates in data.json."""
+import html
+import json
+from datetime import date as _date, timedelta
+
+import pages_gen as pg
+
+MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+SLUG = "gold-rate-history.html"
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def _ymd(s):
+    y, m, d = s.split("-")
+    return _date(int(y), int(m), int(d))
+
+
+def _pct(a, b):
+    return f"{(a - b) / b * 100:+.1f}%".replace("-", "−")
+
+
+def build(base, rate, date, updated, days):
+    ds = sorted(days.items())
+    first_d, first_v = ds[0]
+    hi_d, hi_v = max(ds, key=lambda x: (x[1], x[0]))
+    lo_d, lo_v = min(ds, key=lambda x: (x[1], x[0]))
+    # biggest one-day moves, only between consecutive calendar days
+    moves = []
+    for (d0, v0), (d1, v1) in zip(ds, ds[1:]):
+        if _ymd(d1) - _ymd(d0) == timedelta(days=1):
+            moves.append((v1 - v0, d1))
+    up = max(moves) if moves else None
+    down = min(moves) if moves else None
+    since = pg.dlabel(first_d, "en")
+    # month groups
+    months = {}
+    for d, v in ds:
+        months.setdefault(d[:7], []).append((d, v))
+    full, single = [], []
+    for ym in sorted(months):
+        pts = months[ym]
+        if len(pts) >= 5:
+            vals = [v for _, v in pts]
+            full.append((ym, sum(vals) / len(vals), max(vals), min(vals)))
+        else:
+            single.append((ym, pts))
+
+    def mlabel(ym):
+        y, m = ym.split("-")
+        return f"{MONTHS_LONG[int(m) - 1][:3]} {y}"
+
+    def table(rows, head, cls="sm"):
+        th = "".join(f"<th>{h}</th>" for h in head)
+        return f'<div style="overflow-x:auto"><table class="rt {cls}"><tr>{th}</tr>{"".join(rows)}</table></div>'
+
+    rows_full = []
+    for i, (ym, avg, hi, lo) in enumerate(reversed(full)):
+        idx = len(full) - 1 - i
+        rows_full.append(f"<tr><td>{mlabel(ym)}</td><td>₹{pg.inr(avg)}</td><td>₹{pg.inr(avg * 8)}</td>"
+                         f"<td>₹{pg.inr(hi * 8)}</td><td>₹{pg.inr(lo * 8)}</td></tr>")
+    rows_single = []
+    sv = [(ym, pts[0]) for ym, pts in single]
+    for i, (ym, (d, v)) in enumerate(reversed(sv)):
+        idx = len(sv) - 1 - i
+        ch = "–" if idx == 0 else _pct(v, sv[idx - 1][1][1])
+        rows_single.append(f"<tr><td>{pg.dlabel(d, 'en')}</td><td>₹{pg.inr(v)}</td><td>₹{pg.inr(v * 8)}</td><td>{ch}</td></tr>")
+
+    full_start = pg.dlabel(months[full[0][0]][0][0], "en") if full else ""
+    g_now, p_now = pg.inr(rate), pg.inr(rate * 8)
+    title = f"Kerala Gold Rate History: 22K Price per Gram and Pavan since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}"
+    desc = (f"Month-by-month Kerala 22K gold rate since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}: average, highest and lowest price "
+            f"per gram and per pavan, the record high of ₹{pg.inr(hi_v * 8)} per pavan and the biggest one-day moves.")
+    h1 = "Kerala Gold Rate History (22K, per gram and per pavan)"
+    lead = (f"Kerala 22K gold has gone from \u20b9{pg.inr(first_v)} per gram on {since} to \u20b9{g_now} per gram "
+            f"(\u20b9{p_now} per pavan) on {pg.dlabel(date, 'en')}, {'a rise' if rate >= first_v else 'a fall'} of {_pct(rate, first_v).lstrip('+\u2212')}. "
+            f"The record high in these records is \u20b9{pg.inr(hi_v)} per gram (\u20b9{pg.inr(hi_v * 8)} per pavan) on {pg.dlabel(hi_d, 'en')}.")
+
+    hl = [
+        ("Today", f"{pg.dlabel(date, 'en')}", f"₹{g_now}", f"₹{p_now}"),
+        ("Record high", pg.dlabel(hi_d, "en"), f"₹{pg.inr(hi_v)}", f"₹{pg.inr(hi_v * 8)}"),
+        ("Lowest saved", pg.dlabel(lo_d, "en"), f"₹{pg.inr(lo_v)}", f"₹{pg.inr(lo_v * 8)}"),
+    ]
+    hl_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in hl)
+    mv = ""
+    if up and down:
+        mv = (f"<tr><td>Biggest one-day rise</td><td>{pg.dlabel(up[1], 'en')}</td><td>+₹{pg.inr(up[0])}</td><td>+₹{pg.inr(up[0] * 8)}</td></tr>"
+              f"<tr><td>Biggest one-day fall</td><td>{pg.dlabel(down[1], 'en')}</td><td>−₹{pg.inr(abs(down[0]))}</td><td>−₹{pg.inr(abs(down[0]) * 8)}</td></tr>")
+    off_peak = _pct(rate, hi_v)
+
+    faqs = [
+        ("What was the highest gold rate in Kerala?",
+         f"In the rates saved on this site, the highest 22K rate was ₹{pg.inr(hi_v)} per gram (₹{pg.inr(hi_v * 8)} per pavan) on {pg.dlabel(hi_d, 'en')}."),
+        ("How does today's rate compare with the peak?",
+         f"On {pg.dlabel(date, 'en')} the 22K rate is ₹{g_now} per gram, which is {off_peak} compared with the record high of ₹{pg.inr(hi_v)} per gram."),
+        ("How are these monthly numbers worked out?",
+         "From December 2025 the site saves the rate every day, so each month shows the average, the highest and the lowest of the saved daily 22K rates. Before that, only the mid-month (15th) rate was saved, so those months show one rate."),
+        ("Where does the rate come from?",
+         "The 22K rate is the daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA) when it is available. Until it is posted, the latest rate from public Kerala gold-rate websites is used."),
+    ]
+    ld_faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]
+    url = base + SLUG
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-IN",
+         "dateModified": updated, "isBasedOn": pg.BASED_ON, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kerala Gold Rate", "item": base},
+            {"@type": "ListItem", "position": 2, "name": "Gold rate history", "item": url}]},
+        {"@type": "FAQPage", "mainEntity": ld_faq},
+    ]}
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
+    city_links = "".join(f'<li><a href="gold-rate-{c[0]}.html">{c[1]}</a></li>' for c in pg.CITIES)
+    head = [
+        '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+        '<meta name="theme-color" content="#0E3B2E">',
+        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kerala Gold Rate">',
+        f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{base}og-image.png">',
+        '<meta property="og:locale" content="en_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+        '<link rel="stylesheet" href="pages.css">', f'<script type="application/ld+json">{ld_json}</script>',
+    ]
+    body = f"""<header class="top"><div class="top-in"><a class="brand" href="./"><img src="logo-mark.svg" width="30" height="30" alt=""><span>Kerala Gold Rate</span></a><nav aria-label="Pages"><a href="./">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div><div class="zari" aria-hidden="true"></div></header>
+<main class="page">
+<h1>{esc(h1)}</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>Highlights</h2>
+{table([hl_rows + mv], ["Record", "Date", "Per gram", "Per pavan"])}
+
+<h2>Monthly Kerala gold rate since {esc(full_start)}</h2>
+{table(rows_full, ["Month", "Avg per gram", "Avg per pavan", "High per pavan", "Low per pavan"], "sm m")}
+<p class="small">Averages, highs and lows are worked out from the 22K rate saved each day. One pavan is 8 grams.</p>
+
+<h2>Mid-month rates, {esc(mlabel(single[0][0])) if single else ""} to {esc(mlabel(single[-1][0])) if single else ""}</h2>
+{table(rows_single, ["Date", "Per gram", "Per pavan", "vs previous"], "sm m")}
+<p class="small">For these months only the rate on the 15th was saved, so they show one rate each.</p>
+
+<div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts, the buying guide and the jewellery price calculator.</p></div>
+
+<h2>Questions about the gold rate history</h2>
+<div class="faq">{faq_html}</div>
+
+<h2>Gold rate in Kerala cities</h2>
+<ul class="cities">{city_links}</ul>
+<p class="small">Rates are indicative: your jeweller's final price can differ, and making charges, GST and hallmarking are extra. Sources: <a href="about.html#sources">how the rates are collected</a>.</p>
+</main>
+<footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="widget.html">Website widget</a></p></div></footer>"""
+    return '<!doctype html>\n<html lang="en-IN">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"

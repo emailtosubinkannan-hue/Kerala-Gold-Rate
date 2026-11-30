@@ -18,6 +18,7 @@ import os
 import re
 
 import pages_gen
+import history_gen
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GITHUB_URL = "https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/"
@@ -37,7 +38,16 @@ FAQ = [
     ("Is it a good time to buy gold today?",
      "See the purchasing guide, market analysis, global drivers and buying strategy on this page. They use the last year of 22K prices to show the trend, momentum, support and resistance, add international gold, the dollar-rupee rate and recent gold headlines, and suggest whether to buy now, buy in parts or wait. It is a rule-based guide, not financial advice."),
     ("Where do these rates come from?",
-     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),]
+     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
+    ("How much is 10 grams of 22K gold in Kerala?",
+     "Multiply the 22K rate per gram by 10. The gold rate by weight section on this page lists the price for common weights, and the jewellery price calculator adds making charges and 3% GST."),
+    ("What is a tola, and does Kerala use it?",
+     "Kerala quotes gold by the pavan (8 grams), not the tola. A tola is about 11.66 grams, although some markets round it to 10 grams. Multiply the per-gram rate by the weight to get the price in any unit."),
+    ("What does 916 mean on gold jewellery?",
+     "916 is the BIS hallmark purity mark for 22K gold, which is 91.6% pure. On a hallmarked piece, look for the BIS logo, the 916 purity mark and the 6-character HUID code."),
+    ("When is the Kerala gold rate announced each day?",
+     "The day's rate is usually announced in the morning and can be revised later the same day if markets move sharply. This page updates by itself when the new rate is available."),
+]
 
 
 def base_url():
@@ -280,6 +290,7 @@ def refresh(data=None):
         full = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         changed |= write_if_changed(full, content)
+    changed |= write_if_changed(os.path.join(ROOT, history_gen.SLUG), history_gen.build(base, rate, date, updated, data.get("days", {})))
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -288,7 +299,7 @@ def refresh(data=None):
         + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
         + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
-                  for u in pages_gen.page_urls(base))
+                  for u in pages_gen.page_urls(base) + [base + history_gen.SLUG])
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),
