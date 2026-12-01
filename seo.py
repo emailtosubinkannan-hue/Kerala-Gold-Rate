@@ -20,6 +20,7 @@ import re
 import pages_gen
 import history_gen
 import month_gen
+import extra_gen
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GITHUB_URL = "https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/"
@@ -343,6 +344,14 @@ def refresh(data=None):
     changed |= write_if_changed(os.path.join(ROOT, history_gen.CSV), history_gen.csv(data.get("days", {})))
     for rel, content in month_gen.all_pages(base, rate, date, updated, data.get("days", {})).items():
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
+    try:
+        with open(os.path.join(ROOT, "global.json"), encoding="utf-8") as f:
+            gdata = json.load(f)
+    except (OSError, ValueError):
+        gdata = {}
+    extra = extra_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata)
+    for rel, content in extra.items():
+        changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -351,7 +360,7 @@ def refresh(data=None):
         + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
         + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
-                  for u in pages_gen.page_urls(base) + [base + history_gen.SLUG] + month_gen.page_urls(base, data.get("days", {})))
+                  for u in pages_gen.page_urls(base) + [base + history_gen.SLUG] + month_gen.page_urls(base, data.get("days", {})) + [base + s for s in extra])
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),

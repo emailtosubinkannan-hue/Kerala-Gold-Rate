@@ -159,6 +159,7 @@ def build(base, rate, date, updated, days):
 
 <h2>Monthly Kerala gold rate since {esc(full_start)}</h2>
 {table(rows_full, ["Month", "Avg per gram", "Avg per pavan", "High per pavan", "Low per pavan"], "sm m")}
+<p class="small">See also: <a href="highest-gold-rate-kerala.html">Highest gold rate in Kerala</a> · <a href="gold-rate-dubai-vs-kerala.html">Gold rate Dubai vs Kerala</a>.</p>
 <p class="small">Averages, highs and lows are worked out from the 22K rate saved each day. One pavan is 8 grams. Open a month for its daily rates.</p>
 
 <h2>Mid-month rates, {esc(mlabel(single[0][0])) if single else ""} to {esc(mlabel(single[-1][0])) if single else ""}</h2>
