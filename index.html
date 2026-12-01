@@ -451,7 +451,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>Live market</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
+<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-day" data-i18n>History</a><a href="#s-calc" data-i18n>Calculator</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-strategy" data-i18n>Strategy</a>
 <span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" lang="ml" aria-label="ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക">മലയാളം</button></span>
 </div></nav>
 <main>
@@ -494,6 +494,54 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <div class="sub-h" data-i18n>Last 14 days</div>
 <div id="dtbl"></div>
 <div class="leg" data-i18n-html="day_leg">Each day’s rate as announced in the morning, afternoon and evening, so you can see how the price moved within the day. “—” means no rate was saved for that time. Earlier days fill in from now on.</div>
+</div>
+</section>
+
+<section class="blk b-calc">
+<h2 id="s-calc" data-i18n>Jewellery price calculator</h2>
+<div class="calc-in">
+<div class="card" id="gcx">
+<div class="cx-l" id="cx-lk" data-i18n>Gold purity</div>
+<div class="sg" role="group" aria-labelledby="cx-lk" id="cx-k"><button type="button" data-cx="k18" aria-pressed="false">18K</button><button type="button" data-cx="k21" aria-pressed="false">21K</button><button type="button" data-cx="k22" aria-pressed="true">22K</button><button type="button" data-cx="k24" aria-pressed="false">24K</button></div>
+<div class="cx-l" id="cx-lw" data-i18n>Weight</div>
+<div class="sg" role="group" aria-labelledby="cx-lw" id="cx-u"><button type="button" data-cx="ug" aria-pressed="false" data-i18n>Gram</button><button type="button" data-cx="up" aria-pressed="true" data-i18n>Pavan (8 g)</button><button type="button" data-cx="ut" aria-pressed="false" data-i18n>Tola (11.66 g)</button></div>
+<div class="cx-in"><input id="cx-w" type="number" inputmode="decimal" step="any" min="0" value="1" aria-labelledby="cx-lw"><span id="cx-uu" aria-hidden="true">pav</span></div>
+<label class="cx-l" for="cx-m" data-i18n>Making charge (%)</label>
+<div class="cx-mk"><input id="cx-ms" type="range" min="0" max="30" step="0.5" value="10" aria-label="Making charge (%)"><div class="cx-in cx-mn"><input id="cx-m" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"><span aria-hidden="true">%</span></div></div>
+<div class="cx-l" id="cx-lg">GST</div>
+<div class="sg" role="group" aria-labelledby="cx-lg" id="cx-g"><button type="button" data-cx="gy" aria-pressed="true" data-i18n>Incl. 3% GST</button><button type="button" data-cx="gn" aria-pressed="false" data-i18n>Excl. GST</button></div>
+<div class="cx-bd" id="cx-bd">
+<div class="cx-l" data-i18n>Estimated breakdown</div>
+<div class="row"><span id="cx-t0">22K rate per gram</span><span id="cx-v0">–</span></div>
+<div class="row"><span id="cx-t1">Gold value (22K)</span><span id="cx-v1">–</span></div>
+<div class="row"><span id="cx-t2">Making (10%)</span><span id="cx-v2">–</span></div>
+<div class="row"><span id="cx-t3">GST (3%)</span><span id="cx-v3">–</span></div>
+<div class="cx-t"><span data-i18n>Total estimate</span><b id="cx-v4" aria-live="polite">–</b></div>
+</div>
+</div>
+<!--RATES:start-->
+<div class="card"><div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by karat</div><table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr><tr><td>24K</td><td>₹12,600</td><td>₹1,00,800</td><td>₹1,26,000</td></tr><tr class="sel"><td>22K <small>916 Hallmark</small></td><td>₹11,550</td><td>₹92,400</td><td>₹1,15,500</td></tr><tr><td>18K</td><td>₹9,450</td><td>₹75,600</td><td>₹94,500</td></tr></table><details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary><table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr><tr><td>1 Dec 2026</td><td>₹11,550</td><td>₹92,400</td><td>−₹95</td></tr><tr><td>30 Nov 2026</td><td>₹11,645</td><td>₹93,160</td><td>−₹75</td></tr><tr><td>29 Nov 2026</td><td>₹11,720</td><td>₹93,760</td><td>–</td></tr><tr><td>28 Nov 2026</td><td>₹11,720</td><td>₹93,760</td><td>−₹50</td></tr><tr><td>27 Nov 2026</td><td>₹11,770</td><td>₹94,160</td><td>+₹330</td></tr><tr><td>26 Nov 2026</td><td>₹11,440</td><td>₹91,520</td><td>+₹140</td></tr><tr><td>25 Nov 2026</td><td>₹11,300</td><td>₹90,400</td><td>−₹415</td></tr><tr><td>24 Nov 2026</td><td>₹11,715</td><td>₹93,720</td><td>+₹115</td></tr><tr><td>23 Nov 2026</td><td>₹11,600</td><td>₹92,800</td><td>+₹135</td></tr><tr><td>22 Nov 2026</td><td>₹11,465</td><td>₹91,720</td><td>–</td></tr></table></details><p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p></div>
+<!--RATES:end-->
+</div>
+<div class="cl2">
+<div class="card">
+<div class="sub-h" style="margin-top:0" data-i18n>What can my budget buy?</div>
+<label for="bud" data-i18n>Your budget (₹)</label>
+<input id="bud" type="number" inputmode="decimal" step="any" data-i18n-ph placeholder="e.g. 100000">
+<div id="budr" aria-live="polite"></div>
+</div>
+<div class="card">
+<div class="sub-h" style="margin-top:0" data-i18n>Gold loan estimate</div>
+<label for="lw" data-i18n>Gold weight (g)</label>
+<input id="lw" type="number" inputmode="decimal" step="any">
+<label for="ltv" data-i18n>Loan-to-value (%)</label>
+<input id="ltv" type="number" inputmode="decimal" step="any" value="75">
+<label for="lint" data-i18n>Interest (% a year)</label>
+<input id="lint" type="number" inputmode="decimal" step="any" value="12">
+<label for="lmo" data-i18n>Months</label>
+<input id="lmo" type="number" inputmode="numeric" step="1" value="12">
+<div id="loanr" aria-live="polite"></div>
+</div>
 </div>
 </section>
 
@@ -590,53 +638,6 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </div>
 </section>
 
-<section class="blk b-calc">
-<h2 id="s-calc" data-i18n>Jewellery price calculator</h2>
-<div class="calc-in">
-<div class="card" id="gcx">
-<div class="cx-l" id="cx-lk" data-i18n>Gold purity</div>
-<div class="sg" role="group" aria-labelledby="cx-lk" id="cx-k"><button type="button" data-cx="k18" aria-pressed="false">18K</button><button type="button" data-cx="k21" aria-pressed="false">21K</button><button type="button" data-cx="k22" aria-pressed="true">22K</button><button type="button" data-cx="k24" aria-pressed="false">24K</button></div>
-<div class="cx-l" id="cx-lw" data-i18n>Weight</div>
-<div class="sg" role="group" aria-labelledby="cx-lw" id="cx-u"><button type="button" data-cx="ug" aria-pressed="false" data-i18n>Gram</button><button type="button" data-cx="up" aria-pressed="true" data-i18n>Pavan (8 g)</button><button type="button" data-cx="ut" aria-pressed="false" data-i18n>Tola (11.66 g)</button></div>
-<div class="cx-in"><input id="cx-w" type="number" inputmode="decimal" step="any" min="0" value="1" aria-labelledby="cx-lw"><span id="cx-uu" aria-hidden="true">pav</span></div>
-<label class="cx-l" for="cx-m" data-i18n>Making charge (%)</label>
-<div class="cx-mk"><input id="cx-ms" type="range" min="0" max="30" step="0.5" value="10" aria-label="Making charge (%)"><div class="cx-in cx-mn"><input id="cx-m" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"><span aria-hidden="true">%</span></div></div>
-<div class="cx-l" id="cx-lg">GST</div>
-<div class="sg" role="group" aria-labelledby="cx-lg" id="cx-g"><button type="button" data-cx="gy" aria-pressed="true" data-i18n>Incl. 3% GST</button><button type="button" data-cx="gn" aria-pressed="false" data-i18n>Excl. GST</button></div>
-<div class="cx-bd" id="cx-bd">
-<div class="cx-l" data-i18n>Estimated breakdown</div>
-<div class="row"><span id="cx-t0">22K rate per gram</span><span id="cx-v0">–</span></div>
-<div class="row"><span id="cx-t1">Gold value (22K)</span><span id="cx-v1">–</span></div>
-<div class="row"><span id="cx-t2">Making (10%)</span><span id="cx-v2">–</span></div>
-<div class="row"><span id="cx-t3">GST (3%)</span><span id="cx-v3">–</span></div>
-<div class="cx-t"><span data-i18n>Total estimate</span><b id="cx-v4" aria-live="polite">–</b></div>
-</div>
-</div>
-<!--RATES:start-->
-<div class="card"><div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by karat</div><table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr><tr><td>24K</td><td>₹12,600</td><td>₹1,00,800</td><td>₹1,26,000</td></tr><tr class="sel"><td>22K <small>916 Hallmark</small></td><td>₹11,550</td><td>₹92,400</td><td>₹1,15,500</td></tr><tr><td>18K</td><td>₹9,450</td><td>₹75,600</td><td>₹94,500</td></tr></table><details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary><table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr><tr><td>1 Dec 2026</td><td>₹11,550</td><td>₹92,400</td><td>−₹95</td></tr><tr><td>30 Nov 2026</td><td>₹11,645</td><td>₹93,160</td><td>−₹75</td></tr><tr><td>29 Nov 2026</td><td>₹11,720</td><td>₹93,760</td><td>–</td></tr><tr><td>28 Nov 2026</td><td>₹11,720</td><td>₹93,760</td><td>−₹50</td></tr><tr><td>27 Nov 2026</td><td>₹11,770</td><td>₹94,160</td><td>+₹330</td></tr><tr><td>26 Nov 2026</td><td>₹11,440</td><td>₹91,520</td><td>+₹140</td></tr><tr><td>25 Nov 2026</td><td>₹11,300</td><td>₹90,400</td><td>−₹415</td></tr><tr><td>24 Nov 2026</td><td>₹11,715</td><td>₹93,720</td><td>+₹115</td></tr><tr><td>23 Nov 2026</td><td>₹11,600</td><td>₹92,800</td><td>+₹135</td></tr><tr><td>22 Nov 2026</td><td>₹11,465</td><td>₹91,720</td><td>–</td></tr></table></details><p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p></div>
-<!--RATES:end-->
-</div>
-<div class="cl2">
-<div class="card">
-<div class="sub-h" style="margin-top:0" data-i18n>What can my budget buy?</div>
-<label for="bud" data-i18n>Your budget (₹)</label>
-<input id="bud" type="number" inputmode="decimal" step="any" data-i18n-ph placeholder="e.g. 100000">
-<div id="budr" aria-live="polite"></div>
-</div>
-<div class="card">
-<div class="sub-h" style="margin-top:0" data-i18n>Gold loan estimate</div>
-<label for="lw" data-i18n>Gold weight (g)</label>
-<input id="lw" type="number" inputmode="decimal" step="any">
-<label for="ltv" data-i18n>Loan-to-value (%)</label>
-<input id="ltv" type="number" inputmode="decimal" step="any" value="75">
-<label for="lint" data-i18n>Interest (% a year)</label>
-<input id="lint" type="number" inputmode="decimal" step="any" value="12">
-<label for="lmo" data-i18n>Months</label>
-<input id="lmo" type="number" inputmode="numeric" step="1" value="12">
-<div id="loanr" aria-live="polite"></div>
-</div>
-</div>
-</section>
 
 <section class="blk b-kerala kg">
 <h2 id="s-kerala" data-i18n>Buying gold in Kerala</h2>
