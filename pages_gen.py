@@ -408,11 +408,11 @@ def home_rates_html(rate, r18, date, days):
         hist += f"<tr><td>{dlabel(d_, 'en')}</td><td>\u20b9{inr(v)}</td><td>\u20b9{inr(v * 8)}</td><td>{ch}</td></tr>"
     return (
         '<div class="card">'
-        f'<div class="sub-h" data-i18n>Today, by karat</div>'
+        '<div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by karat</div>'
         '<table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
         f'{rows}</table>'
-        '<div class="sub-h" data-i18n>Last 10 days (22K)</div>'
+        '<details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary>'
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
-        f'{hist}</table>'
+        f'{hist}</table></details>'
         '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
         '</div>')

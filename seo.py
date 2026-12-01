@@ -40,7 +40,7 @@ FAQ = [
     ("Where do these rates come from?",
      "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
     ("How much is 10 grams of 22K gold in Kerala?",
-     "Multiply the 22K rate per gram by 10. The gold rate by weight section on this page lists the price for common weights, and the jewellery price calculator adds making charges and 3% GST."),
+     "Multiply the 22K rate per gram by 10. The gold price calculator on this page works out the price for any weight in grams, pavan or tola, and adds making charges and 3% GST if you want them."),
     ("What is a tola, and does Kerala use it?",
      "Kerala quotes gold by the pavan (8 grams), not the tola. A tola is about 11.66 grams, although some markets round it to 10 grams. Multiply the per-gram rate by the weight to get the price in any unit."),
     ("What does 916 mean on gold jewellery?",
