@@ -61,7 +61,7 @@ main{position:relative;z-index:1}
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero);color:var(--hero-ink);padding:calc(26px + env(safe-area-inset-top,0px)) 0 0}
 .hero-in{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 16px 26px}
 /* slow drifting light behind everything */
-.hero::before{content:"";position:absolute;inset:-35%;z-index:-2;pointer-events:none;
+.hero::before{content:"";position:absolute;inset:-200px -35%;z-index:-2;pointer-events:none;
  background:radial-gradient(38% 32% at 22% 28%,rgba(235,203,120,.30),transparent 70%),radial-gradient(34% 30% at 82% 72%,rgba(80,170,130,.32),transparent 70%),radial-gradient(30% 26% at 70% 12%,rgba(235,203,120,.16),transparent 70%);
  animation:drift 20s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-4%,-2%,0) rotate(0deg)}to{transform:translate3d(5%,4%,0) rotate(9deg)}}
@@ -330,7 +330,7 @@ html[lang=ml] .hero h1{font-weight:700}
 .faq .gd{max-width:72ch;color:var(--muted)}
 @media (min-width:1000px){.lead{grid-column:1/-1;margin-top:28px;font-size:16px}}
 /* nothing is shown until the rates and the language are in place, so nothing moves afterwards */
-html.loading main,html.loading .hero-in,html.loading .mk,html.loading .tabs{visibility:hidden}
+html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html.loading .tabs{visibility:hidden}
 #gr a{display:inline-block;padding:12px 0}
 /* ===== install banner ===== */
 #inst{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;background:var(--hero);color:var(--hero-ink);border-top:1px solid rgba(235,203,120,.5);border-radius:18px 18px 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 34px rgba(0,0,0,.32);display:grid;grid-template-columns:48px 1fr auto;gap:2px 12px;align-items:start;animation:instIn .35s ease-out}
