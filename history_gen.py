@@ -4,6 +4,7 @@ import json
 from datetime import date as _date, timedelta
 
 import pages_gen as pg
+import month_gen
 
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 SLUG = "gold-rate-history.html"
@@ -68,7 +69,8 @@ def build(base, rate, date, updated, days):
     rows_full = []
     for i, (ym, avg, hi, lo) in enumerate(reversed(full)):
         idx = len(full) - 1 - i
-        rows_full.append(f"<tr><td>{mlabel(ym)}</td><td>₹{pg.inr(avg)}</td><td>₹{pg.inr(avg * 8)}</td>"
+        mlink = f'<a href="{month_gen.slug(ym)}">{mlabel(ym)}</a>' if ym in month_gen.months(days) else mlabel(ym)
+        rows_full.append(f"<tr><td>{mlink}</td><td>₹{pg.inr(avg)}</td><td>₹{pg.inr(avg * 8)}</td>"
                          f"<td>₹{pg.inr(hi * 8)}</td><td>₹{pg.inr(lo * 8)}</td></tr>")
     rows_single = []
     sv = [(ym, pts[0]) for ym, pts in single]
@@ -157,7 +159,7 @@ def build(base, rate, date, updated, days):
 
 <h2>Monthly Kerala gold rate since {esc(full_start)}</h2>
 {table(rows_full, ["Month", "Avg per gram", "Avg per pavan", "High per pavan", "Low per pavan"], "sm m")}
-<p class="small">Averages, highs and lows are worked out from the 22K rate saved each day. One pavan is 8 grams.</p>
+<p class="small">Averages, highs and lows are worked out from the 22K rate saved each day. One pavan is 8 grams. Open a month for its daily rates.</p>
 
 <h2>Mid-month rates, {esc(mlabel(single[0][0])) if single else ""} to {esc(mlabel(single[-1][0])) if single else ""}</h2>
 {table(rows_single, ["Date", "Per gram", "Per pavan", "vs previous"], "sm m")}

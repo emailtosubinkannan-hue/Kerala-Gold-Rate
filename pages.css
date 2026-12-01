@@ -50,3 +50,5 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 
 .code{width:100%;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);resize:vertical}
 .rt.sm td,.rt.sm th{padding:9px 4px;font-size:12.5px;white-space:normal;line-height:1.25}.rt.sm.m td:first-child{white-space:nowrap}.rt.sm td:first-child,.rt.sm th:first-child{padding-left:0}@media (min-width:600px){.rt.sm td,.rt.sm th{padding:10px 8px;font-size:14px}}
+.crumb{margin:0 0 6px;font-size:13px;color:var(--muted)}.crumb a{color:inherit}
+.mnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;font-weight:600}

@@ -395,6 +395,9 @@ def home_rates_html(rate, r18, date, days):
         cls = ' class="sel"' if k == 22 else ""
         rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
     ds = sorted(days.items())
+    import month_gen
+    ms = month_gen.months(days)[::-1][:6]
+    month_links = ('<p class="leg"><span data-i18n>Daily rates by month</span>: ' + ' · '.join(f'<a href="{month_gen.slug(m)}">{month_gen.name(m)}</a>' for m in ms) + '</p>') if ms else ''
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -415,4 +418,5 @@ def home_rates_html(rate, r18, date, days):
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
         f'{hist}</table></details>'
         '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
+        + month_links +
         '</div>')
