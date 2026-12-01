@@ -247,6 +247,10 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .sg button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
 .cx-in{position:relative;margin-top:10px}.cx-in input{padding-right:62px}
 .cx-in>span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.cx-qp{display:flex;gap:8px;margin-top:10px}.cx-qp button{flex:1;width:auto;margin:0;min-width:0;padding:0;min-height:46px;font:700 18px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--text);background:var(--inp);border:1.5px solid var(--line);border-radius:999px;box-shadow:none;transition:background .15s,border-color .15s,color .15s}
+.cx-qp button:hover{filter:none;border-color:var(--gold)}.cx-qp button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
+.cx-st{display:flex;gap:8px;align-items:stretch;margin-top:10px}.cx-st .cx-in{flex:1;min-width:0;margin:0}.cx-st .cx-in input{font:700 22px/1.2 var(--serif);font-variant-numeric:tabular-nums;padding-top:11px;padding-bottom:11px}
+.cx-b{flex:none;width:52px;margin:0;padding:0;font:500 26px/1 system-ui,sans-serif;color:var(--text);background:var(--inp);border:1px solid var(--line);border-radius:10px;box-shadow:none}.cx-b:hover{filter:none;border-color:var(--gold)}.cx-b:active{background:var(--bg)}
 .cx-mk{display:flex;align-items:center;gap:14px}.cx-mk input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--gold)}
 .cx-mn{width:104px;margin-top:0}.cx-mn input{padding-right:34px}
 .cx-bd{margin-top:20px;padding:12px 14px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
@@ -505,7 +509,8 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <div class="sg" role="group" aria-labelledby="cx-lk" id="cx-k"><button type="button" data-cx="k18" aria-pressed="false">18K</button><button type="button" data-cx="k21" aria-pressed="false">21K</button><button type="button" data-cx="k22" aria-pressed="true">22K</button><button type="button" data-cx="k24" aria-pressed="false">24K</button></div>
 <div class="cx-l" id="cx-lw" data-i18n>Weight</div>
 <div class="sg" role="group" aria-labelledby="cx-lw" id="cx-u"><button type="button" data-cx="ug" aria-pressed="false" data-i18n>Gram</button><button type="button" data-cx="up" aria-pressed="true" data-i18n>Pavan (8 g)</button><button type="button" data-cx="ut" aria-pressed="false" data-i18n>Tola (11.66 g)</button></div>
-<div class="cx-in"><input id="cx-w" type="number" inputmode="decimal" step="any" min="0" value="1" aria-labelledby="cx-lw"><span id="cx-uu" aria-hidden="true">pav</span></div>
+<div class="cx-qp" id="cx-qp" role="group" aria-labelledby="cx-lw"></div>
+<div class="cx-st"><button type="button" class="cx-b" id="cx-mi">−</button><div class="cx-in"><input id="cx-w" type="number" inputmode="decimal" step="any" min="0" value="1" aria-labelledby="cx-lw"><span id="cx-uu" aria-hidden="true">pav</span></div><button type="button" class="cx-b" id="cx-pl">+</button></div>
 <label class="cx-l" for="cx-m" data-i18n>Making charge (%)</label>
 <div class="cx-mk"><input id="cx-ms" type="range" min="0" max="30" step="0.5" value="10" aria-label="Making charge (%)"><div class="cx-in cx-mn"><input id="cx-m" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"><span aria-hidden="true">%</span></div></div>
 <div class="cx-l" id="cx-lg">GST</div>
@@ -761,6 +766,7 @@ var ML={
 "Today":"ഇന്ന്","Guide":"ഗൈഡ്","Daily":"ദിവസം","Charts":"ചാർട്ടുകൾ","Monthly":"മാസം","Yearly":"വർഷം","Analysis":"വിശകലനം","Strategy":"തന്ത്രം","Calculator":"കാൽക്കുലേറ്റർ",
 "Purchasing guide":"വാങ്ങൽ മാർഗനിർദേശം",
 "Daily comparison":"ദിവസ താരതമ്യം",
+"Decrease weight":"ഭാരം കുറയ്ക്കുക","Increase weight":"ഭാരം കൂട്ടുക",
 "Monthly comparison":"മാസ താരതമ്യം",
 "Yearly comparison":"വാർഷിക താരതമ്യം",
 "Market analysis":"വിപണി വിശകലനം",
@@ -1610,13 +1616,19 @@ function ktSync(){
 function wd(n){return(n>0?'▲ ':n<0?'▼ ':'')+f0.format(Math.abs(n))}
 var CX={k:22,u:'p',m:10,g:true},CXU={g:[1,'g'],p:[8,'pav'],t:[11.66,'tola']};
 try{var cs=JSON.parse(localStorage.getItem('kgr_cx')||'null');if(cs){if([18,21,22,24].indexOf(cs.k)>-1)CX.k=cs.k;if(CXU[cs.u])CX.u=cs.u;if(cs.m>=0&&cs.m<=100)CX.m=cs.m;CX.g=cs.g!==false}}catch(e){}
+var CXQ={g:[1,5,10,20,50],p:[1,2,3,4,5],t:[1,2,3,5,10]},CXS={g:1,p:0.5,t:0.5};
+function cxQuick(){var q=$('cx-qp'),a=CXQ[CX.u],w=parseFloat($('cx-w').value),i,h='';
+ for(i=0;i<a.length;i++)h+='<button type="button" data-qw="'+a[i]+'" aria-pressed="'+String(w===a[i])+'">'+a[i]+'</button>';
+ if(q.getAttribute('data-u')!==CX.u||!q.firstChild){q.innerHTML=h;q.setAttribute('data-u',CX.u)}
+ else{var bs=q.children;for(i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(w===a[i]))}
+ $('cx-mi').setAttribute('aria-label',tr('Decrease weight'));$('cx-pl').setAttribute('aria-label',tr('Increase weight'))}
 function gcx(){
  var ok=rate>0,base=ok?rate/FK:0,pg=base*CX.k/22,w=parseFloat($('cx-w').value),unit=CXU[CX.u],mk0=parseFloat($('cx-m').value);
  var gold=pg*(w>0?w:0)*unit[0],mk=gold*(mk0>0?mk0:0)/100,gst=CX.g?(gold+mk)*0.03:0,K=CX.k+'K',n=function(v){return ok?f0.format(v):'–'};
  var bs=document.querySelectorAll('#gcx .sg button'),i,d,on;
  for(i=0;i<bs.length;i++){d=bs[i].getAttribute('data-cx');
   on=d==='k'+CX.k||d==='u'+CX.u||(d==='gy'&&CX.g)||(d==='gn'&&!CX.g);bs[i].setAttribute('aria-pressed',String(on))}
- $('cx-uu').textContent=unit[1];
+ $('cx-uu').textContent=unit[1];cxQuick();
  $('cx-t0').textContent=tr('{0} rate per gram',K);$('cx-v0').textContent=n(pg);
  $('cx-t1').textContent=tr('Gold value ({0})',K);$('cx-v1').textContent=n(gold);
  $('cx-t2').textContent=tr('Making ({0}%)',mk0>0?mk0:0);$('cx-v2').textContent=n(mk);
@@ -1626,10 +1638,13 @@ function cxSave(){try{localStorage.setItem('kgr_cx',JSON.stringify(CX))}catch(e)
 (function(){var box=$('gcx');
  $('cx-m').value=CX.m;$('cx-ms').value=Math.min(30,CX.m);
  box.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.sg button');if(!b)return;
-  var d=b.getAttribute('data-cx'),t=d.charAt(0),v=d.slice(1);
-  if(t==='k')CX.k=+v;else if(t==='u')CX.u=v;else CX.g=v==='y';
+  var d=b.getAttribute('data-cx'),t=d.charAt(0),v=d.slice(1),w0=parseFloat($('cx-w').value);
+  if(t==='k')CX.k=+v;else if(t==='u'){if(w0>0&&v!==CX.u)$('cx-w').value=+(w0*CXU[CX.u][0]/CXU[v][0]).toFixed(2);CX.u=v}else CX.g=v==='y';
   cxSave();gcx()});
  $('cx-w').oninput=gcx;
+ $('cx-qp').addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;$('cx-w').value=b.getAttribute('data-qw');gcx()});
+ var nudge=function(dir){var w=parseFloat($('cx-w').value),st=CXS[CX.u];w=w>0?w:0;w=Math.max(0,Math.round((w+dir*st)*100)/100);$('cx-w').value=w;gcx()};
+ $('cx-mi').onclick=function(){nudge(-1)};$('cx-pl').onclick=function(){nudge(1)};
  $('cx-m').oninput=function(){var v=parseFloat(this.value);CX.m=v>=0?Math.min(100,v):0;$('cx-ms').value=Math.min(30,CX.m);cxSave();gcx()};
  $('cx-ms').oninput=function(){CX.m=+this.value;$('cx-m').value=CX.m;cxSave();gcx()}})();
 function budget(){
