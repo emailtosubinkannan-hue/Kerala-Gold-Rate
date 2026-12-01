@@ -266,7 +266,6 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .wtb small{display:block;font-weight:400;font-size:11px}.wtb .u{color:var(--rd)}.wtb .d{color:var(--gn)}.wtb .z{color:var(--muted)}
 .wtb tr.pvr td:first-child{font-weight:700}
 .cl2{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:760px){.cl2{grid-template-columns:1fr 1fr}}
 .kg li{margin:6px 0}.kg ul{padding-left:20px;margin:6px 0}
 /* ===== gulf ===== */
 .gk{display:flex;gap:6px;margin:4px 0 12px}
@@ -534,18 +533,6 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <label for="bud" data-i18n>Your budget (₹)</label>
 <input id="bud" type="number" inputmode="decimal" step="any" data-i18n-ph placeholder="e.g. 100000">
 <div id="budr" aria-live="polite"></div>
-</div>
-<div class="card">
-<div class="sub-h" style="margin-top:0" data-i18n>Gold loan estimate</div>
-<label for="lw" data-i18n>Gold weight (g)</label>
-<input id="lw" type="number" inputmode="decimal" step="any">
-<label for="ltv" data-i18n>Loan-to-value (%)</label>
-<input id="ltv" type="number" inputmode="decimal" step="any" value="75">
-<label for="lint" data-i18n>Interest (% a year)</label>
-<input id="lint" type="number" inputmode="decimal" step="any" value="12">
-<label for="lmo" data-i18n>Months</label>
-<input id="lmo" type="number" inputmode="numeric" step="1" value="12">
-<div id="loanr" aria-live="polite"></div>
 </div>
 </div>
 </section>
@@ -1215,7 +1202,7 @@ function render(d){
  var ld=$('lead');
  if(ld)ld.textContent=rate>0?tr(t.date<iso?'Latest Kerala gold rate ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).':'Kerala gold rate today ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).',dlabel(t.date),f0.format(rate),f0.format(rate*8)):'';
  setTitle();
- computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();gcx();budget();loan();ktSync();strategy();ready()}
+ computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();gcx();budget();ktSync();strategy();ready()}
 
 function stats(){var all=HIST.concat([rate]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
  return{all:all,mn:mn,mx:mx,p:mx>mn?(rate-mn)/(mx-mn):0.5,avg:HIST.reduce(function(a,b){return a+b},0)/HIST.length}}
@@ -1653,16 +1640,7 @@ function budget(){
  var gf=GST?1.03:1,base=rate/FK,h='';
  [24,22,18].forEach(function(k){var p=base*k/22*gf,g=v/p;h+='<div class="row'+(k===KT?' tot':'')+'"><span>'+k+'K</span><span>'+tr('{0} g ({1} pavan)',g.toFixed(2),(g/8).toFixed(2))+'</span></div>'});
  out.innerHTML=h+(GST?'<div class="leg">'+tr('Prices include 3% GST.')+'</div>':'')}
-function loan(){
- var w=parseFloat($('lw').value),ltv=parseFloat($('ltv').value),ir=parseFloat($('lint').value),mo=parseInt($('lmo').value,10),out=$('loanr');
- if(!(w>0)||!(rate>0)||!(ltv>0)||!(mo>0)){out.innerHTML='';return}
- var val=rate/(GST?1.03:1)*w,amt=val*Math.min(ltv,100)/100,i=(ir>0?ir:0)/1200,mi=amt*i,emi=i>0?amt*i*Math.pow(1+i,mo)/(Math.pow(1+i,mo)-1):amt/mo;
- out.innerHTML='<div class="row"><span>'+tr('Gold value (22K)')+'</span><span>'+f0.format(val)+'</span></div>'+
-  '<div class="row tot"><span>'+tr('Loan you can get')+'</span><span>'+f0.format(amt)+'</span></div>'+
-  '<div class="row"><span>'+tr('Interest per month')+'</span><span>'+f0.format(mi)+'</span></div>'+
-  '<div class="row"><span>'+tr('Monthly EMI for {0} months',mo)+'</span><span>'+f0.format(emi)+'</span></div>'+
-  '<div class="leg">'+tr('Estimate only. Lenders set their own gold value, loan-to-value and interest, and may charge fees.')+'</div>'}
-['bud'].forEach(function(i){$(i).oninput=budget});['lw','ltv','lint','lmo'].forEach(function(i){$(i).oninput=loan});
+$('bud').oninput=budget;
 ktInit();
 
 /* ===== Gulf shop rates: local currency, converted to rupees, compared with Kerala ===== */
