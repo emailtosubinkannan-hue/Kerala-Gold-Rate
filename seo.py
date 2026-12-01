@@ -109,9 +109,9 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         img_alt = "ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും"
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
-        title = f"Kerala Gold Rate Today ({date_short(date)}): 22K ₹{g}/g, ₹{p}/Pavan"
+        title = f"Kerala Gold Rate Today {date_short(date)}: 22K ₹{g}/g, ₹{p}/Pavan"
         desc = (f"Kerala gold rate today ({label(date)}): 22K ₹{g}/gram, ₹{p}/pavan. "
-                "Daily, monthly and yearly charts, buy-or-wait signal, price calculator. English and Malayalam.")
+                "Daily, monthly and yearly charts, gold price calculator. English and Malayalam.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
@@ -190,6 +190,47 @@ def ml_faqs(text):
     return out
 
 
+def ml_dict(text):
+    """The Malayalam strings from the page script (English text -> Malayalam)."""
+    m = re.search(r"\nvar ML=\{(.*?)\n\};", text, re.S)
+    d = {}
+    for k, v in re.findall(r'"((?:[^"\\]|\\.)*)":"((?:[^"\\]|\\.)*)"', m.group(1) if m else ""):
+        try:
+            d[json.loads('"' + k + '"')] = json.loads('"' + v + '"')
+        except ValueError:
+            pass
+    return d
+
+
+def ml_top(out):
+    """Write the Malayalam text of the top of the page (title block, tab bar, language button) into the HTML.
+    Otherwise the page opens in English and the script swaps the words a moment later, which moves the
+    layout. The script then finds Malayalam already in place and leaves it as it is."""
+    ml = ml_dict(out)
+    a = out.find('<header class="hero" id="today">')
+    b = out.find("</nav>", a)
+    if a < 0 or b < 0 or not ml:
+        return out
+    seg = out[a:b + 6]
+
+    def plain(m):
+        k = html.unescape(m.group(3).strip())
+        return m.group(1) + (esc(ml[k]) if k in ml else m.group(3)) + m.group(4)
+    seg = re.sub(r"(<(\w+)[^>]*\bdata-i18n(?![-\w])[^>]*>)([^<]+)(</\2>)", plain, seg)
+
+    def put(seg, ident, value):
+        pat = re.compile(r'(<(\w+)[^>]*\bid="' + ident + r'"[^>]*>)([^<]*)(</\2>)')
+        return pat.sub(lambda m: m.group(1) + esc(value) + m.group(4), seg, count=1)
+    seg = put(seg, "hml", "Kerala Gold Rate")
+    seg = put(seg, "hh1", "ഇന്നത്തെ സ്വർണവില")
+    for ident, key in (("vft", "Verified AKGSMA Board Rate"), ("pvl", "{0} Karat Gold (1 pavan / sovereign, 8 g)")):
+        if key in ml:
+            seg = put(seg, ident, ml[key].replace("{0}", "22"))
+    seg = seg.replace('<button type="button" class="lgt" id="lgt" lang="ml" aria-label="ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക">മലയാളം</button>',
+                      '<button type="button" class="lgt" id="lgt" lang="en" aria-label="Change language to English">English</button>')
+    return out[:a] + seg + out[b + 6:]
+
+
 def ml_copy(text, base, rate, date, updated):
     """Build ml/index.html: the very same page, opened in Malayalam, one folder deeper."""
     faqs = ml_faqs(text)
@@ -226,6 +267,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "STAMP", pages_gen.stamp_html(updated, "ml", short=True))
     out = swap(out, "FAQ", faq_block(faqs, ml=True))
     out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
+    out = ml_top(out)
     return out
 
 

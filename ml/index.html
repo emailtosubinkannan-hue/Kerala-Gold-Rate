@@ -39,11 +39,11 @@
 <script>document.documentElement.className+=" loading";setTimeout(function(){document.documentElement.className=document.documentElement.className.replace(/\bloading\b/g,"").trim()},4000)</script>
 <script>document.documentElement.lang="ml"</script>
 <style>
-:root{--bg:#F0F3EA;--card:#FBFCF8;--glass:rgba(251,252,248,.90);--glow1:rgba(200,150,46,.16);--glow2:rgba(30,120,90,.12);--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--inp:#fff;
+:root{--rd:#B12A25;--gn:#18703A;--bg:#F0F3EA;--card:#FBFCF8;--glass:rgba(251,252,248,.90);--glow1:rgba(200,150,46,.16);--glow2:rgba(30,120,90,.12);--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--inp:#fff;
 --hero:#0E3B2E;--hero-ink:#F6EBCB;--hero-mute:#A9C4B5;--zari:#C8962E;--zari2:#EBCB78;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1612;--card:#11231C;--glass:rgba(17,35,28,.88);--glow1:rgba(226,188,85,.09);--glow2:rgba(60,170,125,.13);--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--inp:#0D1D17;--hero:#0F3A2C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A1612;--card:#11231C;--glass:rgba(17,35,28,.88);--glow1:rgba(226,188,85,.09);--glow2:rgba(60,170,125,.13);--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--inp:#0D1D17;--hero:#0F3A2C;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rd:#FF9188;--gn:#6EDC98;--bg:#0A1612;--card:#11231C;--glass:rgba(17,35,28,.88);--glow1:rgba(226,188,85,.09);--glow2:rgba(60,170,125,.13);--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--inp:#0D1D17;--hero:#0F3A2C;color-scheme:dark}}
+:root[data-theme="dark"]{--rd:#FF9188;--gn:#6EDC98;--bg:#0A1612;--card:#11231C;--glass:rgba(17,35,28,.88);--glow1:rgba(226,188,85,.09);--glow2:rgba(60,170,125,.13);--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--inp:#0D1D17;--hero:#0F3A2C;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:56px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -294,7 +294,8 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .gtb th{font-weight:600;color:var(--muted);font-size:11.5px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
 .gtb td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
 .gtb th:first-child,.gtb td:first-child{text-align:left;padding-left:0}
-.gtb tr:last-child td{border-bottom:0}.gtb tr.kt td{font-weight:700}
+.gtb tr:last-child td,.gtb tr:last-child th[scope=row]{border-bottom:0}.gtb tr.gtkr td,.gtb tr.gtkr th[scope=row]{font-weight:700}
+.gtb th[scope=row]{font-size:13.5px;color:var(--text);font-weight:400;text-align:left;padding:8px 4px 8px 0;border-bottom:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:12px}
 .nw{list-style:none;margin:8px 0 0;padding:0}.nw li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4}.nw li:last-child{border-bottom:0}
@@ -373,7 +374,11 @@ html.loading main{visibility:hidden}
 .nt.done .na,.nt.done .nx{display:none}
 /* ===== live market strip ===== */
 .mk{display:flex;align-items:stretch;background:#0A2E23;color:#F6EBCB;border-bottom:1px solid rgba(235,203,120,.25);font-size:13px;overflow:hidden;position:relative;z-index:1}
-.mk[hidden]{display:none}
+/* the strip keeps its place while market.json loads, so nothing below it jumps; .off removes it if there is no data */
+.mk[hidden]{display:flex;visibility:hidden;min-height:37px}.mk.off{display:none}html[lang=ml] .mk[hidden]{min-height:40px}
+/* hero and language button keep a settled size while the page fills in and switches language */
+.tabs .tr .lgt{min-width:88px;text-align:center}
+@media (max-width:480px){.hero{min-height:505px}html[lang=ml] .hero{min-height:620px}}
 .mk-l{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;background:#0E3B2E;font-weight:600;position:relative;z-index:1;box-shadow:6px 0 8px -4px rgba(0,0,0,.4)}
 .mkd{width:8px;height:8px;border-radius:50%;background:#3DDC84;animation:mkp 1.8s infinite}
 @keyframes mkp{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
@@ -393,7 +398,7 @@ html.loading main{visibility:hidden}
 .rng>div{border-radius:14px;padding:12px 14px;min-width:0}
 .rng span{display:block;font-size:14px;font-weight:600}
 .rng b{display:block;font:700 26px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rh{background:rgba(214,58,58,.10);color:#c8352f}.rl{background:rgba(46,158,79,.12);color:#23894a}
+.rh{background:rgba(214,58,58,.10);color:var(--rd)}.rl{background:rgba(46,158,79,.12);color:var(--gn)}
 #tchart{position:relative}#tchart svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
 #tchart text{fill:var(--text);opacity:.62;font-size:11px}#tchart .hl{opacity:1;font-weight:700;font-size:12px}
 #tchart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
@@ -424,16 +429,16 @@ html.loading main{visibility:hidden}
 <!--STAMP:start-->
 <p class="stamp" id="stamp">അവസാനം പുതുക്കിയത്: <time datetime="2026-11-30T18:59+05:30">30 നവം 2026, 6:59 PM IST</time></p>
 <!--STAMP:end-->
-<div class="ml" id="hml" lang="en"></div>
-<h1 id="hh1">Kerala Gold Rate Today</h1>
-<div class="sub" id="upd" data-i18n>Loading rates…</div>
-<div class="vrow"><div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">Verified AKGSMA Board Rate</span></div><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>Install app</span></a></div>
+<div class="ml" id="hml" lang="en">Kerala Gold Rate</div>
+<h1 id="hh1">ഇന്നത്തെ സ്വർണവില</h1>
+<div class="sub" id="upd" data-i18n>വില ലോഡ് ചെയ്യുന്നു…</div>
+<div class="vrow"><div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്</span></div><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></a></div>
 </div>
 <div class="h-price">
-<div class="pv-l" id="pvl">22 Karat Gold (1 pavan / sovereign, 8 g)</div>
-<span class="hm" id="hm" data-i18n>916 Hallmark</span>
+<div class="pv-l" id="pvl">22 കാരറ്റ് സ്വർണം (1 പവൻ / സോവറിൻ, 8 ഗ്രാം)</div>
+<span class="hm" id="hm" data-i18n>916 ഹാൾമാർക്ക്</span>
 <div class="pv" id="rp">—</div>
-<div class="gm"><b id="r22">—</b> <span data-i18n>per gram</span></div>
+<div class="gm"><b id="r22">—</b> <span data-i18n>ഗ്രാമിന്</span></div>
 <div class="chg" id="hchg"></div>
 <div class="sub" id="latest"></div>
 <div class="kt" data-gst="1"></div>
@@ -442,11 +447,11 @@ html.loading main{visibility:hidden}
 </div>
 <div class="zari" aria-hidden="true"></div>
 </header>
-<div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>Live market</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
+<div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>തത്സമയ വിപണി</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
-<span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>Kerala Gold Rate</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>Today</a><a href="#s-guide" data-i18n>Guide</a><a href="#s-day" data-i18n>History</a><a href="#s-daily"><span class="m-only" data-i18n>Daily</span><span class="d-only" data-i18n>Charts</span></a><a class="m-only" href="#s-monthly" data-i18n>Monthly</a><a class="m-only" href="#s-yearly" data-i18n>Yearly</a><a href="#s-gulf" data-i18n>Gulf</a><a href="#s-analysis" data-i18n>Analysis</a><a href="#s-global" data-i18n>Global</a><a href="#s-strategy" data-i18n>Strategy</a><a href="#s-calc" data-i18n>Calculator</a>
-<span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" aria-label="Language"></button></span>
+<span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>കേരള സ്വർണവില</b><span id="nbp"></span></span>
+<a href="#today" data-i18n>ഇന്ന്</a><a href="#s-guide" data-i18n>ഗൈഡ്</a><a href="#s-day" data-i18n>ചരിത്രം</a><a href="#s-daily"><span class="m-only" data-i18n>ദിവസം</span><span class="d-only" data-i18n>ചാർട്ടുകൾ</span></a><a class="m-only" href="#s-monthly" data-i18n>മാസം</a><a class="m-only" href="#s-yearly" data-i18n>വർഷം</a><a href="#s-gulf" data-i18n>ഗൾഫ്</a><a href="#s-analysis" data-i18n>വിശകലനം</a><a href="#s-global" data-i18n>ആഗോളം</a><a href="#s-strategy" data-i18n>തന്ത്രം</a><a href="#s-calc" data-i18n>കാൽക്കുലേറ്റർ</a>
+<span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" lang="en" aria-label="Change language to English">English</button></span>
 </div></nav>
 <main>
 <!--LEAD:start-->
@@ -666,7 +671,7 @@ html.loading main{visibility:hidden}
 <!--CITIES:end-->
 <nav class="fl" aria-label="More"><a href="../about.html" data-i18n>About</a><a href="../about.html#sources" data-i18n>Data sources</a><a href="../contact.html" data-i18n>Contact</a><a href="../privacy.html" data-i18n>Privacy</a><a href="../gold-rate-history.html" data-i18n>Rate history</a><a href="../widget.html" data-i18n>Website widget</a><a href="#" id="inst-f" data-i18n hidden>Install app</a></nav></div></footer>
 <div id="inst" role="dialog" aria-labelledby="inst-t" hidden>
-<img src="../icon-192.png" alt="" width="48" height="48">
+<img src="../icon-96.png" alt="" width="48" height="48">
 <div><div class="it" id="inst-t" data-i18n>Install Kerala Gold Rate</div><div class="is" id="inst-s" data-i18n>Use this site like an app. No download needed.</div></div>
 <button type="button" class="ix" id="inst-x" aria-label="Close">&times;</button>
 <div class="ia"><button type="button" class="ib" id="inst-go" data-i18n>Install app</button><button type="button" class="in" id="inst-no" data-i18n>Not now</button></div>
@@ -1743,8 +1748,8 @@ function globalSec(){
 
  /* why Kerala moved: gold + rupee + everything else */
  var rw=[['Kerala 22K price','k'],['International gold ($)','g'],['Dollar-rupee rate','f'],['Duty, premium, timing','o']];
- $('gdec').innerHTML='<table class="gtb"><tr><th></th>'+[7,30,90].map(function(d){return'<th>'+tr('{0} days',d)+'</th>'}).join('')+'</tr>'+
-  rw.map(function(r){return'<tr'+(r[1]=='k'?' class="kt"':'')+'><td>'+tr(r[0])+'</td>'+G.wins.map(function(w){if(!w)return'<td>—</td>';var v=w[r[1]];return'<td class="'+(v>.05?'bu':v<-.05?'be':'')+'">'+pcs(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+ $('gdec').innerHTML='<table class="gtb"><tr><th scope="col"><span class="sr">'+tr('Why Kerala moved')+'</span></th>'+[7,30,90].map(function(d){return'<th scope="col">'+tr('{0} days',d)+'</th>'}).join('')+'</tr>'+
+  rw.map(function(r){return'<tr'+(r[1]=='k'?' class="gtkr"':'')+'><th scope="row">'+tr(r[0])+'</th>'+G.wins.map(function(w){if(!w)return'<td>—</td>';var v=w[r[1]];return'<td class="'+(v>.05?'bu':v<-.05?'be':'')+'">'+pcs(v)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
 
  /* news */
  var nw=Array.isArray(GDATA.news)?GDATA.news:[],th=GDATA.themes||{},nh='';
@@ -1889,7 +1894,7 @@ function closeAsk(){document.documentElement.className=document.documentElement.
 /* ===== live market strip (market.json, written by update_market.py) ===== */
 var MK=null,MKN={sensex:'Sensex',nifty:'Nifty 50',crude:'Crude Oil',gold:'Gold (World)',silver:'Silver (World)',usdinr:'USD/INR',btc:'Bitcoin',eth:'Ethereum',eurinr:'EUR/INR'};
 function mkRender(){
- var box=$('mk');if(!MK||!MK.items||!MK.items.length){box.hidden=true;return}
+ var box=$('mk');if(!MK||!MK.items||!MK.items.length){box.hidden=true;if(MK)box.className+=' off';return}
  var up=new Date(MK.updated),as='';
  if(!isNaN(up)){var dd=up.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'}),tt=up.toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
   as='<span class="mk-i"><span class="as">'+tr('Updated {0} IST',dd+', '+tt)+'</span></span>'}
@@ -1903,7 +1908,7 @@ function mkRender(){
  $('mkt').innerHTML=h+'<span aria-hidden="true" style="display:contents">'+h+'</span>';
  $('mkt').style.setProperty('--mkd',Math.max(40,MK.items.length*8)+'s');
  box.hidden=false}
-function mkLoad(){fetch('../market.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){MK=j;mkRender()}}).catch(function(){})}
+function mkLoad(){var off=function(){$('mk').className+=' off'};fetch('../market.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){MK=j;mkRender()}else off()}).catch(off)}
 mkLoad();setInterval(mkLoad,300000);
 /* ===== install banner and offline support ===== */
 (function(){

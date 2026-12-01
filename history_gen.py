@@ -70,9 +70,9 @@ def build(base, rate, date, updated, days):
 
     full_start = pg.dlabel(months[full[0][0]][0][0], "en") if full else ""
     g_now, p_now = pg.inr(rate), pg.inr(rate * 8)
-    title = f"Kerala Gold Rate History: 22K Price per Gram and Pavan since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}"
-    desc = (f"Month-by-month Kerala 22K gold rate since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}: average, highest and lowest price "
-            f"per gram and per pavan, the record high of ₹{pg.inr(hi_v * 8)} per pavan and the biggest one-day moves.")
+    title = f"Kerala Gold Rate History since {MONTHS_LONG[int(first_d[5:7]) - 1][:3]} {first_d[:4]}: 22K per Gram, Pavan"
+    desc = (f"Kerala 22K gold rate month by month since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}: average, high and low per gram and pavan, "
+            f"record high ₹{pg.inr(hi_v * 8)} per pavan, biggest one-day moves.")
     h1 = "Kerala Gold Rate History (22K, per gram and per pavan)"
     lead = (f"Kerala 22K gold has gone from \u20b9{pg.inr(first_v)} per gram on {since} to \u20b9{g_now} per gram "
             f"(\u20b9{p_now} per pavan) on {pg.dlabel(date, 'en')}, {'a rise' if rate >= first_v else 'a fall'} of {_pct(rate, first_v).lstrip('+\u2212')}. "
