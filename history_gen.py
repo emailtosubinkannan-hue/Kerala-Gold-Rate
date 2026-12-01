@@ -7,6 +7,7 @@ import pages_gen as pg
 
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 SLUG = "gold-rate-history.html"
+CSV = "gold-rate-kerala.csv"
 
 
 def esc(s):
@@ -20,6 +21,14 @@ def _ymd(s):
 
 def _pct(a, b):
     return f"{(a - b) / b * 100:+.1f}%".replace("-", "−")
+
+
+def csv(days):
+    """Every saved day as a CSV file that anyone can download and use."""
+    lines = ["date,22k_per_gram_inr,22k_per_pavan_inr,24k_per_gram_inr,18k_per_gram_inr"]
+    for d, v in sorted(days.items()):
+        lines.append(f"{d},{v},{v * 8},{round(v / 22 * 24)},{round(v / 22 * 18)}")
+    return "\n".join(lines) + "\n"
 
 
 def build(base, rate, date, updated, days):
@@ -109,6 +118,16 @@ def build(base, rate, date, updated, days):
             {"@type": "ListItem", "position": 1, "name": "Kerala Gold Rate", "item": base},
             {"@type": "ListItem", "position": 2, "name": "Gold rate history", "item": url}]},
         {"@type": "FAQPage", "mainEntity": ld_faq},
+        {"@type": "Dataset", "@id": url + "#dataset", "name": "Kerala gold rate per day (22K, 24K, 18K) since " + since,
+         "description": "The AKGSMA board gold rate in Kerala for every day saved on keralagoldrates.in: 22K per gram and per pavan (8 g), "
+                        "plus 24K and 18K per gram worked out from the 22K rate. Prices in Indian rupees.",
+         "url": url, "keywords": ["Kerala gold rate", "gold price history", "22K", "pavan", "AKGSMA"],
+         "creator": {"@type": "Organization", "name": "Kerala Gold Rate", "url": base},
+         "isBasedOn": pg.BASED_ON, "inLanguage": "en-IN",
+         "spatialCoverage": {"@type": "Place", "name": "Kerala, India"},
+         "temporalCoverage": f"{first_d}/{ds[-1][0]}", "dateModified": updated,
+         "variableMeasured": ["22K gold price per gram (INR)", "22K gold price per pavan (INR)", "24K gold price per gram (INR)", "18K gold price per gram (INR)"],
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": base + CSV}]},
     ]}
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
@@ -145,6 +164,11 @@ def build(base, rate, date, updated, days):
 <p class="small">For these months only the rate on the 15th was saved, so they show one rate each.</p>
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts, the buying guide and the jewellery price calculator.</p></div>
+
+<h2>Download the data</h2>
+<p>All {len(ds)} saved days as one CSV file: date, 22K per gram, 22K per pavan, and 24K and 18K per gram. It opens in Excel and Google Sheets and updates every day.</p>
+<p><a class="btn" href="{CSV}" download>Download gold-rate-kerala.csv</a></p>
+<p class="small">Free to use in articles, videos and reports. Please credit "Kerala Gold Rate" with a link to <a href="{SLUG}">this page</a>. The 22K rate is the AKGSMA board rate; 24K and 18K are worked out from it. Before {mlabel(full[0][0]) if full else ""} only the rate on the 15th of each month was saved.</p>
 
 <h2>Questions about the gold rate history</h2>
 <div class="faq">{faq_html}</div>

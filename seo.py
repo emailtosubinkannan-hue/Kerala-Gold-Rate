@@ -339,6 +339,7 @@ def refresh(data=None):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         changed |= write_if_changed(full, content)
     changed |= write_if_changed(os.path.join(ROOT, history_gen.SLUG), history_gen.build(base, rate, date, updated, data.get("days", {})))
+    changed |= write_if_changed(os.path.join(ROOT, history_gen.CSV), history_gen.csv(data.get("days", {})))
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

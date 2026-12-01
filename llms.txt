@@ -8,6 +8,7 @@ The 22K rate is the daily board rate of the All Kerala Gold & Silver Merchants A
 - [Gold rate today in Kerala](https://keralagoldrates.in/): 22K, 24K and 18K rates, daily/monthly/yearly charts, buy-or-wait guide, calculator, Gulf currency rates
 - [Malayalam version](https://keralagoldrates.in/ml/): ഇന്നത്തെ സ്വർണവില
 - [Kerala gold rate history](https://keralagoldrates.in/gold-rate-history.html): monthly average, highest and lowest 22K price since 2025
+- [Kerala gold rate data (CSV)](https://keralagoldrates.in/gold-rate-kerala.csv): every saved day, 22K per gram and pavan plus 24K and 18K per gram, free to reuse with a link to the history page
 - [Free website widget](https://keralagoldrates.in/widget.html): embed today's rate on another site
 - [About and data sources](https://keralagoldrates.in/about.html)
 
