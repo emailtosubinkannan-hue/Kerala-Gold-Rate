@@ -1,6 +1,5 @@
 {
 "gold": {
-"2025-10-27": 4019.7,
 "2025-10-28": 3983.1,
 "2025-10-29": 4000.7,
 "2025-10-30": 4015.9,
@@ -275,10 +274,10 @@
 "2026-11-25": 3535.8,
 "2026-11-27": 3639.6,
 "2026-11-30": 3665.8,
-"2026-12-01": 3635.1
+"2026-12-01": 3627.7,
+"2026-12-02": 3633.8
 },
 "usdinr": {
-"2025-10-27": 88.25,
 "2025-10-28": 88.31,
 "2025-10-29": 88.23,
 "2025-10-30": 88.72,
@@ -562,87 +561,86 @@
 },
 "news": [
 {
-"t": "Gold Rate Today, 1 December 2026: Gold Prices Fall on First…",
-"s": "theopenpress.in",
-"u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVmNLRUM4Uy1hWk5rSGNvREtJNDFrd1p5cDc5RlB4bWRyRng5cV8zNTBDbEI3LXBtWXN2UkdZbWtPemN1azVCNEVodTdFWFpjWExNMzhnVUNDSkh2TUh0NFBqcmtuc0xSN3Vmd2hFMnFkeUdiVVRFbVJpMVJablBPRmN3dUNUeDVZ?oc=5",
-"d": "2026-12-01T16:09Z"
+"t": "Gold, Silver Prices Rise in Futures Trade on Firm Global Trends",
+"s": "Deccan Chronicle",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObkk2c0ZMUHFwT1RHallfUVUwWmZZUms0NjRIVGREQmZtdHprajYxcEpZZnF6RUt4NnZ1VDhNMTk2SUZLdE9FNFVDR2tCbGlyVXV0UDB5dU1fUVdGUS0xZVcyTE5nR0wxczJFX3FzWFJDXzlTcGFDVzN4QkFxQjRZd0lIWlVGdjlYUXJWUWZZUG9sclQ1NGNvVjd3dzNULW5PS3liQ1BzRThGNFhBdUVRZTk0ZDgzMTdmVEV2Z2pR0gHDAUFVX3lxTE1NbmxTMWNVdm04WFg0Mk0xLTFRQVIwc3ZRUUh4ekNOT0JqTXZEMU9FMjI3RXdMelkwM2tBLWdUSHhlbDZ3Tm9SdWQyQjdPRjlNN0dKSS02aWtmb253QWhBOTkyZWlNeFUtMnhZVnIwVEdFbXlXWmJJcHNRS3NRWWx2NFBGUGtIM1R0aEdJV0lWaFdhTGhNZjRSS1pwcmM4MW1SWmFfOWw5WEtCOXBxeXlmSzJtajJCMktGcEFoLUhyaEJHYw?oc=5",
+"d": "2026-12-02T07:42Z"
 },
 {
-"t": "Gold Rate Today: Gold Price Falls by ₹1,023 to ₹1,24,900, Silver Drops by ₹336",
-"s": "theopenpress.in",
-"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVGR2LXNyVk5LeXhfb21DdGRmcm4xNGhCaGxQMEYzTXVjLTAzRUFvZk9hd1RHWDdpSTM1TmYzX3YzOXU2Wjk4WDlIbEFaMmpFeldfb1N6dDItYTAzWmNXZ2pRM2k0TDFVVDVNLS1oTGtQeDYzajhfVXVRNWo4N1lBWl9CVQ?oc=5",
-"d": "2026-12-01T15:11Z"
+"t": "Gold slips below $3,600 as strong US jobs data bolsters Fed rate-hike bets",
+"s": "Anadolu Ajansı",
+"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTTJkcFQwbWVLNVZHZVJTMngxZDZFdkVON1pLX3paYV9JRGoxMzlBTGd2Y1ZHbno3SWhITGpYV3g0SjltZEVfclQzQkpWRnpjTE5STnFXRnFDNjRueEtmQzY0VDJ1MjZHbU5QSC1uUUJjUFdVUDhpR1BzR1VwLVJjaWtfTmptd0JFUG5SZmpzMnJXNzhrRnJ0dk5KZkN1N2FFVE5wZ20tWnRZNEhmU01mVDI5QUw?oc=5",
+"d": "2026-12-02T07:41Z"
 },
 {
-"t": "Gold ticks higher as traders await key US jobs data",
-"s": "Reuters",
-"u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbHdReHcwVjNwQm4wcFo1MjdFMlVGMUZSYzNSdG1xOVRENjFWUVNSMGVUbl9CanhHcTAxOHVEYUluTldPSlpnNERTSzJnLTNlVWd2YnF0eHp3dUEyS3Y0U3FtbWMxdGYyX0paVEFlckhyM3pBQTl0ZlBFRF9xZFdsTTJ5YmJWb1dobjIxVXRFRUU3dw?oc=5",
-"d": "2026-12-01T14:42Z"
+"t": "Gold price outlook: December Fed hike and US jobs data in focus",
+"s": "Equiti Global",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTXBoWDA5R2xjZHNmY1VMNUlmYkRaa0dxdXBRbmRscW1GMFh5S3o3emk2cEN3NXQ2TndNVU9nTlZrTG42Yklnb3p4cGpwYUthcjI2VEFEcTRsTTdSU1RXSWV0SWVnR3czNGVHSmVIZHFvU000V05oODE0NHc3UjdyWE9JOWstR3hJQVFXNXpfYUVPdXN6SWQwN0VJNmJKdHVlMF84RXp2Ri1qU1F1RWU4?oc=5",
+"d": "2026-12-02T07:32Z"
 },
 {
-"t": "Gold Silver Rate Today: Why Gold and Silver Prices Are Falling in India Despite Global Recovery? Check Latest Rates",
-"s": "theopenpress.in",
-"u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOR1dnbThSaDhackJpaE11dC1WU3M2X3BrczQ1M190OHNsX3ZLVGY3d0NRdF9YNV9fdmFVcTRQU3l4ZEV4blRaaEptSU9IdEp5cm1wMlhva0pMbnhuRnBfcU1ONUJPSndpd24yMUQxMW9TSnc3R3p0bi16TzQxR0xSbnZrcmVWU21ZV051ZHVOQXlvb3Bmb1VvaXVR?oc=5",
-"d": "2026-12-01T14:40Z"
+"t": "South Korean Gold Accounts Shed Nearly $1.2 Billion as Gold Prices Plunge 43%; Account Count Hits Record High",
+"s": "finance.biggo.com",
+"u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9WeVpPTVBjeUxReG8wNjBfbkc4LUtDSUthd3dHTTR1V2ZqcnM0R2FiY2d5SGZBOUJxbExpMm1Yb1RYLV9MOEN1RDl6M2w0dlh3V1lIZUtQM3RmM29DMlpBQjl2cWlFVndBRzRuRDE1Z2hPMGh6YWc?oc=5",
+"d": "2026-12-02T06:56Z"
 },
 {
-"t": "Gold Drops Rs 1,100, Silver Steady; Global Prices Recover",
-"s": "Rediff Money",
-"u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONElCaTYyTGVfZTJQZkdrdjJnc1hQaFEycVY3eVZJdmVDRlZYaF9lUmsySnk2NVZmTDRwdWtYVDlNMFA0eTZodjFIQl9VZmJZZHZLdEFYM3R1aWNlTExta3pINW9QQzFPNnRWN05YOWNDaVBlMmhJRkh2dTNUZ2JMY2RoNWh5djhHM0Vxc1ZvQ19Rc29nZXhLMGRJTjhoNFNoa3JiNUQwUzJKT03SAbABQVVfeXFMUHduMks0WE4zNm1TZEliWV9VdUVXdGtfT3hZSHh1Vk83bUZMLVMwdldnbUxHVDgwOFU1emNsM19fVndONHh0WHB1R190dTVTMGZ0M3FSX3hNRm1IOGlYZ2pVOTZ6RVVXM0k2R3U1WGRveGR1NzhxNUt1dThNbjZaQzN5VmFKNXBwMHBtdkVTWm0tSDdoblJZUzh5Z1V2Y0FlcEszd0tPSmNYSVVpblVSOU4?oc=5",
-"d": "2026-12-01T14:37Z"
+"t": "Gold Rate Today in Bangalore, 02 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+"s": "Kotak Neo",
+"u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIS3F4MDVZR0tIVWlxMVltN080VkdVODBxWk9NTnp2Z2t6ODdyZ2ktSWNjM2RFSWIwWGU5UmZONnVZR1A3MUE5MG55aW5PNkpTRlJyTmVJZlItcmxaUlN4MFFYMVo4X3lFb0lrOWVMdUtnaWs?oc=5",
+"d": "2026-12-02T06:51Z"
 },
 {
-"t": "Gold gives up early gains as US Dollar recovers, jobs data in focus",
-"s": "FXStreet",
-"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFNaZDN1eEhQQktDeUtOVlB4ZXNZMUZJejNOWURGbkZoUnVJbFBJVHk2OVFtZHBMZTZaNXdYVVUzM05XcVVPOUFIYjRPTXAwa2tDVFZqSFRSZVYxU3RyVTZwbHZic2U2ZFhLUHRYNk8weWt1YWplY3FYaTR0TFUwM25NM0VfaHhGY2pZNjZ3Z1I0TjR5dGxLbEx0NEVFRTZhY3Bj?oc=5",
-"d": "2026-12-01T14:35Z"
+"t": "Gold Rate Today, Dec 2: 24K Gold Falls to ₹1,25,350",
+"s": "HDFC Sky",
+"u": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNWVhMZjJaYXU5eE1nY19pOS1VcVNZc01qQkZoalIzc1hES1NVaEhScEN2a3dMbFk3UDJDMDJUMlQtYjhGaW5jVm9JZ3F6bVlDSHNKRWZYZ0tfUFFtMlUwQjB5dzdqM3JxckxMeUw0TWZoWWplSlNvcVJoaWw3d3gyZWdHTGl5b0Vlc0NPZldHZHpLSG1oRHpiM2Q0MW1RbC1KMUZvUlpNa2Vva25IN0s2NGZ3azNQdldQbUFXM0NleVl6UHFSRlVDWGVwbmhaSWxiUUx2dnMwcnpuVlhKUFdROFRiSl9RdXppbndoeUNUUU00Tkx1WGZPVXZn?oc=5",
+"d": "2026-12-02T06:29Z"
 },
 {
-"t": "Gold Price Today: 24K Gold Reaches ₹1,27,310 per 10 Grams in Evening Update; Check 22K and 18K Rates",
-"s": "theopenpress.in",
-"u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeklXNTRsMmEzU0N2bVA2ajhJOWRMd1paS2VKNlRBbVFPLWVfZ1o0VWQ0alRTSGFmenpveEFVYjBYVDNRTnVTMzJxbllaTjNGZW9ydmN4d213b0xMX0JzWlFKbnVKeGlUNUZhQlMza1FUOTZIeEtSU2RBaEkyQWlIZkozWEJnUQ?oc=5",
-"d": "2026-12-01T14:03Z"
+"t": "Gold price prediction today: Ahead of Fed meet, where is gold headed? Check December 2, 2026 outlook",
+"s": "The Times of India",
+"u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOV2hGVGZUWmJaV2t5MU5VTG1HZkpWMVF1T3R4dFd4UUpiMlp4ak5waG5SWWx3S3diTmJaYUZ6UllJaE1IcXVhRE94clpQOUtJMjZaaEQwZGdFMGFPalh1dGVRUDhNQi1EVlBFaFltV1BzT2NnNUw1Ml8yMHBDOHZIcFdoUlZGZk0wNlp4S1FRMmZ6SF9NZnpCbFI4U21vNEwxVEt6ZlZmbFpmWVhPNGxiU2tIa0MtakV5bUNjb3ktWDNRTHBTOF9FMVRzQ1ZSQWpnbVEzYkwyWHEwdWVkYU94VG9YZ20tOGJuOEU0RmtIT3J1eklvTllDbU03RFhFMEdSTHFRbEI2S3NscVgw0gGSAkFVX3lxTE9EbGo0V2ZJUE0wWUNlNmhqT2NkSm92VlQ3YUdnTXpCMWpscEVkalM1MHBRTVBWQkJvaHVVUHIxVEhKVXJXZ21WUmRHWjl6a2dSSTR6ekRpY2ZqNlFHTG45X0VXQ0Z1M2dORUFLZHh5NzNWbHdUQVR5Vm1PZzJkaDd4cnc4QXRBQWl4Z3A4dDZ5V0RoRjQ1c2JEa2VGdkRIS0FWNExVa2xiZUdNLWRvYUdlZmhOUGhhSF9FZXg3dTFOMlRrakt5Qm1CcGtydDBtazlTMU9ZQTl5S09qanJwcEdEdWltbEZNSTQzNXNWWUhCbDJRSEpWVUhjMHp6ejJUZm00eTNIWi13MFZwdExucktqQmc?oc=5",
+"d": "2026-12-02T06:21Z"
 },
 {
-"t": "Gold Price Today $3,668: Rebounds as Dollar Eases From High",
-"s": "FinanceFeeds",
-"u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYVIyVmVBamdZZ3AtVnFOSlZjR3ZOMGNFdE5EWTgzSlJHelZ2bzZsampEQ3UyMWZNVGR0SGRXQl9ZdXVNejRzekoxaHV6bE1renhudmotUWR2VVozaDJwZlFGdFFMMlhHcWpicW82VUlZNTdhNXVaSGZwRmdoTHpFazRjSXlNMkl6VTNSd1NoaUhRX1ItOHVQY2ljSlhlXzVhWExjVE5MeTB3OTluWVNsSzkwaGRXWlNxZV80?oc=5",
-"d": "2026-12-01T13:17Z"
+"t": "Gold price rises on MCX despite global weakness; silver trades lower",
+"s": "Business Standard",
+"u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLTJXTElPZFdfaUhFeXI0Q2FUd21hZ3dJZlJGSW8tdndLZ1h2NlVyOExONlhHYXNtb3hKc0pjUkk3dm94amZxVGlyVmlHc1hxeVJ1WFA0cVpvMFJINktmb0VvZVBvdDRKQUZCeHhNZzQ4M3NHYndDbkxJTzZEbkdTMzVLdW9UVVl3WjVGVmdlN05YbjViNWpSaElpWldwUWxUek16Z2YyUGR5MmhlUElsemVka295WGVGMjNZWnd3dmFHT3RZS2tzYVE4d2kxZlc5Wk1ZaXd2R07SAd4BQVVfeXFMTUFjM1hVeWtxbjBIUWsxbnB5QjVoUmdydzRNWlhGS0djbjdQQ1h5RFdYeW1rdEZyQkcxWkpHX0lpUlF6QXJSa3p0MWhmRlVTX3pQMEVDdlBGUnNtR2NjZHc0T01WdG9mNTNiUmh4TjFHenBSaUFncVlENVljTE53ZGNJczlrZXFHUnMzNTJrY3pVRGdrYldWQi1EQllfdzNoWmhFWkNycldqNFZXanVRbDRHaGNOQ3hoRi1oWU1DWGRtMG9OdVZHS1pKVElQZGxER2QtdmtqbVRVcVZ3bW9B?oc=5",
+"d": "2026-12-02T06:00Z"
 },
 {
-"t": "Gold Rate Today in India, 01 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+"t": "Gold Rate Today in India, 02 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
 "s": "Kotak Neo",
 "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
-"d": "2026-12-01T13:12Z"
+"d": "2026-12-02T05:42Z"
 },
 {
-"t": "Gold Price Outlook: How Much Of A Threat Are Further Fed Rate Hikes In 2027?",
-"s": "Outlook Money",
-"u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQSlM4S2J4ZEdvMWtfcWlJZlJiQlhGTzRORUdRTU9ubFM2d0VJTmhNZW90UUYtS1lWT1VUcXlZanVIYl9QRXpoYXJja0lodGxzTV9wWEhNM2hrdWFrWFRwc3E2bUp5VVlkSkVYeWVzbXpOYjNLb0xFZ3otMEdWZ2hDa2Q2a0xTNks4N0hz0gGYAUFVX3lxTE1OcHR4aVBIUjZXVV9DM21RLWw0MWdpV2lzY3VhSmNKeFdiYS0xZUROb19fU3dnM2lPcE1tMmpVLS1jSW10S3BIbFpzVU9HLTRxVDhoem5HNmtIR0JtUUZWdnJSTURNcGdLVXNsMkszYmlkZF8zajAyZ2xfTmdEZmlRRWRPTTU0U3k4VXpkN2VxQUNLR2EyZko3?oc=5",
-"d": "2026-12-01T12:59Z"
+"t": "MCX gold prices rise Rs 800/10g, silver gains Rs 1,100/kg despite US Fed rate hike bets. Key levels to tra",
+"s": "The Economic Times",
+"u": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOVXNZOWxGa1hXYkk3R3NjMXZCbUl0Nk1SZzNWNnBfTzNmZkp4YnVlakptbmFIZVJuOGZBRTNPR21fekthTjEwN3dzel95YVhycV9tSjktSlRCSmdFLVdjTVBfemhTbTRCaWwxT1loWnJQaFFfUWNWemF6bWJtQzlRazVXLWJVZ0VfOXNxMXJBbzdRNFkyeEVMeFc2N19WdlRBVmpvUGt2aU9lWkxDRTJScnNockNMTDUtdDJNSUd3Rk9GZHUzVUxWTm5lT052UGZnTXVHODdad0lwUE5QLVc2UnBVUEdLcGwxWTU3bUJ3T3RNZENSeFhIalhndHBCSm05ZTE4VzZmQVZBcE3SAZACQVVfeXFMUE5NdzRKbFlDUHlRR19iZGhsOUlGMjh6UlNucndER28yVlE3Y0FNTVBTRURwYUJtcVdBUjNaeHdWRUhrTzBva282WHJ6dlRmbDN3Nzc2ajBXMVBUaUVGb1JRZDlfbXlIOWY0c3NaTk95Zk5UNW1mOEthWEtOdGhueWY4R2pIblJNWnVmZk9mSTZmOVFjSTFCWWpJZ2ZETXByTktnVmxrNTNrS0RtSXd4NzV6LWpoZ0J0LWNsVjZkUU9NY2RZU2U2Wkcya2ZuT08yQkVKbGZvekdMSHRJV1Z0dDhlUUdIOHFWS2ktb013THdYVUtVRkZ0TzdReEg4ZzBTRmt1bnY3QVFicVNYZlFDQng?oc=5",
+"d": "2026-12-02T05:23Z"
 },
 {
-"t": "Gold Price Drops 30%: Is This the Right Time to Invest in Gold?",
-"s": "LiveChennai",
-"u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYUkZXcjZvWURNNlR0LWRFbE9KSGNFTWVMVkRBVmhBSlkxQlUwQk9lOXJpdDQxOEJWOER6ZzMtWnNRZkRjQUcwMmdmalZ6cGNzRUd5ZWJPVFEzREoyanZ2dE9CbGhGSnZnUHZkVXZlRQ?oc=5",
-"d": "2026-12-01T12:37Z"
+"t": "Gold Rate Today in Pune, 02 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+"s": "Kotak Neo",
+"u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tblBfQ3RUWmtvUjZBdmNMY1hfenJaeEVXYUFWOE96Z1FVTTZfNXhibFUwYUVkYnRZR013NzhNNEp0bWo4R1B1YkNuVVBSVGZBQWNUdUtwOWtqVVdPbHZvRC1tNlBzeHBMNERuTg?oc=5",
+"d": "2026-12-02T05:17Z"
 },
 {
-"t": "20-month high: US Dollar pulls back as gold inches higher",
-"s": "www.tmgm.com",
-"u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaDRJM2RfOXRfQklzNjh2LTRFUnNyZ1lSWldzek5OWUlXRjJvRVg1YkFfUXdHM2Zlcm92dUNQVGNTdVdHaUFvT2Z4R3BJcnZlZktfSDZDa1R3MF85Y2lFZC1fVGpKOHNkWHlwVmVsWFdDdm5zT2Zaaks4Sml1bzN5Vl82R2VoQ3ljcUJyY2lzU0hlcWpMeFNoSEJBWnhtVGoyY05iZ0thUHl6ZkhCZjVibmpRWHhEWk14S25kaDl6d2hoWXc?oc=5",
-"d": "2026-12-01T12:11Z"
+"t": "Falling Gold Prices Put Lenders on RBI’s Radar, Test Growth Plans",
+"s": "Bloomberg.com",
+"u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYzFFVzhPT2lYbDdYTzdNbTVWSFkzekIwYVFJY2h0Z1JaemUwT3dxeW9kVW5VV0F1bmVmS2tkQlZBVVFfSG45dEEtZmhROUlqVGc5aWltb2hZb0FOVTAwQzR3TFItbjRBTVFYRXB4eGhiMVJYYVpJdUsyS0V5U214OFFBNDV1NTdBTzBzVnNhWW9DUVFZdVRRVnRpOWhjYnZFeXJSNXk3TQ?oc=5",
+"d": "2026-12-02T05:07Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
-"US dollar": 3,
-"Fed and interest rates": 1
+"Fed and interest rates": 4
 },
-"up": 3,
-"down": 5,
-"flat": 4
+"up": 2,
+"down": 3,
+"flat": 7
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -652,40 +650,39 @@
 "diag": [
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
-"gold: Yahoo gold futures ok (503 days, latest 2026-12-01)",
-"usdinr: ECB via Frankfurter ok (281 days, latest 2026-12-01)",
+"gold: Yahoo gold futures ok (504 days, latest 2026-12-02)",
+"usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-01)",
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-01T16:59+00:00",
-"updated": "2026-12-01T16:59+00:00",
+"checked": "2026-12-02T07:50+00:00",
+"updated": "2026-12-02T07:50+00:00",
 "gulf": {
-"date": "2026-12-01",
+"date": "2026-12-02",
 "src": "GoodReturns",
 "r": {
 "AE": {
-"24": 437.0,
-"22": 404.75
+"24": 435.25,
+"22": 403.0
 },
 "SA": {
-"24": 452.0,
-"22": 414.0
+"24": 453.0,
+"22": 415.0
 },
 "QA": {
-"24": 438.5,
-"22": 400.0
+"24": 437.0,
+"22": 383.0
 },
 "KW": {
-"24": 36.76,
-"22": 33.82
+"24": 36.64,
+"22": 33.58
 },
 "OM": {
-"24": 46.7,
-"22": 42.75
+"24": 46.2
 },
 "BH": {
-"24": 45.0,
-"22": 41.8
+"24": 44.4,
+"22": 41.5
 }
 }
 }
