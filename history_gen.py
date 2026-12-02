@@ -181,5 +181,5 @@ def build(base, rate, date, updated, days):
 <ul class="cities">{city_links}</ul>
 <p class="small">Rates are indicative: your jeweller's final price can differ, and making charges, GST and hallmarking are extra. Sources: <a href="about.html#sources">how the rates are collected</a>.</p>
 </main>
-<footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="widget.html">Website widget</a></p></div></footer>"""
+<footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="widget.html">Website widget</a> · <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" target="_blank">Instagram</a></p></div></footer>"""
     return '<!doctype html>\n<html lang="en-IN">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"

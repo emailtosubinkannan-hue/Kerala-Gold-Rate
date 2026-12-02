@@ -13,7 +13,7 @@ HEADER = ('<header class="top"><div class="top-in"><a class="brand" href="./"><i
           '<a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div><div class="zari" aria-hidden="true"></div></header>')
 FOOTER = ('<footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. '
           '<a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · '
-          '<a href="widget.html">Website widget</a></p></div></footer>')
+          '<a href="widget.html">Website widget</a> · <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" target="_blank">Instagram</a></p></div></footer>')
 
 
 def esc(s):

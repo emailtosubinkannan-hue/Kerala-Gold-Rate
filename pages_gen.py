@@ -346,7 +346,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_cities"]}</h2>
 <ul class="cities">{city_links}</ul>
 </main>
-<footer><div class="foot-in"><p>{t["foot"]}</p></div></footer>"""
+<footer><div class="foot-in"><p>{t["foot"]} <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" target="_blank">Instagram</a></p></div></footer>"""
     doc = f'<!doctype html>\n<html lang="{t["lang"]}">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"
     return doc
 
