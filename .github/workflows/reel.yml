@@ -1,0 +1,38 @@
+name: Daily reel
+
+on:
+  schedule:
+    # 11:17 India time, after the morning rate is usually posted (GitHub may start it late)
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-smc-manjari fonts-liberation
+          pip install playwright edge-tts
+          python -m playwright install --with-deps chromium
+      - name: Make the videos (English and Malayalam voice)
+        run: python make_reel.py
+      - name: Publish to the latest-reel release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest-reel >/dev/null 2>&1 || gh release create latest-reel --title "Latest gold rate reel" --notes "Updated every morning."
+          gh release upload latest-reel reel-out/kerala-gold-rate-english.mp4 reel-out/kerala-gold-rate-malayalam.mp4 --clobber
+          gh release edit latest-reel --notes "Reel for $(date -u +%F). Updated every morning."
