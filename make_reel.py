@@ -26,7 +26,9 @@ THEMES = [("classic", ""), ("royal", "-royal")]
 VOICE = os.environ.get("REEL_VOICE") or "ml-IN-SobhanaNeural"
 RATE = os.environ.get("REEL_RATE") or "-8%"      # a little slower than default sounds calmer and clearer
 PITCH = os.environ.get("REEL_PITCH") or "+0Hz"
-VOICES = {"ml": (VOICE, "malayalam")}
+MALE = os.environ.get("REEL_MALE_VOICE") or "ml-IN-MidhunNeural"
+# one set of videos with the female voice, one with the male voice, so you can pick the one that sounds more natural
+VOICES = {"ml": (VOICE, "malayalam"), "ml-male": (MALE, "malayalam-male")}
 
 
 def serve():
@@ -73,7 +75,7 @@ def main():
         pg.evaluate("document.fonts.ready")
         base_dur = pg.evaluate("window.reelDuration")
         for lang, (voice, name) in VOICES.items():
-            text = pg.evaluate("l=>window.voiceText(l)", lang)
+            text = pg.evaluate("l=>window.voiceText(l)", lang.split("-")[0])
             print(lang, "->", text)
             mp3 = os.path.join(OUT, f"voice-{lang}.mp3")
             have = (not silent) and make_voice(text, voice, mp3)
