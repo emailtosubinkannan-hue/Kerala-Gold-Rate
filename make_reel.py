@@ -124,7 +124,7 @@ def main():
                 cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-"]
                 cmd += ["-i", mp3] if have else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
                 cmd += ["-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-movflags", "+faststart", out]
+                        "-c:a", "aac", "-b:a", "160k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-ar", "44100", "-movflags", "+faststart", out]
                 ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
                 for i in range(n):
                     t = min(i / FPS * speed, base_dur)
