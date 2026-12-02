@@ -48,7 +48,21 @@ def make_voice(text, voice, path, allow_backup=True):
         async def go():
             await edge_tts.Communicate(text, voice, rate=RATE, pitch=PITCH).save(path)
 
-        asyncio.run(go())
+        # Playwright's sync API keeps an event loop running in this thread, and asyncio.run() refuses to start
+        # inside it ("cannot be called from a running event loop"). A separate thread has no loop of its own.
+        err = []
+
+        def worker():
+            try:
+                asyncio.run(go())
+            except Exception as ex:
+                err.append(ex)
+
+        t = threading.Thread(target=worker)
+        t.start()
+        t.join()
+        if err:
+            raise err[0]
         if os.path.getsize(path) > 2000:
             return "microsoft"
         print(f"WARNING: Microsoft voice gave an empty file ({voice})")
