@@ -126,6 +126,7 @@ def build(base, rate, date, updated, days):
          "url": url, "keywords": ["Kerala gold rate", "gold price history", "22K", "pavan", "AKGSMA"],
          "creator": {"@type": "Organization", "name": "Kerala Gold Rate", "url": base},
          "isBasedOn": pg.BASED_ON, "inLanguage": "en-IN",
+         "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
          "spatialCoverage": {"@type": "Place", "name": "Kerala, India"},
          "temporalCoverage": f"{first_d}/{ds[-1][0]}", "dateModified": updated,
          "variableMeasured": ["22K gold price per gram (INR)", "22K gold price per pavan (INR)", "24K gold price per gram (INR)", "18K gold price per gram (INR)"],
@@ -169,7 +170,7 @@ def build(base, rate, date, updated, days):
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts, the buying guide and the jewellery price calculator.</p></div>
 
 <h2>Download the data</h2>
-<p>All {len(ds)} saved days as one CSV file: date, 22K per gram, 22K per pavan, and 24K and 18K per gram. It opens in Excel and Google Sheets and updates every day.</p>
+<p>All {len(ds)} saved days as one CSV file: date, 22K per gram, 22K per pavan, and 24K and 18K per gram. It opens in Excel and Google Sheets and updates every day. You can use it free of charge if you credit <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">keralagoldrates.in under CC BY 4.0</a>.</p>
 <p><a class="btn" href="{CSV}" download>Download gold-rate-kerala.csv</a></p>
 <p class="small">Free to use in articles, videos and reports. Please credit "Kerala Gold Rate" with a link to <a href="{SLUG}">this page</a>. The 22K rate is the AKGSMA board rate; 24K and 18K are worked out from it. Before {mlabel(full[0][0]) if full else ""} only the rate on the 15th of each month was saved.</p>
 
