@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<link rel="canonical" href="https://keralagoldrates.in/explainer.html">
+<title>Explainer video renderer</title>
+<style>body{margin:0;background:#000;display:flex;justify-content:center}canvas{display:block;width:360px;height:640px;max-width:100vw}</style>
+</head><body>
+<canvas id="cv" width="720" height="1280"></canvas>
+<script>
+// Draws one scene of an explainer video at time t. All coordinates are in a 1080 x 1920 space.
+// Used by make_explainer.py (headless browser) which sets the scene list with window.setSpec().
+var W = 1080, H = 1920, SC = 720 / 1080;
+var cv = document.getElementById('cv'), c = cv.getContext('2d');
+var FF = '"Manjari","Noto Sans Malayalam","Noto Sans","DejaVu Sans",sans-serif';
+var GOLD = '#f3d473', GOLD2 = '#d9a93a', RED = '#ef6a5b', GREEN = '#69d391', WHITE = '#fff7e6', MUTE = '#d8c7a0';
+window.spec = {scenes: []};
+window.setSpec = function (s) { window.spec = s; return s.scenes.length; };
+
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function ease(p) { return 1 - Math.pow(1 - p, 3); }
+function back(p) { var s = 1.70158; p -= 1; return p * p * ((s + 1) * p + s) + 1; }
+function rr(x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function font(w, s) { c.font = w + ' ' + s + 'px ' + FF; }
+function lines(txt, maxW) {
+  var words = String(txt).split(' '), out = [], cur = '';
+  words.forEach(function (w) {
+    var test = cur ? cur + ' ' + w : w;
+    if (c.measureText(test).width > maxW && cur) { out.push(cur); cur = w; } else cur = test;
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+function fitLines(txt, weight, size, minSize, maxW, maxLines) {
+  for (var s = size; s >= minSize; s -= 4) {
+    font(weight, s); var l = lines(txt, maxW);
+    if (l.length <= maxLines) return {l: l, s: s};
+  }
+  font(weight, minSize); return {l: lines(txt, maxW).slice(0, maxLines), s: minSize};
+}
+
+// ----- icons -----
+function icon(ic, x, y, s, col) {
+  c.save(); c.translate(x, y); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = s * 0.09; c.lineCap = 'round'; c.lineJoin = 'round';
+  var g = function (ch, k) { font('700', s * (k || 0.9)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ch, 0, s * 0.04); };
+  if (ic === 'usd') g('$'); else if (ic === 'pct') g('%'); else if (ic === 'rupee') g('₹');
+  else if (ic === 'q') g('?');
+  else if (ic === 'i') { g('i'); c.beginPath(); c.arc(0, 0, s * 0.5, 0, 7); c.stroke(); }
+  else if (ic === 'up' || ic === 'down') {
+    var d = ic === 'up' ? -1 : 1;
+    c.beginPath(); c.moveTo(0, -d * s * 0.42); c.lineTo(0, d * s * 0.38); c.stroke();
+    c.beginPath(); c.moveTo(-s * 0.3, d * s * 0.1); c.lineTo(0, d * s * 0.42); c.lineTo(s * 0.3, d * s * 0.1); c.stroke();
+  } else if (ic === 'coin') {
+    c.beginPath(); c.arc(0, 0, s * 0.46, 0, 7); c.fill(); c.fillStyle = '#5a3a08'; font('700', s * 0.55); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('₹', 0, s * 0.03);
+  } else if (ic === 'bank') {
+    c.beginPath(); c.moveTo(-s * 0.5, -s * 0.15); c.lineTo(0, -s * 0.5); c.lineTo(s * 0.5, -s * 0.15); c.closePath(); c.fill();
+    for (var i = -2; i <= 2; i++) c.fillRect(i * s * 0.19 - s * 0.05, -s * 0.08, s * 0.1, s * 0.45);
+    c.fillRect(-s * 0.52, s * 0.4, s * 1.04, s * 0.09);
+  } else if (ic === 'plane') {
+    c.beginPath(); c.moveTo(s * 0.55, 0); c.lineTo(-s * 0.1, -s * 0.12); c.lineTo(-s * 0.2, -s * 0.5); c.lineTo(-s * 0.32, -s * 0.5);
+    c.lineTo(-s * 0.28, -s * 0.1); c.lineTo(-s * 0.5, -s * 0.1); c.lineTo(-s * 0.58, -s * 0.28); c.lineTo(-s * 0.66, -s * 0.28);
+    c.lineTo(-s * 0.6, 0); c.lineTo(-s * 0.66, s * 0.28); c.lineTo(-s * 0.58, s * 0.28); c.lineTo(-s * 0.5, s * 0.1); c.lineTo(-s * 0.28, s * 0.1);
+    c.lineTo(-s * 0.32, s * 0.5); c.lineTo(-s * 0.2, s * 0.5); c.lineTo(-s * 0.1, s * 0.12); c.closePath(); c.fill();
+  } else if (ic === 'calc') {
+    rr(-s * 0.36, -s * 0.5, s * 0.72, s, s * 0.08); c.stroke();
+    c.fillRect(-s * 0.26, -s * 0.4, s * 0.52, s * 0.2);
+    for (var r = 0; r < 3; r++) for (var q = 0; q < 3; q++) c.fillRect(-s * 0.26 + q * s * 0.2, -s * 0.1 + r * s * 0.2, s * 0.12, s * 0.12);
+  }
+  c.restore();
+}
+
+// ----- shared frame -----
+function base(t, i, n, sc) {
+  c.setTransform(SC, 0, 0, SC, 0, 0);
+  var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1a0a10'); g.addColorStop(1, '#2d0f1a');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  var rg = c.createRadialGradient(W / 2, 1000, 50, W / 2, 1000, 900); rg.addColorStop(0, 'rgba(243,212,115,0.16)'); rg.addColorStop(1, 'rgba(243,212,115,0)');
+  c.fillStyle = rg; c.fillRect(0, 0, W, H);
+  // dust
+  for (var k = 0; k < 26; k++) {
+    var px = (k * 397 % W), py = (H - ((k * 211 + t * 40 * (0.5 + (k % 5) * 0.2)) % H)), a = 0.15 + 0.15 * Math.sin(t * 2 + k);
+    c.fillStyle = 'rgba(243,212,115,' + a.toFixed(2) + ')'; c.beginPath(); c.arc(px, py, 2 + (k % 3), 0, 7); c.fill();
+  }
+  // top bar
+  c.fillStyle = GOLD; c.beginPath(); c.arc(70, 92, 14, 0, 7); c.fill();
+  font('700', 38); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = GOLD; c.fillText('Kerala Gold Rate', 100, 94);
+  font('600', 32); c.textAlign = 'right'; c.fillStyle = MUTE; c.fillText('keralagoldrates.in', W - 56, 94);
+  // progress
+  var gap = 10, bw = (W - 112 - gap * (n - 1)) / n;
+  for (var j = 0; j < n; j++) {
+    c.fillStyle = 'rgba(243,212,115,0.22)'; rr(56 + j * (bw + gap), 150, bw, 8, 4); c.fill();
+    var f = j < i ? 1 : j === i ? clamp(t / sc.dur, 0, 1) : 0;
+    if (f > 0) { c.fillStyle = GOLD; rr(56 + j * (bw + gap), 150, bw * f, 8, 4); c.fill(); }
+  }
+}
+function head(sc, t) {
+  var p = ease(seg(t, 0.05, 0.6));
+  var fl = fitLines(sc.head, '700', 96, 60, 940, 2);
+  c.save(); c.globalAlpha = p; c.translate(0, (1 - p) * 40);
+  font('700', fl.s); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.shadowColor = 'rgba(243,212,115,0.35)'; c.shadowBlur = 30; c.fillStyle = GOLD;
+  fl.l.forEach(function (ln, k) { c.fillText(ln, W / 2, 300 + k * (fl.s * 1.25)); });
+  c.restore();
+}
+function subtitle(sc, t) {
+  var p = ease(seg(t, 0.3, 0.8));
+  var fl = fitLines(sc.cap, '600', 46, 36, 860, 4);
+  var lh = fl.s * 1.4, hh = fl.l.length * lh + 56, y = 1790 - hh;
+  c.save(); c.globalAlpha = p;
+  c.fillStyle = 'rgba(10,4,7,0.72)'; rr(70, y, W - 140, hh, 34); c.fill();
+  c.strokeStyle = 'rgba(243,212,115,0.55)'; c.lineWidth = 3; rr(70, y, W - 140, hh, 34); c.stroke();
+  font('600', fl.s); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = WHITE;
+  fl.l.forEach(function (ln, k) { c.fillText(ln, W / 2, y + 28 + lh / 2 + k * lh); });
+  c.restore();
+}
+function pill(x, y, txt, bg, fg, size, a) {
+  font('700', size); var w = c.measureText(txt).width + size * 1.4, h = size * 1.7;
+  c.save(); c.globalAlpha = a; c.fillStyle = bg; rr(x - w / 2, y - h / 2, w, h, h / 2); c.fill();
+  c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y + 2); c.restore();
+}
+
+// ----- scene kinds -----
+var K = {};
+K.question = function (sc, t) {
+  var p = back(seg(t, 0.2, 0.9)), pulse = 1 + 0.035 * Math.sin(t * 4);
+  c.save(); c.translate(W / 2, 960); c.scale(p * pulse, p * pulse);
+  c.shadowColor = 'rgba(243,212,115,0.6)'; c.shadowBlur = 60; font('700', 620); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = GOLD; c.fillText('?', 0, 0); c.restore();
+  if (sc.chip) pill(W / 2, 1340, sc.chip, 'rgba(243,212,115,0.14)', GOLD, 52, ease(seg(t, 0.9, 1.5)));
+};
+K.chart = function (sc, t) {
+  var s = sc.series, n = s.length, x0 = 110, x1 = 970, y0 = 640, y1 = 1260;
+  var mn = Math.min.apply(null, s), mx = Math.max.apply(null, s), pad = (mx - mn) * 0.12 || 1; mn -= pad; mx += pad;
+  var px = function (i) { return x0 + (x1 - x0) * i / (n - 1); }, py = function (v) { return y1 - (y1 - y0) * (v - mn) / (mx - mn); };
+  c.fillStyle = 'rgba(255,255,255,0.05)'; rr(70, 560, W - 140, 800, 40); c.fill();
+  c.strokeStyle = 'rgba(243,212,115,0.14)'; c.lineWidth = 2;
+  for (var g = 0; g < 4; g++) { var yy = y0 + (y1 - y0) * g / 3; c.beginPath(); c.moveTo(x0, yy); c.lineTo(x1, yy); c.stroke(); }
+  var p = ease(seg(t, 0.4, 2.4)), upto = (n - 1) * p, k;
+  c.beginPath(); c.moveTo(px(0), py(s[0]));
+  for (k = 1; k <= Math.floor(upto); k++) c.lineTo(px(k), py(s[k]));
+  var fr = upto - Math.floor(upto), lx = px(0), ly = py(s[0]);
+  if (Math.floor(upto) < n - 1) { var a = Math.floor(upto); lx = px(a) + (px(a + 1) - px(a)) * fr; ly = py(s[a]) + (py(s[a + 1]) - py(s[a])) * fr; c.lineTo(lx, ly); } else { lx = px(n - 1); ly = py(s[n - 1]); }
+  c.strokeStyle = GOLD; c.lineWidth = 8; c.lineJoin = 'round'; c.stroke();
+  c.lineTo(lx, y1); c.lineTo(px(0), y1); c.closePath();
+  var ag = c.createLinearGradient(0, y0, 0, y1); ag.addColorStop(0, 'rgba(243,212,115,0.35)'); ag.addColorStop(1, 'rgba(243,212,115,0)'); c.fillStyle = ag; c.fill();
+  var hi = s.indexOf(Math.max.apply(null, s));
+  if (upto >= hi) { c.fillStyle = GOLD; c.beginPath(); c.arc(px(hi), py(s[hi]), 16, 0, 7); c.fill(); pill(Math.min(Math.max(px(hi), 330), 750), py(s[hi]) - 70, sc.hiLabel, GOLD, '#2a1205', 40, ease(seg(upto - hi, 0, 1.2))); }
+  if (p >= 0.999) {
+    var q = ease(seg(t, 2.4, 3.1)); c.fillStyle = WHITE; c.beginPath(); c.arc(px(n - 1), py(s[n - 1]), 18 * q, 0, 7); c.fill();
+    pill(Math.min(px(n - 1), 760), py(s[n - 1]) + 100, sc.todayLabel, '#fff7e6', '#3a0f1a', 42, q);
+  }
+  font('600', 34); c.textAlign = 'left'; c.fillStyle = MUTE; c.fillText(sc.from, x0, 1310); c.textAlign = 'right'; c.fillText(sc.to, x1, 1310);
+};
+K.cards = function (sc, t) {
+  var it = sc.items, n = it.length, h = n <= 2 ? 250 : 190, gap = 34, top = 1000 - (n * h + (n - 1) * gap) / 2;
+  it.forEach(function (o, i) {
+    var p = ease(seg(t, 0.5 + i * 0.75, 1.1 + i * 0.75)), y = top + i * (h + gap);
+    c.save(); c.globalAlpha = p; c.translate((1 - p) * -120, 0);
+    c.fillStyle = 'rgba(255,255,255,0.07)'; rr(70, y, W - 140, h, 36); c.fill();
+    var col = o.col || GOLD;
+    c.strokeStyle = col; c.globalAlpha = p * 0.6; c.lineWidth = 3; rr(70, y, W - 140, h, 36); c.stroke(); c.globalAlpha = p;
+    c.fillStyle = 'rgba(243,212,115,0.14)'; rr(100, y + (h - 140) / 2, 140, 140, 30); c.fill();
+    icon(o.ic, 170, y + h / 2, 86, col);
+    var fl = fitLines(o.t, '700', 52, 38, 640, 2); font('700', fl.s); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = WHITE;
+    fl.l.forEach(function (ln, k) { c.fillText(ln, 275, y + h / 2 + (k - (fl.l.length - 1) / 2) * fl.s * 1.25); });
+    c.restore();
+  });
+};
+K.stack = function (sc, t) {
+  var parts = sc.parts, tot = 0; parts.forEach(function (p) { tot += p.v; });
+  var bx = 110, bw = 280, bot = 1400, hh = 700, acc = 0, i, ys = [], lastY = 1e9;
+  c.fillStyle = 'rgba(255,255,255,0.05)'; rr(70, 560, W - 140, 880, 40); c.fill();
+  // label heights, kept at least 110 px apart so thin blocks do not collide
+  var fulls = [], ac2 = 0;
+  for (i = 0; i < parts.length; i++) { var fh = hh * parts[i].v / tot; fulls.push(bot - ac2 - fh / 2); ac2 += fh; }
+  var ly = fulls.slice(); for (i = 1; i < ly.length; i++) if (ly[i - 1] - ly[i] < 120) ly[i] = ly[i - 1] - 120;
+  for (i = 0; i < parts.length; i++) {
+    var p = ease(seg(t, 0.4 + i * 1.0, 1.2 + i * 1.0)), h = hh * parts[i].v / tot * p, y = bot - acc - h;
+    c.fillStyle = parts[i].col; rr(bx, y, bw, Math.max(h, 0), 14); c.fill();
+    if (p > 0.6) {
+      var a = clamp((p - 0.6) / 0.4, 0, 1); c.save(); c.globalAlpha = a;
+      var fl = fitLines(parts[i].l, '700', 46, 34, 520, 2); font('700', fl.s); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = WHITE;
+      c.strokeStyle = parts[i].col; c.lineWidth = 4; c.beginPath(); c.moveTo(bx + bw + 10, fulls[i]); c.lineTo(bx + bw + 50, ly[i]); c.stroke();
+      fl.l.forEach(function (ln, k) { c.fillText(ln, bx + bw + 64, ly[i] + (k - (fl.l.length - 1) / 2) * fl.s * 1.25); });
+      c.restore();
+    }
+    acc += h;
+  }
+  var q = ease(seg(t, 0.4 + parts.length * 1.0, 1.4 + parts.length * 1.0));
+  pill(bx + bw / 2, bot - acc - 80, sc.total, GOLD, '#2a1205', 52, q);
+};
+K.compare = function (sc, t) {
+  var rows = [sc.a, sc.b], mx = Math.max(sc.a.v, sc.b.v), bx = 110, bwMax = 860;
+  rows.forEach(function (r, i) {
+    var y = 660 + i * 330, p = ease(seg(t, 0.5 + i * 0.8, 1.7 + i * 0.8));
+    font('700', 54); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = WHITE; c.globalAlpha = p; c.fillText(r.l, bx, y); c.globalAlpha = 1;
+    c.fillStyle = 'rgba(255,255,255,0.08)'; rr(bx, y + 50, bwMax, 120, 30); c.fill();
+    c.fillStyle = r.col; rr(bx, y + 50, Math.max(40, bwMax * r.v / mx * p), 120, 30); c.fill();
+    font('700', 52); c.fillStyle = '#26110a'; c.textAlign = 'left'; if (p > 0.7) c.fillText(r.txt, bx + 30, y + 112);
+  });
+  if (sc.badge) { var q = back(seg(t, 2.4, 3.1)); c.save(); c.translate(W / 2, 1340); c.scale(q, q); pill(0, 0, sc.badge, sc.badgeCol || GREEN, '#10200f', 56, 1); c.restore(); }
+};
+K.limit = function (sc, t) {
+  [sc.a, sc.b].forEach(function (r, i) {
+    var p = back(seg(t, 0.5 + i * 0.7, 1.3 + i * 0.7)), x = 70 + i * 480;
+    c.save(); c.translate(x + 215, 1000); c.scale(p, p);
+    c.fillStyle = 'rgba(255,255,255,0.08)'; rr(-215, -300, 430, 600, 44); c.fill();
+    c.strokeStyle = GOLD; c.lineWidth = 4; rr(-215, -300, 430, 600, 44); c.stroke();
+    font('700', 130); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GOLD; c.fillText(r.big, 0, -90);
+    var fl = fitLines(r.l, '700', 46, 34, 380, 3); font('700', fl.s); c.fillStyle = WHITE;
+    fl.l.forEach(function (ln, k) { c.fillText(ln, 0, 90 + k * fl.s * 1.3); });
+    c.restore();
+  });
+  if (sc.note) { var fl2 = fitLines(sc.note, '600', 40, 32, 900, 2); font('600', fl2.s); c.textAlign = 'center'; c.fillStyle = MUTE; c.globalAlpha = ease(seg(t, 1.8, 2.4));
+    fl2.l.forEach(function (ln, k) { c.fillText(ln, W / 2, 1400 + k * fl2.s * 1.3); }); c.globalAlpha = 1; }
+};
+K.flow = function (sc, t) {
+  var a = sc.a, b = sc.b;
+  [[a, 230], [b, 850]].forEach(function (n, i) {
+    var p = back(seg(t, 0.4 + i * 0.6, 1.2 + i * 0.6)), x = n[1];
+    c.save(); c.translate(x, 900); c.scale(p, p);
+    c.fillStyle = n[0].col; rr(-170, -170, 340, 340, 60); c.fill();
+    font('700', 66); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#10200f'; c.fillText(n[0].l, 0, -20);
+    font('700', 44); c.fillText(n[0].txt, 0, 70); c.restore();
+  });
+  var q = seg(t, 1.8, 3.2);
+  c.strokeStyle = GOLD; c.lineWidth = 8; c.setLineDash([26, 20]); c.beginPath(); c.moveTo(430, 900); c.lineTo(430 + 220 * ease(q), 900); c.stroke(); c.setLineDash([]);
+  icon('plane', 540, 900 - 120 + 20 * Math.sin(t * 3), 110, GOLD);
+  if (sc.chip) pill(W / 2, 1300, sc.chip, 'rgba(243,212,115,0.14)', GOLD, 50, ease(seg(t, 2.4, 3)));
+};
+K.end = function (sc, t) {
+  var p = back(seg(t, 0.2, 0.9));
+  c.save(); c.translate(W / 2, 760); c.scale(p, p); c.strokeStyle = GOLD; c.lineWidth = 14; c.beginPath(); c.arc(0, 0, 190, 0, 7); c.stroke();
+  font('700', 250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GOLD; c.fillText('i', 0, 14); c.restore();
+  var a = ease(seg(t, 0.9, 1.5)); c.globalAlpha = a;
+  var fl = fitLines(sc.line, '700', 64, 44, 900, 3); font('700', fl.s); c.textAlign = 'center'; c.fillStyle = WHITE;
+  fl.l.forEach(function (ln, k) { c.fillText(ln, W / 2, 1080 + k * fl.s * 1.3); });
+  c.globalAlpha = 1; pill(W / 2, 1330, 'keralagoldrates.in', GOLD, '#2a1205', 62, ease(seg(t, 1.5, 2.1)));
+};
+
+window.sceneCount = function () { return window.spec.scenes.length; };
+window.renderScene = function (i, t) {
+  var sc = window.spec.scenes[i], n = window.spec.scenes.length;
+  base(t, i, n, sc);
+  c.save(); head(sc, t); K[sc.kind](sc, t); c.restore();
+  subtitle(sc, t);
+  var f = seg(t, 0, 0.25) * (1 - seg(t, sc.dur - 0.2, sc.dur));
+  if (f < 1) { c.setTransform(SC, 0, 0, SC, 0, 0); c.fillStyle = 'rgba(26,10,16,' + (1 - f).toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
+  return cv.toDataURL('image/jpeg', 0.92);
+};
+window.explainerReady = true;
+</script></body></html>

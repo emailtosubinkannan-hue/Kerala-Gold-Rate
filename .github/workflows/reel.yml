@@ -38,12 +38,18 @@ jobs:
         env:
           REEL_RATE: ${{ github.event.inputs.rate }}
           REEL_PITCH: ${{ github.event.inputs.pitch }}
-        run: python make_reel.py
+        shell: bash
+        run: |
+          mkdir -p reel-out
+          python make_reel.py 2>&1 | tee reel-out/reel-log.txt
       - name: Publish to the latest-reel release
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view latest-reel >/dev/null 2>&1 || gh release create latest-reel --title "Latest gold rate reel" --notes "Updated every morning."
           for n in malayalam malayalam-royal malayalam-male malayalam-male-royal; do gh release delete-asset latest-reel kerala-gold-rate-$n.mp4 -y 2>/dev/null || true; done
-          gh release upload latest-reel reel-out/*.mp4 --clobber
+          gh release delete-asset latest-reel reel-log.txt -y 2>/dev/null || true
+          gh release upload latest-reel reel-out/reel-log.txt --clobber || true
+          ls reel-out/*.mp4 >/dev/null 2>&1 && gh release upload latest-reel reel-out/*.mp4 --clobber || echo "no videos to upload"
           gh release edit latest-reel --notes "Reel for $(date -u +%F). Updated every morning."
