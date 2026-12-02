@@ -39,7 +39,9 @@ def serve():
     return srv
 
 
-def make_voice(text, voice, path):
+def make_voice(text, voice, path, allow_backup=True):
+    """Return the name of the engine that made the voice, or None. Microsoft's neural voice first;
+    if it is refused (cloud servers are sometimes blocked), Google's Malayalam voice as a backup."""
     try:
         import edge_tts
 
@@ -47,10 +49,22 @@ def make_voice(text, voice, path):
             await edge_tts.Communicate(text, voice, rate=RATE, pitch=PITCH).save(path)
 
         asyncio.run(go())
-        return os.path.getsize(path) > 2000
+        if os.path.getsize(path) > 2000:
+            return "microsoft"
+        print(f"WARNING: Microsoft voice gave an empty file ({voice})")
     except Exception as e:  # network blocked, service changed, package missing
-        print(f"WARNING: voice not made ({voice}): {e}")
-        return False
+        print(f"WARNING: Microsoft voice not made ({voice}): {type(e).__name__}: {e}")
+    if not allow_backup:
+        return None
+    try:
+        from gtts import gTTS
+        gTTS(text=text, lang="ml").save(path)
+        if os.path.getsize(path) > 2000:
+            print("Using Google's Malayalam voice as the backup")
+            return "google"
+    except Exception as e:
+        print(f"WARNING: backup voice not made: {type(e).__name__}: {e}")
+    return None
 
 
 def duration(path):
@@ -78,7 +92,13 @@ def main():
             text = pg.evaluate("l=>window.voiceText(l)", lang.split("-")[0])
             print(lang, "->", text)
             mp3 = os.path.join(OUT, f"voice-{lang}.mp3")
-            have = (not silent) and make_voice(text, voice, mp3)
+            male = lang.endswith("male")
+            engine = None if silent else make_voice(text, voice, mp3, allow_backup=not male)
+            have = bool(engine)
+            if not silent and not have:
+                # never publish a silent video as if it were finished
+                print(f"::warning::No voice for {name}: video skipped")
+                continue
             voice_len = duration(mp3) if have else 0
             total = max(base_dur, voice_len + 1.5)
             # stretch the animation so it finishes with the voice, never faster than normal
@@ -101,6 +121,9 @@ def main():
                 print(f"made {out} ({total:.1f}s, voice={'yes' if have else 'no'})")
         br.close()
     srv.shutdown()
+    if not silent and not any(f.endswith(".mp4") for f in os.listdir(OUT)):
+        print("::error::No video was made because no voice could be created")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

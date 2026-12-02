@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-smc-manjari fonts-liberation
-          pip install playwright edge-tts
+          pip install playwright edge-tts gTTS
           python -m playwright install --with-deps chromium
       - name: Make the videos (female and male Malayalam voice)
         env:
@@ -44,5 +44,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view latest-reel >/dev/null 2>&1 || gh release create latest-reel --title "Latest gold rate reel" --notes "Updated every morning."
-          gh release upload latest-reel reel-out/kerala-gold-rate-malayalam.mp4 reel-out/kerala-gold-rate-malayalam-royal.mp4 reel-out/kerala-gold-rate-malayalam-male.mp4 reel-out/kerala-gold-rate-malayalam-male-royal.mp4 --clobber
+          for n in malayalam malayalam-royal malayalam-male malayalam-male-royal; do gh release delete-asset latest-reel kerala-gold-rate-$n.mp4 -y 2>/dev/null || true; done
+          gh release upload latest-reel reel-out/*.mp4 --clobber
           gh release edit latest-reel --notes "Reel for $(date -u +%F). Updated every morning."
