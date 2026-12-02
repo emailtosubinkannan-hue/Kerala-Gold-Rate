@@ -326,7 +326,7 @@ window.renderFrame=function(t){
 window.voiceText=function(l){
   var d=D,p=d.date.split('-'),pv=d.prev!=null?(d.rate-d.prev)*8:null,n=Math.round(d.rate*8),g=Math.round(d.rate);
   if(l==='ml'){
-    var m='ഇന്നത്തെ കേരള സ്വർണവില. ഒരു പവൻ 22 കാരറ്റ് സ്വർണത്തിന് '+n+' രൂപ. ';
+    var m='ഇന്നത്തെ കേരള സ്വർണവില. ഒരു പവൻ ഇരുപത്തിരണ്ട് കാരറ്റ് സ്വർണത്തിന് '+n+' രൂപ. ';
     if(pv===null){}else if(pv>0)m+='ഇന്നലത്തേക്കാൾ '+Math.round(pv)+' രൂപ കൂടി. ';
     else if(pv<0)m+='ഇന്നലത്തേക്കാൾ '+Math.round(-pv)+' രൂപ കുറഞ്ഞു. ';
     else m+='ഇന്നലത്തെ വിലയിൽ മാറ്റമില്ല. ';

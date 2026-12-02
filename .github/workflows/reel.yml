@@ -5,6 +5,13 @@ on:
     # 11:17 India time, after the morning rate is usually posted (GitHub may start it late)
     - cron: "47 5 * * *"
   workflow_dispatch:
+    inputs:
+      rate:
+        description: "Speaking speed change, for example -8% (slower) or +0% (normal)"
+        default: "-8%"
+      pitch:
+        description: "Voice pitch change, for example +0Hz or +3Hz (higher) or -3Hz (lower)"
+        default: "+0Hz"
 
 permissions:
   contents: write
@@ -28,6 +35,9 @@ jobs:
           pip install playwright edge-tts
           python -m playwright install --with-deps chromium
       - name: Make the video (Malayalam voice)
+        env:
+          REEL_RATE: ${{ github.event.inputs.rate }}
+          REEL_PITCH: ${{ github.event.inputs.pitch }}
         run: python make_reel.py
       - name: Publish to the latest-reel release
         env:

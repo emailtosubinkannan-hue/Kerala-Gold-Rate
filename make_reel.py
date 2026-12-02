@@ -22,7 +22,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "reel-out")
 FPS = 24
 THEMES = [("classic", ""), ("royal", "-royal")]
-VOICES = {"ml": ("ml-IN-SobhanaNeural", "malayalam")}
+# Sobhana is the only female Malayalam neural voice in this service (Midhun is male).
+VOICE = os.environ.get("REEL_VOICE") or "ml-IN-SobhanaNeural"
+RATE = os.environ.get("REEL_RATE") or "-8%"      # a little slower than default sounds calmer and clearer
+PITCH = os.environ.get("REEL_PITCH") or "+0Hz"
+VOICES = {"ml": (VOICE, "malayalam")}
 
 
 def serve():
@@ -38,7 +42,7 @@ def make_voice(text, voice, path):
         import edge_tts
 
         async def go():
-            await edge_tts.Communicate(text, voice, rate="-4%").save(path)
+            await edge_tts.Communicate(text, voice, rate=RATE, pitch=PITCH).save(path)
 
         asyncio.run(go())
         return os.path.getsize(path) > 2000
