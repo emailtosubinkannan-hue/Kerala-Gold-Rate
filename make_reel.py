@@ -5,7 +5,7 @@ Renders reel.html frame by frame in a headless browser, speaks the text with the
 free Microsoft neural voices (edge-tts), and joins them with ffmpeg.
 If the voice cannot be made, the video is made without sound and a warning is printed.
 
-  python make_reel.py            # writes reel-out/kerala-gold-rate-malayalam.mp4
+  python make_reel.py            # writes reel-out/kerala-gold-rate-malayalam.mp4 and ...-malayalam-royal.mp4
   python make_reel.py --silent   # no voice at all (for testing)
 """
 import asyncio
@@ -21,6 +21,7 @@ import threading
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "reel-out")
 FPS = 24
+THEMES = [("classic", ""), ("royal", "-royal")]
 VOICES = {"ml": ("ml-IN-SobhanaNeural", "malayalam")}
 
 
@@ -76,20 +77,22 @@ def main():
             total = max(base_dur, voice_len + 1.5)
             # stretch the animation so it finishes with the voice, never faster than normal
             speed = min(1.0, base_dur / max(1.0, total - 1.0))
-            n = int(total * FPS)
-            out = os.path.join(OUT, f"kerala-gold-rate-{name}.mp4")
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-"]
-            cmd += ["-i", mp3] if have else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
-            cmd += ["-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-movflags", "+faststart", out]
-            ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-            for i in range(n):
-                t = min(i / FPS * speed, base_dur)
-                data = pg.evaluate("t=>{window.renderFrame(t);return document.getElementById('cv').toDataURL('image/png')}", t)
-                ff.stdin.write(base64.b64decode(data.split(",", 1)[1]))
-            ff.stdin.close()
-            ff.wait()
-            print(f"made {out} ({total:.1f}s, voice={'yes' if have else 'no'})")
+            for theme, suffix in THEMES:
+                pg.evaluate("t=>window.setTheme(t)", theme)
+                n = int(total * FPS)
+                out = os.path.join(OUT, f"kerala-gold-rate-{name}{suffix}.mp4")
+                cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-"]
+                cmd += ["-i", mp3] if have else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+                cmd += ["-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-movflags", "+faststart", out]
+                ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+                for i in range(n):
+                    t = min(i / FPS * speed, base_dur)
+                    data = pg.evaluate("t=>{window.renderFrame(t);return document.getElementById('cv').toDataURL('image/png')}", t)
+                    ff.stdin.write(base64.b64decode(data.split(",", 1)[1]))
+                ff.stdin.close()
+                ff.wait()
+                print(f"made {out} ({total:.1f}s, voice={'yes' if have else 'no'})")
         br.close()
     srv.shutdown()
 

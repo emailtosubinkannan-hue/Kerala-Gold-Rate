@@ -33,14 +33,19 @@ ol{padding-left:20px}
 <main>
 <h1>Gold rate reel</h1>
 <p class="sub">A short animated video with a Malayalam voice that says whether gold went up or down.</p>
+<div class="tabs" role="group" aria-label="Video style">
+<button type="button" id="s1" aria-pressed="true">Style 1: Classic</button>
+<button type="button" id="s2" aria-pressed="false">Style 2: Royal</button>
+</div>
 <canvas id="cv" width="1080" height="1350" role="img" aria-label="Animated gold rate preview"></canvas>
 <div class="row"><button type="button" id="play">Play with voice</button></div>
 <div id="msg" role="status" aria-live="polite"></div>
 
 <h2>Download today's video</h2>
-<p class="n">A new video with a Malayalam voice is made every morning after the rate is posted. It is ready to post as an Instagram reel.</p>
+<p class="n">A new video in each style, with a Malayalam voice, is made every morning after the rate is posted. Pick the one you like.</p>
 <div class="row">
-<a id="dlml" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-malayalam.mp4">Download Malayalam video</a>
+<a id="dlml" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-malayalam.mp4">Style 1 video</a>
+<a id="dlr" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-malayalam-royal.mp4">Style 2 video</a>
 </div>
 <ol>
 <li>Tap a video button and save the file.</li>
@@ -181,9 +186,9 @@ function sceneA(t,al){
 function sceneB(t,al){
   if(al<=0)return;cx.save();cx.globalAlpha=al;
   var ts=seg(t,TA+.1,TA+.8);cx.save();cx.globalAlpha=al*eo(ts);cx.translate(0,(1-eo(ts))*40);
-  title('കഴിഞ്ഞ 30 ദിവസം','Kerala gold rate, last 30 days');cx.restore();
+  TH.title('കഴിഞ്ഞ 30 ദിവസം','Kerala gold rate, last 30 days');cx.restore();
   var ps=seg(t,TA+.2,TA+1.0);cx.save();cx.translate(W/2,728);var sc=.92+.08*eob(ps);cx.scale(sc,sc);cx.translate(-W/2,-728);cx.globalAlpha=al*eo(ps);
-  panel(72,378,936,700);
+  TH.panel(72,378,936,700);
   var ks=D.keys.filter(function(k){return k<=D.date}).slice(-30),vs=ks.map(function(k){return D.days[k]*8});
   var hi=Math.max.apply(null,vs),lo=Math.min.apply(null,vs),hiK=ks[vs.indexOf(hi)],loK=ks[vs.indexOf(lo)];
   cx.textAlign='left';cx.fillStyle='#F6EBCB';cx.font='600 30px '+SANS;cx.fillText('22K per pavan today',120,444);
@@ -208,14 +213,106 @@ function sceneB(t,al){
   cx.globalAlpha=al;cx.fillStyle='#A9C4B5';cx.font='500 26px '+SANS;cx.textAlign='left';cx.fillText(dshort(ks[0]),c0,cy+ch+60);cx.textAlign='right';cx.fillText(dshort(ks[ks.length-1]),c0+cw,cy+ch+60);cx.textAlign='left';
   cx.restore();cx.restore();
 }
+/* ---------- style 2: royal ---------- */
+var GOLDTXT='#F3D473',SOFT='#EBDDB4';
+function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function rFrame(t){
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2E0A16');g.addColorStop(1,'#10030A');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  var rg=cx.createRadialGradient(W/2,650,40,W/2,650,760);rg.addColorStop(0,'rgba(190,45,80,.55)');rg.addColorStop(.55,'rgba(110,20,45,.28)');rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H);
+  // rising gold dust
+  for(var i=0;i<46;i++){var sp=24+rnd(i)*50,y=H-((t*sp+rnd(i+9)*H)%(H+40))+20,x=40+rnd(i+3)*(W-80)+Math.sin(t*.8+i)*14,r=1.6+rnd(i+5)*4.2,a=(.25+.5*rnd(i+7))*(.6+.4*Math.sin(t*2.4+i*1.7));
+    cx.save();cx.globalAlpha=Math.max(0,a);cx.shadowColor='#F3D473';cx.shadowBlur=14;cx.fillStyle='#F7E08A';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.restore()}
+  // frame
+  cx.strokeStyle=goldH(0,W);cx.lineWidth=6;rr(30,30,W-60,H-60,46);cx.stroke();
+  cx.strokeStyle='rgba(243,212,115,.45)';cx.lineWidth=2;rr(46,46,W-92,H-92,36);cx.stroke();
+  [[62,62],[W-62,62],[62,H-62],[W-62,H-62]].forEach(function(c){cx.fillStyle='#F3D473';cx.save();cx.translate(c[0],c[1]);cx.rotate(Math.PI/4);cx.fillRect(-9,-9,18,18);cx.restore()});
+}
+function rHeader(){
+  if(logo.complete&&logo.naturalWidth)cx.drawImage(logo,86,86,72,72);
+  cx.textAlign='left';cx.fillStyle=foilGrad(98,150);cx.font='700 38px '+SERIF;cx.fillText('Kerala Gold Rate',174,134);
+  cx.font='600 26px '+SANS;var tt=dl(D.date),w=cx.measureText(tt).width+48;
+  cx.strokeStyle='#C8962E';cx.lineWidth=3;rr(W-86-w,94,w,56,28);cx.stroke();cx.fillStyle=SOFT;cx.textAlign='center';cx.fillText(tt,W-86-w/2,131);cx.textAlign='left';
+}
+function rTitle(ml,en){
+  cx.textAlign='center';cx.save();cx.shadowColor='rgba(243,212,115,.55)';cx.shadowBlur=26;cx.fillStyle=foilGrad(205,285);cx.font='800 82px '+ML;cx.fillText(ml,W/2,278);cx.restore();
+  cx.fillStyle=SOFT;cx.font='600 32px '+SANS;cx.fillText(en,W/2,328);cx.textAlign='left';
+}
+function rPanel(x,y,w,h){
+  cx.save();cx.fillStyle='rgba(255,236,190,.07)';rr(x,y,w,h,38);cx.fill();cx.restore();
+  cx.strokeStyle=goldH(x,x+w);cx.lineWidth=4;rr(x,y,w,h,38);cx.stroke();
+  cx.strokeStyle='rgba(243,212,115,.3)';cx.lineWidth=2;rr(x+12,y+12,w-24,h-24,28);cx.stroke();
+}
+function rFooter(note){
+  cx.fillStyle='rgba(235,221,180,.75)';cx.font='500 23px '+SANS;cx.textAlign='center';cx.fillText(note,W/2,1306);
+  cx.save();cx.shadowColor='rgba(243,212,115,.4)';cx.shadowBlur=24;cx.fillStyle=goldH(72,1008);rr(72,1170,936,104,52);cx.fill();cx.restore();
+  cx.textAlign='left';cx.fillStyle='#3A0A18';cx.font='700 46px '+SERIF;cx.fillText('keralagoldrates.in',118,1236);
+  cx.fillStyle='#3A0A18';rr(738,1190,236,64,32);cx.fill();cx.fillStyle='#F3D473';cx.font='700 28px '+SANS;cx.textAlign='center';cx.fillText('Link in bio  →',856,1231);cx.textAlign='left';
+}
+function bigCoin(cx0,cy0,R,sx,t,txtA){
+  cx.save();cx.translate(cx0,cy0);
+  var halo=cx.createRadialGradient(0,0,R*.8,0,0,R*1.7);halo.addColorStop(0,'rgba(255,214,96,.38)');halo.addColorStop(1,'rgba(255,214,96,0)');cx.fillStyle=halo;cx.beginPath();cx.arc(0,0,R*1.7,0,7);cx.fill();
+  cx.scale(Math.max(.025,Math.abs(sx)),1);
+  cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=50;cx.shadowOffsetY=26;
+  var g=cx.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);g.addColorStop(0,'#FFF3B0');g.addColorStop(.45,'#E8BE4E');g.addColorStop(1,'#9A6C14');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,R,0,7);cx.fill();
+  cx.shadowColor='transparent';cx.shadowBlur=0;
+  cx.strokeStyle='rgba(120,80,10,.75)';cx.lineWidth=5;
+  for(var i=0;i<120;i++){var an=i/120*Math.PI*2;cx.beginPath();cx.moveTo(Math.cos(an)*R*.915,Math.sin(an)*R*.915);cx.lineTo(Math.cos(an)*R*.985,Math.sin(an)*R*.985);cx.stroke()}
+  cx.lineWidth=6;cx.strokeStyle='#8E6613';cx.beginPath();cx.arc(0,0,R*.88,0,7);cx.stroke();
+  var f=cx.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R*.86);f.addColorStop(0,'#F7DC84');f.addColorStop(1,'#CF9F32');cx.fillStyle=f;cx.beginPath();cx.arc(0,0,R*.86,0,7);cx.fill();
+  cx.lineWidth=3;cx.strokeStyle='rgba(255,243,176,.8)';cx.beginPath();cx.arc(0,0,R*.8,0,7);cx.stroke();
+  cx.save();cx.beginPath();cx.arc(0,0,R*.98,0,7);cx.clip();
+  var ph=((t-2.2)%3.4)/.9;if(t>2.2&&ph>=0&&ph<1){var bx=-R*1.3+ph*R*2.6;var sh=cx.createLinearGradient(bx-90,0,bx+90,0);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.55)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=sh;cx.save();cx.rotate(.5);cx.fillRect(bx-90,-R*1.6,180,R*3.2);cx.restore()}
+  cx.restore();
+  if(txtA>0){cx.globalAlpha=txtA;cx.textAlign='center';
+    function emb(txt,y,font){cx.font=font;cx.fillStyle='rgba(255,246,200,.75)';cx.fillText(txt,2,y+2);cx.fillStyle='#5A3B04';cx.fillText(txt,0,y)}
+    emb('22K gold · 1 pavan',-R*.40,'700 '+Math.round(R*.125)+'px '+SANS);
+    var s='₹'+inr(D._val!=null?D._val:D.rate*8),fs=Math.round(R*.46);cx.font='700 '+fs+'px '+SERIF;while(cx.measureText(s).width>R*1.46&&fs>40){fs-=4;cx.font='700 '+fs+'px '+SERIF}
+    emb(s,R*.16,'700 '+fs+'px '+SERIF);
+    emb('8 grams',R*.5,'600 '+Math.round(R*.11)+'px '+SANS);}
+  cx.restore();
+}
+function rChip(txt,cxm,y,col,dir){
+  cx.font='700 36px '+SANS;var w=cx.measureText(txt).width+(dir?112:72),h=70;
+  cx.save();cx.shadowColor=col;cx.shadowBlur=28;cx.fillStyle='rgba(20,4,10,.78)';rr(cxm-w/2,y,w,h,35);cx.fill();cx.restore();
+  cx.strokeStyle=col;cx.lineWidth=3;rr(cxm-w/2,y,w,h,35);cx.stroke();
+  var x=cxm-w/2+36;
+  if(dir){cx.fillStyle=col;cx.beginPath();if(dir>0){cx.moveTo(x,y+48);cx.lineTo(x+22,y+48);cx.lineTo(x+11,y+20)}else{cx.moveTo(x,y+22);cx.lineTo(x+22,y+22);cx.lineTo(x+11,y+50)}cx.closePath();cx.fill();x+=42}
+  cx.fillStyle=col;cx.textAlign='left';cx.fillText(txt,x,y+48);
+}
+function rStat(x,y,label,val){
+  cx.fillStyle='rgba(255,236,190,.08)';rr(x,y,288,120,26);cx.fill();cx.strokeStyle=goldH(x,x+288);cx.lineWidth=3;rr(x,y,288,120,26);cx.stroke();
+  cx.textAlign='center';cx.fillStyle=SOFT;cx.font='600 25px '+SANS;cx.fillText(label,x+144,y+42);
+  cx.fillStyle=foilGrad(y+52,y+104);cx.font='700 46px '+SERIF;cx.fillText(val,x+144,y+96);cx.textAlign='left';
+}
+function sceneAR(t,al){
+  if(al<=0)return;cx.save();cx.globalAlpha=al;
+  var ty=seg(t,.3,1.1);cx.save();cx.globalAlpha=al*eo(ty);cx.translate(0,(1-eo(ty))*40);
+  rTitle('ഇന്നത്തെ സ്വർണവില','Today’s Kerala gold rate');cx.restore();
+  var fp=seg(t,.5,2.1),flip=Math.cos((1-eio(fp))*Math.PI*3),float=Math.sin(t*1.6)*9;
+  var cur=D.rate*8,from=D.prev!=null?D.prev*8:cur;D._val=from+(cur-from)*eo(seg(t,2.0,4.0));
+  cx.save();cx.globalAlpha=al*eo(seg(t,.4,.9));bigCoin(W/2,640+float,250,flip,t,fp>=1?eo(seg(t,2.0,2.5)):0);cx.restore();
+  if(D.prev!=null&&t>4.3){var pv=(D.rate-D.prev)*8,up=pv>0,fl=pv===0,cs=seg(t,4.3,4.9),sc=eob(cs);
+    cx.save();cx.translate(W/2,950);cx.scale(sc,sc);cx.globalAlpha=al*Math.min(1,cs*3);cx.translate(0,fl?0:Math.sin((t-4.9)*5)*4*(up?-1:1));
+    rChip(fl?'No change from yesterday':(up?'₹'+inr(pv)+' up':'₹'+inr(-pv)+' down')+' from yesterday',0,-35,fl?'#CFE0D4':(up?'#FF8F7E':'#7DF0A5'),fl?0:(up?1:-1));cx.restore();}
+  [[190,872,58,1.1],[910,884,44,1.35],[960,610,30,1.6]].forEach(function(c){var d=seg(t,c[3],c[3]+.9);if(d<=0)return;cx.save();cx.globalAlpha=al;coin(c[0],c[1]-(1-bounce(d))*600,c[2]);cx.restore()});
+  [[72,'22K per gram',D.rate,5.0],[396,'24K per gram',D.r24,5.3],[720,'18K per gram',D.r18,5.6]].forEach(function(r){var d=seg(t,r[3],r[3]+.6);if(d<=0)return;cx.save();cx.globalAlpha=al*eo(d);cx.translate(0,(1-eo(d))*50);rStat(r[0],1018,r[1],'₹'+inr(r[2]));cx.restore()});
+  cx.restore();
+}
+var TH={};
+var THEMES={
+  classic:{frame:frame,header:header,title:title,panel:panel,footer:footer,fx:function(t){var tw=Math.sin(t*2)*.25+.75;cx.save();cx.globalAlpha=.6*tw;sparkle(96,330,22);sparkle(985,262,16);cx.restore()},A:sceneA,fa:5.6},
+  royal:{frame:function(t){rFrame(t)},header:rHeader,title:rTitle,panel:rPanel,footer:rFooter,fx:function(){},A:sceneAR,fa:6.0}
+};
+window.setTheme=function(n){TH=THEMES[n]||THEMES.classic;TH.name=n;if(D)window.renderFrame(5.8)};
+TH=THEMES.classic;
 window.renderFrame=function(t){
   if(!D)return;
-  frame();
-  var tw=Math.sin(t*2)*.25+.75;cx.save();cx.globalAlpha=.6*tw;sparkle(96,330,22);sparkle(985,262,16);cx.restore();
-  cx.save();cx.globalAlpha=eo(seg(t,0,.6));header();cx.restore();
+  TH.frame(t);TH.fx(t);
+  cx.save();cx.globalAlpha=eo(seg(t,0,.6));TH.header();cx.restore();
   var a=1-eio(seg(t,TA-TB_FADE/2,TA+TB_FADE/2)),b=eio(seg(t,TA-TB_FADE/2+.2,TA+TB_FADE/2+.2));
-  sceneA(t,a);sceneB(t,b);
-  cx.save();cx.globalAlpha=eo(seg(t,5.6,6.3));footer(t<TA?'22K board rate. Making charges and GST extra. Indicative.':'22K board rate saved each day. Indicative.');cx.restore();
+  TH.A(t,a);sceneB(t,b);
+  cx.save();cx.globalAlpha=eo(seg(t,TH.fa,TH.fa+.7));TH.footer(t<TA?'22K board rate. Making charges and GST extra. Indicative.':'22K board rate saved each day. Indicative.');cx.restore();
 };
 
 window.voiceText=function(l){
@@ -239,6 +336,9 @@ window.reelReady=false;
 
 /* ---------- preview player ---------- */
 var raf=0,t0=0,speaking=false;
+function style(n){stop();window.setTheme(n);$('s1').setAttribute('aria-pressed',n==='classic');$('s2').setAttribute('aria-pressed',n==='royal')}
+$('s1').onclick=function(){style('classic')};$('s2').onclick=function(){style('royal')};
+var qt=location.search.match(/theme=(\w+)/);if(qt)setTimeout(function(){style(qt[1])},0);
 function stop(){cancelAnimationFrame(raf);raf=0;speaking=false;if(window.speechSynthesis)speechSynthesis.cancel();$('play').textContent='Play with voice'}
 function loop(now){
   var t=(now-t0)/1000;window.renderFrame(Math.min(t,window.reelDuration));

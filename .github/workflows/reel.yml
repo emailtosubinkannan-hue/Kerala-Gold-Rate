@@ -34,5 +34,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view latest-reel >/dev/null 2>&1 || gh release create latest-reel --title "Latest gold rate reel" --notes "Updated every morning."
-          gh release upload latest-reel reel-out/kerala-gold-rate-malayalam.mp4 --clobber
+          gh release upload latest-reel reel-out/kerala-gold-rate-malayalam.mp4 reel-out/kerala-gold-rate-malayalam-royal.mp4 --clobber
           gh release edit latest-reel --notes "Reel for $(date -u +%F). Updated every morning."
