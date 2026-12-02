@@ -369,14 +369,14 @@ function caption(){
   var d=D,p=d.prev,ch='';
   if(p!=null){var df=(d.rate-p)*8;ch='\n'+(df===0?'No change from yesterday.':(df>0?'Up':'Down')+' ₹'+inr(Math.abs(df))+' per pavan from yesterday.')+'\n'}
   var tags='\n\n#keralagoldrate #goldrate #goldratetoday #goldratekerala #pavan #916gold #gold #kerala #malayali #thrissur #kochi #kozhikode';
-  var tail='\nBefore making charges and GST. Rates are indicative; your jeweller’s final price can differ.\n\nCity rates, charts and the jewellery price calculator: link in bio (keralagoldrates.in)';
+  var tail='\nBefore making charges and GST. Rates are indicative; your jeweller’s final price can differ.\n\nCity rates, charts and the jewellery price calculator: link in bio or visit https://keralagoldrates.in';
   var head='Kerala gold rate today ('+dshort(d.date)+')\n\n';
   var base=head+'22K: ₹'+inr(d.rate)+' per gram, ₹'+inr(d.rate*8)+' per pavan\n24K: ₹'+inr(d.r24)+' per gram\n18K: ₹'+inr(d.r18)+' per gram\n'+ch+tail+tags;
   CAP[1]=base;
   CAP[2]=head+'22K gold, price of 1 to 10 pavan:\n'+[1,2,3,4,5,10].map(function(n){return n+' pavan: ₹'+inr(d.rate*8*n)}).join('\n')+'\n'+tail+tags;
   var ks=d.keys.filter(function(k){return k<=d.date}).slice(-30),vs=ks.map(function(k){return d.days[k]*8});
   CAP[3]='Kerala gold rate in the last '+ks.length+' days (22K, per pavan)\n\nToday: ₹'+inr(d.rate*8)+'\nHigh: ₹'+inr(Math.max.apply(null,vs))+'\nLow: ₹'+inr(Math.min.apply(null,vs))+'\n'+tail+tags;
-  CAP[4]='Kerala’s highest gold rate on record\n\n22K: ₹'+inr(d.hi)+' per gram (₹'+inr(d.hi*8)+' per pavan) on '+dl(d.hiK)+'.\nToday ('+dshort(d.date)+'): ₹'+inr(d.rate)+' per gram, '+((d.hi-d.rate)/d.hi*100).toFixed(1)+'% '+(d.rate<d.hi?'below':'above')+' the record.\n\nBased on the rates saved on keralagoldrates.in since Jan 2025.\n\nSee the full history: link in bio (keralagoldrates.in)'+tags;
+  CAP[4]='Kerala’s highest gold rate on record\n\n22K: ₹'+inr(d.hi)+' per gram (₹'+inr(d.hi*8)+' per pavan) on '+dl(d.hiK)+'.\nToday ('+dshort(d.date)+'): ₹'+inr(d.rate)+' per gram, '+((d.hi-d.rate)/d.hi*100).toFixed(1)+'% '+(d.rate<d.hi?'below':'above')+' the record.\n\nBased on the rates saved on keralagoldrates.in since Jan 2025.\n\nSee the full history: link in bio or visit https://keralagoldrates.in'+tags;
   $('cap').value=CAP[mode];
 }
 
