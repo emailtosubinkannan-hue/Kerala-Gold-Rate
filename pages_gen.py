@@ -31,6 +31,12 @@ CITIES = [
     ("kannur", "Kannur", "കണ്ണൂർ", "Kannur", "കണ്ണൂർ", "കണ്ണൂരിലെ", "കണ്ണൂരിൽ"),
     ("palakkad", "Palakkad", "പാലക്കാട്", "Palakkad", "പാലക്കാട്", "പാലക്കാട്ടെ", "പാലക്കാട്ട്"),
     ("malappuram", "Malappuram", "മലപ്പുറം", "Malappuram", "മലപ്പുറം", "മലപ്പുറത്തെ", "മലപ്പുറത്ത്"),
+    ("alappuzha", "Alappuzha", "ആലപ്പുഴ", "Alappuzha", "ആലപ്പുഴ", "ആലപ്പുഴയിലെ", "ആലപ്പുഴയിൽ"),
+    ("kottayam", "Kottayam", "കോട്ടയം", "Kottayam", "കോട്ടയം", "കോട്ടയത്തെ", "കോട്ടയത്ത്"),
+    ("idukki", "Idukki", "ഇടുക്കി", "Idukki", "ഇടുക്കി", "ഇടുക്കിയിലെ", "ഇടുക്കിയിൽ"),
+    ("pathanamthitta", "Pathanamthitta", "പത്തനംതിട്ട", "Pathanamthitta", "പത്തനംതിട്ട", "പത്തനംതിട്ടയിലെ", "പത്തനംതിട്ടയിൽ"),
+    ("wayanad", "Wayanad", "വയനാട്", "Wayanad", "വയനാട്", "വയനാട്ടിലെ", "വയനാട്ടിൽ"),
+    ("kasaragod", "Kasaragod", "കാസർഗോഡ്", "Kasaragod", "കാസർഗോഡ്", "കാസർഗോഡിലെ", "കാസർഗോഡ്"),
 ]
 
 WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
@@ -223,9 +229,12 @@ def build_page(base, lang, city, rate, date, updated, days):
          "pb": inr(bill(rate, 8)[1]), "dist": dist or ""}
     url = _urls(base, lang, slug)
     other_url = _urls(base, other, slug)
-    title = (t["city_title"] if city else t["home_title"]).format(**f)
+    ft = dict(f)
+    if city and lang == "en" and dist != cname:   # Kochi is searched as Ernakulam too
+        ft["c"] = f"{cname} ({dist})"
+    title = (t["city_title"] if city else t["home_title"]).format(**ft)
     desc = (t["city_desc"] if city else t["home_desc"]).format(**f)
-    h1 = (t["city_h1"] if city else t["home_h1"]).format(**f)
+    h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
     lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
     faqs = [(q.format(**f), a.format(**f)) for q, a in (t["faq_city"] if city else t["faq_home"])]
