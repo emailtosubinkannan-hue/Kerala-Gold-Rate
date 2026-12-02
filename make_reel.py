@@ -5,7 +5,7 @@ Renders reel.html frame by frame in a headless browser, speaks the text with the
 free Microsoft neural voices (edge-tts), and joins them with ffmpeg.
 If the voice cannot be made, the video is made without sound and a warning is printed.
 
-  python make_reel.py            # writes reel-out/kerala-gold-rate-english.mp4 and ...-malayalam.mp4
+  python make_reel.py            # writes reel-out/kerala-gold-rate-malayalam.mp4
   python make_reel.py --silent   # no voice at all (for testing)
 """
 import asyncio
@@ -21,7 +21,7 @@ import threading
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "reel-out")
 FPS = 24
-VOICES = {"en": ("en-IN-NeerjaNeural", "english"), "ml": ("ml-IN-SobhanaNeural", "malayalam")}
+VOICES = {"ml": ("ml-IN-SobhanaNeural", "malayalam")}
 
 
 def serve():
@@ -47,9 +47,11 @@ def make_voice(text, voice, path):
 
 
 def duration(path):
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                       capture_output=True, text=True)
-    return float(r.stdout.strip())
+    """Exact length: decode the whole file (the length in a streamed mp3 header can be too short)."""
+    r = subprocess.run(["ffmpeg", "-i", path, "-f", "null", "-"], capture_output=True, text=True)
+    last = [l for l in r.stderr.replace("\r", "\n").split("\n") if "time=" in l][-1]
+    h, m, s = last.split("time=")[1].split()[0].split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
 
 
 def main():
@@ -70,16 +72,19 @@ def main():
             print(lang, "->", text)
             mp3 = os.path.join(OUT, f"voice-{lang}.mp3")
             have = (not silent) and make_voice(text, voice, mp3)
-            total = max(base_dur, (duration(mp3) + 1.2) if have else 0)
+            voice_len = duration(mp3) if have else 0
+            total = max(base_dur, voice_len + 1.5)
+            # stretch the animation so it finishes with the voice, never faster than normal
+            speed = min(1.0, base_dur / max(1.0, total - 1.0))
             n = int(total * FPS)
             out = os.path.join(OUT, f"kerala-gold-rate-{name}.mp4")
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-"]
             cmd += ["-i", mp3] if have else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
             cmd += ["-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-movflags", "+faststart", "-shortest", out]
+                    "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-movflags", "+faststart", out]
             ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
             for i in range(n):
-                t = min(i / FPS, base_dur) if i / FPS < base_dur else base_dur
+                t = min(i / FPS * speed, base_dur)
                 data = pg.evaluate("t=>{window.renderFrame(t);return document.getElementById('cv').toDataURL('image/png')}", t)
                 ff.stdin.write(base64.b64decode(data.split(",", 1)[1]))
             ff.stdin.close()

@@ -32,20 +32,15 @@ ol{padding-left:20px}
 <body>
 <main>
 <h1>Gold rate reel</h1>
-<p class="sub">A short animated video with a voice that says whether gold went up or down.</p>
-<div class="tabs" role="group" aria-label="Voice language">
-<button type="button" id="l1" aria-pressed="true">English voice</button>
-<button type="button" id="l2" aria-pressed="false">Malayalam voice</button>
-</div>
+<p class="sub">A short animated video with a Malayalam voice that says whether gold went up or down.</p>
 <canvas id="cv" width="1080" height="1350" role="img" aria-label="Animated gold rate preview"></canvas>
 <div class="row"><button type="button" id="play">Play with voice</button></div>
 <div id="msg" role="status" aria-live="polite"></div>
 
 <h2>Download today's video</h2>
-<p class="n">A new video is made every morning after the rate is posted, with a natural voice. It is ready to post as an Instagram reel.</p>
+<p class="n">A new video with a Malayalam voice is made every morning after the rate is posted. It is ready to post as an Instagram reel.</p>
 <div class="row">
-<a class="alt" id="dlen" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-english.mp4">English video</a>
-<a class="alt" id="dlml" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-malayalam.mp4">Malayalam video</a>
+<a id="dlml" href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate/releases/download/latest-reel/kerala-gold-rate-malayalam.mp4">Download Malayalam video</a>
 </div>
 <ol>
 <li>Tap a video button and save the file.</li>
@@ -56,7 +51,7 @@ ol{padding-left:20px}
 <script>
 (function(){
 var cv=document.getElementById('cv'),cx=cv.getContext('2d');
-var W=1080,H=1350,D=null,logo=new Image(),lang='en';
+var W=1080,H=1350,D=null,logo=new Image(),lang='ml';
 var GREEN='#0E3B2E',GREEN2='#0A2C22',CREAM='#FFF6DC',INK='#18261F',BROWN='#6B5320',MUTE='#A9C4B5';
 var SERIF='Georgia,"Times New Roman","Noto Serif",serif';
 var SANS='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif';
@@ -243,19 +238,22 @@ window.voiceText=function(l){
 window.reelReady=false;
 
 /* ---------- preview player ---------- */
-var raf=0,t0=0;
-function stop(){cancelAnimationFrame(raf);raf=0;if(window.speechSynthesis)speechSynthesis.cancel();$('play').textContent='Play with voice'}
-function loop(now){var t=(now-t0)/1000;window.renderFrame(Math.min(t,window.reelDuration));if(t<window.reelDuration)raf=requestAnimationFrame(loop);else stop()}
+var raf=0,t0=0,speaking=false;
+function stop(){cancelAnimationFrame(raf);raf=0;speaking=false;if(window.speechSynthesis)speechSynthesis.cancel();$('play').textContent='Play with voice'}
+function loop(now){
+  var t=(now-t0)/1000;window.renderFrame(Math.min(t,window.reelDuration));
+  // keep the last picture on screen until the voice has finished
+  if(t<window.reelDuration||speaking)raf=requestAnimationFrame(loop);else stop()}
 $('play').onclick=function(){
   if(!D)return;if(raf){stop();return}
-  $('play').textContent='Stop';
-  if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(window.voiceText(lang));u.lang=lang==='ml'?'ml-IN':'en-IN';u.rate=.95;
-    var vs=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(lang==='ml'?'ml':'en-in')===0});
-    if(vs.length)u.voice=vs[0];else if(lang==='ml')$('msg').textContent='This phone has no Malayalam voice, so the preview is silent. The downloaded video has a voice.';
+  $('play').textContent='Stop';$('msg').textContent='';
+  if(window.speechSynthesis){
+    var u=new SpeechSynthesisUtterance(window.voiceText('ml'));u.lang='ml-IN';u.rate=.95;
+    var vs=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf('ml')===0});
+    if(vs.length){u.voice=vs[0];speaking=true;u.onend=function(){speaking=false};u.onerror=function(){speaking=false}}
+    else $('msg').textContent='This phone has no Malayalam voice, so the preview is silent. The downloaded video has a voice.';
     speechSynthesis.speak(u)}
   t0=performance.now();raf=requestAnimationFrame(loop)};
-function setLang(l){lang=l;$('l1').setAttribute('aria-pressed',l==='en');$('l2').setAttribute('aria-pressed',l==='ml');$('msg').textContent=''}
-$('l1').onclick=function(){setLang('en')};$('l2').onclick=function(){setLang('ml')};
 
 logo.onload=function(){if(D)window.renderFrame(5.8)};logo.src='icon-192.png';
 var q=location.search.match(/data=([^&]+)/);
