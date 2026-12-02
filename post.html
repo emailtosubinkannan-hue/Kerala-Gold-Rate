@@ -41,6 +41,10 @@ ol{padding-left:20px;color:var(--muted);font-size:15px}
 <button type="button" id="t4" aria-pressed="false">Record</button>
 </div>
 
+<div class="tabs" role="group" aria-label="Picture style">
+<button type="button" id="s1" aria-pressed="true">Style 1: Classic</button>
+<button type="button" id="s2" aria-pressed="false">Style 2: Royal</button>
+</div>
 <canvas id="cv" width="1080" height="1350" role="img" aria-label="Preview of the Instagram picture"></canvas>
 
 <div class="row">
@@ -216,8 +220,129 @@ function t4(){
   cx.fillStyle=BROWN;cx.font='500 25px '+SANS;cx.textAlign='center';cx.fillText('Today: ₹'+inr(D.rate*8)+' per pavan ('+dshort(D.date)+')',W/2,1070);
   footer('Highest of the rates saved since Jan 2025. Indicative.');
 }
+/* ---------- style 2: royal ---------- */
+var GOLDTXT='#F3D473',SOFT='#EBDDB4',RL1='22K gold \u00B7 1 pavan',RL2='8 grams';
+function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function rFrame(t){
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2E0A16');g.addColorStop(1,'#10030A');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  var rg=cx.createRadialGradient(W/2,650,40,W/2,650,760);rg.addColorStop(0,'rgba(190,45,80,.55)');rg.addColorStop(.55,'rgba(110,20,45,.28)');rg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=rg;cx.fillRect(0,0,W,H);
+  // rising gold dust
+  for(var i=0;i<46;i++){var sp=24+rnd(i)*50,y=H-((t*sp+rnd(i+9)*H)%(H+40))+20,x=40+rnd(i+3)*(W-80)+Math.sin(t*.8+i)*14,r=1.6+rnd(i+5)*4.2,a=(.25+.5*rnd(i+7))*(.6+.4*Math.sin(t*2.4+i*1.7));
+    cx.save();cx.globalAlpha=Math.max(0,a);cx.shadowColor='#F3D473';cx.shadowBlur=14;cx.fillStyle='#F7E08A';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.restore()}
+  // frame
+  cx.strokeStyle=goldH(0,W);cx.lineWidth=6;rr(30,30,W-60,H-60,46);cx.stroke();
+  cx.strokeStyle='rgba(243,212,115,.45)';cx.lineWidth=2;rr(46,46,W-92,H-92,36);cx.stroke();
+  [[62,62],[W-62,62],[62,H-62],[W-62,H-62]].forEach(function(c){cx.fillStyle='#F3D473';cx.save();cx.translate(c[0],c[1]);cx.rotate(Math.PI/4);cx.fillRect(-9,-9,18,18);cx.restore()});
+}
+function rHeader(){
+  if(logo.complete&&logo.naturalWidth)cx.drawImage(logo,86,86,72,72);
+  cx.textAlign='left';cx.fillStyle=foilGrad(98,150);cx.font='700 38px '+SERIF;cx.fillText('Kerala Gold Rate',174,134);
+  cx.font='600 26px '+SANS;var tt=dl(D.date),w=cx.measureText(tt).width+48;
+  cx.strokeStyle='#C8962E';cx.lineWidth=3;rr(W-86-w,94,w,56,28);cx.stroke();cx.fillStyle=SOFT;cx.textAlign='center';cx.fillText(tt,W-86-w/2,131);cx.textAlign='left';
+}
+function rTitle(ml,en){
+  cx.textAlign='center';cx.save();cx.shadowColor='rgba(243,212,115,.55)';cx.shadowBlur=26;cx.fillStyle=foilGrad(205,285);cx.font='800 82px '+ML;cx.fillText(ml,W/2,278);cx.restore();
+  cx.fillStyle=SOFT;cx.font='600 32px '+SANS;cx.fillText(en,W/2,328);cx.textAlign='left';
+}
+function rPanel(x,y,w,h){
+  cx.save();cx.fillStyle='rgba(255,236,190,.07)';rr(x,y,w,h,38);cx.fill();cx.restore();
+  cx.strokeStyle=goldH(x,x+w);cx.lineWidth=4;rr(x,y,w,h,38);cx.stroke();
+  cx.strokeStyle='rgba(243,212,115,.3)';cx.lineWidth=2;rr(x+12,y+12,w-24,h-24,28);cx.stroke();
+}
+function rFooter(note){
+  cx.fillStyle='rgba(235,221,180,.75)';cx.font='500 23px '+SANS;cx.textAlign='center';cx.fillText(note,W/2,1306);
+  cx.save();cx.shadowColor='rgba(243,212,115,.4)';cx.shadowBlur=24;cx.fillStyle=goldH(72,1008);rr(72,1170,936,104,52);cx.fill();cx.restore();
+  cx.textAlign='left';cx.fillStyle='#3A0A18';cx.font='700 46px '+SERIF;cx.fillText('keralagoldrates.in',118,1236);
+  cx.fillStyle='#3A0A18';rr(738,1190,236,64,32);cx.fill();cx.fillStyle='#F3D473';cx.font='700 28px '+SANS;cx.textAlign='center';cx.fillText('Link in bio  →',856,1231);cx.textAlign='left';
+}
+function bigCoin(cx0,cy0,R,sx,t,txtA){
+  cx.save();cx.translate(cx0,cy0);
+  var halo=cx.createRadialGradient(0,0,R*.8,0,0,R*1.7);halo.addColorStop(0,'rgba(255,214,96,.38)');halo.addColorStop(1,'rgba(255,214,96,0)');cx.fillStyle=halo;cx.beginPath();cx.arc(0,0,R*1.7,0,7);cx.fill();
+  cx.scale(Math.max(.025,Math.abs(sx)),1);
+  cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=50;cx.shadowOffsetY=26;
+  var g=cx.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);g.addColorStop(0,'#FFF3B0');g.addColorStop(.45,'#E8BE4E');g.addColorStop(1,'#9A6C14');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,R,0,7);cx.fill();
+  cx.shadowColor='transparent';cx.shadowBlur=0;
+  cx.strokeStyle='rgba(120,80,10,.75)';cx.lineWidth=5;
+  for(var i=0;i<120;i++){var an=i/120*Math.PI*2;cx.beginPath();cx.moveTo(Math.cos(an)*R*.915,Math.sin(an)*R*.915);cx.lineTo(Math.cos(an)*R*.985,Math.sin(an)*R*.985);cx.stroke()}
+  cx.lineWidth=6;cx.strokeStyle='#8E6613';cx.beginPath();cx.arc(0,0,R*.88,0,7);cx.stroke();
+  var f=cx.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R*.86);f.addColorStop(0,'#F7DC84');f.addColorStop(1,'#CF9F32');cx.fillStyle=f;cx.beginPath();cx.arc(0,0,R*.86,0,7);cx.fill();
+  cx.lineWidth=3;cx.strokeStyle='rgba(255,243,176,.8)';cx.beginPath();cx.arc(0,0,R*.8,0,7);cx.stroke();
+  cx.save();cx.beginPath();cx.arc(0,0,R*.98,0,7);cx.clip();
+  var ph=((t-2.2)%3.4)/.9;if(t>2.2&&ph>=0&&ph<1){var bx=-R*1.3+ph*R*2.6;var sh=cx.createLinearGradient(bx-90,0,bx+90,0);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.55)');sh.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=sh;cx.save();cx.rotate(.5);cx.fillRect(bx-90,-R*1.6,180,R*3.2);cx.restore()}
+  cx.restore();
+  if(txtA>0){cx.globalAlpha=txtA;cx.textAlign='center';
+    function emb(txt,y,font){cx.font=font;cx.fillStyle='rgba(255,246,200,.75)';cx.fillText(txt,2,y+2);cx.fillStyle='#5A3B04';cx.fillText(txt,0,y)}
+    emb(RL1,-R*.40,'700 '+Math.round(R*.125)+'px '+SANS);
+    var s='₹'+inr(D._val!=null?D._val:D.rate*8),fs=Math.round(R*.46);cx.font='700 '+fs+'px '+SERIF;while(cx.measureText(s).width>R*1.46&&fs>40){fs-=4;cx.font='700 '+fs+'px '+SERIF}
+    emb(s,R*.16,'700 '+fs+'px '+SERIF);
+    emb(RL2,R*.5,'600 '+Math.round(R*.11)+'px '+SANS);}
+  cx.restore();
+}
+function rChip(txt,cxm,y,col,dir){
+  cx.font='700 36px '+SANS;var w=cx.measureText(txt).width+(dir?112:72),h=70;
+  cx.save();cx.shadowColor=col;cx.shadowBlur=28;cx.fillStyle='rgba(20,4,10,.78)';rr(cxm-w/2,y,w,h,35);cx.fill();cx.restore();
+  cx.strokeStyle=col;cx.lineWidth=3;rr(cxm-w/2,y,w,h,35);cx.stroke();
+  var x=cxm-w/2+36;
+  if(dir){cx.fillStyle=col;cx.beginPath();if(dir>0){cx.moveTo(x,y+48);cx.lineTo(x+22,y+48);cx.lineTo(x+11,y+20)}else{cx.moveTo(x,y+22);cx.lineTo(x+22,y+22);cx.lineTo(x+11,y+50)}cx.closePath();cx.fill();x+=42}
+  cx.fillStyle=col;cx.textAlign='left';cx.fillText(txt,x,y+48);
+}
+function rStat(x,y,label,val){
+  cx.fillStyle='rgba(255,236,190,.08)';rr(x,y,288,120,26);cx.fill();cx.strokeStyle=goldH(x,x+288);cx.lineWidth=3;rr(x,y,288,120,26);cx.stroke();
+  cx.textAlign='center';cx.fillStyle=SOFT;cx.font='600 25px '+SANS;cx.fillText(label,x+144,y+42);
+  cx.fillStyle=foilGrad(y+52,y+104);cx.font='700 46px '+SERIF;cx.fillText(val,x+144,y+96);cx.textAlign='left';
+}
+
+function rcoins(){coin(190,872,58);coin(910,884,44);coin(960,610,30)}
+function r1(){
+  rFrame(3);rHeader();rTitle('ഇന്നത്തെ സ്വർണവില','Today’s Kerala gold rate');
+  D._val=D.rate*8;RL1='22K gold · 1 pavan';RL2='8 grams';bigCoin(W/2,640,250,1,2.7,1);
+  if(D.prev!=null){var pv=(D.rate-D.prev)*8,up=pv>0,fl=pv===0;
+    rChip(fl?'No change from yesterday':(up?'₹'+inr(pv)+' up':'₹'+inr(-pv)+' down')+' from yesterday',W/2,915,fl?'#CFE0D4':(up?'#FF8F7E':'#7DF0A5'),fl?0:(up?1:-1))}
+  rcoins();rStat(72,1018,'22K per gram','₹'+inr(D.rate));rStat(396,1018,'24K per gram','₹'+inr(D.r24));rStat(720,1018,'18K per gram','₹'+inr(D.r18));
+  rFooter('22K board rate. Making charges and GST extra. Indicative.');
+}
+function r2(){
+  rFrame(3);rHeader();rTitle('ഇന്നത്തെ പവൻ വില','Kerala pavan price list, 22K');
+  rPanel(72,378,936,740);
+  cx.textAlign='left';cx.fillStyle=GOLDTXT;cx.font='600 28px '+SANS;cx.fillText('Pavan',124,442);cx.textAlign='right';cx.fillText('Price (before making charges)',950,442);
+  [1,2,3,4,5,10].forEach(function(n,i){var y=470+i*100;
+    cx.fillStyle=i%2?'rgba(255,236,190,.05)':'rgba(255,236,190,.11)';rr(104,y,872,90,24);cx.fill();
+    cx.textAlign='left';cx.fillStyle=SOFT;cx.font='700 42px '+SERIF;cx.fillText(n+' pavan',132,y+60);
+    cx.fillStyle='rgba(235,221,180,.6)';cx.font='500 26px '+SANS;cx.fillText('('+(n*8)+' g)',n>=10?322:308,y+59);
+    cx.textAlign='right';cx.fillStyle=foilGrad(y+14,y+72);cx.font='700 50px '+SERIF;cx.fillText('₹'+inr(D.rate*8*n),950,y+62);cx.textAlign='left'});
+  rFooter('22K board rate of '+dshort(D.date)+'. GST and making charges extra.');
+}
+function r3(){
+  rFrame(3);rHeader();rTitle('കഴിഞ്ഞ 30 ദിവസം','Kerala gold rate, last 30 days');rPanel(72,378,936,700);
+  var ks=D.keys.filter(function(k){return k<=D.date}).slice(-30),vs=ks.map(function(k){return D.days[k]*8});
+  var hi=Math.max.apply(null,vs),lo=Math.min.apply(null,vs),hiK=ks[vs.indexOf(hi)],loK=ks[vs.indexOf(lo)];
+  cx.textAlign='left';cx.fillStyle=SOFT;cx.font='600 30px '+SANS;cx.fillText('22K per pavan today',120,444);
+  var s='₹'+inr(D.rate*8);cx.font='700 110px '+SERIF;cx.save();cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=10;cx.fillStyle=foilGrad(470,570);cx.fillText(s,120,560);cx.restore();
+  var c0=120,cy=620,cw=840,ch=330,pad=(hi-lo)*.18||500,mn=lo-pad,mx=hi+pad;
+  cx.strokeStyle='rgba(243,212,115,.16)';cx.lineWidth=2;for(var g=0;g<4;g++){var gy=cy+ch*g/3;cx.beginPath();cx.moveTo(c0,gy);cx.lineTo(c0+cw,gy);cx.stroke()}
+  function px(i){return c0+cw*i/Math.max(1,vs.length-1)}function py(v){return cy+ch*(1-(v-mn)/(mx-mn))}
+  var fl=cx.createLinearGradient(0,cy,0,cy+ch);fl.addColorStop(0,'rgba(243,212,115,.38)');fl.addColorStop(1,'rgba(243,212,115,0)');
+  cx.beginPath();vs.forEach(function(v,i){i?cx.lineTo(px(i),py(v)):cx.moveTo(px(i),py(v))});cx.lineTo(px(vs.length-1),cy+ch);cx.lineTo(px(0),cy+ch);cx.closePath();cx.fillStyle=fl;cx.fill();
+  cx.save();cx.shadowColor='rgba(243,212,115,.7)';cx.shadowBlur=18;cx.beginPath();vs.forEach(function(v,i){i?cx.lineTo(px(i),py(v)):cx.moveTo(px(i),py(v))});cx.strokeStyle=goldH(c0,c0+cw);cx.lineWidth=8;cx.lineJoin='round';cx.stroke();cx.restore();
+  var li=vs.length-1;cx.fillStyle='#FFF6DC';cx.beginPath();cx.arc(px(li),py(vs[li]),14,0,7);cx.fill();cx.strokeStyle='#C8962E';cx.lineWidth=5;cx.stroke();
+  function mk(x,y,l,d,top){cx.fillStyle='#FFF6DC';cx.beginPath();cx.arc(x,y,9,0,7);cx.fill();cx.font='700 28px '+SANS;var tt=l+' ('+d+')',w=cx.measureText(tt).width;
+    var tx=Math.min(Math.max(x-w/2,120),960-w),ty=top?y-24:y+48;cx.textAlign='left';cx.fillStyle='#FFF6DC';cx.fillText(tt,tx,ty)}
+  mk(px(vs.indexOf(hi)),py(hi),'High ₹'+inr(hi),dshort(hiK),true);mk(px(vs.indexOf(lo)),py(lo),'Low ₹'+inr(lo),dshort(loK),false);
+  cx.fillStyle='rgba(235,221,180,.7)';cx.font='500 26px '+SANS;cx.textAlign='left';cx.fillText(dshort(ks[0]),c0,cy+ch+60);cx.textAlign='right';cx.fillText(dshort(ks[ks.length-1]),c0+cw,cy+ch+60);cx.textAlign='left';
+  rFooter('22K board rate saved each day. Indicative.');
+}
+function r4(){
+  rFrame(3);rHeader();rTitle('റെക്കോർഡ് വില','Kerala’s highest gold rate');
+  D._val=D.hi*8;RL1='Record · 1 pavan';RL2='on '+dl(D.hiK);bigCoin(W/2,640,250,1,2.7,1);
+  var pct=(D.hi-D.rate)/D.hi*100;
+  rChip(Math.abs(pct).toFixed(1)+'% '+(pct>=0?'below':'above')+' the record today',W/2,915,'#F3D473',0);
+  rcoins();rStat(72,1018,'Record per gram','₹'+inr(D.hi));rStat(396,1018,'Today per gram','₹'+inr(D.rate));rStat(720,1018,'Today per pavan','₹'+inr(D.rate*8));
+  rFooter('Highest of the rates saved since Jan 2025. Indicative.');
+}
+var RT=[null,r1,r2,r3,r4],style=1;
 var T=[null,t1,t2,t3,t4],CAP=[];
-function draw(){if(!D)return;T[mode]()}
+function draw(){if(!D)return;(style===2?RT:T)[mode]()}
 
 function caption(){
   var d=D,p=d.prev,ch='';
@@ -237,9 +362,11 @@ function caption(){
 var NAMES=['','','-pavan-list','-30-days','-record'];
 function setMode(m){mode=m;for(var i=1;i<=4;i++)$('t'+i).setAttribute('aria-pressed',i===m);draw();if(D)$('cap').value=CAP[m]}
 for(var i=1;i<=4;i++)(function(i){$('t'+i).onclick=function(){setMode(i)}})(i);
+function setStyle(n){style=n;$('s1').setAttribute('aria-pressed',n===1);$('s2').setAttribute('aria-pressed',n===2);draw()}
+$('s1').onclick=function(){setStyle(1)};$('s2').onclick=function(){setStyle(2)};
 
 function blob(cb){cv.toBlob(cb,'image/png')}
-function fname(){return 'kerala-gold-rate-'+D.date+NAMES[mode]+'.png'}
+function fname(){return 'kerala-gold-rate-'+D.date+NAMES[mode]+(style===2?'-royal':'')+'.png'}
 $('dl').onclick=function(){if(!D)return;blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Picture saved. Now copy the caption.'})};
 $('cp').onclick=function(){var t=$('cap');t.select();try{navigator.clipboard.writeText(t.value).then(function(){$('msg').textContent='Caption copied.'},function(){document.execCommand('copy');$('msg').textContent='Caption copied.'})}catch(e){document.execCommand('copy');$('msg').textContent='Caption copied.'}};
 if(navigator.canShare&&navigator.share){$('sh').hidden=false;$('sh').onclick=function(){blob(function(b){var f=new File([b],fname(),{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:$('cap').value}).catch(function(){})}else{$('msg').textContent='Sharing is not supported here. Use Download picture.'}})}}
