@@ -2,11 +2,11 @@ name: Update gold rate
 
 on:
   schedule:
-    # GitHub starts scheduled runs late (often 30-70 minutes), so run often and
-    # at odd minutes. The script saves only when the rate changed.
-    # Morning, India time: 09:17, 09:47, 10:17, 10:47, 11:17, 11:47, 12:17
-    - cron: "47 3 * * *"
-    - cron: "17,47 4,5,6 * * *"
+    # GitHub starts scheduled runs late (often 15-60 minutes) and sometimes skips them,
+    # so the morning is covered every 10 minutes at odd minutes. The script saves only
+    # when the rate changed, so extra runs cost nothing.
+    # Morning, India time: 08:33 to 12:23 (the board usually posts about 9:30 to 10:30)
+    - cron: "3,13,23,33,43,53 3,4,5,6 * * *"
     # Afternoon and evening, India time: 14:47, 15:17, 17:47, 18:17, 20:47, 21:17
     - cron: "17,47 9,12,15 * * *"
   workflow_dispatch:
