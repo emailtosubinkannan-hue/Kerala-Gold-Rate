@@ -1,0 +1,88 @@
+name: Daily Instagram post
+
+# Publishes three pictures and one Reel to Instagram after the morning rate arrives.
+# Starts building at 09:50 India time, publishes from 10:00, and keeps trying until
+# 12:20 in case the board posts late. It posts once a day (the record is social/posted.json).
+# Nothing happens until the secrets IG_ACCESS_TOKEN and IG_USER_ID are added to the repository.
+
+on:
+  schedule:
+    - cron: "20,30,40,50 4 * * *"
+    - cron: "0,10,20,30,40,50 5,6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "token-test = check the Instagram token only; dry-run = build the pictures and videos but publish nothing; publish = run now like the schedule"
+        type: choice
+        options: [token-test, dry-run, publish]
+        default: token-test
+      force:
+        description: "Publish even if today was already posted (only with mode publish)"
+        type: boolean
+        default: false
+      variant:
+        description: "Reel voice"
+        type: choice
+        options: [female, male]
+        default: female
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_API_HOST: ${{ vars.IG_API_HOST }}
+      IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+      REEL_VARIANT: ${{ github.event.inputs.variant || vars.REEL_VARIANT || 'female' }}
+      MODE: ${{ github.event.inputs.mode || 'auto' }}
+      FORCE: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Check the Instagram token
+        if: env.MODE == 'token-test'
+        run: python daily_post.py --token-test
+      - name: Is it time to post?
+        id: gate
+        if: env.MODE != 'token-test'
+        run: |
+          if [ "$MODE" = "dry-run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else python daily_post.py --check $FORCE; fi
+      - name: Install tools
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-smc-manjari fonts-liberation
+          pip install playwright edge-tts gTTS pillow
+          python -m playwright install --with-deps chromium
+      - name: Build, host and publish
+        if: steps.gate.outputs.go == 'true'
+        shell: bash
+        run: |
+          if [ "$MODE" = "dry-run" ]; then python daily_post.py --dry-run --force 2>&1 | tee dry-run-log.txt
+          else python daily_post.py $FORCE 2>&1 | tee post-log.txt; fi
+      - name: Keep the dry-run files for download
+        if: env.MODE == 'dry-run' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-media
+          path: |
+            social/kerala-gold-rate-*-royal-*.jpg
+            reel-out/*.mp4
+            reel-out/reel-log.txt
+            dry-run-log.txt
+          retention-days: 3
