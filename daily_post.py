@@ -1,4 +1,4 @@
-"""Daily Instagram post: three pictures and one Reel, published after the morning rate arrives.
+"""Daily Instagram post: one carousel (three pictures) and one Reel with its own cover, published after the morning rate arrives.
 
     python daily_post.py --check            exit 0 and print go=true/false (is it time, is there a new rate, secrets set?)
     python daily_post.py                    build, host on the website, wait for 10:00 India time, publish
@@ -18,7 +18,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 PUBLISH_FROM = (10, 0)            # India time: never publish before this
 BUILD_FROM = (9, 50)              # India time: start building from here
 STATE = "social/posted.json"
-ITEMS = ["today", "pavan", "30days", "reel"]
+ITEMS = ["carousel", "reel"]
 HOST = os.environ.get("IG_API_HOST") or "graph.instagram.com"
 VER = os.environ.get("IG_API_VERSION") or "v23.0"
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
@@ -121,6 +121,56 @@ def build_pictures(day):
     finally:
         srv.terminate()
     return caps
+
+
+COVER_HTML = """<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Manjari","Noto Sans Malayalam","Noto Sans","DejaVu Sans",sans-serif;color:#fbefcf;
+background:radial-gradient(900px 800px at 50% 38%,#7a2a2f 0,transparent 62%),linear-gradient(175deg,#4b161c,#240a0e 75%)}
+.brand{position:absolute;top:290px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;color:#e5b93e;letter-spacing:1px}
+.ml{position:absolute;top:350px;left:40px;right:40px;text-align:center;font-size:108px;font-weight:700;line-height:1.35;color:#f6d77a;text-shadow:0 4px 30px rgba(229,185,62,.35)}
+.en{position:absolute;top:690px;left:0;right:0;text-align:center;font-size:44px;color:#e9d7a8}
+.coin{position:absolute;left:170px;top:780px;width:740px;height:740px;border-radius:50%;
+background:radial-gradient(circle at 35% 28%,#fff0a8,#ebc45a 38%,#c8962e 70%,#a87714);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 0 0 14px rgba(255,240,170,.35)}
+.coin:before{content:"";position:absolute;inset:50px;border-radius:50%;border:6px solid rgba(90,59,4,.55)}
+.k{position:absolute;top:200px;left:0;right:0;text-align:center;font:700 50px "DejaVu Sans",sans-serif;color:#5a3b04}
+.p{position:absolute;top:275px;left:0;right:0;text-align:center;font:800 128px "DejaVu Sans",sans-serif;color:#3d2603;letter-spacing:-2px}
+.u{position:absolute;top:470px;left:0;right:0;text-align:center;font:600 44px "DejaVu Sans",sans-serif;color:#5a3b04}
+.chip{position:absolute;top:1555px;left:0;right:0;text-align:center}
+.chip span{display:inline-block;padding:18px 44px;border-radius:60px;font:700 46px "DejaVu Sans",sans-serif;background:rgba(0,0,0,.35);border:3px solid __CHIPC__;color:__CHIPC__}
+.date{position:absolute;top:1690px;left:0;right:0;text-align:center;font:600 42px "DejaVu Sans",sans-serif;color:#e9d7a8}
+</style>
+<div class="brand">KERALA GOLD RATE</div>
+<div class="ml">ഇന്നത്തെ<br>സ്വർണവില</div>
+<div class="en">Kerala gold rate today</div>
+<div class="coin"><div class="k">22K · 1 pavan</div><div class="p">__PAVAN__</div><div class="u">8 grams</div></div>
+<div class="chip"><span>__CHIP__</span></div>
+<div class="date">__DATE__ · keralagoldrates.in</div>"""
+
+
+def build_cover(day):
+    from playwright.sync_api import sync_playwright
+    t, g, prev = rates()
+    date = dt.date.fromisoformat(t["date"])
+    diff = (g - prev) * 8 if prev else 0
+    if diff > 0:
+        chip, col = f"▲ ₹{inr(diff)} up from yesterday", "#7be0a0"
+    elif diff < 0:
+        chip, col = f"▼ ₹{inr(-diff)} down from yesterday", "#ff9a8a"
+    else:
+        chip, col = "No change from yesterday", "#e9d7a8"
+    html = (COVER_HTML.replace("__PAVAN__", "₹" + inr(g * 8)).replace("__CHIP__", chip).replace("__CHIPC__", col)
+            .replace("__DATE__", f"{date.day} {date.strftime('%b %Y')}"))
+    fn = f"social/kerala-gold-rate-reel-cover-{day}.jpg"
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.set_content(html)
+        pg.wait_for_timeout(800)
+        pg.screenshot(path=fn, type="jpeg", quality=92)
+        b.close()
+    log("cover", fn)
+    return fn
 
 
 def build_reel(day):
@@ -247,17 +297,34 @@ def wait_container(cid, minutes=10):
     raise SystemExit("Instagram took too long to process the media")
 
 
-def publish(kind, url, caption, alt=None):
-    if kind == "reel":
-        params = {"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "true"}
-    else:
-        params = {"image_url": url, "caption": caption}
-        if alt:
-            params["alt_text"] = alt
+def publish_reel(url, caption, cover_url=None):
+    params = {"media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "true"}
+    if cover_url:
+        params["cover_url"] = cover_url
     cid = api(f"{IGID}/media", params)["id"]
     wait_container(cid)
-    mid = api(f"{IGID}/media_publish", {"creation_id": cid})["id"]
-    return mid
+    return api(f"{IGID}/media_publish", {"creation_id": cid})["id"]
+
+
+def publish_carousel(urls, alts, caption):
+    kids = []
+    for key in ("today", "pavan", "30days"):
+        p = {"image_url": urls[key], "is_carousel_item": "true"}
+        if alts.get(key):
+            p["alt_text"] = alts[key]
+        kids.append(api(f"{IGID}/media", p)["id"])
+    for k in kids:
+        wait_container(k)
+    cid = api(f"{IGID}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption})["id"]
+    wait_container(cid)
+    return api(f"{IGID}/media_publish", {"creation_id": cid})["id"]
+
+
+def carousel_caption(first):
+    note = "Swipe for the 1 to 10 pavan price list and the 30-day chart \u27a1\ufe0f"
+    if "\n\nBefore making charges" in first:
+        return first.replace("\n\nBefore making charges", "\n\n" + note + "\n\nBefore making charges", 1)
+    return first + "\n\n" + note
 
 
 def wait_until_publish_time():
@@ -296,14 +363,16 @@ def main():
     done = st.setdefault(today.isoformat(), {})
 
     caps = build_pictures(day)
+    cover = build_cover(day)
     reel = build_reel(day)
-    files = [f"social/kerala-gold-rate-{n}-{day}.jpg" for n in ("today-royal", "pavan-list-royal", "30-days-royal")] + ([reel] if reel else [])
+    pics = [f"social/kerala-gold-rate-{n}-{day}.jpg" for n in ("today-royal", "pavan-list-royal", "30-days-royal")]
+    files = pics + [cover] + ([reel] if reel else [])
     if dry:
         log("dry run: built", files, "- nothing committed or published")
         return
     commit_push(f"Daily Instagram media for {today.isoformat()}", files, remove=prune(today))
     urls = {}
-    for key, f in zip(["today", "pavan", "30days"] + (["reel"] if reel else []), files):
+    for key, f in zip(["today", "pavan", "30days", "cover"] + (["reel"] if reel else []), files):
         urls[key] = wait_public(f)
         log("live:", urls[key])
     if not force:
@@ -313,12 +382,13 @@ def main():
     for key in ITEMS:
         if key in done and not force:
             continue
-        if key not in urls:
-            failed.append(key)
-            continue
         try:
-            done[key] = publish("reel" if key == "reel" else "image", urls[key],
-                                reel_caption() if key == "reel" else caps[key], alts.get(key))
+            if key == "carousel":
+                done[key] = publish_carousel(urls, alts, carousel_caption(caps["today"]))
+            else:
+                if "reel" not in urls:
+                    raise SystemExit("no reel video was built")
+                done[key] = publish_reel(urls["reel"], reel_caption(), urls.get("cover"))
             log("published", key, done[key])
             save_state(st)
             commit_push(f"Record Instagram post {key} {today.isoformat()}", [STATE])
@@ -328,7 +398,7 @@ def main():
         time.sleep(20)
     if failed:
         raise SystemExit("not published: " + ", ".join(failed))
-    log("all four posts published")
+    log("carousel and Reel published")
 
 
 if __name__ == "__main__":

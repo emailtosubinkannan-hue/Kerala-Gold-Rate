@@ -1,6 +1,7 @@
 name: Daily Instagram post
 
-# Publishes three pictures and one Reel to Instagram after the morning rate arrives.
+# Publishes one carousel post (three pictures, swipe) and one Reel (with a made cover picture)
+# to Instagram after the morning rate arrives.
 # Starts building at 09:50 India time, publishes from 10:00, and keeps trying until
 # 12:20 in case the board posts late. It posts once a day (the record is social/posted.json).
 # Nothing happens until the secrets IG_ACCESS_TOKEN and IG_USER_ID are added to the repository.
@@ -82,6 +83,7 @@ jobs:
           name: dry-run-media
           path: |
             social/kerala-gold-rate-*-royal-*.jpg
+            social/kerala-gold-rate-reel-cover-*.jpg
             reel-out/*.mp4
             reel-out/reel-log.txt
             dry-run-log.txt
