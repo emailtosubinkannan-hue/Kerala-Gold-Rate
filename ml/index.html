@@ -720,6 +720,8 @@ var ML={
 "Turn on rate notifications":"വില അറിയിപ്പുകൾ ഓണാക്കുക",
 "Rate notifications are on. Tap to turn off":"വില അറിയിപ്പുകൾ ഓണാണ്. ഓഫാക്കാൻ ടാപ്പ് ചെയ്യുക",
 "Notifications are on":"അറിയിപ്പുകൾ ഓണാണ്",
+"Could not turn on notifications. Please try again in a minute.":"അറിയിപ്പുകൾ ഓണാക്കാൻ കഴിഞ്ഞില്ല. ഒരു മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+"Notifications are not on yet":"അറിയിപ്പുകൾ ഇതുവരെ ഓണല്ല",
 "Notifications are blocked":"അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു",
 "Allow notifications for this site in your browser settings, then tap the bell again.":"ബ്രൗസർ ക്രമീകരണത്തിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിച്ച ശേഷം വീണ്ടും മണിയിൽ ടാപ്പ് ചെയ്യുക.",
 "You will get the new Kerala gold rate each morning.":"ഓരോ രാവിലെയും പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
@@ -1944,7 +1946,7 @@ mkLoad();setInterval(mkLoad,300000);
    window.OneSignalDeferred=window.OneSignalDeferred||[];
    window.OneSignalDeferred.push(function(O){
     O.init({appId:APP,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true})
-     .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},rej)});
+     .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},function(e){try{console.warn('OneSignal init failed',e)}catch(x){}rej(e)})});
    var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=rej;document.head.appendChild(s)});
   sdk.catch(function(){sdk=null});
   return sdk}
@@ -1955,7 +1957,7 @@ mkLoad();setInterval(mkLoad,300000);
     if(!O.Notifications.permission){paint();return}
     return Promise.resolve(O.User.PushSubscription.optIn()).then(function(){
      ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate each morning.'))})})
-  }).catch(function(){paint()})}
+  }).catch(function(e){paint();var m=String((e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
  function disable(){
   ls(KEY,null);
   if(OS){try{OS.User.PushSubscription.optOut()}catch(e){}}
