@@ -39,14 +39,14 @@ def serve():
     return srv
 
 
-def make_voice(text, voice, path, allow_backup=True):
+def make_voice(text, voice, path, allow_backup=True, rate=None):
     """Return the name of the engine that made the voice, or None. Microsoft's neural voice first;
     if it is refused (cloud servers are sometimes blocked), Google's Malayalam voice as a backup."""
     try:
         import edge_tts
 
         async def go():
-            await edge_tts.Communicate(text, voice, rate=RATE, pitch=PITCH).save(path)
+            await edge_tts.Communicate(text, voice, rate=rate or RATE, pitch=PITCH).save(path)
 
         # Playwright's sync API keeps an event loop running in this thread, and asyncio.run() refuses to start
         # inside it ("cannot be called from a running event loop"). A separate thread has no loop of its own.
