@@ -464,7 +464,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
 <section class="nt" id="nt" role="region" aria-labelledby="nt-t" hidden>
 <div class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg></div>
-<div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification each morning with the new Kerala rate. No sign-up.</p>
+<div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification every morning around 10 am, as soon as the new Kerala rate is posted. No sign-up.</p>
 <div class="na"><button type="button" class="nb1" id="nt-go" data-i18n>Notify me</button><button type="button" class="nb2" id="nt-no" data-i18n>Not now</button></div></div>
 <button type="button" class="nx" id="nt-x" aria-label="Close">&times;</button>
 </section>
@@ -715,7 +715,7 @@ var ML={
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
 "Got it":"ശരി",
 "Get tomorrow's gold rate":"നാളത്തെ സ്വർണവില അറിയൂ",
-"One free notification each morning with the new Kerala rate. No sign-up.":"ഓരോ രാവിലെയും പുതിയ കേരള നിരക്കുമായി ഒരു സൗജന്യ അറിയിപ്പ്. സൈൻ-അപ്പ് വേണ്ട.",
+"One free notification every morning around 10 am, as soon as the new Kerala rate is posted. No sign-up.":"പുതിയ കേരള നിരക്ക് വന്നാലുടൻ, എല്ലാ ദിവസവും രാവിലെ ഏകദേശം 10 മണിക്ക് ഒരു സൗജന്യ അറിയിപ്പ്. സൈൻ-അപ്പ് വേണ്ട.",
 "Notify me":"അറിയിക്കൂ",
 "Turn on rate notifications":"വില അറിയിപ്പുകൾ ഓണാക്കുക",
 "Rate notifications are on. Tap to turn off":"വില അറിയിപ്പുകൾ ഓണാണ്. ഓഫാക്കാൻ ടാപ്പ് ചെയ്യുക",
@@ -724,7 +724,7 @@ var ML={
 "Notifications are not on yet":"അറിയിപ്പുകൾ ഇതുവരെ ഓണല്ല",
 "Notifications are blocked":"അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു",
 "Allow notifications for this site in your browser settings, then tap the bell again.":"ബ്രൗസർ ക്രമീകരണത്തിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിച്ച ശേഷം വീണ്ടും മണിയിൽ ടാപ്പ് ചെയ്യുക.",
-"You will get the new Kerala gold rate each morning.":"ഓരോ രാവിലെയും പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
+"You will get the new Kerala gold rate every morning around 10 am.":"എല്ലാ ദിവസവും രാവിലെ ഏകദേശം 10 മണിക്ക് പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
 "We will alert you when the rate changes. For alerts while the site is closed, add the app to your home screen.":"വില മാറുമ്പോൾ അറിയിക്കും. സൈറ്റ് അടച്ചിരിക്കുമ്പോഴും അറിയിപ്പ് ലഭിക്കാൻ ആപ്പ് ഹോം സ്ക്രീനിൽ ചേർക്കുക.",
 "916 Hallmark":"916 ഹാൾമാർക്ക്",
 "Last 30 days (22K · 1 pavan)":"കഴിഞ്ഞ 30 ദിവസം (22K · 1 പവൻ)",
@@ -1956,7 +1956,7 @@ mkLoad();setInterval(mkLoad,300000);
    return O.Notifications.requestPermission().then(function(){
     if(!O.Notifications.permission){paint();return}
     return Promise.resolve(O.User.PushSubscription.optIn()).then(function(){
-     ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate each morning.'))})})
+     ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate every morning around 10 am.'))})})
   }).catch(function(e){paint();var m=String((e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
  function disable(){
   ls(KEY,null);
