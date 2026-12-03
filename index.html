@@ -1872,6 +1872,7 @@ function setLang(l,save){
  document.documentElement.setAttribute('lang',LANG);
  if(save){try{localStorage.setItem('kgr_lang',LANG)}catch(e){}}
  applyStatic();
+ if(typeof kgrPushLang==='function')kgrPushLang();
  if(typeof mkRender==='function')mkRender();
  if(DATA){prep(DATA);render(DATA)}}
 function closeAsk(){document.documentElement.className=document.documentElement.className.replace(/\bask\b/g,'').trim();
@@ -1911,45 +1912,65 @@ mkLoad();setInterval(mkLoad,300000);
 /* ===== install banner and offline support ===== */
 (function(){
  var KEY='kgr_inst',scrolled=false,dp=null,box=$('inst'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream,tries=0;
- /* ===== rate notification ===== */
+ /* ===== morning rate notification (OneSignal web push) =====
+    The bell and the card ask for permission; OneSignal keeps the subscription. Each visitor is tagged with the page
+    language (lang = en or ml) so the morning message arrives in the right language. The App ID is read from
+    /onesignal.json, which the "OneSignal setup" workflow writes. Until that file exists the bell stays hidden. */
 (function(){
- var KEY='kgr_nt',SNZ='kgr_nt_z';
- var okEnv='Notification' in window&&'serviceWorker' in navigator;
+ var KEY='kgr_nt',SNZ='kgr_nt_z',APP=null,OS=null,sdk=null;
+ var okEnv='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
  var bell=$('bell'),card=$('nt');
  if(!okEnv||!bell||!card)return;
  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
- var granted=function(){return Notification.permission==='granted'};
- var on=function(){return granted()&&ls(KEY)==='1'};
- function swSend(m){return navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage(m);return r}).catch(function(){})}
- function seen(){swSend({type:'seen',lang:(typeof LANG!=='undefined'?LANG:'en')})}
+ var lang=function(){return typeof LANG!=='undefined'&&LANG==='ml'?'ml':'en'};
+ var on=function(){
+  if(Notification.permission!=='granted')return false;
+  if(OS){try{return OS.User.PushSubscription.optedIn===true}catch(e){}}
+  return ls(KEY)==='1'};
  function paint(){
+  if(!APP){bell.hidden=true;card.hidden=true;return}
   bell.hidden=false;
   var o=!on();bell.className='bell'+(o?' off':'');
   bell.setAttribute('aria-label',tr(o?'Turn on rate notifications':'Rate notifications are on. Tap to turn off'));
   var snz=+ls(SNZ)||0;
   card.hidden=!(o&&Notification.permission!=='denied'&&Date.now()>snz)}
- function say(t){card.hidden=false;card.className='nt done';$('nt-t').textContent=tr('Notifications are on');$('nt-s').textContent=t;setTimeout(function(){card.hidden=true},9000)}
- function periodic(){
-  return navigator.serviceWorker.ready.then(function(r){
-   if(!r.periodicSync)return false;
-   return r.periodicSync.register('kgr-rate',{minInterval:6*3600*1000}).then(function(){return true},function(){return false})}).catch(function(){return false})}
+ function say(t,h){card.hidden=false;card.className='nt done';$('nt-t').textContent=tr(h||'Notifications are on');$('nt-s').textContent=t;setTimeout(function(){card.hidden=true;card.className='nt';paint()},9000)}
+ function tag(){
+  if(!OS)return;
+  try{OS.User.addTag('lang',lang());if(/[?&]pushtest=1/.test(location.search)||ls('kgr_pt')==='1'){ls('kgr_pt','1');OS.User.addTag('test','1')}}catch(e){}}
+ function load(){
+  if(sdk)return sdk;
+  sdk=new Promise(function(res,rej){
+   window.OneSignalDeferred=window.OneSignalDeferred||[];
+   window.OneSignalDeferred.push(function(O){
+    O.init({appId:APP,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true})
+     .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},rej)});
+   var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=rej;document.head.appendChild(s)});
+  sdk.catch(function(){sdk=null});
+  return sdk}
  function enable(){
-  if(Notification.permission==='denied'){card.hidden=false;card.className='nt done';$('nt-t').textContent=tr('Notifications are blocked');$('nt-s').textContent=tr('Allow notifications for this site in your browser settings, then tap the bell again.');setTimeout(function(){card.hidden=true},9000);return}
-  var ask=Notification.permission==='granted'?Promise.resolve('granted'):Notification.requestPermission();
-  Promise.resolve(ask).then(function(p){
-   if(p!=='granted'){paint();return}
-   ls(KEY,'1');seen();
-   periodic().then(function(ok){paint();say(ok?tr('You will get the new Kerala gold rate each morning.'):tr('We will alert you when the rate changes. For alerts while the site is closed, add the app to your home screen.'))})})}
+  if(Notification.permission==='denied'){say(tr('Allow notifications for this site in your browser settings, then tap the bell again.'),'Notifications are blocked');return}
+  load().then(function(O){
+   return O.Notifications.requestPermission().then(function(){
+    if(!O.Notifications.permission){paint();return}
+    return Promise.resolve(O.User.PushSubscription.optIn()).then(function(){
+     ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate each morning.'))})})
+  }).catch(function(){paint()})}
  function disable(){
   ls(KEY,null);
-  navigator.serviceWorker.ready.then(function(r){if(r.periodicSync&&r.periodicSync.unregister)r.periodicSync.unregister('kgr-rate')}).catch(function(){});
+  if(OS){try{OS.User.PushSubscription.optOut()}catch(e){}}
   paint()}
  bell.onclick=function(){on()?disable():enable()};
  $('nt-go').onclick=enable;
  $('nt-no').onclick=$('nt-x').onclick=function(){ls(SNZ,String(Date.now()+3*864e5));card.hidden=true};
- paint();
- if(on()){seen();periodic()}
  window.kgrNtPaint=paint;
+ window.kgrPushLang=tag;
+ fetch('/onesignal.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j||!j.appId)return;
+  APP=j.appId;paint();
+  /* load the SDK a moment after the page is ready, so the permission prompt can open straight from a tap */
+  setTimeout(function(){if(Notification.permission!=='denied')load().catch(function(){})},2500)
+ }).catch(function(){})
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}

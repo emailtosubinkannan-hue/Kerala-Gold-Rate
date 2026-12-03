@@ -1,0 +1,66 @@
+name: OneSignal setup
+
+# One-time setup and checks for the morning push notification.
+#  check     = confirm the App ID and the REST API key work (nothing is sent)
+#  test-push = send one test message to your own phone (open the site once with ?pushtest=1 on it first)
+# Paste the OneSignal App ID below (it is public, not a secret). The REST API key must be a repository secret
+# named ONESIGNAL_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "OneSignal App ID (looks like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx). Leave empty to keep the saved one."
+        type: string
+        required: false
+      mode:
+        description: "check = test the keys; test-push = send a test to devices opened with ?pushtest=1"
+        type: choice
+        options: [check, test-push]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gold-rate
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      IN_APP_ID: ${{ github.event.inputs.app_id }}
+      SECRET_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+      VAR_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Save the App ID for the website
+        run: |
+          APP="${IN_APP_ID:-${SECRET_APP_ID:-$VAR_APP_ID}}"
+          APP="$(echo "$APP" | tr -d '[:space:]')"
+          if [ -z "$APP" ] && [ -f onesignal.json ]; then APP="$(python -c "import json;print(json.load(open('onesignal.json')).get('appId',''))")"; fi
+          if [ -z "$APP" ]; then echo "::error::No App ID. Run this workflow again and paste the App ID from OneSignal (Settings > Keys & IDs)."; exit 1; fi
+          echo "{\"appId\": \"$APP\"}" > onesignal.json
+          echo "APP_ID=$APP" >> "$GITHUB_ENV"
+          git config user.name "gold-rate-bot"; git config user.email "gold-rate-bot@users.noreply.github.com"
+          git add onesignal.json
+          git diff --staged --quiet || (git commit -q -m "OneSignal App ID" && git pull -q --rebase origin main && git push -q)
+          echo "App ID saved: $APP"
+      - name: Check the REST API key
+        run: |
+          if [ -z "$ONESIGNAL_API_KEY" ]; then echo "::error::The secret ONESIGNAL_API_KEY is missing. Add it under Settings > Secrets and variables > Actions (OneSignal: Settings > Keys & IDs > REST API Key)."; exit 1; fi
+          code=$(curl -s -o out.json -w '%{http_code}' -H "Authorization: Key $ONESIGNAL_API_KEY" "https://api.onesignal.com/notifications?app_id=$APP_ID&limit=1")
+          if [ "$code" != "200" ]; then code=$(curl -s -o out.json -w '%{http_code}' -H "Authorization: Basic $ONESIGNAL_API_KEY" "https://api.onesignal.com/notifications?app_id=$APP_ID&limit=1"); fi
+          echo "OneSignal answered HTTP $code"
+          if [ "$code" != "200" ]; then echo "::error::OneSignal did not accept this App ID and key pair."; head -c 300 out.json; exit 1; fi
+          echo "The App ID and the REST API key match. Morning push is ready."
+      - name: Send a test message
+        if: github.event.inputs.mode == 'test-push'
+        env:
+          ONESIGNAL_APP_ID: ${{ env.APP_ID }}
+        run: python send_push.py --test --force

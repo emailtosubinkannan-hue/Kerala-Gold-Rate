@@ -47,3 +47,10 @@ jobs:
           if [ -f global.json ]; then git add global.json; fi
           if [ -f market.json ]; then git add market.json; fi
           git diff --staged --quiet || (git commit -m "Update gold rate" && git pull --rebase origin main && git push)
+      - name: Send the morning push notification
+        # sends one notification to every subscriber as soon as today's board rate is in; does nothing otherwise
+        continue-on-error: true
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID || vars.ONESIGNAL_APP_ID }}
+        run: python send_push.py
