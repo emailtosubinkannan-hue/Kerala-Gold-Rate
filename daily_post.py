@@ -353,7 +353,8 @@ def main():
             open(out, "a").write(f"go={'true' if go else 'false'}\n")
         return
     dry = "--dry-run" in args
-    go, why = gate(force, need_secrets=not dry)
+    host_only = "--host-only" in args
+    go, why = gate(force, need_secrets=not (dry or host_only))
     if not go:
         log("not posting:", why)
         return
@@ -375,6 +376,10 @@ def main():
     for key, f in zip(["today", "pavan", "30days", "cover"] + (["reel"] if reel else []), files):
         urls[key] = wait_public(f)
         log("live:", urls[key])
+    if host_only:
+        log("HOSTED " + json.dumps({"urls": urls, "carousel_caption": carousel_caption(caps["today"]), "reel_caption": reel_caption(), "alts": alt_texts()}, ensure_ascii=False))
+        log("host only: media built and live, nothing published")
+        return
     if not force:
         wait_until_publish_time()
     alts = alt_texts()

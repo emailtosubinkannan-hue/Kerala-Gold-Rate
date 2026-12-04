@@ -15,7 +15,7 @@ on:
       mode:
         description: "token-test = check the Instagram token only; dry-run = build the pictures and videos but publish nothing; publish = run now like the schedule"
         type: choice
-        options: [token-test, dry-run, publish]
+        options: [token-test, dry-run, host-only, publish]
         default: token-test
       force:
         description: "Publish even if today was already posted (only with mode publish)"
@@ -62,7 +62,7 @@ jobs:
         id: gate
         if: env.MODE != 'token-test'
         run: |
-          if [ "$MODE" = "dry-run" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else python daily_post.py --check $FORCE; fi
+          if [ "$MODE" = "dry-run" ] || [ "$MODE" = "host-only" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else python daily_post.py --check $FORCE; fi
       - name: Install tools
         if: steps.gate.outputs.go == 'true'
         run: |
@@ -75,6 +75,7 @@ jobs:
         shell: bash
         run: |
           if [ "$MODE" = "dry-run" ]; then python daily_post.py --dry-run --force 2>&1 | tee dry-run-log.txt
+          elif [ "$MODE" = "host-only" ]; then python daily_post.py --host-only --force 2>&1 | tee host-log.txt
           else python daily_post.py $FORCE 2>&1 | tee post-log.txt; fi
       - name: Keep the dry-run files for download
         if: env.MODE == 'dry-run' && always()
