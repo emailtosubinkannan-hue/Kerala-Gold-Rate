@@ -81,7 +81,7 @@ def g1(base, rate, date, updated):
 
 <h2>Practical tips for buyers</h2>
 <ul class="list"><li>Ask the shop which rate it is using and whether the making charge is on the gold value or per gram.</li>
-<li>Buy against the day's printed rate and keep the invoice, which should show the hallmark (BIS logo, purity and the 6-digit HUID).</li>
+<li>Buy against the day's printed rate and keep the invoice, which should show the hallmark (BIS logo, purity and the 6-character HUID).</li>
 <li>If the rate has just jumped, check whether the dollar price or the rupee moved, rather than assuming a shop is charging extra.</li></ul>
 
 <h2>Questions people ask</h2>
@@ -142,7 +142,7 @@ def g2(base, rate, date, updated):
 <ul class="list"><li><strong>Negotiate the making charge,</strong> not the gold rate. The rate is the same for everyone that morning; the making charge is where shops differ.</li>
 <li><strong>Compare shops on the same basis.</strong> A "₹450 per gram" charge and an "8%" charge are only comparable once you work out both on your weight.</li>
 <li><strong>Prefer simple designs</strong> for investment. Heavy craftsmanship adds a making charge you will not recover when you sell.</li>
-<li><strong>Check the hallmark:</strong> BIS mark, purity (for example 22K916) and the 6-digit HUID. Keep the invoice.</li></ul>
+<li><strong>Check the hallmark:</strong> BIS mark, purity (for example 22K916) and the 6-character HUID. Keep the invoice.</li></ul>
 <div class="box"><a class="btn" href="./#s-calc">Use the bill calculator</a><p class="small">The home page calculates any weight with your own making charge.</p></div>
 
 <h2>Questions people ask</h2>
@@ -170,7 +170,7 @@ def g3(base, rate, date, updated):
         ("Which gold gives the best resale value?",
          "Pure gold content decides what you get back. A 22K ornament is bought back on its 22K content at the day's rate, usually after deducting for the purity check. Coins and bars carry no making charge, so they lose less on resale."),
         ("How can I check purity?",
-         "Look for the BIS hallmark with the purity (for example 22K916) and the 6-digit HUID, and keep the invoice. Any jeweller can verify a hallmarked piece."),
+         "Look for the BIS hallmark with the purity (for example 22K916) and the 6-character HUID, and keep the invoice. Any jeweller can verify a hallmarked piece."),
         ("How is the 24K and 18K rate worked out from the 22K rate?",
          f"Multiply by the purity ratio. 24K = 22K rate × 24 ÷ 22 and 18K = 22K rate × 18 ÷ 22. At ₹{pg.inr(rate)} for 22K, that gives about ₹{pg.inr(rate * 24 / 22)} for 24K and ₹{pg.inr(rate * 18 / 22)} for 18K."),
     ]
@@ -196,7 +196,7 @@ def g3(base, rate, date, updated):
 <p>The extra alloy makes it strong enough to hold stones securely, and it costs less per gram. Remember that you pay for 18K at the 18K rate, not the 22K rate.</p>
 
 <h2>Check before you pay</h2>
-<ul class="list"><li>Look for the BIS hallmark, the purity (22K916, 18K750) and the 6-digit HUID on every piece.</li>
+<ul class="list"><li>Look for the BIS hallmark, the purity (22K916, 18K750) and the 6-character HUID on every piece.</li>
 <li>Make sure the bill states the karat and the rate used.</li>
 <li>For gold you plan to resell, ask the shop's buy-back terms first.</li></ul>
 
