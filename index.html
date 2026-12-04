@@ -1962,7 +1962,10 @@ mkLoad();setInterval(mkLoad,300000);
      var n=0;(function chk(){var id=null;try{id=O.User.PushSubscription.id}catch(e){}
       if(id){ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate every morning around 10 am.'))}
       else if(n++<14){setTimeout(chk,500)}
-      else{ls(KEY,null);paint();say(tr('Your browser did not allow push messages. Use Chrome, or in Brave turn on Settings, Privacy and security, Use Google services for push messaging.'),'Notifications are not on yet')}})()})})
+      else{ls(KEY,null);paint();
+       navigator.serviceWorker.getRegistrations().then(function(rs){return rs.map(function(r){return (r.scope||'').replace(location.origin,'')+(r.active?'*':'')}).join(' ')}).catch(function(){return '?'}).then(function(sc){
+        var op='?';try{op=O.User.PushSubscription.optedIn}catch(e){}
+        say(tr('Your browser did not allow push messages. Use Chrome, or in Brave turn on Settings, Privacy and security, Use Google services for push messaging.')+' ['+Notification.permission+' opt:'+op+' sw:'+sc+(firstErr?' err:'+firstErr:'')+']','Notifications are not on yet')})}})()})})
   }).catch(function(e){paint();var m=String(firstErr||(e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
  function disable(){
   ls(KEY,null);
