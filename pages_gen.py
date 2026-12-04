@@ -39,6 +39,24 @@ CITIES = [
     ("kasaragod", "Kasaragod", "കാസർഗോഡ്", "Kasaragod", "കാസർഗോഡ്", "കാസർഗോഡിലെ", "കാസർഗോഡ്"),
 ]
 
+# Short, safe district notes for the English city pages (what the area is, who searches it, how it relates to nearby districts).
+CITY_INFO = {
+    "kochi": "Kochi is the commercial capital of Kerala. Many buyers search for the Ernakulam gold rate instead; it is the same rate. Shoppers from Alappuzha, Kottayam and Idukki often compare Kochi jewellers too.",
+    "thiruvananthapuram": "Thiruvananthapuram is the state capital and the district headquarters. Buyers from Kollam and Pathanamthitta often check this rate before visiting jewellers in the capital.",
+    "kozhikode": "Kozhikode (Calicut) is the main city of the Malabar region. Buyers from Malappuram, Wayanad and Kannur also look at the Kozhikode rate, since it is the same rate for all of Malabar.",
+    "thrissur": "Thrissur is widely known as the gold hub of Kerala, with a large number of jewellers and ornament makers. Many wedding buyers from Palakkad, Ernakulam and Malappuram shop here.",
+    "kollam": "Kollam is a coastal district in the south of Kerala. Buyers here can compare the rate with Thiruvananthapuram and Alappuzha, which is the same rate; only the making charge and offers differ.",
+    "kannur": "Kannur is in north Malabar. Buyers from Kasaragod and Wayanad often follow the Kannur rate, and it is the same daily Kerala rate.",
+    "palakkad": "Palakkad borders Tamil Nadu. Jewellers just across the border may quote a different rate from Kerala, so use the Kerala rate shown here when you compare a Palakkad bill.",
+    "malappuram": "Malappuram has many families with relatives working abroad, and wedding and festival buying is common. The daily rate is the same as in the rest of Kerala; compare making charges between shops.",
+    "alappuzha": "Alappuzha is between Kochi and Kollam. Buyers here often compare Alappuzha and Kochi jewellers; both follow the same daily Kerala rate.",
+    "kottayam": "Kottayam is in central Kerala. Buyers from Idukki and Pathanamthitta often shop here, and the rate is the same as in other Kerala cities.",
+    "idukki": "Idukki is a hill district with fewer large jewellery shops, so many buyers also check Kottayam and Ernakulam. The rate is the same everywhere in Kerala; only making charges differ.",
+    "pathanamthitta": "Pathanamthitta is in south-central Kerala. Buyers often compare shops here with Kottayam, Kollam and Thiruvananthapuram, and the daily rate is the same.",
+    "wayanad": "Wayanad is a hill district in north Kerala. Many buyers also visit Kozhikode and Kannur jewellers, and the daily rate is the same across Kerala.",
+    "kasaragod": "Kasaragod is the northernmost district of Kerala. Buyers close to the Karnataka border may see slightly different rates across the border, so use the Kerala rate shown here for comparison.",
+}
+
 WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
 KARATS = [22, 24, 18]
 MAKING = 0.10   # example making charge
@@ -285,6 +303,20 @@ def build_page(base, lang, city, rate, date, updated, days):
         f'<li><a href="{("" if lang == "en" else "")}gold-rate-{c[0]}.html">{c[1] if lang == "en" else c[2]}</a></li>'
         for c in CITIES if c[0] != slug)
     note = (t["city_note"] if city else t["home_note"]).format(**f)
+    if city and lang == "en" and slug in CITY_INFO:
+        note = note + " " + CITY_INFO[slug]
+    range_html = ""
+    if city and lang == "en":
+        recent = [(d_, v) for d_, v in ds if d_ <= date][-30:]
+        if len(recent) >= 10:
+            hi = max(recent, key=lambda x: x[1]); lo = min(recent, key=lambda x: x[1])
+            avg = sum(v for _, v in recent) / len(recent)
+            c_ = ft["c"]
+            range_html = (f"<h2>{esc(c_)} gold rate: last {len(recent)} days</h2>"
+                          f"<p>Over the last {len(recent)} saved days, 22K gold in {esc(c_)} was between ₹{inr(lo[1])} and ₹{inr(hi[1])} per gram "
+                          f"(₹{inr(lo[1] * 8)} to ₹{inr(hi[1] * 8)} per pavan). The average was ₹{inr(avg)} per gram, or ₹{inr(avg * 8)} per pavan. "
+                          f"The highest rate was on {dlabel(hi[0], lang)} and the lowest on {dlabel(lo[0], lang)}. "
+                          f"Today’s rate of ₹{g} per gram is {'above' if rate > avg else 'below' if rate < avg else 'equal to'} that average.</p>")
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
     nav_names = t["nav"]
     home_href = "./" if lang == "en" else "./"
@@ -342,6 +374,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
 <p class="small"><a href="{pre}gold-rate-history.html">{"2025 മുതലുള്ള കേരള സ്വർണവില ചരിത്രം" if lang == "ml" else "Full Kerala gold rate history since 2025"}</a></p>
+{range_html}
 
 <div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
 
