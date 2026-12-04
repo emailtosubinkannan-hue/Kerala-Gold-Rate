@@ -57,6 +57,17 @@ CITY_INFO = {
     "kasaragod": "Kasaragod is the northernmost district of Kerala. Buyers close to the Karnataka border may see slightly different rates across the border, so use the Kerala rate shown here for comparison.",
 }
 
+# Nearby districts (English city pages): gives each page its own internal links and text.
+NEARBY = {
+    "kochi": ["alappuzha", "kottayam", "thrissur"], "thiruvananthapuram": ["kollam", "pathanamthitta", "alappuzha"],
+    "kozhikode": ["malappuram", "wayanad", "kannur"], "thrissur": ["palakkad", "kochi", "malappuram"],
+    "kollam": ["thiruvananthapuram", "pathanamthitta", "alappuzha"], "kannur": ["kasaragod", "wayanad", "kozhikode"],
+    "palakkad": ["thrissur", "malappuram", "kochi"], "malappuram": ["kozhikode", "palakkad", "thrissur"],
+    "alappuzha": ["kochi", "kottayam", "kollam"], "kottayam": ["idukki", "pathanamthitta", "alappuzha"],
+    "idukki": ["kottayam", "kochi", "pathanamthitta"], "pathanamthitta": ["kollam", "kottayam", "thiruvananthapuram"],
+    "wayanad": ["kozhikode", "kannur", "malappuram"], "kasaragod": ["kannur", "kozhikode", "wayanad"],
+}
+
 WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
 KARATS = [22, 24, 18]
 MAKING = 0.10   # example making charge
@@ -174,10 +185,10 @@ TX = {
         "other": "English", "brand": "കേരള സ്വർണവില",
         "home_h1": "ഇന്നത്തെ കേരള സ്വർണവില",
         "city_h1": "{cl} ഇന്നത്തെ സ്വർണവില",
-        "home_title": "ഇന്നത്തെ സ്വർണവില കേരളം: 1 പവന് ₹{p} | 22K ഗ്രാമിന് ₹{g}",
-        "city_title": "{c} ഇന്നത്തെ സ്വർണവില: 1 പവന് ₹{p} | 22K ഗ്രാമിന് ₹{g}",
-        "home_desc": "ഇന്നത്തെ കേരള സ്വർണവില ({d}): 1 പവൻ (8 ഗ്രാം) ₹{p}, 22K ഗ്രാമിന് ₹{g}; 24K ₹{g24}, 18K ₹{g18}. എല്ലാ ദിവസവും രാവിലെ 10 മണിയോടെ പുതുക്കും.",
-        "city_desc": "{c} ഇന്നത്തെ സ്വർണവില ({d}): 1 പവൻ (8 ഗ്രാം) ₹{p}, 22K ഗ്രാമിന് ₹{g}; 24K ₹{g24}, 18K ₹{g18}. എല്ലാ ദിവസവും രാവിലെ 10 മണിയോടെ പുതുക്കും.",
+        "home_title": "ഇന്നത്തെ സ്വർണവില കേരളം: 1 പവന് ₹{p} | 22K ₹{g}",
+        "city_title": "{c} ഇന്നത്തെ സ്വർണവില: 1 പവന് ₹{p} | 22K ₹{g}",
+        "home_desc": "ഇന്നത്തെ കേരള സ്വർണവില ({d}): 1 പവൻ ₹{p}, 22K ഗ്രാമിന് ₹{g}; 24K ₹{g24}, 18K ₹{g18}. എല്ലാ ദിവസവും രാവിലെ 10 മണിയോടെ പുതുക്കും.",
+        "city_desc": "{c} ഇന്നത്തെ സ്വർണവില ({d}): 1 പവൻ ₹{p}, 22K ഗ്രാമിന് ₹{g}; 24K ₹{g24}, 18K ₹{g18}. എല്ലാ ദിവസവും രാവിലെ 10 മണിയോടെ പുതുക്കും.",
         "lead": "{d}-ലെ {where} സ്വർണവില: 22K സ്വർണത്തിന് ഗ്രാമിന് ₹{g}, പവന് (8 ഗ്രാം) ₹{p}.",
         "where_home": "കേരളത്തിലെ", "where_city": "{cl}",
         "per_g": "ഗ്രാമിന്", "per_p": "പവന് (8 ഗ്രാം)",
@@ -306,6 +317,11 @@ def build_page(base, lang, city, rate, date, updated, days):
     if city and lang == "en" and slug in CITY_INFO:
         note = note + " " + CITY_INFO[slug]
     range_html = ""
+    near_html = ""
+    if city and lang == "en" and slug in NEARBY:
+        nm = {c_[0]: c_[1] for c_ in CITIES}
+        near = ", ".join(f'<a href="gold-rate-{s_}.html">{nm[s_]}</a>' for s_ in NEARBY[slug])
+        near_html = f"<p>Buying near {esc(cname)}? The same daily rate applies in {near}. Compare the making charge and the final bill there as well.</p>"
     if city and lang == "en":
         recent = [(d_, v) for d_, v in ds if d_ <= date][-30:]
         if len(recent) >= 10:
@@ -380,6 +396,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 
 <h2>{t["h_note"]}</h2>
 <p>{esc(note)}</p>
+{near_html}
 <p class="small">{t["src"].format(p=pre)}</p>
 
 <h2>{t["h_faq"]}</h2>

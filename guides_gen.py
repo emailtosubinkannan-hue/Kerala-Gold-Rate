@@ -34,7 +34,7 @@ def _more(cur):
 
 
 def g1(base, rate, date, updated):
-    title = "How Kerala's Gold Rate Is Decided Every Day (Board Rate Explained)"
+    title = "How Kerala's Gold Rate Is Decided Every Day"
     desc = ("Why Kerala has one morning gold rate, who announces it, what moves it, and why your jeweller's bill can differ "
             "from the rate you see online. Plain guide for buyers.")
     faqs = [
@@ -91,7 +91,7 @@ def g1(base, rate, date, updated):
 
 
 def g2(base, rate, date, updated):
-    title = "How to Calculate Gold Jewellery Price in Kerala (Formula + Example)"
+    title = "Gold Jewellery Price in Kerala: Formula and Example"
     desc = ("Step-by-step formula for the price of gold jewellery in Kerala: gold value, making charge and GST, with a worked example "
             "at today's rate and a table for 1 to 10 pavan.")
     rows = []
@@ -218,6 +218,18 @@ def hub(base, rate, date, updated):
 <p class="lead">Short, plain guides written for people buying gold in Kerala. Worked examples use today's rate: ₹{pg.inr(rate)} per gram for 22K, ₹{pg.inr(rate * 8)} per pavan ({esc(pg.dlabel(date, 'en'))}).</p>
 {pg.stamp_html(updated, "en")}
 <ul class="list">{li}</ul>
+<h2>Before you buy gold in Kerala</h2>
+<p>A few checks save more money than waiting for the rate to move. They apply in any Kerala city, because the daily rate is the same everywhere in the state.</p>
+<ul>
+<li><strong>Check the day's rate first.</strong> Compare the shop's 22K rate with the rate on this site. A shop that quotes a higher rate than the board rate is adding a margin somewhere.</li>
+<li><strong>Ask for the making charge in writing.</strong> It is usually a percentage of the gold value, and it is the part that differs most from shop to shop. Plain chains and bangles are cheaper than machine-cut or stone-studded designs.</li>
+<li><strong>Look for the hallmark.</strong> BIS-hallmarked jewellery carries a purity mark (916 for 22K) and a 6-character HUID code. Ask the jeweller to show it on the piece and on the bill.</li>
+<li><strong>Add GST to your budget.</strong> GST of 3% applies to the gold value and the making charge together, so the bill is higher than the rate times the weight.</li>
+<li><strong>Know the exchange and buy-back terms.</strong> Ask what the shop pays for old gold and whether it deducts anything for wastage or stones.</li>
+<li><strong>Keep the bill.</strong> You need it for exchange, insurance and any later resale.</li>
+</ul>
+<h2>Which guide to read first</h2>
+<p>If you only want to know why the rate changes each day, start with the board-rate guide. If you are about to visit a jeweller, read the price calculation guide and work out your own bill before you go. If you are choosing between a coin, a bar and jewellery, the purity guide explains 22K, 916, 24K and 18K.</p>
 <p class="small">See also <a href="./">today's Kerala gold rate</a>, <a href="gold-rate-history.html">rate history</a> and <a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>.</p>"""
     node = {"@type": "CollectionPage", "@id": base + HUB + "#collection", "name": title, "description": desc, "url": base + HUB}
     return eg._page(base, HUB, title, desc, updated, [node], "Gold guides", main)
