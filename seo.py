@@ -113,8 +113,8 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
         title = f"Kerala Gold Rate Today {date_short(date)}: 1 Pavan ₹{p} | 22K ₹{g}/g"
-        desc = (f"1 pavan gold rate in Kerala today ({label(date)}): ₹{p}. 22K ₹{g}/gram, 24K ₹{inr(rate * 24 / 22)}, 18K ₹{inr(rate * 18 / 22)}. "
-                "Updated every morning around 10 am, with charts and a price calculator.")
+        desc = (f"1 pavan gold rate in Kerala today ({label(date)}): ₹{p}. 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}, 18K ₹{inr(rate * 18 / 22)}. "
+                "Updated daily around 10 am, with charts and a price calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
