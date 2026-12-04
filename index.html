@@ -722,6 +722,7 @@ var ML={
 "Notifications are on":"അറിയിപ്പുകൾ ഓണാണ്",
 "Could not turn on notifications. Please try again in a minute.":"അറിയിപ്പുകൾ ഓണാക്കാൻ കഴിഞ്ഞില്ല. ഒരു മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.",
 "Notifications are not on yet":"അറിയിപ്പുകൾ ഇതുവരെ ഓണല്ല",
+"Your browser did not allow push messages. Use Chrome, or in Brave turn on Settings, Privacy and security, Use Google services for push messaging.":"ഈ ബ്രൗസർ പുഷ് സന്ദേശങ്ങൾ അനുവദിച്ചില്ല. Chrome ഉപയോഗിക്കുക, അല്ലെങ്കിൽ Brave-ൽ Settings, Privacy and security, Use Google services for push messaging ഓണാക്കുക.",
 "Notifications are blocked":"അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു",
 "Allow notifications for this site in your browser settings, then tap the bell again.":"ബ്രൗസർ ക്രമീകരണത്തിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിച്ച ശേഷം വീണ്ടും മണിയിൽ ടാപ്പ് ചെയ്യുക.",
 "You will get the new Kerala gold rate every morning around 10 am.":"എല്ലാ ദിവസവും രാവിലെ ഏകദേശം 10 മണിക്ക് പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
@@ -1927,7 +1928,7 @@ mkLoad();setInterval(mkLoad,300000);
  var lang=function(){return typeof LANG!=='undefined'&&LANG==='ml'?'ml':'en'};
  var on=function(){
   if(Notification.permission!=='granted')return false;
-  if(OS){try{return OS.User.PushSubscription.optedIn===true}catch(e){}}
+  if(OS){try{return OS.User.PushSubscription.optedIn===true&&!!OS.User.PushSubscription.id}catch(e){}}
   return ls(KEY)==='1'};
  function paint(){
   if(!APP){bell.hidden=true;card.hidden=true;return}
@@ -1958,7 +1959,10 @@ mkLoad();setInterval(mkLoad,300000);
    return O.Notifications.requestPermission().then(function(){
     if(!O.Notifications.permission){paint();return}
     return Promise.resolve(O.User.PushSubscription.optIn()).then(function(){
-     ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate every morning around 10 am.'))})})
+     var n=0;(function chk(){var id=null;try{id=O.User.PushSubscription.id}catch(e){}
+      if(id){ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate every morning around 10 am.'))}
+      else if(n++<14){setTimeout(chk,500)}
+      else{ls(KEY,null);paint();say(tr('Your browser did not allow push messages. Use Chrome, or in Brave turn on Settings, Privacy and security, Use Google services for push messaging.'),'Notifications are not on yet')}})()})})
   }).catch(function(e){paint();var m=String(firstErr||(e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
  function disable(){
   ls(KEY,null);
