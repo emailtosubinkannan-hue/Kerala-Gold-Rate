@@ -1946,7 +1946,7 @@ mkLoad();setInterval(mkLoad,300000);
   sdk=new Promise(function(res,rej){
    window.OneSignalDeferred=window.OneSignalDeferred||[];
    window.OneSignalDeferred.push(function(O){
-    O.init({appId:APP,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true})
+    O.init({appId:APP,serviceWorkerOverrideForTypical:true,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true})
      .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},function(e){var m=String((e&&(e.message||e))||'');
       if(/already initiali/i.test(m)){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(x){}paint();res(O);return}
       firstErr=m.slice(0,90);try{console.warn('OneSignal init failed',e)}catch(x){}rej(e)})});
