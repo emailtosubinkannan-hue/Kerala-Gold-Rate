@@ -1,1 +1,16 @@
-{}
+{
+ "date": "2026-12-04",
+ "rate": 11800,
+ "fixes": 0,
+ "sent_at": "2026-12-04T11:32+05:30",
+ "sent": {
+  "en": {
+   "id": "",
+   "recipients": null
+  },
+  "ml": {
+   "id": "",
+   "recipients": null
+  }
+ }
+}
