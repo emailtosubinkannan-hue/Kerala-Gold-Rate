@@ -1919,7 +1919,7 @@ mkLoad();setInterval(mkLoad,300000);
     language (lang = en or ml) so the morning message arrives in the right language. The App ID is read from
     /onesignal.json, which the "OneSignal setup" workflow writes. Until that file exists the bell stays hidden. */
 (function(){
- var KEY='kgr_nt',SNZ='kgr_nt_z',APP=null,OS=null,sdk=null;
+ var KEY='kgr_nt',SNZ='kgr_nt_z',APP=null,OS=null,sdk=null,firstErr='';
  var okEnv='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
  var bell=$('bell'),card=$('nt');
  if(!okEnv||!bell||!card)return;
@@ -1946,7 +1946,9 @@ mkLoad();setInterval(mkLoad,300000);
    window.OneSignalDeferred=window.OneSignalDeferred||[];
    window.OneSignalDeferred.push(function(O){
     O.init({appId:APP,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true})
-     .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},function(e){try{console.warn('OneSignal init failed',e)}catch(x){}rej(e)})});
+     .then(function(){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(e){}if(on())tag();paint();res(O)},function(e){var m=String((e&&(e.message||e))||'');
+      if(/already initiali/i.test(m)){OS=O;try{O.User.PushSubscription.addEventListener('change',function(){paint()})}catch(x){}paint();res(O);return}
+      firstErr=m.slice(0,90);try{console.warn('OneSignal init failed',e)}catch(x){}rej(e)})});
    var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=rej;document.head.appendChild(s)});
   sdk.catch(function(){sdk=null});
   return sdk}
@@ -1957,7 +1959,7 @@ mkLoad();setInterval(mkLoad,300000);
     if(!O.Notifications.permission){paint();return}
     return Promise.resolve(O.User.PushSubscription.optIn()).then(function(){
      ls(KEY,'1');tag();paint();say(tr('You will get the new Kerala gold rate every morning around 10 am.'))})})
-  }).catch(function(e){paint();var m=String((e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
+  }).catch(function(e){paint();var m=String(firstErr||(e&&(e.message||e))||'').slice(0,90);say(tr('Could not turn on notifications. Please try again in a minute.')+(m?' ('+m+')':''),'Notifications are not on yet')})}
  function disable(){
   ls(KEY,null);
   if(OS){try{OS.User.PushSubscription.optOut()}catch(e){}}
