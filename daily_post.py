@@ -342,8 +342,8 @@ def main():
     if "--token-test" in args:
         if not (TOKEN and IGID):
             raise SystemExit("IG_ACCESS_TOKEN / IG_USER_ID are not set")
-        r = api(IGID, {"fields": "username,account_type"}, "GET")
-        log("token works for account:", r.get("username"), r.get("account_type"))
+        r = api(IGID, {"fields": "username"}, "GET")
+        log("token works for account:", r.get("username"), "via", HOST)
         return
     if "--check" in args:
         go, why = gate(force)
