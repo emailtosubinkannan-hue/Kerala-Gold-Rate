@@ -18,7 +18,8 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 PUBLISH_FROM = (10, 0)            # India time: never publish before this
 BUILD_FROM = (9, 50)              # India time: start building from here
 STATE = "social/posted.json"
-ITEMS = ["carousel", "reel"]
+WITH_REEL = os.environ.get("POST_REEL") == "1"   # the Reel is off unless POST_REEL=1
+ITEMS = ["carousel", "reel"] if WITH_REEL else ["carousel"]
 HOST = os.environ.get("IG_API_HOST") or "graph.instagram.com"
 VER = os.environ.get("IG_API_VERSION") or "v23.0"
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
@@ -364,16 +365,16 @@ def main():
     done = st.setdefault(today.isoformat(), {})
 
     caps = build_pictures(day)
-    cover = build_cover(day)
-    reel = build_reel(day)
+    cover = build_cover(day) if WITH_REEL else None
+    reel = build_reel(day) if WITH_REEL else None
     pics = [f"social/kerala-gold-rate-{n}-{day}.jpg" for n in ("today-royal", "pavan-list-royal", "30-days-royal")]
-    files = pics + [cover] + ([reel] if reel else [])
+    files = pics + ([cover] if cover else []) + ([reel] if reel else [])
     if dry:
         log("dry run: built", files, "- nothing committed or published")
         return
     commit_push(f"Daily Instagram media for {today.isoformat()}", files, remove=prune(today))
     urls = {}
-    for key, f in zip(["today", "pavan", "30days", "cover"] + (["reel"] if reel else []), files):
+    for key, f in zip(["today", "pavan", "30days"] + (["cover"] if cover else []) + (["reel"] if reel else []), files):
         urls[key] = wait_public(f)
         log("live:", urls[key])
     if host_only:
@@ -403,7 +404,7 @@ def main():
         time.sleep(20)
     if failed:
         raise SystemExit("not published: " + ", ".join(failed))
-    log("carousel and Reel published")
+    log("carousel" + (" and Reel" if WITH_REEL else "") + " published")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 name: Daily Instagram post
 
-# Publishes one carousel post (three pictures, swipe) and one Reel (with a made cover picture)
+# Publishes one carousel post (three pictures, swipe); the Reel is switched off (set POST_REEL=1 to bring it back)
 # to Instagram after the morning rate arrives.
 # Starts building at 09:50 India time, publishes from 10:00, and keeps trying until
 # 12:20 in case the board posts late. It posts once a day (the record is social/posted.json).
