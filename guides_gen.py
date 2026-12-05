@@ -10,7 +10,10 @@ HUB = "gold-guides.html"
 G1 = "guide-how-kerala-gold-rate-is-decided.html"
 G2 = "guide-gold-jewellery-price-calculation-kerala.html"
 G3 = "guide-22k-916-vs-24k-vs-18k-gold-kerala.html"
+G4 = "guide-who-controls-gold-price-buyers-sellers.html"
+G5 = "guide-world-gold-price-to-kerala-rate.html"
 PUBLISHED = "2026-12-04"
+PUB = {G4: "2026-12-05", G5: "2026-12-05"}
 ORG = {"@type": "Organization", "name": "Kerala Gold Rate", "url": "https://keralagoldrates.in/"}
 
 
@@ -20,13 +23,15 @@ def esc(s):
 
 def _article(base, slug, title, desc, updated):
     return {"@type": "Article", "@id": base + slug + "#article", "headline": title, "description": desc,
-            "datePublished": PUBLISHED, "dateModified": updated, "inLanguage": "en-IN", "author": ORG, "publisher": ORG,
+            "datePublished": PUB.get(slug, PUBLISHED), "dateModified": updated, "inLanguage": "en-IN", "author": ORG, "publisher": ORG,
             "mainEntityOfPage": base + slug, "image": base + "og-image.png"}
 
 
 def _more(cur):
     items = [(G1, "How Kerala's gold rate is decided every day"), (G2, "How to calculate gold jewellery price in Kerala"),
-             (G3, "22K, 916, 24K and 18K gold: which to buy")]
+             (G3, "22K, 916, 24K and 18K gold: which to buy"),
+             (G4, "Who controls the gold price: buyers, sellers and the market"),
+             (G5, "From London to Kerala: how the world gold price becomes your rate")]
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items if h != cur)
     return (f'<h2>More gold guides</h2><ul class="list">{li}</ul>'
             f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="gold-rate-history.html">rate history</a> · '
@@ -69,7 +74,7 @@ def g1(base, rate, date, updated):
 <h3>2. The dollar-rupee exchange rate</h3>
 <p>Because gold is priced in dollars, a weaker rupee makes gold costlier in India even when the dollar price has not changed. A stronger rupee does the opposite.</p>
 <h3>3. Import duty and taxes</h3>
-<p>India imports most of its gold. Customs duty is set by the Union Budget and can change; when it does, the rate in every state moves the same day. Check the current duty before you read too much into a sudden jump.</p>
+<p>India imports most of its gold. Customs duty is set by the Union Budget and can change; when it does, the rate in every state moves the same day. In May 2026 the total customs duty on gold went up from 6% to 15% (10% basic duty plus a 5% agriculture cess), which lifted the rate in every state. Check the current duty before you read too much into a sudden jump. The <a href="guide-world-gold-price-to-kerala-rate.html">full chain from the world price to your rate</a> is explained in a separate guide.</p>
 <h3>4. Local demand and the board's call</h3>
 <p>The association looks at all of the above and at what dealers are paying, then announces one number so that shops across the state work from the same reference. This is why you see the same rate on many shop boards.</p>
 
@@ -206,12 +211,142 @@ def g3(base, rate, date, updated):
     return eg._page(base, G3, title, desc, updated, [node, _article(base, G3, title, desc, updated)], "22K, 916, 24K and 18K gold", main)
 
 
+SRC_WGC = '<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/chart-gallery" rel="noopener" target="_blank">World Gold Council, Gold Demand Trends Q3 2026</a>'
+SRC_KITCO = '<a href="https://www.kitco.com/news/article/2026-11-03/gold-demand-remains-near-record-highs-central-bank-buying-surges-42-wgc" rel="noopener" target="_blank">Kitco report on the Q3 2026 figures</a>'
+SRC_LBMA = '<a href="https://www.lbma.org.uk/prices-and-data/lbma-gold-price/lbma-gold-price" rel="noopener" target="_blank">LBMA Gold Price</a>'
+SRC_DUTY = '<a href="https://www.khaleejtimes.com/business/markets/indian-gold-silver-futures-jump-import-tariffs-raised" rel="noopener" target="_blank">Khaleej Times on the May 2026 duty increase</a>'
+SRC_IIFL = '<a href="https://www.iifl.com/blogs/gold-loan/customs-duty-on-gold-in-india-2026-current-rate-and-stack" rel="noopener" target="_blank">IIFL on customs duty and GST on gold</a>'
+
+
+def g4(base, rate, date, updated):
+    title = "Who Controls the Gold Price? Buyers, Sellers and the Market"
+    desc = ("Nobody sets the gold price. Jewellery buyers, investors, ETFs and central banks meet mines and recycling. How it works, with Q3 2026 figures.")
+    faqs = [
+        ("Who sets the price of gold?",
+         "No single person or country does. The price comes from trades between buyers and sellers around the world. Benchmarks such as the "
+         "LBMA Gold Price, set by an electronic auction in London at 10:30 and 15:00 UK time, record where the market agreed on the price."),
+        ("Can central banks control the gold price?",
+         "Not on their own. Central banks are among the biggest buyers, which supports the price, and the World Gold Council estimated they bought "
+         "321 tonnes in Q3 2026. But they are one group among many, and their buying does not fix a price."),
+        ("Why does the gold price fall when the dollar gets stronger?",
+         "Gold is priced in US dollars. When the dollar is stronger, gold costs more for buyers who hold other currencies, so some of them buy less. "
+         "That is a tendency, not a rule, and other news can outweigh it."),
+        ("Can a Kerala jeweller control the gold rate?",
+         "No. Kerala shops follow the daily board rate, which starts from the world price. A shop can change its making charge or offer a discount, "
+         "but it cannot move the rate itself."),
+        ("Does high demand always push the price up?",
+         "Usually, but different buyers behave differently. In Q3 2026 jewellery demand fell 17% in tonnes because prices were high, while ETF buying "
+         "and central bank buying rose. The price reflects the balance of all of them."),
+    ]
+    node, faq_html = eg._faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › <a href="{HUB}">Gold guides</a> › Who controls the gold price</p>
+<h1>Who Controls the Gold Price? Buyers, Sellers and the Market</h1>
+<p class="lead">Nobody sets the gold price. It is the result of what buyers are willing to pay and what sellers are willing to accept, every minute of the trading day. On {esc(pg.dlabel(date, 'en'))} the Kerala rate for 22K gold is ₹{pg.inr(rate)} per gram, or ₹{pg.inr(rate * 8)} per pavan, and that number starts with this market.</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>The short version</h2>
+<ul class="list"><li>Gold has no ruler. Its price is found by trading, mostly in US dollars per troy ounce.</li>
+<li>Four groups buy: jewellery shoppers, investors (bars, coins and ETFs), central banks and industry.</li>
+<li>Two sources supply: gold dug out of mines and old gold that is recycled. Both change slowly.</li>
+<li>Because supply is slow, the price moves mainly when buying or selling of existing gold changes.</li></ul>
+
+<h2>Where the price is actually found</h2>
+<p>Gold is traded around the clock in several places at once. Large dealers trade directly with each other in the over-the-counter market centred on London. Futures contracts trade on exchanges such as COMEX in New York and MCX in India. Shanghai has its own market. Because traders can move between these markets, their prices stay close to each other.</p>
+<p>The best-known benchmark is the {SRC_LBMA}. It is set twice a day, at 10:30 and 15:00 UK time, by an electronic auction run by ICE Benchmark Administration. The auction is held in US dollars and the result is also published in other currencies. A benchmark does not decide the price. It records the price at which buyers and sellers in the auction were matched.</p>
+
+<h2>Who buys gold</h2>
+<p>The World Gold Council tracks demand every quarter. In Q3 2026, total demand was about 1,369 tonnes. It came from:</p>
+<ul class="list"><li><strong>Jewellery:</strong> 313 tonnes, down 17% from a year earlier. India was about 100 tonnes (down 20%) and China 66 tonnes (down 22%). The value of jewellery bought rose 2% to $43 billion, so people spent more money for less gold.</li>
+<li><strong>Bars and coins:</strong> 268 tonnes, down 19%. India fell 40% to 55 tonnes, while China rose 7% to 79 tonnes.</li>
+<li><strong>ETFs:</strong> inflows of 211 tonnes, taking holdings to a record 4,256 tonnes. An ETF is a fund that buys real gold on behalf of investors.</li>
+<li><strong>Central banks:</strong> an estimated 321 tonnes, up 42%. Reported buyers included China (63 tonnes) and Poland (40 tonnes).</li>
+<li><strong>Technology:</strong> 85 tonnes, mainly electronics.</li></ul>
+<p class="small">Source: {SRC_WGC} and the {SRC_KITCO}. Figures are the World Gold Council's estimates.</p>
+
+<h2>Who sells gold</h2>
+<p>The same report shows where the gold came from in Q3 2026:</p>
+<ul class="list"><li><strong>Mines:</strong> 1,071 tonnes, a record for a third quarter.</li>
+<li><strong>Recycling:</strong> 314 tonnes, down 8%. This is mostly old jewellery sold back to jewellers and refiners. People sell more of it when prices are high.</li>
+<li><strong>Selling of existing holdings:</strong> ETFs can sell gold when investors leave, and central banks can sell reserves. In Q3 2026 ETFs were buyers, not sellers.</li></ul>
+<p>A new mine takes years to open, so mining output cannot rise quickly when prices jump. That is why the price depends so much on how buyers behave.</p>
+
+<h2>What makes buyers and sellers act</h2>
+<ul class="list"><li><strong>The US dollar.</strong> Gold is priced in dollars, so a stronger dollar tends to weigh on it and a weaker dollar tends to support it.</li>
+<li><strong>Interest rates.</strong> Gold pays no interest. When bank deposits and bonds pay more, holding gold looks less attractive, and the reverse is also true.</li>
+<li><strong>Fear and uncertainty.</strong> War, inflation worries or trouble in banks push investors and governments towards gold as a store of value.</li>
+<li><strong>The price itself.</strong> High prices make jewellery buyers wait, and make people with old gold sell. The Q3 2026 numbers show it: jewellery tonnes fell 17% while ETF and central bank buying rose.</li></ul>
+
+<h2>What this means for a buyer in Kerala</h2>
+<p>You are a price taker. The world market moves first, the Kerala board rate follows, and your jeweller works from that rate. You cannot predict the market, but you can avoid two mistakes. First, do not judge a jeweller by one day's movement in the rate, because the whole market moved. Second, compare shops on the part they control: the making charge, the offers and the final bill. The <a href="{G5}">next guide</a> follows the price from London to your jeweller step by step, and the <a href="gold-rate-history.html">rate history</a> shows how the Kerala rate has moved.</p>
+
+<h2>Questions people ask</h2>
+<div class="faq">{faq_html}</div>
+{_more(G4)}"""
+    return eg._page(base, G4, title, desc, updated, [node, _article(base, G4, title, desc, updated)], "Who controls the gold price", main)
+
+
+def g5(base, rate, date, updated):
+    title = "From London to Kerala: How the World Gold Price Becomes Your Rate"
+    desc = ("How the world gold price becomes your Kerala rate: the dollar, the rupee, purity, 15% import duty, the board rate and your bill.")
+    faqs = [
+        ("Why is the Kerala gold rate higher than the world price in rupees?",
+         "India charges customs duty on imported gold, which is 15% since May 2026 (10% basic duty plus 5% agriculture cess). That is added to the "
+         "cost before the gold reaches Kerala jewellers, so the Kerala rate is higher than the dollar price converted at the exchange rate."),
+        ("What happens to the Kerala rate when the rupee falls?",
+         "It goes up. Gold is bought in dollars, so when it takes more rupees to buy a dollar, gold costs more in rupees even if the dollar price is unchanged."),
+        ("How much did the duty change raise gold prices?",
+         "Going from 6% to 15% raises the cost of imported gold by about 8.5% (1.15 divided by 1.06), before anything else changes. The exact effect on a day's "
+         "retail rate also depends on the world price and the rupee."),
+        ("Is GST included in the rate on this site?",
+         "No. The rate is for the gold alone. GST of 3% is added on the bill, along with the making charge."),
+        ("Why can two shops in Kerala have different prices?",
+         "They follow the same board rate. The difference is in the making charge, offers, and deductions for stones or wastage."),
+    ]
+    node, faq_html = eg._faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › <a href="{HUB}">Gold guides</a> › World price to Kerala rate</p>
+<h1>From London to Kerala: How the World Gold Price Becomes Your Rate</h1>
+<p class="lead">The price you see on a Kerala jeweller's board is the end of a chain. It starts with the world price in dollars and passes through the rupee, purity, import duty and the board rate before your bill adds making charge and GST. Today's 22K rate is ₹{pg.inr(rate)} per gram on {esc(pg.dlabel(date, 'en'))}.</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>The chain in six steps</h2>
+<ol class="steps"><li><strong>World price.</strong> Gold is priced in US dollars per troy ounce (about 31.1 grams). Buyers and sellers around the world set it; the <a href="{G4}">previous guide</a> explains how.</li>
+<li><strong>Convert to rupees and grams.</strong> The dollar price per ounce is divided by 31.1 to get dollars per gram, then multiplied by the dollar-rupee rate. A weaker rupee raises the rupee price.</li>
+<li><strong>Purity.</strong> The world price is for nearly pure gold (24K, 999). Kerala jewellery is mostly 22K (916), so the rate is 22/24 of the pure-gold figure.</li>
+<li><strong>Import duty.</strong> India imports most of its gold. The total customs duty has been 15% since May 2026: a 10% basic duty and a 5% agriculture cess. It was 6% before.</li>
+<li><strong>The board rate.</strong> The gold merchants' association announces the day's rate for Kerala shops, based on the cost above and on dealer conditions. See <a href="{G1}">how the rate is decided</a>.</li>
+<li><strong>Your bill.</strong> The jeweller adds the making charge and 3% GST. See the <a href="{G2}">price calculation guide</a>.</li></ol>
+<p class="small">Sources: {SRC_DUTY} and {SRC_IIFL}. Duty and tax rules can change; check the current notification before relying on them.</p>
+
+<h2>Why the duty matters so much</h2>
+<p>Duty is charged on the imported gold, so raising it lifts the starting cost of every gram. The move from 6% to 15% raises the cost of imported gold by about 8.5% (1.15 divided by 1.06). That is why the Kerala rate jumped across the whole state in May 2026 without any change in the world price. Officials said the increase was meant to save foreign currency and slow non-essential imports. India's gold import bill was reported at about $72 billion in FY26, up 24% on the year before, even though the quantity imported fell.</p>
+
+<h2>The rupee: the other quiet mover</h2>
+<p>Dealers pay for imported gold in dollars. If the rupee weakens by 1% against the dollar, the rupee cost of the same dollar-priced gold rises by about 1%, even when the world price has not moved. So the Kerala rate can rise on a day when the dollar price of gold is flat. When you see a jump, check the dollar price and the rupee separately before drawing a conclusion.</p>
+
+<h2>Where Kerala buyers and sellers come in</h2>
+<p>Kerala has a large gold market because of weddings and festivals. Demand is strongest around wedding seasons and festivals, and weaker when prices climb quickly. The World Gold Council reported that India's jewellery demand in Q3 2026 was about 100 tonnes, down 20% from a year earlier, and that bar and coin buying fell 40% to 55 tonnes, as high prices held buyers back. When buyers hold back, shops can compete on offers and making charges rather than on the rate, and when buyers rush they have less reason to. This is a pattern, not a rule: the board rate stays the common reference.</p>
+
+<h2>A quick way to read a big move</h2>
+<ul class="list"><li>Did the dollar price of gold move overnight? That explains most daily changes.</li>
+<li>Did the rupee move sharply against the dollar?</li>
+<li>Was there news on import duty or a Budget announcement?</li>
+<li>If none of these, compare with the <a href="gold-rate-history.html">rate history</a> and wait for the next day's board rate before you decide.</li></ul>
+<p>For a comparison with the Gulf, see <a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala gold rate</a>.</p>
+
+<h2>Questions people ask</h2>
+<div class="faq">{faq_html}</div>
+{_more(G5)}"""
+    return eg._page(base, G5, title, desc, updated, [node, _article(base, G5, title, desc, updated)], "World price to Kerala rate", main)
+
+
 def hub(base, rate, date, updated):
     title = "Kerala Gold Buying Guides: Rate, Price Calculation and Purity"
     desc = "Plain guides for Kerala gold buyers: how the daily rate is decided, how to work out a jewellery bill, and 22K versus 24K versus 18K."
     cards = [(G1, "How Kerala's gold rate is decided every day", "Who announces the rate, what moves it and why your bill differs."),
              (G2, "How to calculate gold jewellery price in Kerala", "Formula, a worked example at today's rate and a 1 to 10 pavan table."),
-             (G3, "22K, 916, 24K and 18K gold: which to buy", "Purity, price by karat today and what each is best for.")]
+             (G3, "22K, 916, 24K and 18K gold: which to buy", "Purity, price by karat today and what each is best for."),
+             (G4, "Who controls the gold price: buyers, sellers and the market", "Who buys, who sells, and what moves the price, with Q3 2026 figures."),
+             (G5, "From London to Kerala: how the world gold price becomes your rate", "Dollar price, rupee, purity, 15% import duty, board rate and your bill.")]
     li = "".join(f'<li><a href="{h}"><strong>{t}</strong></a><br><span class="small">{d}</span></li>' for h, t, d in cards)
     main = f"""<p class="crumb"><a href="./">Home</a> › Gold guides</p>
 <h1>Kerala Gold Buying Guides</h1>
@@ -237,4 +372,5 @@ def hub(base, rate, date, updated):
 
 def all_pages(base, rate, date, updated):
     return {HUB: hub(base, rate, date, updated), G1: g1(base, rate, date, updated),
-            G2: g2(base, rate, date, updated), G3: g3(base, rate, date, updated)}
+            G2: g2(base, rate, date, updated), G3: g3(base, rate, date, updated),
+            G4: g4(base, rate, date, updated), G5: g5(base, rate, date, updated)}
