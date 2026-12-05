@@ -12,8 +12,9 @@ G2 = "guide-gold-jewellery-price-calculation-kerala.html"
 G3 = "guide-22k-916-vs-24k-vs-18k-gold-kerala.html"
 G4 = "guide-who-controls-gold-price-buyers-sellers.html"
 G5 = "guide-world-gold-price-to-kerala-rate.html"
+G6 = "guide-festival-wedding-demand-kerala-gold-rate.html"
 PUBLISHED = "2026-12-04"
-PUB = {G4: "2026-12-05", G5: "2026-12-05"}
+PUB = {G4: "2026-12-05", G5: "2026-12-05", G6: "2026-12-05"}
 ORG = {"@type": "Organization", "name": "Kerala Gold Rate", "url": "https://keralagoldrates.in/"}
 
 
@@ -31,7 +32,8 @@ def _more(cur):
     items = [(G1, "How Kerala's gold rate is decided every day"), (G2, "How to calculate gold jewellery price in Kerala"),
              (G3, "22K, 916, 24K and 18K gold: which to buy"),
              (G4, "Who controls the gold price: buyers, sellers and the market"),
-             (G5, "From London to Kerala: how the world gold price becomes your rate")]
+             (G5, "From London to Kerala: how the world gold price becomes your rate"),
+             (G6, "Festival and wedding demand: does it move Kerala gold rates?")]
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items if h != cur)
     return (f'<h2>More gold guides</h2><ul class="list">{li}</ul>'
             f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="gold-rate-history.html">rate history</a> · '
@@ -339,6 +341,75 @@ def g5(base, rate, date, updated):
     return eg._page(base, G5, title, desc, updated, [node, _article(base, G5, title, desc, updated)], "World price to Kerala rate", main)
 
 
+SRC_WGC_FEST = '<a href="https://www.gold.org/goldhub/gold-focus/2026/11/india-gold-market-update-gold-demand-gets-festive-boost" rel="noopener" target="_blank">World Gold Council, India gold market update, 17 November 2026</a>'
+SRC_WGC_IN = '<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-india-focus-q3-2026" rel="noopener" target="_blank">World Gold Council, Gold Demand Trends India focus, Q3 2026</a>'
+SRC_WGC_AT = '<a href="https://www.gold.org/goldhub/gold-focus/2019/05/gold-shines-brighter-akshaya-tritiya" rel="noopener" target="_blank">World Gold Council, Akshaya Tritiya (2019)</a>'
+SRC_ONAM = '<a href="https://www.newsbytesapp.com/news/business/kerala-gold-shops-aim-for-record-rs10000cr-onam-sales/tldr" rel="noopener" target="_blank">NewsBytes, 20 August 2026</a>'
+
+
+def g6(base, rate, date, updated):
+    title = "Festival and Wedding Demand: Does It Move Kerala Gold Rates?"
+    desc = ("Onam, Akshaya Tritiya, Dhanteras and wedding season fill Kerala jewellers. What the data says about festival demand, the board rate and your bill.")
+    b4 = pg.bill(rate, 4)[1]
+    b8 = pg.bill(rate, 8)[1]
+    faqs = [
+        ("Does the gold rate go up during Onam and wedding season?",
+         "The Kerala board rate follows the world price, the rupee and import duty, so it does not depend on a festival date. What changes in festival "
+         "season is how busy shops are and what offers, making charges and exchange terms they give. Strong Indian buying can support the world price, "
+         "but it is only one of several forces."),
+        ("Is it cheaper to buy gold outside festival days?",
+         "There is no rule. The rate on a quiet day can be higher or lower than on a festival day, because the world price decides it. What you can compare "
+         "is the making charge and the offers, which shops often improve around festivals."),
+        ("How much of Indian jewellery buying is exchange of old gold?",
+         "The World Gold Council's November 2026 update reported that exchange of old gold made up 40% to 60% of sales at many Indian retailers during the "
+         "festive season."),
+        ("Why do buyers choose lighter jewellery when prices are high?",
+         "A lighter piece keeps the bill lower. The World Gold Council reported that more customers bought jewellery in the 2026 festive season but the average weight "
+         "per purchase fell, and that many buyers chose smaller pieces."),
+        ("Which is the best day to buy gold in Kerala?",
+         "Many families buy on auspicious days such as Akshaya Tritiya, and that is a tradition and a personal choice. From the market's side, nobody can say in advance "
+         "which day will have the lowest price, so decide on the budget and the weight you need."),
+    ]
+    node, faq_html = eg._faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › <a href="{HUB}">Gold guides</a> › Festival and wedding demand</p>
+<h1>Festival and Wedding Demand: Does It Move Kerala Gold Rates?</h1>
+<p class="lead">Onam, Akshaya Tritiya, Dhanteras and the wedding season are when Kerala jewellers are busiest. It is natural to ask whether that demand pushes the rate up. The data says the picture is more mixed. On {esc(pg.dlabel(date, 'en'))} the 22K rate is ₹{pg.inr(rate)} per gram, or ₹{pg.inr(rate * 8)} per pavan.</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>The short version</h2>
+<ul class="list"><li>The board rate is set from the world price, the rupee and import duty, not from the festival calendar.</li>
+<li>Festival and wedding season change how much people spend, which designs they choose and how shops compete with offers.</li>
+<li>When prices are high, buyers choose lighter pieces and exchange old gold, so the money spent can rise while the gold bought does not.</li></ul>
+
+<h2>What happens in a festival season</h2>
+<p>The {SRC_WGC_FEST} looked at India's 2026 festive season, with Dhanteras on 6 November. Retailers reported higher footfall and sales. Their estimates put the value of demand up 15% to 25% on the year before, while the quantity of gold sold was flat to slightly higher. Prices during the festive period were well above the year before, so much of the extra spending went on higher prices and not on more gold.</p>
+<p>The same update reported that more customers bought jewellery, but the average weight per purchase fell as buyers chose lighter pieces. Exchange of old gold made up 40% to 60% of sales at many retailers, and most bar and coin purchases were small, between 0.5 g and 5 g.</p>
+
+<h2>What buyers say they will do</h2>
+<p>The World Gold Council's {SRC_WGC_IN} includes a survey of Indian consumers. Among those who planned to change or keep their buying, 77% said they would trade down on purity or carat, 76% were considering exchanging old jewellery to pay for new, and 39% said they would buy only at festivals, on auspicious days or when there was an offer. Weddings made up 25% of the expected next jewellery purchases.</p>
+<p>The report expects festive and wedding demand to support the fourth quarter, and warns that high prices and a weak rural economy after a poor monsoon could limit volumes. In Q3 2026, India's jewellery demand was about 100 tonnes, down 20% from a year earlier, but worth 16% more in rupees.</p>
+
+<h2>Kerala's own festival calendar</h2>
+<ul class="list"><li><strong>Onam (August or September).</strong> NewsBytes reported in August 2026 that Kerala gold shops were aiming for record Onam sales of about ₹10,000 crore, compared with ₹7,000 to ₹8,000 crore the year before. That is a target reported by the industry, not a measured result. See {SRC_ONAM}.</li>
+<li><strong>Akshaya Tritiya (April or May).</strong> Many families treat it as an auspicious day to buy gold. The World Gold Council noted in 2019 that demand was strong in South India, in particular Kerala and Karnataka, and that lightweight jewellery and coins gained ground. See {SRC_WGC_AT}.</li>
+<li><strong>Weddings.</strong> Bridal gold is a major reason for jewellery purchases in many families. It is also the reason a 10% making charge matters: on a large purchase it is a large amount.</li></ul>
+
+<h2>Does it move the rate?</h2>
+<p>India is a big part of world jewellery demand. In Q3 2026 India bought about 100 tonnes of the 313 tonnes of jewellery sold worldwide, roughly a third. That is enough to matter for the market. But in the same quarter ETFs added 211 tonnes and central banks an estimated 321 tonnes, which together are more than five times India's jewellery buying. So a strong festival season can support the world price, while the daily Kerala rate still moves mostly with the dollar price of gold and the rupee. For how the pieces fit, see <a href="{G4}">who controls the gold price</a> and <a href="{G5}">how the world price becomes your rate</a>.</p>
+
+<h2>What this means when you shop</h2>
+<ul class="list"><li><strong>Budget by weight, not by rate.</strong> A lighter piece costs less at any rate. At today's rate a 4 g plain 22K piece comes to about ₹{pg.inr(b4)} and an 8 g (one pavan) piece to about ₹{pg.inr(b8)}, with a 10% making charge and 3% GST. Change the making charge to match your jeweller's quote.</li>
+<li><strong>Compare the offers, not the rate.</strong> The rate is the same board rate. Making charge discounts, free gold coins and exchange terms are where shops differ in festival season.</li>
+<li><strong>Check the exchange value of old gold.</strong> If you exchange, ask how the shop deducts for purity and wastage, and get it in writing.</li>
+<li><strong>Do not rush because a shop is crowded.</strong> There is no special festival rate: the board rate comes from the same inputs on any day. See the <a href="gold-rate-history.html">rate history</a> for how it moves.</li>
+<li><strong>Keep the hallmark and the bill.</strong> Check the BIS mark and the 6-character HUID on the piece.</li></ul>
+
+<h2>Questions people ask</h2>
+<div class="faq">{faq_html}</div>
+{_more(G6)}"""
+    return eg._page(base, G6, title, desc, updated, [node, _article(base, G6, title, desc, updated)], "Festival and wedding demand", main)
+
+
 def hub(base, rate, date, updated):
     title = "Kerala Gold Buying Guides: Rate, Price Calculation and Purity"
     desc = "Plain guides for Kerala gold buyers: how the daily rate is decided, how to work out a jewellery bill, and 22K versus 24K versus 18K."
@@ -346,7 +417,8 @@ def hub(base, rate, date, updated):
              (G2, "How to calculate gold jewellery price in Kerala", "Formula, a worked example at today's rate and a 1 to 10 pavan table."),
              (G3, "22K, 916, 24K and 18K gold: which to buy", "Purity, price by karat today and what each is best for."),
              (G4, "Who controls the gold price: buyers, sellers and the market", "Who buys, who sells, and what moves the price, with Q3 2026 figures."),
-             (G5, "From London to Kerala: how the world gold price becomes your rate", "Dollar price, rupee, purity, 15% import duty, board rate and your bill.")]
+             (G5, "From London to Kerala: how the world gold price becomes your rate", "Dollar price, rupee, purity, 15% import duty, board rate and your bill."),
+             (G6, "Festival and wedding demand: does it move Kerala gold rates?", "Onam, Akshaya Tritiya, Dhanteras and weddings: what the data says and how to shop.")]
     li = "".join(f'<li><a href="{h}"><strong>{t}</strong></a><br><span class="small">{d}</span></li>' for h, t, d in cards)
     main = f"""<p class="crumb"><a href="./">Home</a> › Gold guides</p>
 <h1>Kerala Gold Buying Guides</h1>
@@ -373,4 +445,5 @@ def hub(base, rate, date, updated):
 def all_pages(base, rate, date, updated):
     return {HUB: hub(base, rate, date, updated), G1: g1(base, rate, date, updated),
             G2: g2(base, rate, date, updated), G3: g3(base, rate, date, updated),
-            G4: g4(base, rate, date, updated), G5: g5(base, rate, date, updated)}
+            G4: g4(base, rate, date, updated), G5: g5(base, rate, date, updated),
+            G6: g6(base, rate, date, updated)}
