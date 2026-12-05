@@ -13,6 +13,7 @@ G3 = "guide-22k-916-vs-24k-vs-18k-gold-kerala.html"
 G4 = "guide-who-controls-gold-price-buyers-sellers.html"
 G5 = "guide-world-gold-price-to-kerala-rate.html"
 G6 = "guide-festival-wedding-demand-kerala-gold-rate.html"
+PAVAN = "gold-rate-1-pavan-kerala.html"
 PUBLISHED = "2026-12-04"
 PUB = {G4: "2026-12-05", G5: "2026-12-05", G6: "2026-12-05"}
 ORG = {"@type": "Organization", "name": "Kerala Gold Rate", "url": "https://keralagoldrates.in/"}
@@ -36,7 +37,7 @@ def _more(cur):
              (G6, "Festival and wedding demand: does it move Kerala gold rates?")]
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items if h != cur)
     return (f'<h2>More gold guides</h2><ul class="list">{li}</ul>'
-            f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="gold-rate-history.html">rate history</a> · '
+            f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="{PAVAN}">1 pavan gold rate</a> · <a href="gold-rate-history.html">rate history</a> · '
             f'<a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>. Not financial advice; rates are indicative.</p>')
 
 
@@ -410,6 +411,76 @@ def g6(base, rate, date, updated):
     return eg._page(base, G6, title, desc, updated, [node, _article(base, G6, title, desc, updated)], "Festival and wedding demand", main)
 
 
+def pavan(base, rate, date, updated, days):
+    g, pv = pg.inr(rate), pg.inr(rate * 8)
+    title = f"1 Pavan Gold Rate Today in Kerala: ₹{pv} (22K, 8 g)"
+    desc = (f"1 pavan gold rate in Kerala today ({pg.dlabel(date, 'en')}): ₹{pv} for 22K (8 g). Half pavan to 10 pavan, "
+            f"24K and 18K, and the bill with making charge and GST.")
+    ds = sorted(days.items())
+    prev = [(d_, v) for d_, v in ds if d_ < date]
+    chg = ""
+    if prev:
+        pd, pvv = prev[-1]
+        diff = round((rate - pvv) * 8)
+        chg = ("up" if diff > 0 else "down" if diff < 0 else "unchanged")
+        chg = (f"That is {chg} ₹{pg.inr(abs(diff))} per pavan compared with {pg.dlabel(pd, 'en')}." if diff else
+               f"That is unchanged compared with {pg.dlabel(pd, 'en')}.")
+    rows = ""
+    for lbl, n in (("¼ pavan", 2), ("½ pavan", 4), ("1 pavan", 8), ("2 pavan", 16), ("3 pavan", 24), ("4 pavan", 32), ("5 pavan", 40), ("10 pavan", 80)):
+        gold, b = pg.bill(rate, n)
+        rows += f"<tr><td>{lbl} ({n} g)</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
+    pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rate * k / 22)}</td><td>₹{pg.inr(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    hist = ""
+    last = ds[-10:][::-1]
+    for i, (d_, v) in enumerate(last):
+        j = len(ds) - 1 - i
+        pvv = ds[j - 1][1] if j > 0 else None
+        df = None if pvv is None else (v - pvv) * 8
+        ch = "–" if not df else ("+" if df > 0 else "−") + "₹" + pg.inr(abs(df))
+        hist += f"<tr><td>{pg.dlabel(d_, 'en')}</td><td>₹{pg.inr(v * 8)}</td><td>{ch}</td></tr>"
+    b8 = pg.bill(rate, 8)[1]
+    faqs = [
+        ("What is the price of 1 pavan gold today in Kerala?",
+         f"On {pg.dlabel(date, 'en')}, 1 pavan (8 grams) of 22K gold is ₹{pv} for the gold alone. With a 10% making charge and 3% GST an example bill is about ₹{pg.inr(b8)}."),
+        ("How many grams is 1 pavan?", "One pavan is 8 grams. In English it is also called a sovereign."),
+        ("What is the price of half a pavan?", f"Half a pavan is 4 grams. On {pg.dlabel(date, 'en')} that is ₹{pg.inr(rate * 4)} for the gold alone in 22K."),
+        ("What is the price of 1 pavan in 24K and 18K?",
+         f"On {pg.dlabel(date, 'en')}, 1 pavan of 24K gold is ₹{pg.inr(rate * 24 / 22 * 8)} and 1 pavan of 18K gold is ₹{pg.inr(rate * 18 / 22 * 8)}."),
+        ("Why is my jeweller's price for a pavan higher than this?",
+         "The rate here is for the gold alone. A jewellery bill also has the making charge, 3% GST and sometimes a deduction for stones or wastage."),
+        ("Is the pavan rate the same in Kochi, Thrissur and Kozhikode?",
+         "Kerala jewellers mostly follow one daily board rate, so the pavan rate is the same across the state. Making charges and offers differ between shops."),
+    ]
+    node, faq_html = eg._faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › 1 pavan gold rate</p>
+<h1>1 Pavan Gold Rate Today in Kerala</h1>
+<p class="lead">On {esc(pg.dlabel(date, 'en'))}, 1 pavan (8 grams) of 22K gold is ₹{pv} in Kerala. 22K gold is ₹{g} per gram. {esc(chg)}</p>
+{pg.stamp_html(updated, "en")}
+<div class="rate-card"><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div></div>
+<p lang="ml">ഇന്ന് 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. ഗ്രാമിന് ₹{g}.</p>
+
+<h2>Pavan price table (22K)</h2>
+<table class="rt"><tr><th>Weight</th><th>Gold value</th><th>Example bill</th></tr>{rows}</table>
+<p class="small">The example bill adds a 10% making charge and 3% GST to the gold value. Your jeweller's making charge decides the real amount. See <a href="{G2}">how to calculate the price</a>.</p>
+
+<h2>1 pavan by purity</h2>
+<table class="rt"><tr><th>Purity</th><th>Per gram</th><th>Per pavan (8 g)</th></tr>{pur}</table>
+
+<h2>1 pavan price, last 10 days</h2>
+<table class="rt"><tr><th>Date</th><th>1 pavan (22K)</th><th>Change</th></tr>{hist}</table>
+<p class="small"><a href="gold-rate-history.html">Full Kerala gold rate history since 2025</a></p>
+
+<h2>What is a pavan?</h2>
+<p>A pavan is the unit Kerala uses for gold weight. One pavan is 8 grams. To get the pavan price, multiply the gram rate by 8: ₹{g} × 8 = ₹{pv}. The rate is the morning board rate for 22K (916) gold announced by the gold merchants' association, which most Kerala shops follow. For how that rate is decided, read <a href="{G1}">how Kerala's gold rate is decided every day</a>.</p>
+
+<h2>Questions people ask</h2>
+<div class="faq">{faq_html}</div>
+<h2>More</h2>
+<ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="gold-rate-kochi.html">Gold rate in Kochi</a></li><li><a href="gold-rate-thrissur.html">Gold rate in Thrissur</a></li><li><a href="gold-rate-kozhikode.html">Gold rate in Kozhikode</a></li><li><a href="{HUB}">Gold buying guides</a></li></ul>
+<p class="small">Rates are indicative and not financial advice.</p>"""
+    return eg._page(base, PAVAN, title, desc, updated, [node], "1 pavan gold rate", main)
+
+
 def hub(base, rate, date, updated):
     title = "Kerala Gold Buying Guides: Rate, Price Calculation and Purity"
     desc = "Plain guides for Kerala gold buyers: how the daily rate is decided, how to work out a jewellery bill, and 22K versus 24K versus 18K."
@@ -442,8 +513,9 @@ def hub(base, rate, date, updated):
     return eg._page(base, HUB, title, desc, updated, [node], "Gold guides", main)
 
 
-def all_pages(base, rate, date, updated):
+def all_pages(base, rate, date, updated, days=None):
     return {HUB: hub(base, rate, date, updated), G1: g1(base, rate, date, updated),
             G2: g2(base, rate, date, updated), G3: g3(base, rate, date, updated),
             G4: g4(base, rate, date, updated), G5: g5(base, rate, date, updated),
-            G6: g6(base, rate, date, updated)}
+            G6: g6(base, rate, date, updated),
+            PAVAN: pavan(base, rate, date, updated, days or {})}

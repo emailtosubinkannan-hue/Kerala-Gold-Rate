@@ -13,6 +13,7 @@ otherwise it is the GitHub Pages address. Run `python3 seo.py` after adding or
 changing CNAME. update_rates.py calls refresh() after every new rate.
 """
 import html
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
@@ -167,9 +168,15 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
     return "\n".join(lines)
 
 
-def lead_text(rate, date):
+def lead_text(rate, date, updated=""):
+    t = ""
+    try:
+        dt = datetime.fromisoformat(updated).astimezone(timezone(timedelta(hours=5, minutes=30)))
+        t = f" Updated {dt.hour % 12 or 12}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST."
+    except Exception:
+        pass
     return (f"Kerala gold rate today ({label(date)}): 22K gold is ₹{inr(rate)} per gram "
-            f"and ₹{inr(rate * 8)} per pavan (8 g).")
+            f"and ₹{inr(rate * 8)} per pavan (8 g)." + t)
 
 
 def faq_block(faqs=None, ml=False):
@@ -328,7 +335,7 @@ def refresh(data=None):
     with open(path, encoding="utf-8") as f:
         text = f.read()
     text = swap(text, "SEO", head_block(base, rate, date, updated))
-    text = swap(text, "LEAD", f'<p class="lead sr" id="lead">{esc(lead_text(rate, date))}</p>')
+    text = swap(text, "LEAD", f'<p class="lead sr" id="lead">{esc(lead_text(rate, date, updated))}</p>')
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
@@ -352,7 +359,7 @@ def refresh(data=None):
     except (OSError, ValueError):
         gdata = {}
     extra = extra_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata)
-    extra.update(guides_gen.all_pages(base, rate, date, updated))
+    extra.update(guides_gen.all_pages(base, rate, date, updated, data.get("days", {})))
     for rel, content in extra.items():
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),

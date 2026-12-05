@@ -457,7 +457,7 @@ def home_rates_html(rate, r18, date, days):
     import month_gen
     ms = month_gen.months(days)[::-1][:6]
     import os
-    more = [("highest-gold-rate-kerala.html", "Highest gold rate in Kerala"), ("gold-rate-dubai-vs-kerala.html", "Gold rate Dubai vs Kerala"), ("gold-guides.html", "Gold buying guides")]
+    more = [("highest-gold-rate-kerala.html", "Highest gold rate in Kerala"), ("gold-rate-dubai-vs-kerala.html", "Gold rate Dubai vs Kerala"), ("gold-rate-1-pavan-kerala.html", "1 pavan gold rate"), ("gold-guides.html", "Gold buying guides")]
     root = os.path.dirname(os.path.abspath(__file__))
     more_links = ' · '.join(f'<a href="{h}" data-i18n>{t}</a>' for h, t in more if os.path.exists(os.path.join(root, h)))
     more_links = f'<p class="leg">{more_links}</p>' if more_links else ''
