@@ -20,7 +20,7 @@ def _pct(a, b):
     return f"{(a - b) / b * 100:+.1f}%".replace("-", "−")
 
 
-def _page(base, slug, title, desc, updated, nodes, crumb, main):
+def _page(base, slug, title, desc, updated, nodes, crumb, main, alt=None):
     url = base + slug
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-IN",
@@ -33,6 +33,8 @@ def _page(base, slug, title, desc, updated, nodes, crumb, main):
     head = [
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{url}">',
+        *([f'<link rel="alternate" hreflang="en-IN" href="{url}">', f'<link rel="alternate" hreflang="ml-IN" href="{alt}">',
+           f'<link rel="alternate" hreflang="x-default" href="{url}">'] if alt else []),
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="theme-color" content="#0E3B2E">',
         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kerala Gold Rate">',
         f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',

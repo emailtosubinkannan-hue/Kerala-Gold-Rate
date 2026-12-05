@@ -23,6 +23,7 @@ import history_gen
 import month_gen
 import extra_gen
 import guides_gen
+import guides_ml_gen
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GITHUB_URL = "https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/"
@@ -360,6 +361,7 @@ def refresh(data=None):
         gdata = {}
     extra = extra_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata)
     extra.update(guides_gen.all_pages(base, rate, date, updated, data.get("days", {})))
+    extra.update(guides_ml_gen.all_pages(base, rate, date, updated))
     for rel, content in extra.items():
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),

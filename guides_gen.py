@@ -284,8 +284,9 @@ def g4(base, rate, date, updated):
 
 <h2>Questions people ask</h2>
 <div class="faq">{faq_html}</div>
+<p class="small"><a href="ml/{G4}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this guide in Malayalam)</p>
 {_more(G4)}"""
-    return eg._page(base, G4, title, desc, updated, [node, _article(base, G4, title, desc, updated)], "Who controls the gold price", main)
+    return eg._page(base, G4, title, desc, updated, [node, _article(base, G4, title, desc, updated)], "Who controls the gold price", main, alt=base + "ml/" + G4)
 
 
 def g5(base, rate, date, updated):
@@ -338,8 +339,9 @@ def g5(base, rate, date, updated):
 
 <h2>Questions people ask</h2>
 <div class="faq">{faq_html}</div>
+<p class="small"><a href="ml/{G5}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this guide in Malayalam)</p>
 {_more(G5)}"""
-    return eg._page(base, G5, title, desc, updated, [node, _article(base, G5, title, desc, updated)], "World price to Kerala rate", main)
+    return eg._page(base, G5, title, desc, updated, [node, _article(base, G5, title, desc, updated)], "World price to Kerala rate", main, alt=base + "ml/" + G5)
 
 
 SRC_WGC_FEST = '<a href="https://www.gold.org/goldhub/gold-focus/2026/11/india-gold-market-update-gold-demand-gets-festive-boost" rel="noopener" target="_blank">World Gold Council, India gold market update, 17 November 2026</a>'
@@ -407,8 +409,9 @@ def g6(base, rate, date, updated):
 
 <h2>Questions people ask</h2>
 <div class="faq">{faq_html}</div>
+<p class="small"><a href="ml/{G6}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this guide in Malayalam)</p>
 {_more(G6)}"""
-    return eg._page(base, G6, title, desc, updated, [node, _article(base, G6, title, desc, updated)], "Festival and wedding demand", main)
+    return eg._page(base, G6, title, desc, updated, [node, _article(base, G6, title, desc, updated)], "Festival and wedding demand", main, alt=base + "ml/" + G6)
 
 
 def pavan(base, rate, date, updated, days):
@@ -508,6 +511,7 @@ def hub(base, rate, date, updated):
 </ul>
 <h2>Which guide to read first</h2>
 <p>If you only want to know why the rate changes each day, start with the board-rate guide. If you are about to visit a jeweller, read the price calculation guide and work out your own bill before you go. If you are choosing between a coin, a bar and jewellery, the purity guide explains 22K, 916, 24K and 18K.</p>
+<p class="small">Malayalam: <a href="ml/{G4}" hreflang="ml-IN" lang="ml">ആരാണ് സ്വർണവില നിർണയിക്കുന്നത്?</a> · <a href="ml/{G5}" hreflang="ml-IN" lang="ml">ലണ്ടനിൽ നിന്ന് കേരളത്തിലേക്ക്</a> · <a href="ml/{G6}" hreflang="ml-IN" lang="ml">ഉത്സവ, വിവാഹ ഡിമാൻഡ്</a></p>
 <p class="small">See also <a href="./">today's Kerala gold rate</a>, <a href="gold-rate-history.html">rate history</a> and <a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>.</p>"""
     node = {"@type": "CollectionPage", "@id": base + HUB + "#collection", "name": title, "description": desc, "url": base + HUB}
     return eg._page(base, HUB, title, desc, updated, [node], "Gold guides", main)
