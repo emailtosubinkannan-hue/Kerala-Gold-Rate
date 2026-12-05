@@ -287,8 +287,34 @@ function jewelBg(){
   // sparkles
   [[150,430,26,.9],[930,500,22,.8],[110,760,18,.7],[980,940,24,.85],[260,170,16,.6],[820,190,18,.65],[90,1040,20,.7]].forEach(function(s){glint(s[0],s[1],s[2],s[3])});
   JB=c;return c}
+
+/* ---------- one fixed jewellery photo (social/bg/main.jpg) used every day; falls back to the drawn background ---------- */
+var PH=new Image(),PHOK=false;
+PH.onload=function(){PHOK=PH.naturalWidth>=600;if(PHOK&&typeof D!=='undefined'&&D&&typeof draw==='function')draw()};
+PH.src=(new URLSearchParams(location.search).get('bg'))||'social/bg/main.jpg';
+function photoBg(){
+  var sc=Math.max(W/PH.naturalWidth,H/PH.naturalHeight),w=PH.naturalWidth*sc,h=PH.naturalHeight*sc;cx.drawImage(PH,(W-w)/2,(H-h)/2,w,h);
+  var a=cx.createLinearGradient(0,0,0,H);a.addColorStop(0,'rgba(5,14,10,.84)');a.addColorStop(.28,'rgba(5,14,10,.34)');a.addColorStop(.52,'rgba(5,14,10,.12)');a.addColorStop(.74,'rgba(5,14,10,.72)');a.addColorStop(1,'rgba(5,14,10,.93)');cx.fillStyle=a;cx.fillRect(0,0,W,H);
+}
+function gbox(x,y,w,h,r){var g=cx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(16,98,64,.93)');g.addColorStop(1,'rgba(7,52,34,.95)');cx.fillStyle=g;rr(x,y,w,h,r);cx.fill();cx.strokeStyle=goldH(x,x+w);cx.lineWidth=4;rr(x,y,w,h,r);cx.stroke()}
+function gstat(x,y,label,val){gbox(x,y,288,120,26);cx.textAlign='center';cx.fillStyle=SOFT;cx.font='600 25px '+SANS;cx.fillText(label,x+144,y+42);cx.fillStyle='#FFFFFF';cx.font='700 48px '+SERIF;cx.fillText(val,x+144,y+96);cx.textAlign='left'}
+function r1p(){
+  rFrame(3);rHeader();
+  cx.textAlign='center';cx.fillStyle=SOFT;cx.font='700 56px '+ML;cx.fillText('ഇന്നത്തെ',W/2,236);
+  var t1='സ്വർണവില',fs=210;cx.font='800 '+fs+'px '+ML;var mw=cx.measureText(t1).width;if(mw>940){fs=Math.floor(fs*940/mw)}
+  cx.save();cx.font='800 '+fs+'px '+ML;cx.lineJoin='round';cx.lineWidth=16;cx.strokeStyle='rgba(50,24,0,.9)';cx.strokeText(t1,W/2,420);
+  cx.shadowColor='rgba(255,200,60,.55)';cx.shadowBlur=30;cx.fillStyle=foilGrad(250,430);cx.fillText(t1,W/2,420);cx.restore();
+  cx.textAlign='center';cx.fillStyle=SOFT;cx.font='600 34px '+SANS;cx.fillText('Today’s Kerala gold rate',W/2,476);
+  if(D.prev!=null){var pv=(D.rate-D.prev)*8,up=pv>0,fl=pv===0;
+    rChip(fl?'No change from yesterday':(up?'₹'+inr(pv)+' up':'₹'+inr(-pv)+' down')+' from yesterday',W/2,506,fl?'#CFE0D4':(up?'#FF8F7E':'#7DF0A5'),fl?0:(up?1:-1))}
+  gbox(72,800,936,150,28);
+  cx.textAlign='left';cx.fillStyle=GOLDTXT;cx.font='800 66px '+ML;cx.fillText('പവൻ',112,878);cx.fillStyle=SOFT;cx.font='600 28px '+SANS;cx.fillText('22K gold · 8 grams',114,922);
+  cx.textAlign='right';cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=10;cx.fillStyle='#FFFFFF';cx.font='800 96px '+SERIF;cx.fillText('₹'+inr(D.rate*8),966,912);cx.restore();cx.textAlign='left';
+  gstat(72,968,'22K per gram','₹'+inr(D.rate));gstat(396,968,'24K per gram','₹'+inr(D.r24));gstat(720,968,'18K per gram','₹'+inr(D.r18));
+  rFooter('22K board rate. Making charges and GST extra. Indicative.');
+}
 function rFrame(t){
-  cx.drawImage(jewelBg(),0,0);
+  if(PHOK)photoBg();else cx.drawImage(jewelBg(),0,0);
   // rising gold dust
   for(var i=0;i<46;i++){var sp=24+rnd(i)*50,y=H-((t*sp+rnd(i+9)*H)%(H+40))+20,x=40+rnd(i+3)*(W-80)+Math.sin(t*.8+i)*14,r=1.6+rnd(i+5)*4.2,a=(.25+.5*rnd(i+7))*(.6+.4*Math.sin(t*2.4+i*1.7));
     cx.save();cx.globalAlpha=Math.max(0,a);cx.shadowColor='#F3D473';cx.shadowBlur=14;cx.fillStyle='#F7E08A';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.restore()}
@@ -358,7 +384,8 @@ function rStat(x,y,label,val){
 
 function eob2(x){var c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
 function rcoins(){coin(190,872,58);coin(910,884,44);coin(960,610,30)}
-function r1(){
+function r1(){if(PHOK)return r1p();return r1c()}
+function r1c(){
   rFrame(3);rHeader();rTitle('ഇന്നത്തെ സ്വർണവില','Today’s Kerala gold rate');
   D._val=D.rate*8;RL1='22K gold · 1 pavan';RL2='8 grams';bigCoin(W/2,640,250,1,2.7,1);
   if(D.prev!=null){var pv=(D.rate-D.prev)*8,up=pv>0,fl=pv===0;
