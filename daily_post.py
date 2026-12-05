@@ -20,6 +20,11 @@ BUILD_FROM = (9, 50)              # India time: start building from here
 STATE = "social/posted.json"
 WITH_REEL = os.environ.get("POST_REEL") == "1"   # the Reel is off unless POST_REEL=1
 ITEMS = ["carousel", "reel"] if WITH_REEL else ["carousel"]
+# 28 tags (Instagram allows 30): the daily rate searches, gold purity, Kerala cities and the Gulf Malayali audience, plus Malayalam tags
+HASHTAGS = ("#goldrate #goldratetoday #todaygoldrate #keralagoldrate #goldratekerala #keralagoldratetoday #goldrateinkerala "
+            "#pavan #pavangoldrate #22kgold #24kgold #916gold #goldprice #goldpricetoday #gold #goldjewellery #goldmarket "
+            "#kerala #malayali #malayalam #pravasi #gulfmalayali #thrissur #kochi #kozhikode #trivandrum "
+            "#സ്വർണവില #ഇന്നത്തെസ്വർണവില")
 HOST = os.environ.get("IG_API_HOST") or "graph.instagram.com"
 VER = os.environ.get("IG_API_VERSION") or "v23.0"
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
@@ -206,7 +211,7 @@ def reel_caption():
             f"Kerala gold rate today ({d}): 22K ₹{inr(g)} per gram, ₹{inr(g * 8)} per pavan, {en}.\n\n"
             f"🔗 City rates, charts and calculator: {SITE}\n🔔 Follow for the rate every morning\n\n"
             "Before making charges and GST. Rates are indicative.\n\n"
-            "#keralagoldrate #goldrate #goldratetoday #goldratekerala #pavan #916gold #gold #kerala #malayali #thrissur #kochi #kozhikode #malayalam")
+            + HASHTAGS)
 
 
 def alt_texts():
