@@ -1,6 +1,5 @@
 {
 "gold": {
-"2025-10-30": 4015.9,
 "2025-10-31": 3996.5,
 "2025-11-03": 4014.0,
 "2025-11-04": 3960.5,
@@ -275,10 +274,9 @@
 "2026-12-01": 3627.7,
 "2026-12-02": 3679.5,
 "2026-12-03": 3770.9,
-"2026-12-04": 3764.1
+"2026-12-04": 3783.3
 },
 "usdinr": {
-"2025-10-30": 88.72,
 "2025-10-31": 88.72,
 "2025-11-03": 88.77,
 "2025-11-04": 88.71,
@@ -562,16 +560,46 @@
 },
 "news": [
 {
+"t": "RBI sees no systemic risk in gold loans despite price fall",
+"s": "The New Indian Express",
+"u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOX1lqUzFlNjJ0LVRhcUp1TEgzVWJVRU9aajRxdWRuUlAxUUpXSm5OWGh1anFLNGlhb0pOb3BKVXRqR0xjSGhqUGlVMkx0cUxfLThHaG9xczJBZzBXdDBPeV9MVnFYc3VBbXNEY2JCX2dBX1gwZXA5Tm1KalFhcG5hNjF5UU9NVzVPQTJJRlI3Qmk5MDRXUk1CVUdacFZzNkd5Wm8tOGhmbXBTR1lKQjBhd2FR0gG_AUFVX3lxTFB2SVJfMENQTE5YTTNWOGpPcWt5dVNzb09hVnNRdWJ3LUpILVZ1UEdhU0h6ZmxocFl6cVdRMkM0OTY3dzZLNGVYb1IxZk9RM004NkRoNnZlQl9ydHhUZFJFZl8xUk05Umh2UU5mZWZDVWRTVzd4dUJMeU5aTElQQjJrY3c5NWM0TXJqcmZKa1NWb0plbk9hQ0d6MmZidEdjaTdqcHBtVTc0ZjBtQVZZOGJiUUpQSG9nYzdXcXYzMjJv?oc=5",
+"d": "2026-12-05T03:17Z"
+},
+{
+"t": "Gold price drop hits borrowers with sudden margin demands by banks",
+"s": "The New Indian Express",
+"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRUJlUG9LSEl5MEFROWxDUXVVbnF6LThDdXB6MzEwVGNwMWkxRlJRUlFacTY0czRkNUpWbkZVdGdqc0NDOHRma25PU0RSbXlaRDNEaEd3Z0U2T0JGNzRhV3I3NkNDdlJyWFBxcVBrNkhVZl9LTDk3cnRkQnpjeEotWWpfSTZWZmFkZUs5WGVQSmxsbHRKYURHU2hKQ3lHOUVPeU1YaHhmcHlrdkxWbHkxNmRBUnpXd1hPWVNWMdIBygFBVV95cUxPZi1WaUhiZE9kNVhEbjRhUDdTREZzR25wNWJDeGpSTWVkZS1kcTM3R1dBS1Etc0hmTUJGTlVJbUIxd29LQy1vZG80ZHotSVJBU0JvSks3dnZ1ZnJXQ0RzRUhnVlJvaTlxVU1RX21WQ1NhNFRpdnZocFM0ek4yZC1CTm16WVFyN3piMG9JU0hNZWhlemNwaVZYaGFFZDVwRDRZQ1ZjaU5SQ0NfbHRDbEtfRlU4VEMxMFBKZUhxUFI1Zjl0eEhTdlJ1dG53?oc=5",
+"d": "2026-12-05T03:00Z"
+},
+{
+"t": "Gold (XAUUSD), Silver, Platinum Forecasts – Gold Rebounds From Session Lows After NFP Report",
+"s": "FXEmpire",
+"u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdXZHbzdOblZKaXpXWnU5eHBSbk9pWmdtVjM2X21nN3JVRXhxbGdlTUFIdWZLYjJHV0FadmFHNWlJVEMzTWgzZkxLbTFYa0tUU0J6RWI5dDNhcm1jbjRlRzIyZW02R1lPQ0JiTFZoSVlWeVUydUNBZi1HaHNQUXMtNEdFbldRWk1OZ3VjWmNNVmR6MS05WFVkOHJXc3V2blhUZHJoQXBDSWRVWVRXME9aT3hHY3kycElqdlBBV3ozUGxqS3hEbHVPWEtxMWJrRnNmNmNj?oc=5",
+"d": "2026-12-05T02:12Z"
+},
+{
 "t": "Gold Price Forecast: November’s Capitulation Sets the Stage for $10,000",
 "s": "FXEmpire",
 "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNU3FOVFhBdFhLcXU4bEk3b2lkQVotUFhJTkhucWFkWFpvME5td3BpazB3M3lhUHdJbmFkM3VpdExNUzlrLUdsQmdDZy1ITHRtZnpWdWl6dlhZZTM4VEJteldCZmwwUkd6d3N2NFYxYVE1ek1tUmRlZWlfbG1qdWNINHVVa3Fvei1PdGZzLVQwUUpVU2J6d1M2MFZGN0pxcndHUmdjeFY3VG1DaDd1WWFndUZZejBzMjBfNGc?oc=5",
-"d": "2026-12-04T16:10Z"
+"d": "2026-12-05T00:07Z"
+},
+{
+"t": "Gold Rate Today in India, 05 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+"s": "Kotak Neo",
+"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
+"d": "2026-12-04T23:54Z"
 },
 {
 "t": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries",
 "s": "Reuters",
 "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
-"d": "2026-12-04T15:53Z"
+"d": "2026-12-04T19:24Z"
+},
+{
+"t": "Fed December Rate Decision Preview: Nonfarm Payrolls Unexpectedly Drop by 6,000, but Rate Hike Still Certain; How Will Gold React?",
+"s": "TradingKey",
+"u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeGJyQ3Naelc4M19TXzNZQkx5UEhRSE9XUTB2TGVoNUFjWTQzeWJFNGkyTzhvaXRGa2lyU1RFeW4wMmRnY01wUmkteFdzVnpWUGVDVS1sMEw0bDI0SzhVRTd0UkJ4bzhCOTdyTVdmLXg3ODBKVktld3psdDR0NlVfc01LYVhtdUMxZzZyWF9pRnQ0aHM1VFFFXzZnTTF5R0N6Wm9ubmFLb2xINXV1WTUyZ21mUWVXNE1na3Z6cHhhb3Jyek5FWXBZOFVsb2pvazQ4U2M5QWFWZw?oc=5",
+"d": "2026-12-04T16:23Z"
 },
 {
 "t": "Gold Falls as Strong Dollar and Weak Jobs Data Reshape Fed Outlook",
@@ -580,22 +608,16 @@
 "d": "2026-12-04T15:45Z"
 },
 {
+"t": "Gold Falls ₹3,500, Silver Crashes Nearly ₹9,500 as RBI Rate Hike and Strong Dollar Hit Bullion",
+"s": "https://ascendants.in/",
+"u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY3BOZ3FmRW5nU2NLdnZHYmZMNGlxczRYMFljc2ZWVFZXbXNwZ0h4dEVBblpGZ19ORE85b2Zwdm5uZW1TbDVUVHd3dUoxMHIxWFlYT1VXOVpCdzJxMFpxY2lWbXN5ckszckstRmxBSnhJM2poX2d1WjNUbWJZQlVQQ3hFVEFDZGRHOF9EcHZfTHN1QnpocW9SZ0lJZTg4VEx5dlE?oc=5",
+"d": "2026-12-04T15:29Z"
+},
+{
 "t": "MCX gold recovers ₹3,300 from day's low, silver pares losses; what changed after US jobs data ahead of US Fed meet?",
 "s": "Livemint",
 "u": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQYWw1aHdzOFE5NEUwTGFlbHo1SmlMZkFUQzl0eUxPTkNsT0hOWU1OV1NvLWhlSWVmX3d0dVRjb0NBdWRYTHBOb1pDSzNhTXJRNUdOdlRYVzFmZzA2M1B6U1hHR05UYkJHTDJTeTdKUXctMGlwQ0VJRXdyWElGTTFJMzU5N3dFVGcxelZFODRYdUFZMW0xOGhmekJIZlZsNTNxYXh4aVJsRWN0Rlo2OVZXeUZqWm41eC1nM0Z1cUFYRUM5WW1jSG5CcTRyTThUZ1FDVXV0by1IRzJ6ejN0d0t2SXVvZGhtU043VDNrbGo4SGZDQjY5YmdFZkRFT0RDRG56am5oQmRsU0NjTTd6anBDS9IBlgJBVV95cUxPSjQ3YmZOUkN4NW5JU0ltNEk3MzRQSkFia1g3NzYwcjZrTlVZOHNEbHJJeU84UUZQTlJYUDI1bTNxN2VwSVFEX0J2TnR3LUcyZy1KNFBMVzFtVGs3dWpKckJSc29yYmgzTmtVZmdZeGU5MDNadjZ5RlFsMGVMdEJRY24yUi1QYkxvcFJkejhKelllM3g5UEEwbmFQeEdsM0ZmSjBHZlpST0lZa2tuRDBfSm5lWXk2U0hzbEhaYmplWllOY0NhcUNRaFZuMV9ORmdJakIwNHo2TlI3UzdBdHpTbzVERmFFVDhGcW5ObE1XMnh4OUdsX1l4R3R1MldNYVRQZzV1UFVUNndyRnQ3ZXVWSXdVelN5dw?oc=5",
 "d": "2026-12-04T15:28Z"
-},
-{
-"t": "Gold price trades near $3,720/oz after preliminary Consumer Sentiment rises to 55.7, inflation expectations drop",
-"s": "Kitco",
-"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNktYcXc4eU1BczROdjVWRzdza25tY1dmUFBVcW1xQkdIR1luTW02bXV3cTFVUlVfTTN6MUxTRXFMdHBfNUtyb3RkZG1YZE4zRW1ZMktrTkUzMHhYclRxTEFkYmtXVVAtNzg3d1c3b19rc1NXd3NKUk9haHFfMmhHUGd3M2plSVlwanpGelNJRlRjZzdiUkhPa281bXB5b0Y0cWNSdVItRF9WS3gyZlozX0MyQnlxSFNnaWc?oc=5",
-"d": "2026-12-04T15:00Z"
-},
-{
-"t": "Current price of gold as of December 4, 2026",
-"s": "Fortune",
-"u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RcllpMFBHZ3VjTUhRRHFjV3Z3aHA5cDlva3cxV1pKdGVmODdwYXZDY0VDV2ltZEZMQ2xWQnNsWDJNZGtmODk1R2stdmhTZ0p4ZEtYaFFFbTZMTVgzOWpkUnc1bTFhaERtVjNpSG9R?oc=5",
-"d": "2026-12-04T14:13Z"
 },
 {
 "t": "Gold rebounds above $3,700 after disappointing US Nonfarm Payrolls data",
@@ -604,46 +626,23 @@
 "d": "2026-12-04T14:11Z"
 },
 {
-"t": "Gold Rate Today in Bangalore, 04 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
-"s": "Kotak Neo",
-"u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIS3F4MDVZR0tIVWlxMVltN080VkdVODBxWk9NTnp2Z2t6ODdyZ2ktSWNjM2RFSWIwWGU5UmZONnVZR1A3MUE5MG55aW5PNkpTRlJyTmVJZlItcmxaUlN4MFFYMVo4X3lFb0lrOWVMdUtnaWs?oc=5",
-"d": "2026-12-04T14:06Z"
-},
-{
 "t": "Gold tumbles ahead of US Nonfarm Payrolls amid tech rout and US Dollar rally",
 "s": "www.tmgm.com",
 "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcU13MXhBYnFZM0FsT3cxaXR4eVczcmE2OXBCUW0tcldlMEs2aHRhQ2JaVW5YM2hWR2dRbjJaYUlEcThKcURSSlBweGNQQzNNQm1mV3c2d1dCMGJVLWlZR2NjeFp6UHYwT29aM0hmbnduaE00elpVd19leDE5alpQcF9QV25NMzhvZnlfRXZzY2lkYVpYdEJDN1U3MUZsbTVpN2pIMmFIaXhDMTRYVDFKeFdhTlJldHZHRktuVm1IbzFHa2VGeEptZHhTUjVqT3F0QnZlRjc5cFMyUQ?oc=5",
 "d": "2026-12-04T13:42Z"
-},
-{
-"t": "Gold Rate Today in Uttar Pradesh, 04 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
-"s": "Kotak Neo",
-"u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ueVZORjlmZURtQnpVb1V0Z1hVQ1EteTlDN3U4aS01bmVkYTc0eE5kNi00cHJKWEVtMFlQU2U1MnpiNzhjblJGQ0UwVU9hZUhvdmZrQ3ZRa0pSekdmVjVzY3N4ZzNuYWI1QUx3VEI3TU4zb0R1UzgycQ?oc=5",
-"d": "2026-12-04T13:38Z"
-},
-{
-"t": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
-"s": "Kitco",
-"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaWtWT3hQeXBId2RWWjA5ZndQMWNvZUNwQ3VrQ01kcHZEbktFQ1NHalBIRTI2Q2hYSWhvLVh5VXhCcm1HMmR1bU1yRHdSYTBoTkUzZjU0Smk1VTVvaC1iendQMXY3aEptY3p5amdBbm1YQzN4RVRPbVpYblhvSE1RRi1xNURfcGJVbGVadzNQdW1qa3pvSDR2STJlMkRlLUt5Tnpjak5zY2p4Z0xva2pzSm1qNVVQNnZCRjAzeA?oc=5",
-"d": "2026-12-04T13:35Z"
-},
-{
-"t": "Gold Plunges More Than 2%, Ounce Falls Below $3,700 as Dollar Surges",
-"s": "BigGo Finance",
-"u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55eFpud0ctZXVxR2J6NnY1M041QjhfNzd6cUtsb1pxSTBvdDdFQ3RmVUJheWRsdWxGeVpFLURkYlBlckV1SDdiZVVFLV9qdldMWmdZTWZWVTJEaHJydG9xcG9jLTdnY1g4bnl6NVViOFZET1lCanc?oc=5",
-"d": "2026-12-04T13:35Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
-"US dollar": 3,
+"Fed and interest rates": 4,
 "Inflation and jobs data": 3,
-"Fed and interest rates": 2
+"US dollar": 3,
+"ETF and demand": 1
 },
 "up": 1,
-"down": 1,
-"flat": 10
+"down": 5,
+"flat": 6
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -654,34 +653,34 @@
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
 "gold: Yahoo gold futures ok (504 days, latest 2026-12-04)",
-"usdinr: ECB via Frankfurter ok (281 days, latest 2026-12-04)",
+"usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-04)",
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-04T16:11+00:00",
-"updated": "2026-12-04T16:11+00:00",
+"checked": "2026-12-05T03:57+00:00",
+"updated": "2026-12-05T03:57+00:00",
 "gulf": {
-"date": "2026-12-04",
+"date": "2026-12-05",
 "src": "GoodReturns",
 "r": {
 "AE": {
-"24": 451.75,
-"22": 418.25
+"24": 454.25,
+"22": 420.75
 },
 "SA": {
-"24": 468.0,
-"22": 428.0
+"24": 469.0,
+"22": 429.0
 },
 "QA": {
-"24": 454.5,
-"22": 411.0
+"24": 451.0,
+"22": 418.5
 },
 "KW": {
-"24": 38.12,
-"22": 34.96
+"24": 37.95,
+"22": 34.95
 },
 "OM": {
-"24": 48.05,
+"24": 48.0,
 "22": 44.15
 },
 "BH": {
