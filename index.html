@@ -1310,9 +1310,9 @@ function guideEv(){
  var why=sg?(al==3?tr('All three time periods point the same way.'):tr('{0} of the 3 time periods agree.',al)):tr('The signals disagree, so the safest way is to buy in parts instead of guessing.');
  var hc=['Next few days','Next few weeks','Next few months'].map(function(t,k){var a=gArrow(h[k]);return tr(t)+' <b class="'+a[0]+'">'+a[1]+'</b>'}).join(' · ');
  var cf='<div class="gcf"><b class="'+['mu','ne','bu'][lvl]+'">'+tr(['Not very sure','Somewhat sure','Very sure'][lvl])+'</b><span>'+hc+'</span></div>',sm='<span class="gmore"><span class="m1">'+tr('More details')+'</span><span class="m2">'+tr('Hide details')+'</span></span>';
- o+=cf+'<div class="gx">'+why+note+'</div><div class="leg" style="margin:2px 0 0">'+tr('▲ price may rise · ▼ price may fall · ◆ no clear move')+'</div>';
+ var vis=cf+'<div class="gx">'+why+note+'</div><div class="leg" style="margin:2px 0 0">'+tr('▲ price may rise · ▼ price may fall · ◆ no clear move')+'</div>';
  var N=m.S.length,pc=function(v){return(v/N*100).toFixed(1)+'%'},cap=tr('{0} signals say price may rise, {1} are unsure, {2} say it may fall',m.bull,m.neu,m.bear);
- o+='<div class="gbar" role="img" aria-label="'+cap+'"><i style="width:'+pc(m.bull)+';background:#2e9e4f"></i><i style="width:'+pc(m.neu)+';background:#f08a1c"></i><i style="width:'+pc(m.bear)+';background:#d63a3a"></i></div><div class="leg" style="margin:0">'+cap+'</div>';
+ vis+='<div class="gbar" role="img" aria-label="'+cap+'"><i style="width:'+pc(m.bull)+';background:#2e9e4f"></i><i style="width:'+pc(m.neu)+';background:#f08a1c"></i><i style="width:'+pc(m.bear)+';background:#d63a3a"></i></div><div class="leg" style="margin:0">'+cap+'</div>';
  var pos=function(g){return g.hi>g.lo?Math.round((P-g.lo)/(g.hi-g.lo)*100):50},p90=pos(m.r90);
  var t1='<div>'+tr('Is price high or low?')+'<b>'+(p90<=33?tr('Low'):p90>=67?tr('High'):tr('Middle'))+'</b>'+tr('Looking at the last 3 months, price is {0}% of the way from the lowest to the highest.',p90)+'<br>'+tr('Last 3 months: lowest {0}, highest {1} (per gram).',f0.format(m.r90.lo),f0.format(m.r90.hi))+(m.s30?'<br>'+tr((P>=m.s30?'Price is {0}% above its 30-day average.':'Price is {0}% below its 30-day average.'),Math.abs((P/m.s30-1)*100).toFixed(1)):'')+'</div>';
  var ok2=m.c7!==null&&m.c30!==null,mo=(ok2&&m.c7>.5&&m.c30>0)?tr('Going up'):(ok2&&m.c7<-.5&&m.c30<0)?tr('Going down'):tr('No clear move');
@@ -1328,8 +1328,8 @@ function guideEv(){
    (hs.dipPct>0?'<p>'+tr('In {0} out of 100 cases, the price dropped at least 2% below the starting price at some point within those 30 days.',hs.dipPct)+'</p>':'')+
    '<p class="leg" style="margin:4px 0 0">'+(gain>20?tr('Gold rose a lot in this period, so the past may look better than the future. This is only past data, not a promise.'):tr('This is only past data, not a promise.'))+'</p></div>'}
  o+='<div class="gx"><b>'+tr('What to watch')+'</b><br>'+tr('If price goes above {0} per gram, the outlook looks better.',f0.format(DEC.L3))+'<br>'+tr('If price falls near {0} per gram, it may be a good time to buy another part.',f0.format(DEC.L2))+(GL?'<br>'+tr('World gold price and the rupee: {0}.','<b class="'+GL.vt[1]+'">'+lc(GL.vt[0])+'</b>'):'')+'</div>';
- el.innerHTML='<details class="gdet"'+(GOPEN?' open':'')+'><summary>'+sm+'</summary>'+o+'</details>';
- var dt=el.firstChild;dt.addEventListener('toggle',function(){GOPEN=dt.open})}
+ el.innerHTML='<div class="gvis">'+vis+'</div><details class="gdet"'+(GOPEN?' open':'')+'><summary>'+sm+'</summary>'+o+'</details>';
+ var dt=el.querySelector('details');dt.addEventListener('toggle',function(){GOPEN=dt.open})}
 
 function guide(){var g=$('guide');
  if(DEC){g.hidden=false;
