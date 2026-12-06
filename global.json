@@ -582,12 +582,6 @@
 "d": "2026-12-06T01:36Z"
 },
 {
-"t": "Gold outlook: resilient dollar caps XAU/USD upside as Fed hikes loom",
-"s": "StoneX",
-"u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX0lJbDU3aWVKaDByNkFCUEFVUVZ4TldjMGdPMU0zb1ZrLWdWT0NCQzFhLU55R0xZSkd0XzlCVy1DTHFZTThRbllXdExvSHJMUjhwSGNublRiLWtVY1RkOVdjTWlka3JaRHdUUEpsVmlGZGZVbHdVMlBiVXRZY3EwOTc0TDc3VWNhaUhwdGdKaEVDdHJxZGZEUTBKcHIyR1YzNDdxLUNfWTFUZW9SM3AwQzhiMkNRUQ?oc=5",
-"d": "2026-12-06T00:01Z"
-},
-{
 "t": "Gold price drop draws some Indian buyers back, others wait for deeper fall",
 "s": "Mining.com",
 "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcDRzdy12N0RaSDg1NWRucHRkZ0g2UEJ0azVEOC1QQzNkTm1ra2N1LU5INnNKRzVMeXV6VllKQXJ5T1ltZXBGRFhkb0U4MDhxWjRqTEFDVkM3SmFEVTRuQVlKRkJyQXdtUVplUTQ3QXVLYzFjeXNGeDU5Rm41eGpuSHlPYWcxdm9ucHQtaWtGT25WMU1YTDVqZDdxLWdJZWlBay13?oc=5",
@@ -628,17 +622,23 @@
 "s": "FXEmpire",
 "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWW81RDJveVJuYXk2UU5SZUphd2YweVpxLWVYdmg5Vjl4d3RGM3NiWlNlNE5WNVNmT0ljSXV1ZVcwNnY2WXd4MDNTRldrMnRTUlM4cWJqUi1JOVZIbEE4TzFOMENRbXJnLXItWm01VGhYSjd5UkZhNlBKMXZMYjVIT3ZwSzM0OEFmNE1aaU5TR0d5M2lXQThFY0huVzM2cnRkTF9pLWtKR0ZPeVFRX1FYSjNKMnl2RVdmUEFhMzdHSQ?oc=5",
 "d": "2026-12-05T06:02Z"
+},
+{
+"t": "US NFP Data Shock: Trump Demands Fed Rate Cuts as Gold Rallies",
+"s": "SMEStreet",
+"u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNa2VLNFRWLWlqekdFSlhlOEVuVVp5VnRGVmN4Z052azNyV2ZVSDlEZ2ctRjlycVZiMVIxUy1RX28wTWRQOGtuMHpFWmlROFVldmdMaGtzUFV6SEE5VmdqcVVZM3hVWUxxdEZoTnhtbGJ6Vi14dGMzWEhaNUh4OWwybXpVS0hnTGdmQ1o4d0JGOXVNTWh4eHd6RTYwdG0zMG_SAZ8BQVVfeXFMTWtlSzRUVi1panpHRUpYZThFblVaeVZ0RlZjeGdOdmszcldmVUg5RGdnLUY5cnFWYjFSMVMtUV9vME1kUDhrbjB6RVppUThVZXZnTGhrc1BVekhBOVZnanFVWTN4VVlMcXRGaE54bWxielYteHRjM1hIWjVIeDlsMm16VUtIZ0xnZkNaOHdCRjl1TU1oeHh3ekU2MHRtMzBv?oc=5",
+"d": "2026-12-05T05:22Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
 "Fed and interest rates": 3,
-"US dollar": 1
+"ETF and demand": 1
 },
-"up": 1,
+"up": 2,
 "down": 2,
-"flat": 9
+"flat": 8
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -653,8 +653,8 @@
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-06T07:02+00:00",
-"updated": "2026-12-06T07:02+00:00",
+"checked": "2026-12-06T09:59+00:00",
+"updated": "2026-12-06T09:59+00:00",
 "gulf": {
 "date": "2026-12-06",
 "src": "GoodReturns",
