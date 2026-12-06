@@ -50,6 +50,8 @@ FAQ = [
      "Kerala quotes gold by the pavan (8 grams), not the tola. A tola is about 11.66 grams, although some markets round it to 10 grams. Multiply the per-gram rate by the weight to get the price in any unit."),
     ("What does 916 mean on gold jewellery?",
      "916 is the BIS hallmark purity mark for 22K gold, which is 91.6% pure. On a hallmarked piece, look for the BIS logo, the 916 purity mark and the 6-character HUID code."),
+    ("What is the AKGSMA gold rate today?",
+     "The All Kerala Gold & Silver Merchants Association (AKGSMA) announces a daily board rate that most Kerala jewellers follow. This page shows that 22K rate per gram and per pavan (8 g) at the top, and works out 24K and 18K from it. It updates by itself when AKGSMA posts the new rate. Until then, the latest public rate is shown."),
     ("When is the Kerala gold rate announced each day?",
      "The day's rate is usually announced in the morning and can be revised later the same day if markets move sharply. This page updates by itself when the new rate is available."),
 ]
@@ -114,9 +116,9 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         img_alt = "ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും"
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
-        title = f"Kerala Gold Rate Today {date_short(date)}: 1 Pavan ₹{p} | 22K ₹{g}/g"
-        desc = (f"1 pavan gold rate in Kerala today ({label(date)}): ₹{p}. 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}, 18K ₹{inr(rate * 18 / 22)}. "
-                "Updated daily around 10 am, with charts and a price calculator.")
+        title = f"Kerala Gold Rate Today {date_short(date)}: 1 Pavan ₹{p} | 22K ₹{g}"
+        desc = (f"Kerala gold rate today ({label(date)}), AKGSMA-based: 1 pavan ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}, "
+                f"18K ₹{inr(rate * 18 / 22)}. Updated daily around 10 am. Charts and calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
@@ -178,6 +180,29 @@ def lead_text(rate, date, updated=""):
         pass
     return (f"Kerala gold rate today ({label(date)}): 22K gold is ₹{inr(rate)} per gram "
             f"and ₹{inr(rate * 8)} per pavan (8 g)." + t)
+
+
+GUIDE_LINKS = [
+    ("gold-rate-1-pavan-kerala.html", "1 pavan gold rate today", "1 പവൻ സ്വർണവില ഇന്ന്", False),
+    ("guide-how-kerala-gold-rate-is-decided.html", "How the Kerala rate is decided", "കേരളത്തിലെ സ്വർണവില എങ്ങനെ നിശ്ചയിക്കുന്നു", False),
+    ("guide-22k-916-vs-24k-vs-18k-gold-kerala.html", "22K vs 24K vs 18K", "22K, 24K, 18K വ്യത്യാസം", False),
+    ("guide-gold-jewellery-price-calculation-kerala.html", "How jewellery price is calculated", "ആഭരണ വില കണക്കാക്കുന്ന വിധം", False),
+    ("guide-who-controls-gold-price-buyers-sellers.html", "Who controls the gold price", "സ്വർണവില ആരാണ് നിയന്ത്രിക്കുന്നത്", True),
+    ("guide-world-gold-price-to-kerala-rate.html", "World gold price to Kerala rate", "ലോക സ്വർണവിലയും കേരള നിരക്കും", True),
+    ("guide-festival-wedding-demand-kerala-gold-rate.html", "Festival and wedding demand", "ഉത്സവ, വിവാഹ ഡിമാൻഡ്", True),
+    ("gold-rate-dubai-vs-kerala.html", "Dubai vs Kerala gold rate", "ദുബായ് vs കേരള സ്വർണവില", False),
+    ("gold-rate-history.html", "Gold rate history", "സ്വർണവില ചരിത്രം", False),
+    ("gold-guides.html", "All gold guides", "എല്ലാ ഗൈഡുകളും", False),
+]
+
+
+def guides_nav(lang="en"):
+    """Plain links to the guides from the home page (static HTML so crawlers and visitors find them)."""
+    if lang == "ml":
+        a = [f'<a href="{"" if loc else "../"}{h}">{m}</a>' for h, e, m, loc in GUIDE_LINKS]
+        return "<b>വായിക്കാം:</b> " + " · ".join(a)
+    a = [f'<a href="{h}">{e}</a>' for h, e, m, loc in GUIDE_LINKS]
+    return "<b>Read more:</b> " + " · ".join(a)
 
 
 def faq_block(faqs=None, ml=False):
@@ -279,6 +304,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "STAMP", pages_gen.stamp_html(updated, "ml", short=True))
     out = swap(out, "FAQ", faq_block(faqs, ml=True))
     out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
+    out = swap(out, "GUIDES", guides_nav("ml"))
     out = ml_top(out)
     return out
 
@@ -341,6 +367,7 @@ def refresh(data=None):
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
+    text = swap(text, "GUIDES", guides_nav())
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
     if mltext:
