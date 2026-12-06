@@ -127,6 +127,10 @@ h2+.card{margin-top:0}
 .l-green{background:#2e9e4f;color:#2e9e4f}.l-orange{background:#f08a1c;color:#f08a1c}.l-red{background:#d63a3a;color:#d63a3a}
 .gt{font:600 21px/1.25 var(--serif)}.gd{margin:4px 0}.leg{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
 #gev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.55}#gev:empty{display:none}
+.gdet>summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;cursor:pointer;list-style:none;padding:6px 0;min-height:44px}
+.gdet>summary::-webkit-details-marker{display:none}.gdet>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.gmore{color:var(--gold);font-weight:700;white-space:nowrap}.gmore::after{content:" ▾"}.gdet[open] .gmore::after{content:" ▴"}
+.gdet:not([open]) .m2,.gdet[open] .m1{display:none}
 .gcf{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.gcf>b{font:600 16px var(--serif)}.gcf .mu{color:var(--muted)}
 .gbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 4px;background:var(--line)}.gbar i{display:block;height:100%}
 .gtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
@@ -1175,7 +1179,9 @@ var ML={
 "What would change the call":"ഈ നിഗമനം മാറ്റാൻ സാധ്യതയുള്ളത്",
 "Outlook improves above {0} per gram: {1}.":"ഗ്രാമിന് {0}ന് മുകളിൽ പോയാൽ സ്ഥിതി മെച്ചപ്പെടും: {1}.",
 "A better entry may come near {0} per gram: {1}.":"ഗ്രാമിന് {0} അടുത്ത് മെച്ചപ്പെട്ട വാങ്ങൽ അവസരം വരാം: {1}.",
-"Global gold and the rupee: {0}.":"അന്താരാഷ്ട്ര സ്വർണവും രൂപയും: {0}."
+"Global gold and the rupee: {0}.":"അന്താരാഷ്ട്ര സ്വർണവും രൂപയും: {0}.",
+"More details":"കൂടുതൽ വിവരങ്ങൾ",
+"Hide details":"വിവരങ്ങൾ മറയ്ക്കുക"
 };
 var MON_ML=['ജനു','ഫെബ്','മാർ','ഏപ്രി','മേയ്','ജൂൺ','ജൂലൈ','ഓഗ','സെപ്','ഒക്ടോ','നവം','ഡിസം'];
 /* ---- purity (18K / 22K / 24K) and GST: every figure on the page follows these two choices ---- */
@@ -1286,6 +1292,7 @@ function guideHist(m){var C=m.C,D=m.D,n=m.n,LD=m.LD,i,q;
  var up=out.filter(function(o){return o.ch>0}).length,dp=out.filter(function(o){return o.dip<=-2});
  return{n:out.length,ep:ep,now:now,up:Math.round(up/out.length*100),med:med(out.map(function(o){return o.ch})),
   dipPct:Math.round(dp.length/out.length*100),dipMed:dp.length?med(dp.map(function(o){return o.dip})):null}}
+var GOPEN=false;
 function guideEv(){
  var el=$('gev');if(!el)return;var m=MA;if(!m||!DEC){el.innerHTML='';return}
  var P=m.P,r=m.ratio,sg=r>=.2?1:r<=-.2?-1:0,h=hzScore(m),
@@ -1295,7 +1302,8 @@ function guideEv(){
  if(sg&&Math.abs(gs)>=.34&&gs*sg<0){lvl=Math.max(0,lvl-1);note+=tr(' International gold points the other way, which lowers confidence.')}
  var why=sg?(al==3?tr('Short, medium and long-term signals all point the same way.'):tr('{0} of the 3 time horizons agree with the call.',al)):tr('The signals are mixed, so the plan is to spread your purchase instead of guessing a direction.');
  var hc=[['Short term'],['Medium term'],['Long term']].map(function(t,k){var a=gArrow(h[k]);return tr(t[0])+' <b class="'+a[0]+'">'+a[1]+'</b>'}).join(' · ');
- o+='<div class="gcf"><b class="'+['mu','ne','bu'][lvl]+'">'+tr(['Low confidence','Medium confidence','High confidence'][lvl])+'</b><span>'+hc+'</span></div><div class="gx">'+why+note+'</div>';
+ var sm='<span class="gcf"><b class="'+['mu','ne','bu'][lvl]+'">'+tr(['Low confidence','Medium confidence','High confidence'][lvl])+'</b><span>'+hc+'</span></span><span class="gmore"><span class="m1">'+tr('More details')+'</span><span class="m2">'+tr('Hide details')+'</span></span>';
+ o+='<div class="gx">'+why+note+'</div>';
  var N=m.S.length,pc=function(v){return(v/N*100).toFixed(1)+'%'};
  o+='<div class="gbar" role="img" aria-label="'+tr('Indicators: {0} up · {1} flat · {2} down',m.bull,m.neu,m.bear)+'"><i style="width:'+pc(m.bull)+';background:#2e9e4f"></i><i style="width:'+pc(m.neu)+';background:#f08a1c"></i><i style="width:'+pc(m.bear)+';background:#d63a3a"></i></div><div class="leg" style="margin:0">'+tr('Indicators: {0} up · {1} flat · {2} down',m.bull,m.neu,m.bear)+'</div>';
  /* three evidence tiles */
@@ -1316,7 +1324,8 @@ function guideEv(){
    '<p class="leg" style="margin:4px 0 0">'+(gain>20?tr('Prices rose {0}% over this period, so past results lean towards gains. Past patterns do not guarantee the future.',gain.toFixed(0)):tr('Past patterns do not guarantee the future.'))+'</p></div>'}
  /* what would change the call */
  o+='<div class="gx"><b>'+tr('What would change the call')+'</b><br>'+tr('Outlook improves above {0} per gram: {1}.',f0.format(DEC.L3),DEC.L3n)+'<br>'+tr('A better entry may come near {0} per gram: {1}.',f0.format(DEC.L2),DEC.L2n)+(GL?'<br>'+tr('Global gold and the rupee: {0}.','<b class="'+GL.vt[1]+'">'+lc(GL.vt[0])+'</b>'):'')+'</div>';
- el.innerHTML=o}
+ el.innerHTML='<details class="gdet"'+(GOPEN?' open':'')+'><summary>'+sm+'</summary>'+o+'</details>';
+ var dt=el.firstChild;dt.addEventListener('toggle',function(){GOPEN=dt.open})}
 
 function guide(){var g=$('guide');
  if(DEC){g.hidden=false;
