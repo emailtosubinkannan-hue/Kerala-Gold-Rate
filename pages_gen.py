@@ -44,7 +44,7 @@ CITY_INFO = {
     "kochi": "Kochi is the commercial capital of Kerala. Many buyers search for the Ernakulam gold rate instead; it is the same rate. Shoppers from Alappuzha, Kottayam and Idukki often compare Kochi jewellers too.",
     "thiruvananthapuram": "Thiruvananthapuram is the state capital and the district headquarters. Buyers from Kollam and Pathanamthitta often check this rate before visiting jewellers in the capital.",
     "kozhikode": "Kozhikode (Calicut) is the main city of the Malabar region. Buyers from Malappuram, Wayanad and Kannur also look at the Kozhikode rate, since it is the same rate for all of Malabar.",
-    "thrissur": "Thrissur is widely known as the gold hub of Kerala, with a large number of jewellers and ornament makers. Many wedding buyers from Palakkad, Ernakulam and Malappuram shop here.",
+    "thrissur": "Thrissur is widely known as the gold hub of Kerala, with a large number of jewellers and ornament makers. Estimates in the Wikipedia article on Thrissur's gold business put it at around 3,000 gold ornament manufacturing units, with about 40,000 artisans and others working in them. Many wedding buyers from Palakkad, Ernakulam and Malappuram shop here.",
     "kollam": "Kollam is a coastal district in the south of Kerala. Buyers here can compare the rate with Thiruvananthapuram and Alappuzha, which is the same rate; only the making charge and offers differ.",
     "kannur": "Kannur is in north Malabar. Buyers from Kasaragod and Wayanad often follow the Kannur rate, and it is the same daily Kerala rate.",
     "palakkad": "Palakkad borders Tamil Nadu. Jewellers just across the border may quote a different rate from Kerala, so use the Kerala rate shown here when you compare a Palakkad bill.",
@@ -267,6 +267,24 @@ def build_page(base, lang, city, rate, date, updated, days):
     where = (t["where_city"] if city else t["where_home"]).format(**f)
     lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
     faqs = [(q.format(**f), a.format(**f)) for q, a in (t["faq_city"] if city else t["faq_home"])]
+    if city and slug in NEARBY:
+        _nm = {c_[0]: (c_[1] if lang == "en" else c_[2]) for c_ in CITIES}
+        n1, n2 = _nm[NEARBY[slug][0]], _nm[NEARBY[slug][1]]
+        b1 = inr(bill(rate, 1)[1])
+        if lang == "en":
+            faqs += [
+                (f"What is the gold rate per gram in {ft['c']} today?",
+                 f"On {f['d']}, 1 gram of 22K gold in {ft['c']} is ₹{g}, for the gold alone. With a 10% making charge and 3% GST an example bill for 1 gram is about ₹{b1}."),
+                (f"Is the gold rate in {cname} the same as in {n1} and {n2}?",
+                 f"Usually yes. Kerala jewellers mostly follow the one daily AKGSMA rate, so the 22K rate in {cname}, {n1} and {n2} is the same on a given day. Making charges, discounts and offers differ between shops."),
+            ]
+        else:
+            faqs += [
+                (f"{city[6]} ഇന്ന് 1 ഗ്രാം 22K സ്വർണത്തിന് എത്രയാണ് വില?",
+                 f"{f['d']}-ന് {city[6]} 1 ഗ്രാം 22K സ്വർണത്തിന് ₹{g} ആണ് (സ്വർണത്തിന്റെ വില മാത്രം). 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ 1 ഗ്രാമിന് ഏകദേശം ₹{b1}."),
+                (f"{cname}, {n1}, {n2} എന്നിവിടങ്ങളിലെ സ്വർണവില ഒന്നുതന്നെയാണോ?",
+                 f"സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ AKGSMA-യുടെ ഒരേ ദിവസ നിരക്കാണ് പിന്തുടരുന്നത്; അതിനാൽ ഒരു ദിവസം ഈ സ്ഥലങ്ങളിൽ 22K വില ഒന്നുതന്നെ. പണിക്കൂലിയും ഓഫറുകളും കടകൾ തമ്മിൽ വ്യത്യാസപ്പെടും."),
+            ]
 
     # change versus the previous saved day
     ds = sorted(days.items())
@@ -318,6 +336,18 @@ def build_page(base, lang, city, rate, date, updated, days):
         note = note + " " + CITY_INFO[slug]
     range_html = ""
     near_html = ""
+    more_html = ""
+    if city:
+        if lang == "en":
+            more_html = (f'<h2>More gold rate pages</h2><ul class="list"><li><a href="gold-rate-1-gram-22k-today.html">1 gram 22K gold rate today</a></li>'
+                         f'<li><a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate today</a></li>'
+                         f'<li><a href="will-gold-rate-increase-in-kerala.html">Will the gold rate increase in Kerala?</a></li>'
+                         f'<li><a href="gold-rate-history.html">Kerala gold rate history</a></li></ul>')
+        else:
+            more_html = (f'<h2>കൂടുതൽ സ്വർണവില പേജുകൾ</h2><ul class="list"><li><a href="gold-rate-1-gram-22k-today.html">1 ഗ്രാം 22K സ്വർണവില ഇന്ന്</a></li>'
+                         f'<li><a href="../gold-rate-1-pavan-kerala.html">1 പവൻ സ്വർണവില ഇന്ന് (English)</a></li>'
+                         f'<li><a href="will-gold-rate-increase-in-kerala.html">കേരളത്തിൽ സ്വർണവില കൂടുമോ?</a></li>'
+                         f'<li><a href="../gold-rate-history.html">സ്വർണവില ചരിത്രം (English)</a></li></ul>')
     if city and lang == "en" and slug in NEARBY:
         nm = {c_[0]: c_[1] for c_ in CITIES}
         near = ", ".join(f'<a href="gold-rate-{s_}.html">{nm[s_]}</a>' for s_ in NEARBY[slug])
@@ -397,6 +427,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_note"]}</h2>
 <p>{esc(note)}</p>
 {near_html}
+{more_html}
 <p class="small">{t["src"].format(p=pre)}</p>
 
 <h2>{t["h_faq"]}</h2>
