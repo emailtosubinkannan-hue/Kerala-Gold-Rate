@@ -445,6 +445,12 @@ def pavan(base, rate, date, updated, days):
     faqs = [
         ("What is the price of 1 pavan gold today in Kerala?",
          f"On {pg.dlabel(date, 'en')}, 1 pavan (8 grams) of 22K gold is ₹{pv} for the gold alone. With a 10% making charge and 3% GST an example bill is about ₹{pg.inr(b8)}."),
+        ("How much for 1 pavan gold in Kerala?",
+         f"1 pavan (8 grams) of 22K gold is ₹{pv} in Kerala on {pg.dlabel(date, 'en')}, for the gold alone. Add the making charge and 3% GST for the jewellery bill."),
+        ("How much is 1 pavan of gold in Kerala?", f"On {pg.dlabel(date, 'en')} 1 pavan of 22K gold is ₹{pv} (₹{g} per gram x 8 grams)."),
+        ("How much is 1 pavan in India?",
+         f"A pavan is the Kerala unit for 8 grams of gold, and the rate here is the Kerala board rate: ₹{pv} on {pg.dlabel(date, 'en')}. "
+         "India has no single national rate, so other states can differ slightly."),
         ("How many grams is 1 pavan?", "One pavan is 8 grams. In English it is also called a sovereign."),
         ("What is the price of half a pavan?", f"Half a pavan is 4 grams. On {pg.dlabel(date, 'en')} that is ₹{pg.inr(rate * 4)} for the gold alone in 22K."),
         ("What is the price of 1 pavan in 24K and 18K?",
@@ -479,7 +485,7 @@ def pavan(base, rate, date, updated, days):
 <h2>Questions people ask</h2>
 <div class="faq">{faq_html}</div>
 <h2>More</h2>
-<ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="gold-rate-kochi.html">Gold rate in Kochi</a></li><li><a href="gold-rate-thrissur.html">Gold rate in Thrissur</a></li><li><a href="gold-rate-kozhikode.html">Gold rate in Kozhikode</a></li><li><a href="{HUB}">Gold buying guides</a></li></ul>
+<ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="gold-rate-1-gram-22k-today.html">1 gram 22K gold rate today</a></li><li><a href="will-gold-rate-increase-in-kerala.html">Will the gold rate increase in Kerala?</a></li><li><a href="gold-rate-kochi.html">Gold rate in Kochi</a></li><li><a href="gold-rate-thrissur.html">Gold rate in Thrissur</a></li><li><a href="gold-rate-kozhikode.html">Gold rate in Kozhikode</a></li><li><a href="{HUB}">Gold buying guides</a></li></ul>
 <p class="small">Rates are indicative and not financial advice.</p>"""
     return eg._page(base, PAVAN, title, desc, updated, [node], "1 pavan gold rate", main)
 
