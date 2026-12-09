@@ -88,6 +88,7 @@ def gram(base, rate, date, updated, days):
 <h1>1 Gram 22K Gold Rate Today in Kerala</h1>
 <p class="lead">On {esc(dl)}, 1 gram of 22 karat (22K, 916) gold is ₹{g} in Kerala. 1 pavan (8 grams) is ₹{pv}. {esc(chg)}</p>
 {pg.stamp_html(updated, "en")}
+<p class="small"><a href="ml/{GRAM}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div></div>
 <p lang="ml">ഇന്ന് 1 ഗ്രാം 22K സ്വർണത്തിന് ₹{g}. 1 പവന് ₹{pv}.</p>
 
@@ -113,7 +114,7 @@ def gram(base, rate, date, updated, days):
 <h2>More</h2>
 <ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="{gg.PAVAN}">1 pavan gold rate today</a></li><li><a href="{WILL}">Will the gold rate increase in Kerala?</a></li><li><a href="gold-rate-kochi.html">Gold rate in Kochi</a></li><li><a href="{gg.HUB}">Gold buying guides</a></li></ul>
 <p class="small">Rates are indicative and not financial advice.</p>"""
-    return eg._page(base, GRAM, title, desc, updated, [_article(base, GRAM, title, desc, updated), node], "1 gram 22K gold rate", main)
+    return eg._page(base, GRAM, title, desc, updated, [_article(base, GRAM, title, desc, updated), node], "1 gram 22K gold rate", main, alt=base + "ml/" + GRAM)
 
 
 # ------------------------------------------------------------------ will it increase
@@ -200,6 +201,7 @@ def will(base, rate, date, updated, days):
 <h1>Will the Gold Rate Increase in Kerala?</h1>
 <p class="lead">{esc(lead)}</p>
 {pg.stamp_html(updated, "en")}
+<p class="small"><a href="ml/{WILL}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K 1 pavan today</span><span class="rv">₹{pv}</span></div><div><span class="rk">Vs 30 days ago</span><span class="rv">{esc(eg._pct(rate, r30[1])) if r30 else '–'}</span></div></div>
 
 <h2>How the rate has moved</h2>
@@ -233,7 +235,27 @@ def will(base, rate, date, updated, days):
 <h2>More</h2>
 <ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="{gg.PAVAN}">1 pavan gold rate today</a></li><li><a href="{GRAM}">1 gram 22K gold rate today</a></li><li><a href="{gg.HUB}">Gold buying guides</a></li></ul>
 <p class="small">Rates are indicative and not financial advice.</p>"""
-    return eg._page(base, WILL, title, desc, updated, [_article(base, WILL, title, desc, updated), node], "Will the gold rate increase?", main)
+    return eg._page(base, WILL, title, desc, updated, [_article(base, WILL, title, desc, updated), node], "Will the gold rate increase?", main, alt=base + "ml/" + WILL)
+
+
+def stats(ds, rate, date):
+    """Numbers for the outlook page (shared by the English and Malayalam versions)."""
+    d0 = _date.fromisoformat(date)
+    ref = {n: _on_or_before(ds, (d0 - timedelta(days=n)).isoformat()) for n in (7, 30, 90)}
+    last30 = [(d_, v) for d_, v in ds if d_ > (d0 - timedelta(days=30)).isoformat()]
+    moves = [(last30[i][0], last30[i][1] - last30[i - 1][1]) for i in range(1, len(last30))]
+    hi30 = max(last30, key=lambda x: (x[1], x[0]))
+    lo30 = min(last30, key=lambda x: (x[1], x[0]))
+    ups = sum(1 for _, m in moves if m > 0)
+    downs = sum(1 for _, m in moves if m < 0)
+    rec_d, rec_v = max(ds, key=lambda x: (x[1], x[0]))
+    span = hi30[1] - lo30[1]
+    weeks = [r for r in (_on_or_before(ds, (d0 - timedelta(days=7 * k)).isoformat()) for k in range(8)) if r]
+    return {"ref": ref, "hi30": hi30, "lo30": lo30, "ups": ups, "downs": downs, "flat": len(moves) - ups - downs,
+            "avg": sum(abs(m) for _, m in moves) / len(moves) * 8 if moves else 0,
+            "big_up": max(moves, key=lambda x: x[1]) if moves else None, "big_dn": min(moves, key=lambda x: x[1]) if moves else None,
+            "rec_d": rec_d, "rec_v": rec_v, "off": (rate - rec_v) / rec_v * 100,
+            "pos": round((rate - lo30[1]) / span * 100) if span else 50, "weeks": weeks}
 
 
 def all_pages(base, rate, date, updated, days=None):
