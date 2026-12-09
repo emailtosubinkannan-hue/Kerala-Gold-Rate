@@ -68,6 +68,9 @@ NEARBY = {
     "wayanad": ["kozhikode", "kannur", "malappuram"], "kasaragod": ["kannur", "kozhikode", "wayanad"],
 }
 
+# English titles that also show the per-gram rate (a test against the other district pages; compare clicks in Search Console).
+TITLE_TEST = {"kochi", "thiruvananthapuram", "kozhikode", "thrissur", "kannur"}
+
 WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
 KARATS = [22, 24, 18]
 MAKING = 0.10   # example making charge
@@ -262,6 +265,8 @@ def build_page(base, lang, city, rate, date, updated, days):
     if city and lang == "en" and dist != cname:   # Kochi is searched as Ernakulam too
         ft["c"] = f"{cname} ({dist})"
     title = (t["city_title"] if city else t["home_title"]).format(**ft)
+    if city and lang == "en" and slug in TITLE_TEST:
+        title = f"Gold Rate in {ft['c']} Today: 1 Pavan ₹{p} | 22K ₹{g}/g"
     desc = (t["city_desc"] if city else t["home_desc"]).format(**f)
     h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
@@ -363,6 +368,78 @@ def build_page(base, lang, city, rate, date, updated, days):
                           f"(₹{inr(lo[1] * 8)} to ₹{inr(hi[1] * 8)} per pavan). The average was ₹{inr(avg)} per gram, or ₹{inr(avg * 8)} per pavan. "
                           f"The highest rate was on {dlabel(hi[0], lang)} and the lowest on {dlabel(lo[0], lang)}. "
                           f"Today’s rate of ₹{g} per gram is {'above' if rate > avg else 'below' if rate < avg else 'equal to'} that average.</p>")
+    purwt_html = chart_html = year_html = calc_html = ""
+    if city:
+        L = {
+            "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Gold value only. Making charge and GST are extra.",
+                       h_ch="30-day gold price chart", ch_lab="1 pavan (22K), last 30 days", h_yr="Gold rate a year ago",
+                       h_calc="Gold price calculator", c_w="Weight (grams)", c_p="Purity", c_m="Making charge (%)", c_g="Add 3% GST",
+                       r_gold="Gold value", r_mk="Making charge", r_gst="GST (3%)", r_tot="Total"),
+            "ml": dict(h_pw="തൂക്കവും പരിശുദ്ധിയും അനുസരിച്ചുള്ള സ്വർണവില", pw_cols=["തൂക്കം", "22K", "24K", "18K"], pw_note="സ്വർണത്തിന്റെ വില മാത്രം. പണിക്കൂലിയും ജിഎസ്ടിയും അധികമാണ്.",
+                       h_ch="30 ദിവസത്തെ സ്വർണവില ചാർട്ട്", ch_lab="1 പവൻ (22K), കഴിഞ്ഞ 30 ദിവസം", h_yr="ഒരു വർഷം മുമ്പത്തെ സ്വർണവില",
+                       h_calc="സ്വർണവില കാൽക്കുലേറ്റർ", c_w="തൂക്കം (ഗ്രാം)", c_p="പരിശുദ്ധി", c_m="പണിക്കൂലി (%)", c_g="3% ജിഎസ്ടി ചേർക്കുക",
+                       r_gold="സ്വർണത്തിന്റെ വില", r_mk="പണിക്കൂലി", r_gst="ജിഎസ്ടി (3%)", r_tot="ആകെ"),
+        }[lang]
+        # B) weight x purity table
+        rows = ""
+        for n, tag in ((1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (40, "p5"), (100, "")):
+            lbl = t["wt_lbl"][tag].format(n=n)
+            rows += f"<tr><td>{lbl}</td>" + "".join(f"<td>₹{inr(rate * n * k / 22)}</td>" for k in (22, 24, 18)) + "</tr>"
+        purwt_html = (f'<h2>{L["h_pw"]}</h2><div style="overflow-x:auto"><table class="rt"><tr>' + "".join(f"<th>{c_}</th>" for c_ in L["pw_cols"]) +
+                      f'</tr>{rows}</table></div><p class="small">{L["pw_note"]}</p>')
+        # C) a year ago
+        try:
+            from datetime import date as _d, timedelta as _td
+            d0 = _d.fromisoformat(date)
+            tgt = d0.replace(year=d0.year - 1) if not (d0.month == 2 and d0.day == 29) else d0.replace(year=d0.year - 1, day=28)
+            old_ = [(d_, v) for d_, v in ds if tgt - _td(days=10) <= _d.fromisoformat(d_) <= tgt]
+            if old_:
+                od, ov = old_[-1]
+                diff = rate - ov
+                pct = abs(diff) / ov * 100
+                if lang == "en":
+                    mv = "higher" if diff > 0 else "lower" if diff < 0 else "the same"
+                    txt = (f"On {dlabel(od, lang)}, 1 pavan of 22K gold in {ft['c']} was ₹{inr(ov * 8)} (₹{inr(ov)} per gram). Today it is ₹{p}, "
+                           + (f"which is ₹{inr(abs(diff) * 8)} or {pct:.1f}% {mv}." if diff else "unchanged."))
+                else:
+                    mv = "കൂടുതൽ" if diff > 0 else "കുറവ്"
+                    txt = (f"{dlabel(od, lang)}-ന് {city[6]} 1 പവൻ 22K സ്വർണത്തിന് ₹{inr(ov * 8)} (ഗ്രാമിന് ₹{inr(ov)}) ആയിരുന്നു. ഇന്ന് ₹{p}; "
+                           + (f"₹{inr(abs(diff) * 8)} അഥവാ {pct:.1f}% {mv}." if diff else "മാറ്റമില്ല."))
+                year_html = f'<h2>{L["h_yr"]}</h2><p>{esc(txt)}</p>'
+        except Exception:
+            year_html = ""
+        # D) static SVG chart (30 days of 1-pavan price)
+        pts = [(d_, v * 8) for d_, v in ds if d_ <= date][-30:]
+        if len(pts) >= 10:
+            W_, H_, ml_, mr_, mt_, mb_ = 640, 230, 84, 14, 16, 30
+            lo_, hi_ = min(v for _, v in pts), max(v for _, v in pts)
+            span = (hi_ - lo_) or 1
+            xs = [ml_ + i * (W_ - ml_ - mr_) / (len(pts) - 1) for i in range(len(pts))]
+            ys = [mt_ + (hi_ - v) / span * (H_ - mt_ - mb_) for _, v in pts]
+            line = " ".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in zip(xs, ys))
+            area = f"{xs[0]:.1f},{H_ - mb_} " + line + f" {xs[-1]:.1f},{H_ - mb_}"
+            chart_html = (f'<h2>{L["h_ch"]}</h2><svg viewBox="0 0 {W_} {H_}" role="img" aria-label="{esc(L["ch_lab"])}: ₹{inr(lo_)} – ₹{inr(hi_)}" '
+                          f'style="width:100%;height:auto;max-width:640px;display:block">'
+                          f'<polygon points="{area}" fill="var(--gold)" opacity=".12"/>'
+                          f'<polyline points="{line}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+                          f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4" fill="var(--gold)"/>'
+                          f'<text x="{ml_ - 6}" y="{mt_ + 4}" text-anchor="end" font-size="17" fill="var(--muted)">₹{inr(hi_)}</text>'
+                          f'<text x="{ml_ - 6}" y="{H_ - mb_}" text-anchor="end" font-size="17" fill="var(--muted)">₹{inr(lo_)}</text>'
+                          f'<text x="{ml_}" y="{H_ - 7}" font-size="17" fill="var(--muted)">{dlabel(pts[0][0], lang)}</text>'
+                          f'<text x="{W_ - mr_}" y="{H_ - 7}" text-anchor="end" font-size="17" fill="var(--muted)">{dlabel(pts[-1][0], lang)}</text></svg>'
+                          f'<p class="small">{esc(L["ch_lab"])}</p>')
+        # E) calculator
+        calc_html = (f'<h2>{L["h_calc"]}</h2><form class="calc" onsubmit="return false">'
+                     f'<label for="cw">{L["c_w"]}</label><input id="cw" type="number" min="0" step="0.1" value="8" inputmode="decimal">'
+                     f'<label for="cp">{L["c_p"]}</label><select id="cp"><option value="22">22K</option><option value="24">24K</option><option value="18">18K</option></select>'
+                     f'<label for="cm">{L["c_m"]}</label><input id="cm" type="number" min="0" step="0.5" value="10" inputmode="decimal">'
+                     f'<label><input id="cg" type="checkbox" checked style="width:auto;margin-right:6px">{L["c_g"]}</label>'
+                     f'<div class="out" aria-live="polite"><div><span>{L["r_gold"]}</span><b id="o1"></b></div><div><span>{L["r_mk"]}</span><b id="o2"></b></div>'
+                     f'<div><span>{L["r_gst"]}</span><b id="o3"></b></div><div class="tot"><span>{L["r_tot"]}</span><b id="o4"></b></div></div></form>'
+                     f'<script>(function(){{var R={int(round(rate))};function $(i){{return document.getElementById(i)}}function f(n){{return "₹"+Math.round(n).toLocaleString("en-IN")}}'
+                     f'function u(){{var w=Math.max(0,parseFloat($("cw").value)||0),k=parseFloat($("cp").value),m=Math.max(0,parseFloat($("cm").value)||0),g=R*k/22*w,mk=g*m/100,gs=$("cg").checked?(g+mk)*0.03:0;'
+                     f'$("o1").textContent=f(g);$("o2").textContent=f(mk);$("o3").textContent=f(gs);$("o4").textContent=f(g+mk+gs)}}'
+                     f'["cw","cp","cm","cg"].forEach(function(i){{$(i).addEventListener("input",u);$(i).addEventListener("change",u)}});u()}})();</script>')
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
     nav_names = t["nav"]
     home_href = "./" if lang == "en" else "./"
@@ -412,14 +489,18 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_pur"]}</h2>
 <table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
 <p>{t["pur_note"]}</p>
+{purwt_html}
 
 <h2>{t["h_wt"]}</h2>
 <table class="rt"><tr><th>{t["wt_cols"][0]}</th><th>{t["wt_cols"][1]}</th><th>{t["wt_cols"][2]}</th></tr>{wt}</table>
 <p class="small">{t["wt_note"]}</p>
+{calc_html}
 
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
 <p class="small"><a href="{pre}gold-rate-history.html">{"2025 മുതലുള്ള കേരള സ്വർണവില ചരിത്രം" if lang == "ml" else "Full Kerala gold rate history since 2025"}</a></p>
+{chart_html}
+{year_html}
 {range_html}
 
 <div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
