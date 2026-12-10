@@ -64,7 +64,7 @@ def parse_akgsma(html):
 
 def fetch_akgsma(previous):
     """Read akgsma.com. Returns the parsed rate, or None if it cannot be read or looks wrong."""
-    for attempt in range(2):
+    for attempt in range(4):
         try:
             req = urllib.request.Request(AKGSMA_URL, headers=UA)
             html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
@@ -79,8 +79,8 @@ def fetch_akgsma(previous):
                 return None
             print(f"{AKGSMA_URL}: dated {off['date']}, 22K = {r}/g, 18K = {off['r18']}/g")
             return off
-        if attempt == 0:
-            time.sleep(10)
+        if attempt < 3:
+            time.sleep(15 * (attempt + 1))  # the runner's network can drop for a moment
     return None
 
 
@@ -137,6 +137,13 @@ def main():
     if rate is None:
         print("No valid rate found. data.json left unchanged.")
         sys.exit(1)
+
+    # akgsma.com could not be reached this time, but another source shows the very rate that was already
+    # read from akgsma.com today: it is still the verified board rate, so keep the tick.
+    t0 = data["today"]
+    if not verified and t0.get("date") == today and t0.get("v") and days.get(today) == rate:
+        verified, r18 = True, t0.get("r18")
+        print("akgsma.com unreachable, but the rate matches today's verified AKGSMA rate: staying verified")
 
     slot = "m" if now.hour < 12 else "a" if now.hour < 17 else "e"
 
