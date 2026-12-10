@@ -71,6 +71,49 @@ NEARBY = {
 # English titles that also show the per-gram rate (a test against the other district pages; compare clicks in Search Console).
 TITLE_TEST = {"kochi", "thiruvananthapuram", "kozhikode", "thrissur", "kannur"}
 
+LIVE_CHART_JS = r"""
+fetch(C.url+"?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
+var ks=Object.keys(j.days).sort(),all=[],i;for(i=0;i<ks.length;i++){var v=+j.days[ks[i]];if(v>0)all.push({t:Date.parse(ks[i]+"T00:00:00Z"),v:v})}
+if(all.length<10)return;
+var NS="http://www.w3.org/2000/svg",W=640,H=320,PR=66,PT=14,PB=30,PL=8,DAY=864e5,RG=[7,30,90,180,365,0],cur=1,pts=[],sel=0;
+var nf=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});function f(v){return"₹"+nf.format(Math.round(v))}
+function fd(t,y){return new Date(t).toLocaleDateString(C.loc,{day:"numeric",month:"short",year:y?"numeric":undefined,timeZone:"UTC"})}
+function fm(t){return new Date(t).toLocaleDateString(C.loc,{month:"short",year:"2-digit",timeZone:"UTC"})}
+box.innerHTML='<div class="lc-sum" id="lc-sum"></div><div class="lc-tabs" role="group"></div><div class="lc-wrap"><svg id="lc-svg" viewBox="0 0 '+W+' '+H+'" role="img" tabindex="0"></svg><div class="lc-tip" id="lc-tip" hidden></div></div>';
+var tabs=box.querySelector(".lc-tabs"),svg=box.querySelector("#lc-svg"),tip=box.querySelector("#lc-tip"),sum=box.querySelector("#lc-sum");
+C.tabs.forEach(function(n,k){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){cur=k;draw(true)};tabs.appendChild(b)});
+function el(n,a){var e=document.createElementNS(NS,n),k;for(k in a)e.setAttribute(k,a[k]);return e}
+function nice(lo,hi){var raw=(hi-lo)/4||1,m=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),r=raw/m,s=(r<1.5?1:r<3?2:r<7?5:10)*m,a=Math.floor(lo/s)*s,b=Math.ceil(hi/s)*s,t=[],x;for(x=a;x<=b+1e-6;x+=s)t.push(x);return t}
+var X,Y,lo,hi,t0,t1;
+function draw(anim){
+ var last=all[all.length-1],d=RG[cur],cut=d?last.t-d*DAY:0,k;pts=all.filter(function(p){return p.t>=cut});if(pts.length<2)pts=all.slice(-2);
+ var mn=Infinity,mx=-Infinity;pts.forEach(function(p){if(p.v<mn)mn=p.v;if(p.v>mx)mx=p.v});
+ var tk=nice(mn,mx);lo=tk[0];hi=tk[tk.length-1];t0=pts[0].t;t1=pts[pts.length-1].t;
+ X=function(t){return PL+(t-t0)/((t1-t0)||1)*(W-PL-PR)};Y=function(v){return PT+(hi-v)/((hi-lo)||1)*(H-PT-PB)};
+ svg.textContent="";
+ var df=el("defs",{}),g=el("linearGradient",{id:"lcg",x1:0,y1:0,x2:0,y2:1});g.appendChild(el("stop",{offset:"0%","stop-color":"var(--gold)","stop-opacity":".38"}));g.appendChild(el("stop",{offset:"100%","stop-color":"var(--gold)","stop-opacity":"0"}));df.appendChild(g);svg.appendChild(df);
+ tk.forEach(function(v){var y=Y(v);svg.appendChild(el("line",{x1:PL,x2:W-PR+6,y1:y,y2:y,class:"lc-g"}));var tx=el("text",{x:W-2,y:y+5,"text-anchor":"end",class:"lc-t"});tx.textContent=f(v);svg.appendChild(tx)});
+ var n=4,i,seen={};for(i=0;i<=n;i++){var tt=t0+(t1-t0)*i/n,lb=d&&d<=40?fd(tt):fm(tt);if(seen[lb])continue;seen[lb]=1;var x=X(tt),a=i===0?"start":i===n?"end":"middle",tx2=el("text",{x:x,y:H-8,"text-anchor":a,class:"lc-t"});tx2.textContent=lb;svg.appendChild(tx2)}
+ var ln=pts.map(function(p){return X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)}).join(" ");
+ svg.appendChild(el("polygon",{points:X(t0).toFixed(1)+","+(H-PB)+" "+ln+" "+X(t1).toFixed(1)+","+(H-PB),fill:"url(#lcg)",class:anim?"lc-ar lc-an":"lc-ar"}));
+ svg.appendChild(el("polyline",{points:ln,class:anim?"lc-ln lc-an":"lc-ln",pathLength:1}));
+ svg.appendChild(el("line",{id:"lc-v",y1:PT,y2:H-PB,class:"lc-cv"}));svg.appendChild(el("circle",{id:"lc-c",r:6,class:"lc-dot"}));
+ var bs=tabs.children;for(k=0;k<bs.length;k++)bs[k].setAttribute("aria-pressed",String(k===cur));
+ var a0=pts[0].v,a1=pts[pts.length-1].v,df2=a1-a0,pc=a0?df2/a0*100:0;
+ sum.className="lc-sum "+(df2>0?"lc-up":df2<0?"lc-dn":"");var chg=(df2>0?"▲ +":df2<0?"▼ −":"")+f(Math.abs(df2))+" ("+Math.abs(pc).toFixed(1)+"%)",rng=fd(t0,1)+" – "+fd(t1,1);sum.innerHTML="<b></b><small></small>";sum.firstChild.textContent=chg;sum.lastChild.textContent=rng;
+ svg.setAttribute("aria-label",C.lbl+" "+chg+", "+rng);
+ show(pts.length-1,false)}
+function show(i,tipOn){sel=i;var p=pts[i],x=X(p.t),y=Y(p.v),c=svg.querySelector("#lc-c"),v=svg.querySelector("#lc-v");c.setAttribute("cx",x);c.setAttribute("cy",y);v.setAttribute("x1",x);v.setAttribute("x2",x);
+ tip.hidden=false;tip.innerHTML='<b>'+fd(p.t,1)+'</b><span>'+C.k22+': <i>'+f(p.v)+'</i></span><span>'+C.k24+': <i>'+f(p.v*24/22)+'</i></span><span>'+C.pav+': <i>'+f(p.v*8)+'</i></span>';
+ var wr=svg.parentNode,sx=wr.clientWidth/W,sy=wr.clientHeight/H,px=x*sx,py=y*sy,th=tip.offsetHeight;
+ if(px<wr.clientWidth/2){tip.style.left=(px+16)+"px";tip.style.transform="none"}else{tip.style.left=(px-16)+"px";tip.style.transform="translateX(-100%)"}
+ tip.style.top=Math.min(Math.max(py-th/2,0),Math.max(0,wr.clientHeight-th))+"px";v.style.opacity=tipOn?1:.45}
+function at(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,best=0,bd=1e9,i;for(i=0;i<pts.length;i++){var dd=Math.abs(X(pts[i].t)-x);if(dd<bd){bd=dd;best=i}}show(best,true)}
+svg.addEventListener("pointermove",at);svg.addEventListener("pointerdown",at);svg.addEventListener("pointerleave",function(){show(pts.length-1,false)});
+svg.addEventListener("keydown",function(ev){if(ev.key==="ArrowLeft"){show(Math.max(0,sel-1),true);ev.preventDefault()}else if(ev.key==="ArrowRight"){show(Math.min(pts.length-1,sel+1),true);ev.preventDefault()}});
+draw(false)}).catch(function(){});
+"""
+
 WEIGHTS = [(1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (24, "p3"), (40, "p5")]
 KARATS = [22, 24, 18]
 MAKING = 0.10   # example making charge
@@ -372,11 +415,11 @@ def build_page(base, lang, city, rate, date, updated, days):
     if city:
         L = {
             "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Gold value only. Making charge and GST are extra.",
-                       h_ch="30-day gold price chart", ch_lab="1 pavan (22K), last 30 days", h_yr="Gold rate a year ago",
+                       h_ch="Gold rate chart", ch_lab="22K gold rate per gram. Touch or hover the chart to see 24K and 1 pavan.", h_yr="Gold rate a year ago",
                        h_calc="Gold price calculator", c_w="Weight (grams)", c_p="Purity", c_m="Making charge (%)", c_g="Add 3% GST",
                        r_gold="Gold value", r_mk="Making charge", r_gst="GST (3%)", r_tot="Total"),
             "ml": dict(h_pw="തൂക്കവും പരിശുദ്ധിയും അനുസരിച്ചുള്ള സ്വർണവില", pw_cols=["തൂക്കം", "22K", "24K", "18K"], pw_note="സ്വർണത്തിന്റെ വില മാത്രം. പണിക്കൂലിയും ജിഎസ്ടിയും അധികമാണ്.",
-                       h_ch="30 ദിവസത്തെ സ്വർണവില ചാർട്ട്", ch_lab="1 പവൻ (22K), കഴിഞ്ഞ 30 ദിവസം", h_yr="ഒരു വർഷം മുമ്പത്തെ സ്വർണവില",
+                       h_ch="സ്വർണവില ചാർട്ട്", ch_lab="22K സ്വർണം ഗ്രാമിന്. 24K, പവൻ വില കാണാൻ ചാർട്ടിൽ തൊടുക.", h_yr="ഒരു വർഷം മുമ്പത്തെ സ്വർണവില",
                        h_calc="സ്വർണവില കാൽക്കുലേറ്റർ", c_w="തൂക്കം (ഗ്രാം)", c_p="പരിശുദ്ധി", c_m="പണിക്കൂലി (%)", c_g="3% ജിഎസ്ടി ചേർക്കുക",
                        r_gold="സ്വർണത്തിന്റെ വില", r_mk="പണിക്കൂലി", r_gst="ജിഎസ്ടി (3%)", r_tot="ആകെ"),
         }[lang]
@@ -408,26 +451,26 @@ def build_page(base, lang, city, rate, date, updated, days):
                 year_html = f'<h2>{L["h_yr"]}</h2><p>{esc(txt)}</p>'
         except Exception:
             year_html = ""
-        # D) static SVG chart (30 days of 1-pavan price)
-        pts = [(d_, v * 8) for d_, v in ds if d_ <= date][-30:]
+        # D) interactive price chart: a static 30-day SVG for crawlers and no-JS, upgraded in the browser (range tabs, touch/hover tooltip)
+        pts = [(d_, v) for d_, v in ds if d_ <= date][-30:]
         if len(pts) >= 10:
-            W_, H_, ml_, mr_, mt_, mb_ = 640, 230, 84, 14, 16, 30
+            W_, H_, mr_, mt_, mb_, ml_ = 640, 320, 66, 14, 30, 8
             lo_, hi_ = min(v for _, v in pts), max(v for _, v in pts)
             span = (hi_ - lo_) or 1
             xs = [ml_ + i * (W_ - ml_ - mr_) / (len(pts) - 1) for i in range(len(pts))]
-            ys = [mt_ + (hi_ - v) / span * (H_ - mt_ - mb_) for _, v in pts]
+            ys = [mt_ + (hi_ - v) / span * (H_ - mt_ - mb_ - 20) + 10 for _, v in pts]
             line = " ".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in zip(xs, ys))
             area = f"{xs[0]:.1f},{H_ - mb_} " + line + f" {xs[-1]:.1f},{H_ - mb_}"
-            chart_html = (f'<h2>{L["h_ch"]}</h2><svg viewBox="0 0 {W_} {H_}" role="img" aria-label="{esc(L["ch_lab"])}: ₹{inr(lo_)} – ₹{inr(hi_)}" '
-                          f'style="width:100%;height:auto;max-width:640px;display:block">'
-                          f'<polygon points="{area}" fill="var(--gold)" opacity=".12"/>'
-                          f'<polyline points="{line}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
-                          f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4" fill="var(--gold)"/>'
-                          f'<text x="{ml_ - 6}" y="{mt_ + 4}" text-anchor="end" font-size="17" fill="var(--muted)">₹{inr(hi_)}</text>'
-                          f'<text x="{ml_ - 6}" y="{H_ - mb_}" text-anchor="end" font-size="17" fill="var(--muted)">₹{inr(lo_)}</text>'
-                          f'<text x="{ml_}" y="{H_ - 7}" font-size="17" fill="var(--muted)">{dlabel(pts[0][0], lang)}</text>'
-                          f'<text x="{W_ - mr_}" y="{H_ - 7}" text-anchor="end" font-size="17" fill="var(--muted)">{dlabel(pts[-1][0], lang)}</text></svg>'
-                          f'<p class="small">{esc(L["ch_lab"])}</p>')
+            static = (f'<svg viewBox="0 0 {W_} {H_}" role="img" aria-label="{esc(L["ch_lab"])}: ₹{inr(lo_)} – ₹{inr(hi_)}" style="width:100%;height:auto;display:block">'
+                      f'<polygon points="{area}" fill="var(--gold)" opacity=".14"/>'
+                      f'<polyline points="{line}" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+                      f'<text x="{W_ - 4}" y="{mt_ + 8}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(hi_)}</text>'
+                      f'<text x="{W_ - 4}" y="{H_ - mb_}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(lo_)}</text></svg>')
+            cfg = {"url": ("../" if lang == "ml" else "") + "data.json", "loc": "ml-IN" if lang == "ml" else "en-IN",
+                   "k24": "24K", "k22": "22K", "pav": "പവൻ (22K)" if lang == "ml" else "1 pavan (22K)",
+                   "lbl": L["ch_lab"], "tabs": ["1W", "1M", "3M", "6M", "1Y", "ALL"]}
+            chart_html = (f'<h2>{L["h_ch"]}</h2><div class="lc" id="lc">{static}</div><p class="small">{esc(L["ch_lab"])}</p>'
+                          '<script>(function(){var box=document.getElementById("lc");if(!box||!window.fetch||!window.Date)return;var C=' + json.dumps(cfg, ensure_ascii=False) + ';' + LIVE_CHART_JS + '})();</script>')
         # E) calculator: same design and behaviour as the home page calculator
         C = {
             "en": dict(h="Jewellery price calculator", pur="Gold purity", wt="Weight", g="Gram", p="Pavan (8 g)", t="Tola (11.66 g)", mk="Making charge (%)",
