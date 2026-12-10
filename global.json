@@ -275,7 +275,7 @@
 "2026-12-07": 3784.8,
 "2026-12-08": 3797.1,
 "2026-12-09": 3801.8,
-"2026-12-10": 3810.6
+"2026-12-10": 3795.5
 },
 "usdinr": {
 "2025-11-05": 88.64,
@@ -653,13 +653,16 @@
 "diag": [
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
-"gold: Yahoo gold futures ok (505 days, latest 2026-12-10)",
+"gold: Yahoo gold futures ok (504 days, latest 2026-12-10)",
 "usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-09)",
-"news: 3 of 3 searches ok, 12 headlines",
+"news 'gold price' failed (HTTP Error 503: Service Unavailable)",
+"news 'gold price Fed dollar' failed (HTTP Error 503: Service Unavailable)",
+"news 'rupee dollar gold India' failed (HTTP Error 503: Service Unavailable)",
+"news: 0 of 3 searches ok, 0 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-10T04:45+00:00",
-"updated": "2026-12-10T04:45+00:00",
+"checked": "2026-12-10T08:55+00:00",
+"updated": "2026-12-10T08:55+00:00",
 "gulf": {
 "date": "2026-12-10",
 "src": "GoodReturns",
@@ -673,8 +676,7 @@
 "22": 432.0
 },
 "QA": {
-"24": 459.0,
-"22": 425.0
+"24": 459.0
 },
 "KW": {
 "24": 38.29,
