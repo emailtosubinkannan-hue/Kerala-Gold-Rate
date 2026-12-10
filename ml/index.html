@@ -97,11 +97,9 @@ main{position:relative;z-index:1}
 html[lang=ml] .hm{letter-spacing:0}
 .pv{font:600 clamp(46px,15vw,68px)/1.05 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;color:var(--hero-ink)}
 .gm{font-size:16px;margin-top:2px}.gm b{font:600 22px var(--serif);color:var(--zari2);font-variant-numeric:lining-nums tabular-nums}
-.zari::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);transform:translateX(-110%);animation:sheen 6s ease-in-out infinite}
-@keyframes sheen{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
 .chg{display:inline-block;margin:12px 0 8px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.09);color:var(--hero-ink)}
 .chg:empty{display:inline-block;visibility:hidden}.chg:empty::before,#latest:empty::before{content:"\00a0"}.chg.up{color:#FFB9AE}.chg.dn{color:#9FE3B6}
-.zari{position:relative;overflow:hidden;height:12px;background:repeating-linear-gradient(90deg,rgba(14,59,46,.38) 0 2px,transparent 2px 9px),linear-gradient(180deg,var(--zari2),var(--zari) 60%,#A9781B)}
+.zari{position:relative;overflow:hidden;height:4px;background:linear-gradient(90deg,#A9781B,#EBCB78,#C8962E,#EBCB78,#A9781B) 0 0/420px 100%;animation:zflow 7s linear infinite}.zari::after{content:"";position:absolute;top:0;bottom:0;left:0;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-100%);animation:zglint 4s ease-in-out infinite}@keyframes zflow{to{background-position:420px 0}}@keyframes zglint{0%{transform:translateX(-100%)}65%,100%{transform:translateX(520%)}}
 
 /* section menu */
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
