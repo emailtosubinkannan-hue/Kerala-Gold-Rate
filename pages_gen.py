@@ -75,7 +75,7 @@ LIVE_CHART_JS = r"""
 fetch(C.url+"?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
 var ks=Object.keys(j.days).sort(),all=[],i;for(i=0;i<ks.length;i++){var v=+j.days[ks[i]];if(v>0)all.push({t:Date.parse(ks[i]+"T00:00:00Z"),v:v})}
 if(all.length<10)return;
-var NS="http://www.w3.org/2000/svg",W=640,H=320,PR=66,PT=14,PB=30,PL=8,DAY=864e5,RG=[7,30,90,180,365,0],cur=1,pts=[],sel=0;
+var NS="http://www.w3.org/2000/svg",W=640,H=320,PR=84,PT=14,PB=30,PL=8,DAY=864e5,RG=[7,30,90,180,365,0],cur=1,pts=[],sel=0;
 var nf=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});function f(v){return"₹"+nf.format(Math.round(v))}
 function fd(t,y){return new Date(t).toLocaleDateString(C.loc,{day:"numeric",month:"short",year:y?"numeric":undefined,timeZone:"UTC"})}
 function fm(t){return new Date(t).toLocaleDateString(C.loc,{month:"short",year:"2-digit",timeZone:"UTC"})}
@@ -454,7 +454,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         # D) interactive price chart: a static 30-day SVG for crawlers and no-JS, upgraded in the browser (range tabs, touch/hover tooltip)
         pts = [(d_, v) for d_, v in ds if d_ <= date][-30:]
         if len(pts) >= 10:
-            W_, H_, mr_, mt_, mb_, ml_ = 640, 320, 66, 14, 30, 8
+            W_, H_, mr_, mt_, mb_, ml_ = 640, 320, 84, 14, 30, 8
             lo_, hi_ = min(v for _, v in pts), max(v for _, v in pts)
             span = (hi_ - lo_) or 1
             xs = [ml_ + i * (W_ - ml_ - mr_) / (len(pts) - 1) for i in range(len(pts))]
@@ -464,8 +464,8 @@ def build_page(base, lang, city, rate, date, updated, days):
             static = (f'<svg viewBox="0 0 {W_} {H_}" role="img" aria-label="{esc(L["ch_lab"])}: ₹{inr(lo_)} – ₹{inr(hi_)}" style="width:100%;height:auto;display:block">'
                       f'<polygon points="{area}" fill="var(--lc)" opacity=".16"/>'
                       f'<polyline points="{line}" fill="none" stroke="var(--lc)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
-                      f'<text x="{W_ - 4}" y="{mt_ + 8}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(hi_)}</text>'
-                      f'<text x="{W_ - 4}" y="{H_ - mb_}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(lo_)}</text></svg>')
+                      f'<text x="{W_ - 4}" y="{mt_ + 8}" text-anchor="end" font-size="18" fill="var(--muted)">₹{inr(hi_)}</text>'
+                      f'<text x="{W_ - 4}" y="{H_ - mb_}" text-anchor="end" font-size="18" fill="var(--muted)">₹{inr(lo_)}</text></svg>')
             cfg = {"url": ("../" if lang == "ml" else "") + "data.json", "loc": "ml-IN" if lang == "ml" else "en-IN",
                    "k24": "24K", "k22": "22K", "pav": "പവൻ (22K)" if lang == "ml" else "1 pavan (22K)",
                    "lbl": L["ch_lab"], "tabs": ["1W", "1M", "3M", "6M", "1Y", "ALL"]}

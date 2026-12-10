@@ -86,7 +86,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .lc-tabs button:hover{color:var(--text)}.lc-tabs button[aria-pressed=true]{background:var(--lcb);color:var(--lci)}
 .lc-tabs button:focus-visible,.lc svg:focus-visible{outline:2px solid var(--lc);outline-offset:2px}
 .lc-wrap{position:relative}.lc svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none}
-.lc-g{stroke:var(--line);stroke-width:1}.lc-t{fill:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.lc-g{stroke:var(--line);stroke-width:1}.lc-t{fill:var(--muted);font-size:18px;font-variant-numeric:tabular-nums}
 .lc-ln{fill:none;stroke:var(--lc);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1}.lc-ar{opacity:1}
 .lc-cv{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;transition:opacity .15s}
 .lc-dot{fill:#fff;stroke:var(--lc);stroke-width:3.5}
