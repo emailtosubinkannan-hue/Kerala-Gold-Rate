@@ -428,18 +428,52 @@ def build_page(base, lang, city, rate, date, updated, days):
                           f'<text x="{ml_}" y="{H_ - 7}" font-size="17" fill="var(--muted)">{dlabel(pts[0][0], lang)}</text>'
                           f'<text x="{W_ - mr_}" y="{H_ - 7}" text-anchor="end" font-size="17" fill="var(--muted)">{dlabel(pts[-1][0], lang)}</text></svg>'
                           f'<p class="small">{esc(L["ch_lab"])}</p>')
-        # E) calculator
-        calc_html = (f'<h2>{L["h_calc"]}</h2><form class="calc" onsubmit="return false">'
-                     f'<label for="cw">{L["c_w"]}</label><input id="cw" type="number" min="0" step="0.1" value="8" inputmode="decimal">'
-                     f'<label for="cp">{L["c_p"]}</label><select id="cp"><option value="22">22K</option><option value="24">24K</option><option value="18">18K</option></select>'
-                     f'<label for="cm">{L["c_m"]}</label><input id="cm" type="number" min="0" step="0.5" value="10" inputmode="decimal">'
-                     f'<label><input id="cg" type="checkbox" checked style="width:auto;margin-right:6px">{L["c_g"]}</label>'
-                     f'<div class="out" aria-live="polite"><div><span>{L["r_gold"]}</span><b id="o1"></b></div><div><span>{L["r_mk"]}</span><b id="o2"></b></div>'
-                     f'<div><span>{L["r_gst"]}</span><b id="o3"></b></div><div class="tot"><span>{L["r_tot"]}</span><b id="o4"></b></div></div></form>'
-                     f'<script>(function(){{var R={int(round(rate))};function $(i){{return document.getElementById(i)}}function f(n){{return "₹"+Math.round(n).toLocaleString("en-IN")}}'
-                     f'function u(){{var w=Math.max(0,parseFloat($("cw").value)||0),k=parseFloat($("cp").value),m=Math.max(0,parseFloat($("cm").value)||0),g=R*k/22*w,mk=g*m/100,gs=$("cg").checked?(g+mk)*0.03:0;'
-                     f'$("o1").textContent=f(g);$("o2").textContent=f(mk);$("o3").textContent=f(gs);$("o4").textContent=f(g+mk+gs)}}'
-                     f'["cw","cp","cm","cg"].forEach(function(i){{$(i).addEventListener("input",u);$(i).addEventListener("change",u)}});u()}})();</script>')
+        # E) calculator: same design and behaviour as the home page calculator
+        C = {
+            "en": dict(h="Jewellery price calculator", pur="Gold purity", wt="Weight", g="Gram", p="Pavan (8 g)", t="Tola (11.66 g)", mk="Making charge (%)",
+                       gi="Incl. 3% GST", gx="Excl. GST", bd="Estimated breakdown", tot="Total estimate", rate="{0} rate per gram", gold="Gold value ({0})",
+                       making="Making ({0}%)", gst="GST (3%)", dec="Decrease weight", inc="Increase weight", pav="pav"),
+            "ml": dict(h="ആഭരണ വില കാൽക്കുലേറ്റർ", pur="സ്വർണത്തിന്റെ കാരറ്റ്", wt="തൂക്കം", g="ഗ്രാം", p="പവൻ (8 ഗ്രാം)", t="തോല (11.66 ഗ്രാം)", mk="പണിക്കൂലി (%)",
+                       gi="3% GST ഉൾപ്പെടെ", gx="GST ഇല്ലാതെ", bd="ഏകദേശ കണക്ക്", tot="ആകെ ഏകദേശ തുക", rate="{0} ഒരു ഗ്രാമിന്റെ വില", gold="സ്വർണ മൂല്യം ({0})",
+                       making="പണിക്കൂലി ({0}%)", gst="ജിഎസ്ടി (3%)", dec="ഭാരം കുറയ്ക്കുക", inc="ഭാരം കൂട്ടുക", pav="പവൻ"),
+        }[lang]
+        calc_html = (f'<h2>{C["h"]}</h2><div class="card gcx" id="gcx">'
+                     f'<div class="cx-l" id="cx-lk">{C["pur"]}</div><div class="sg" role="group" aria-labelledby="cx-lk">'
+                     '<button type="button" data-cx="k18" aria-pressed="false">18K</button><button type="button" data-cx="k21" aria-pressed="false">21K</button>'
+                     '<button type="button" data-cx="k22" aria-pressed="true">22K</button><button type="button" data-cx="k24" aria-pressed="false">24K</button></div>'
+                     f'<div class="cx-l" id="cx-lw">{C["wt"]}</div><div class="sg" role="group" aria-labelledby="cx-lw">'
+                     f'<button type="button" data-cx="ug" aria-pressed="false">{C["g"]}</button><button type="button" data-cx="up" aria-pressed="true">{C["p"]}</button>'
+                     f'<button type="button" data-cx="ut" aria-pressed="false">{C["t"]}</button></div>'
+                     '<div class="cx-qp" id="cx-qp" role="group" aria-labelledby="cx-lw"></div>'
+                     f'<div class="cx-st"><button type="button" class="cx-b" id="cx-mi" aria-label="{C["dec"]}">−</button><div class="cx-in"><input id="cx-w" type="number" inputmode="decimal" step="any" min="0" value="1" aria-labelledby="cx-lw"><span id="cx-uu" aria-hidden="true">{C["pav"]}</span></div>'
+                     f'<button type="button" class="cx-b" id="cx-pl" aria-label="{C["inc"]}">+</button></div>'
+                     f'<label class="cx-l" for="cx-m">{C["mk"]}</label><div class="cx-mk"><input id="cx-ms" type="range" min="0" max="30" step="0.5" value="10" aria-label="{C["mk"]}">'
+                     '<div class="cx-in cx-mn"><input id="cx-m" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"><span aria-hidden="true">%</span></div></div>'
+                     '<div class="cx-l" id="cx-lg">GST</div><div class="sg" role="group" aria-labelledby="cx-lg">'
+                     f'<button type="button" data-cx="gy" aria-pressed="true">{C["gi"]}</button><button type="button" data-cx="gn" aria-pressed="false">{C["gx"]}</button></div>'
+                     f'<div class="cx-bd"><div class="cx-l">{C["bd"]}</div>'
+                     '<div class="row"><span id="cx-t0"></span><span id="cx-v0"></span></div><div class="row"><span id="cx-t1"></span><span id="cx-v1"></span></div>'
+                     '<div class="row"><span id="cx-t2"></span><span id="cx-v2"></span></div><div class="row"><span id="cx-t3"></span><span id="cx-v3"></span></div>'
+                     f'<div class="cx-t"><span>{C["tot"]}</span><b id="cx-v4" aria-live="polite"></b></div></div></div>'
+                     '<script>(function(){var R=' + str(int(round(rate))) + ',PG=' + json.dumps(C["pav"], ensure_ascii=False) + ',L=' + json.dumps({"rate": C["rate"], "gold": C["gold"], "making": C["making"], "gst": C["gst"]}, ensure_ascii=False) + ';'
+                     'var CX={k:22,u:"p",m:10,g:true},U={g:[1,"g"],p:[8,PG],t:[11.66,"tola"]},Q={g:[1,5,10,20,50],p:[1,2,3,4,5],t:[1,2,3,5,10]},S={g:1,p:.5,t:.5};'
+                     'if(lang0()==="ml")U.g[1]="ഗ്രാം",U.t[1]="തോല";function lang0(){return document.documentElement.lang.slice(0,2)}'
+                     'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c){if([18,21,22,24].indexOf(c.k)>-1)CX.k=c.k;if(U[c.u])CX.u=c.u;if(c.m>=0&&c.m<=100)CX.m=c.m;CX.g=c.g!==false}}catch(e){}'
+                     'function $(i){return document.getElementById(i)}function fm(v){return"₹"+Math.round(v).toLocaleString("en-IN")}function T(s,a){return s.replace("{0}",a)}'
+                     'function quick(){var q=$("cx-qp"),a=Q[CX.u],w=parseFloat($("cx-w").value),h="",i;for(i=0;i<a.length;i++)h+=\'<button type="button" data-qw="\'+a[i]+\'" aria-pressed="\'+(w===a[i])+\'">\'+a[i]+"</button>";q.innerHTML=h}'
+                     'function calc(){var pg=R*CX.k/22,w=parseFloat($("cx-w").value),u=U[CX.u],m=parseFloat($("cx-m").value),gold=pg*(w>0?w:0)*u[0],mk=gold*(m>0?m:0)/100,gs=CX.g?(gold+mk)*.03:0,K=CX.k+"K",b=document.querySelectorAll("#gcx .sg button"),i,d;'
+                     'for(i=0;i<b.length;i++){d=b[i].getAttribute("data-cx");b[i].setAttribute("aria-pressed",String(d==="k"+CX.k||d==="u"+CX.u||(d==="gy"&&CX.g)||(d==="gn"&&!CX.g)))}'
+                     '$("cx-uu").textContent=u[1];quick();$("cx-t0").textContent=T(L.rate,K);$("cx-v0").textContent=fm(pg);$("cx-t1").textContent=T(L.gold,K);$("cx-v1").textContent=fm(gold);'
+                     '$("cx-t2").textContent=T(L.making,m>0?m:0);$("cx-v2").textContent=fm(mk);$("cx-t3").textContent=L.gst;$("cx-v3").textContent=CX.g?fm(gs):"–";$("cx-v4").textContent=fm(gold+mk+gs)}'
+                     'function save(){try{localStorage.setItem("kgr_cx",JSON.stringify(CX))}catch(e){}}'
+                     '$("cx-m").value=CX.m;$("cx-ms").value=Math.min(30,CX.m);'
+                     '$("gcx").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".sg button");if(!b)return;var d=b.getAttribute("data-cx"),t=d.charAt(0),v=d.slice(1),w0=parseFloat($("cx-w").value);'
+                     'if(t==="k")CX.k=+v;else if(t==="u"){if(w0>0&&v!==CX.u)$("cx-w").value=+(w0*U[CX.u][0]/U[v][0]).toFixed(2);CX.u=v}else CX.g=v==="y";save();calc()});'
+                     '$("cx-w").oninput=calc;$("cx-qp").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("button");if(!b)return;$("cx-w").value=b.getAttribute("data-qw");calc()});'
+                     'function nudge(dir){var w=parseFloat($("cx-w").value);w=w>0?w:0;$("cx-w").value=Math.max(0,Math.round((w+dir*S[CX.u])*100)/100);calc()}'
+                     '$("cx-mi").onclick=function(){nudge(-1)};$("cx-pl").onclick=function(){nudge(1)};'
+                     '$("cx-m").oninput=function(){var v=parseFloat(this.value);CX.m=v>=0?Math.min(100,v):0;$("cx-ms").value=Math.min(30,CX.m);save();calc()};'
+                     '$("cx-ms").oninput=function(){CX.m=+this.value;$("cx-m").value=CX.m;save();calc()};calc()})();</script>')
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
     nav_names = t["nav"]
     home_href = "./" if lang == "en" else "./"
@@ -489,12 +523,12 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_pur"]}</h2>
 <table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
 <p>{t["pur_note"]}</p>
+{calc_html}
 {purwt_html}
 
 <h2>{t["h_wt"]}</h2>
 <table class="rt"><tr><th>{t["wt_cols"][0]}</th><th>{t["wt_cols"][1]}</th><th>{t["wt_cols"][2]}</th></tr>{wt}</table>
 <p class="small">{t["wt_note"]}</p>
-{calc_html}
 
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>

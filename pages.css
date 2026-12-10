@@ -53,4 +53,27 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .crumb{margin:0 0 6px;font-size:13px;color:var(--muted)}.crumb a{color:inherit}
 .mnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;font-weight:600}
 
-.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}.calc label{display:block;font-size:13.5px;color:var(--muted);margin:8px 0 3px}.calc input:not([type=checkbox]),.calc select{width:100%;max-width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}.calc .out{margin-top:12px;max-width:340px}.calc .out div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}.calc .tot{font-weight:700}
+/* jewellery price calculator (same design as the home page) */
+.gcx{--inp:#fff}@media (prefers-color-scheme:dark){.gcx{--inp:#0D1D17}}
+.gcx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.gcx button{width:100%;margin:0;padding:14px;font:600 16px/1 system-ui,sans-serif;border:0;border-radius:10px;background:var(--hero);color:var(--hero-ink);box-shadow:inset 0 -3px 0 var(--zari);cursor:pointer}
+.gcx input[type=number]{width:100%;padding:13px 12px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--inp);color:var(--text)}
+.gcx input:focus-visible,.gcx button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gcx .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.gcx .row>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cx-l{display:block;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);margin:18px 0 8px}
+.gcx>.cx-l:first-child{margin-top:0}
+.sg{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.gcx .sg button{flex:1;width:auto;padding:11px 4px;min-height:44px;font:600 14.5px/1.15 system-ui,sans-serif;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--text);box-shadow:none}
+.gcx .sg button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
+.cx-in{position:relative;margin-top:10px}.cx-in input{padding-right:62px}
+.cx-in>span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.cx-qp{display:flex;gap:8px;margin-top:10px}.gcx .cx-qp button{flex:1;width:auto;min-width:0;padding:0;min-height:46px;font:700 18px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--text);background:var(--inp);border:1.5px solid var(--line);border-radius:999px;box-shadow:none}
+.gcx .cx-qp button:hover{border-color:var(--gold)}.gcx .cx-qp button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink);border-color:var(--hero)}
+.cx-st{display:flex;gap:8px;align-items:stretch;margin-top:10px}.cx-st .cx-in{flex:1;min-width:0;margin:0}.cx-st .cx-in input{font:700 22px/1.2 var(--serif);font-variant-numeric:tabular-nums;padding-top:11px;padding-bottom:11px}
+.gcx .cx-b{flex:none;width:52px;padding:0;font:500 26px/1 system-ui,sans-serif;color:var(--text);background:var(--inp);border:1px solid var(--line);border-radius:10px;box-shadow:none}.gcx .cx-b:hover{border-color:var(--gold)}.gcx .cx-b:active{background:var(--bg)}
+.cx-mk{display:flex;align-items:center;gap:14px}.cx-mk input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--gold)}
+.cx-mn{width:104px;margin-top:0}.cx-mn input{padding-right:34px}
+.cx-bd{margin-top:20px;padding:12px 14px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.cx-bd .cx-l{margin:0 0 4px}
+.cx-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px;padding-top:12px;border-top:2px solid var(--line);font-weight:700}
+.cx-t b{font:700 28px/1.1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
