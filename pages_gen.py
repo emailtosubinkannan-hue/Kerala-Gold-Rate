@@ -570,6 +570,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
         f'<link rel="stylesheet" href="{pre}pages.css">',
+        f'<script src="{pre}bg.js" defer></script>',
         f'<script type="application/ld+json">{ld_json}</script>',
     ]
     setlang = f"try{{localStorage.setItem('kgr_lang','{lang}')}}catch(e){{}}"

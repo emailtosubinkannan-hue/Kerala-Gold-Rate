@@ -47,7 +47,7 @@ def _page(base, slug, title, desc, updated, nodes, crumb, main):
         '<meta property="og:locale" content="ml_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" href="../favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
-        '<link rel="stylesheet" href="../pages.css">', f'<script type="application/ld+json">{ld_json}</script>']
+        '<link rel="stylesheet" href="../pages.css">', '<script src="../bg.js" defer></script>', f'<script type="application/ld+json">{ld_json}</script>']
     nav_names = T["nav"]
     nav = (f'<a href="./">{nav_names[0]}</a><a href="../about.html">{nav_names[1]}</a><a href="../contact.html">{nav_names[2]}</a>'
            f'<a href="../privacy.html">{nav_names[3]}</a><a href="../{slug}" hreflang="en-IN" lang="en-IN">{T["other"]}</a>')

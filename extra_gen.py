@@ -42,7 +42,7 @@ def _page(base, slug, title, desc, updated, nodes, crumb, main, alt=None):
         '<meta property="og:locale" content="en_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
-        '<link rel="stylesheet" href="pages.css">', f'<script type="application/ld+json">{ld_json}</script>']
+        '<link rel="stylesheet" href="pages.css">', '<script src="bg.js" defer></script>', f'<script type="application/ld+json">{ld_json}</script>']
     return ('<!doctype html>\n<html lang="en-IN">\n<head>\n' + "\n".join(head) +
             f"\n</head>\n<body>\n{mg.HEADER}\n<main class=\"page\">\n{main}\n</main>\n{mg.FOOTER}\n</body>\n</html>\n")
 
