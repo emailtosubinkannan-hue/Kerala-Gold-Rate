@@ -517,6 +517,24 @@ def build_page(base, lang, city, rate, date, updated, days):
                      '$("cx-mi").onclick=function(){nudge(-1)};$("cx-pl").onclick=function(){nudge(1)};'
                      '$("cx-m").oninput=function(){var v=parseFloat(this.value);CX.m=v>=0?Math.min(100,v):0;$("cx-ms").value=Math.min(30,CX.m);save();calc()};'
                      '$("cx-ms").oninput=function(){CX.m=+this.value;$("cx-m").value=CX.m;save();calc()};calc()})();</script>')
+    # rate by purity: three buttons (24K / 22K / 18K) like the home page on district pages, the plain table elsewhere
+    if city:
+        K3 = {"en": ("Per gram", "Per pavan (8 g)", "Per 10 g"), "ml": ("ഗ്രാമിന്", "പവന് (8 ഗ്രാം)", "10 ഗ്രാമിന്")}[lang]
+        pur_html = (f'<h2>{t["h_pur"]}</h2><div class="card gcx" id="kp"><div class="sg" role="group" aria-label="{esc(t["h_pur"])}">'
+                    + "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == 22 else "false"}">{k}K</button>' for k in (24, 22, 18)) + '</div>'
+                    f'<div class="row"><span>{K3[0]}</span><b id="kp-g">₹{inr(rate)}</b></div>'
+                    f'<div class="row"><span>{K3[1]}</span><b id="kp-p">₹{inr(rate * 8)}</b></div>'
+                    f'<div class="row"><span>{K3[2]}</span><b id="kp-t">₹{inr(rate * 10)}</b></div></div>'
+                    f'<p>{t["pur_note"]}</p>'
+                    '<script>(function(){var R=' + str(int(round(rate))) + ',b=document.querySelectorAll("#kp .sg button"),n=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});'
+                    'function s(k){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(+b[i].getAttribute("data-k")===k));'
+                    'var g=R*k/22;document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
+                    'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c&&(c.k===24||c.k===18))s(c.k)}catch(e){}'
+                    'document.getElementById("kp").addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("button");if(!x)return;var k=+x.getAttribute("data-k");s(k);'
+                    'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"{}")||{};c.k=k;localStorage.setItem("kgr_cx",JSON.stringify(c))}catch(e){}})})();</script>')
+    else:
+        pur_html = (f'<h2>{t["h_pur"]}</h2><table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>'
+                    f'<p>{t["pur_note"]}</p>')
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
     nav_names = t["nav"]
     home_href = "./" if lang == "en" else "./"
@@ -563,9 +581,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <div class="rate-card"><div><span class="rk">22K {t["per_g"]}</span><span class="rv">₹{g}</span></div><div><span class="rk">22K {t["per_p"]}</span><span class="rv">₹{p}</span></div></div>
 <p class="small">{esc(change)}</p>
 
-<h2>{t["h_pur"]}</h2>
-<table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
-<p>{t["pur_note"]}</p>
+{pur_html}
 {chart_html}
 {calc_html}
 {purwt_html}

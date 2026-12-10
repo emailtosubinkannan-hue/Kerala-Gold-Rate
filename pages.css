@@ -95,3 +95,4 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .lc-an.lc-ln{animation:lcd .9s ease-out both}.lc-an.lc-ar{animation:lcf .9s ease-out both}
 @keyframes lcd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes lcf{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lc-an.lc-ln,.lc-an.lc-ar{animation:none}.lc-tip{transition:none}}
+#kp .sg{margin-bottom:8px}#kp .row b{font:700 20px/1.3 var(--serif);font-variant-numeric:tabular-nums}#kp .row:last-child{border-bottom:0}
