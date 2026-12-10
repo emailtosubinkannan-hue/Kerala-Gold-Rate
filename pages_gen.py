@@ -91,7 +91,7 @@ function draw(anim){
  var tk=nice(mn,mx);lo=tk[0];hi=tk[tk.length-1];t0=pts[0].t;t1=pts[pts.length-1].t;
  X=function(t){return PL+(t-t0)/((t1-t0)||1)*(W-PL-PR)};Y=function(v){return PT+(hi-v)/((hi-lo)||1)*(H-PT-PB)};
  svg.textContent="";
- var df=el("defs",{}),g=el("linearGradient",{id:"lcg",x1:0,y1:0,x2:0,y2:1});g.appendChild(el("stop",{offset:"0%","stop-color":"var(--gold)","stop-opacity":".38"}));g.appendChild(el("stop",{offset:"100%","stop-color":"var(--gold)","stop-opacity":"0"}));df.appendChild(g);svg.appendChild(df);
+ var df=el("defs",{}),g=el("linearGradient",{id:"lcg",x1:0,y1:0,x2:0,y2:1});g.appendChild(el("stop",{offset:"0%","stop-color":"var(--lc)","stop-opacity":".42"}));g.appendChild(el("stop",{offset:"100%","stop-color":"var(--lc)","stop-opacity":"0"}));df.appendChild(g);svg.appendChild(df);
  tk.forEach(function(v){var y=Y(v);svg.appendChild(el("line",{x1:PL,x2:W-PR+6,y1:y,y2:y,class:"lc-g"}));var tx=el("text",{x:W-2,y:y+5,"text-anchor":"end",class:"lc-t"});tx.textContent=f(v);svg.appendChild(tx)});
  var n=4,i,seen={};for(i=0;i<=n;i++){var tt=t0+(t1-t0)*i/n,lb=d&&d<=40?fd(tt):fm(tt);if(seen[lb])continue;seen[lb]=1;var x=X(tt),a=i===0?"start":i===n?"end":"middle",tx2=el("text",{x:x,y:H-8,"text-anchor":a,class:"lc-t"});tx2.textContent=lb;svg.appendChild(tx2)}
  var ln=pts.map(function(p){return X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)}).join(" ");
@@ -462,8 +462,8 @@ def build_page(base, lang, city, rate, date, updated, days):
             line = " ".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in zip(xs, ys))
             area = f"{xs[0]:.1f},{H_ - mb_} " + line + f" {xs[-1]:.1f},{H_ - mb_}"
             static = (f'<svg viewBox="0 0 {W_} {H_}" role="img" aria-label="{esc(L["ch_lab"])}: ₹{inr(lo_)} – ₹{inr(hi_)}" style="width:100%;height:auto;display:block">'
-                      f'<polygon points="{area}" fill="var(--gold)" opacity=".14"/>'
-                      f'<polyline points="{line}" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+                      f'<polygon points="{area}" fill="var(--lc)" opacity=".16"/>'
+                      f'<polyline points="{line}" fill="none" stroke="var(--lc)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
                       f'<text x="{W_ - 4}" y="{mt_ + 8}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(hi_)}</text>'
                       f'<text x="{W_ - 4}" y="{H_ - mb_}" text-anchor="end" font-size="16" fill="var(--muted)">₹{inr(lo_)}</text></svg>')
             cfg = {"url": ("../" if lang == "ml" else "") + "data.json", "loc": "ml-IN" if lang == "ml" else "en-IN",
@@ -567,6 +567,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
 <p>{t["pur_note"]}</p>
 {calc_html}
+{chart_html}
 {purwt_html}
 
 <h2>{t["h_wt"]}</h2>
@@ -576,7 +577,6 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
 <p class="small"><a href="{pre}gold-rate-history.html">{"2025 മുതലുള്ള കേരള സ്വർണവില ചരിത്രം" if lang == "ml" else "Full Kerala gold rate history since 2025"}</a></p>
-{chart_html}
 {year_html}
 {range_html}
 
