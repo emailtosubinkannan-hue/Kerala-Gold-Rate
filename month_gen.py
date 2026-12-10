@@ -142,7 +142,7 @@ def build(base, ym, days, rate, date, updated):
         '<meta property="og:locale" content="en_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
-        '<link rel="stylesheet" href="pages.css">', '<script src="bg.js" defer></script>', f'<script type="application/ld+json">{ld_json}</script>',
+        '<link rel="stylesheet" href="pages.css">', f'<script type="application/ld+json">{ld_json}</script>',
     ]
     other = "".join(f'<li><a href="{slug(m)}">{esc(name(m))}</a></li>' for m in reversed(ms) if m != ym)
     body = f"""{HEADER}
