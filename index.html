@@ -78,7 +78,7 @@ main{position:relative;z-index:1}
 @keyframes flip{to{transform:rotateY(360deg)}}
 .ml{color:var(--zari2);font-size:15px}.ml:empty{display:none}
 .hero h1{font:600 26px/1.15 var(--serif);margin:2px 0 4px;color:var(--hero-ink)}
-.hero .sub{color:var(--hero-mute);font-size:13px;margin:0}
+.hero .sub{color:var(--hero-mute);font-size:13px;margin:0}.hero .sub:empty{display:none}
 .hero .warn{color:#FFB4A8}
 .hero .stamp{margin:0 0 6px;font-size:13px;color:var(--hero-mute)}
 .sr{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -466,7 +466,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <!--STAMP:end-->
 <div class="ml" id="hml" lang="en"></div>
 <h1 id="hh1">Kerala Gold Rate Today</h1>
-<div class="sub" id="upd" data-i18n>Loading rates…</div>
+<div class="sub" id="upd"></div>
 <div class="vrow"><div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">Verified AKGSMA Board Rate</span></div><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>Install app</span></a></div>
 </div>
 <div class="h-price">
@@ -1338,7 +1338,7 @@ function render(d){
  var t=d.today,l=latest(t);
  var up=$('upd'),now=new Date(),iso=new Date(Date.now()+19800000).toISOString().slice(0,10);
  /* iso = today's date in India. Before the board posts the day's rate, show today's date with the last rate until it changes. */
- up.textContent=tr('Rate for {0}. Updates automatically.',dlabel(t.date<iso?iso:t.date));
+ up.textContent='';
  var tm=d.updated?stamp(d.updated):null;
  if(tm){var tt=document.querySelector('#stamp time');if(tt){tt.setAttribute('datetime',d.updated);tt.textContent=tm.d<iso?dlabel(iso):dlabel(tm.d)+', '+tm.t+' IST'}}
  var vok=!!t.v&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
