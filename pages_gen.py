@@ -566,8 +566,8 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_pur"]}</h2>
 <table class="rt"><tr><th>{t["pur_cols"][0]}</th><th>{t["pur_cols"][1]}</th><th>{t["pur_cols"][2]}</th></tr>{pur}</table>
 <p>{t["pur_note"]}</p>
-{calc_html}
 {chart_html}
+{calc_html}
 {purwt_html}
 
 <h2>{t["h_wt"]}</h2>
