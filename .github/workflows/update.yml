@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2     # indexnow.py compares the last commit with the one before it
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,6 +41,7 @@ jobs:
         continue-on-error: true
         run: python -c "import seo; seo.refresh()"
       - name: Commit data
+        id: commit
         run: |
           git config user.name "gold-rate-bot"
           git config user.email "gold-rate-bot@users.noreply.github.com"
@@ -46,7 +49,16 @@ jobs:
           git add gold-rate-*.html gold-rate-*.csv highest-gold-rate-*.html guide-*.html gold-guides.html ml/
           if [ -f global.json ]; then git add global.json; fi
           if [ -f market.json ]; then git add market.json; fi
-          git diff --staged --quiet || (git commit -m "Update gold rate" && git pull --rebase --autostash origin main && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Update gold rate"
+            git pull --rebase --autostash origin main
+            git push
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Tell Bing and other IndexNow search engines which pages changed
+        if: steps.commit.outputs.committed == 'true'
+        continue-on-error: true
+        run: python indexnow.py
       - name: Send the morning push notification
         # sends one notification to every subscriber as soon as today's board rate is in; does nothing otherwise
         continue-on-error: true
