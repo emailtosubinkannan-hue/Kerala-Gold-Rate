@@ -2,7 +2,7 @@
    Makes the site installable and lets it open without a connection.
    Pages and the rate files are fetched from the network first, so the rate is never older than it has to be;
    the saved copy is used only when the network fails. */
-var CACHE = 'kgr-v79';
+var CACHE = 'kgr-v80';
 var SHELL = ['./', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 var FRESH = /\/(data|global|market)\.json$/;
 
@@ -30,7 +30,7 @@ self.addEventListener('fetch', function (e) {
   var key = keyFor(req);
   var networkFirst = req.mode === 'navigate' || FRESH.test(url.pathname) || /\.(html|css)$/.test(url.pathname);
   if (networkFirst) {
-    e.respondWith(fetch(req).then(function (res) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
       if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }
       return res;
     }).catch(function () {
