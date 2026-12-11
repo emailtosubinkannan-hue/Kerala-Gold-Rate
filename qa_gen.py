@@ -43,8 +43,8 @@ def gram(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
     g24, g18 = pg.inr(rate * 24 / 22), pg.inr(rate * 18 / 22)
     dl = pg.dlabel(date, "en")
-    title = f"1 Gram 22K Gold Rate Today in Kerala: ₹{g} (22 Karat)"
-    desc = (f"1 gram of 22 karat (22K, 916) gold is ₹{g} in Kerala today ({dl}). 24K ₹{g24}, 18K ₹{g18}, 2 g to 100 g prices and the bill with GST.")
+    title = f"1 Gram Gold Rate in Kerala Today: 22K ₹{g} | 24K ₹{g24}"
+    desc = (f"1 gram gold rate in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g prices, 1 pavan ₹{pv} and the bill with GST.")
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
     chg = ""
@@ -68,7 +68,12 @@ def gram(base, rate, date, updated, days):
         ch = "–" if not df else ("+" if df > 0 else "−") + "₹" + pg.inr(abs(df))
         hist += f"<tr><td>{pg.dlabel(d_, 'en')}</td><td>₹{pg.inr(v)}</td><td>{ch}</td></tr>"
     b1 = pg.bill(rate, 1)[1]
+    b24 = pg.bill(rate * 24 / 22, 1)[1]
     faqs = [
+        ("What is the price of 1 gm gold in Kerala today?",
+         f"On {dl}, 1 gm (1 gram) of gold in Kerala is ₹{g} for 22K, ₹{g24} for 24K and ₹{g18} for 18K. These rates are for the gold alone, before making charges and GST."),
+        ("How much is 1 gram of 24K gold today?",
+         f"On {dl}, 1 gram of 24K gold is ₹{g24} in Kerala, worked out from the 22K board rate. With a 10% making charge and 3% GST an example bill for 1 gram of 24K is about ₹{pg.inr(b24)}. 24K is nearly pure gold, used mostly for coins and bars."),
         ("How much is 1 gram of 22 karat gold today?",
          f"On {dl}, 1 gram of 22 karat (22K) gold is ₹{g} in Kerala for the gold alone. With a 10% making charge and 3% GST an example bill for 1 gram is about ₹{pg.inr(b1)}."),
         ("How much is 1 gram 22K gold in India today?",
@@ -85,19 +90,19 @@ def gram(base, rate, date, updated, days):
     ]
     node, faq_html = eg._faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › 1 gram 22K gold rate</p>
-<h1>1 Gram 22K Gold Rate Today in Kerala</h1>
-<p class="lead">On {esc(dl)}, 1 gram of 22 karat (22K, 916) gold is ₹{g} in Kerala. 1 pavan (8 grams) is ₹{pv}. {esc(chg)}</p>
+<h1>1 Gram Gold Rate Today in Kerala (22K, 24K, 18K)</h1>
+<p class="lead">On {esc(dl)}, 1 gram (1 gm) of 22 karat (22K, 916) gold is ₹{g} in Kerala. 24K is ₹{g24} and 18K is ₹{g18} per gram. 1 pavan (8 grams) of 22K is ₹{pv}. {esc(chg)}</p>
 {pg.stamp_html(updated, "en")}
 <p class="small"><a href="ml/{GRAM}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div></div>
 <p lang="ml">ഇന്ന് 1 ഗ്രാം 22K സ്വർണത്തിന് ₹{g}. 1 പവന് ₹{pv}.</p>
 
+<h2>1 gram by purity: 22K, 24K and 18K</h2>
+<table class="rt"><tr><th>Purity</th><th>1 gram</th><th>1 pavan (8 g)</th></tr>{pur}</table>
+
 <h2>22K gold price by weight</h2>
 <div style="overflow-x:auto"><table class="rt"><tr><th>Weight</th><th>Gold value</th><th>Example bill</th></tr>{rows}</table></div>
 <p class="small">The example bill adds a 10% making charge and 3% GST to the gold value. Your jeweller's making charge decides the real amount. See <a href="{gg.G2}">how to calculate the price</a>.</p>
-
-<h2>1 gram by purity: 22K, 24K and 18K</h2>
-<table class="rt"><tr><th>Purity</th><th>1 gram</th><th>1 pavan (8 g)</th></tr>{pur}</table>
 
 <h2>1 gram 22K price, last 10 days</h2>
 <table class="rt"><tr><th>Date</th><th>1 gram (22K)</th><th>Change</th></tr>{hist}</table>

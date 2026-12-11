@@ -492,7 +492,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         hist += f"<tr><td>{dlabel(d_, lang)}</td><td>₹{inr(v)}</td><td>{ch}</td></tr>"
 
     city_links = "".join(
-        f'<li><a href="{("" if lang == "en" else "")}gold-rate-{c[0]}.html">{c[1] if lang == "en" else c[2]}</a></li>'
+        f'<li><a href="{("" if lang == "en" else "")}gold-rate-{c[0]}.html">{(c[1] + " gold rate") if lang == "en" else (c[2] + " സ്വർണവില")}</a></li>'
         for c in CITIES if c[0] != slug)
     note = (t["city_note"] if city else t["home_note"]).format(**f)
     if city and lang == "en" and slug in CITY_INFO:
@@ -502,7 +502,7 @@ def build_page(base, lang, city, rate, date, updated, days):
     more_html = ""
     if city:
         if lang == "en":
-            more_html = (f'<h2>More gold rate pages</h2><ul class="list"><li><a href="gold-rate-1-gram-22k-today.html">1 gram 22K gold rate today</a></li>'
+            more_html = (f'<h2>More gold rate pages</h2><ul class="list"><li><a href="gold-rate-1-gram-22k-today.html">1 gram gold rate today</a></li>'
                          f'<li><a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate today</a></li>'
                          f'<li><a href="will-gold-rate-increase-in-kerala.html">Will the gold rate increase in Kerala?</a></li>'
                          f'<li><a href="gold-rate-history.html">Kerala gold rate history</a></li></ul>')
@@ -760,10 +760,10 @@ def page_urls(base):
 def cities_nav(base, lang="en"):
     """Footer links on the home page (static HTML so crawlers find every page)."""
     if lang == "ml":
-        links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[2]}</a>' for c in CITIES)
+        links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[2]} സ്വർണവില</a>' for c in CITIES)
         return ('<nav class="fl" aria-label="നഗരം അനുസരിച്ചുള്ള സ്വർണവില">' + links +
                 '<a href="../" lang="en" hreflang="en-IN">English</a></nav>')
-    links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]}</a>' for c in CITIES)
+    links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]} gold rate</a>' for c in CITIES)
     return ('<nav class="fl" aria-label="Gold rate by city">' + links +
             '<a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>')
 

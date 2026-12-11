@@ -186,7 +186,7 @@ def lead_text(rate, date, updated=""):
 
 GUIDE_LINKS = [
     ("gold-rate-1-pavan-kerala.html", "1 pavan gold rate today", "1 പവൻ സ്വർണവില ഇന്ന്", False),
-    ("gold-rate-1-gram-22k-today.html", "1 gram 22K gold rate today", "1 ഗ്രാം 22K സ്വർണവില ഇന്ന്", True),
+    ("gold-rate-1-gram-22k-today.html", "1 gram gold rate today", "1 ഗ്രാം 22K സ്വർണവില ഇന്ന്", True),
     ("will-gold-rate-increase-in-kerala.html", "Will the gold rate increase in Kerala?", "കേരളത്തിൽ സ്വർണവില കൂടുമോ?", True),
     ("guide-how-kerala-gold-rate-is-decided.html", "How the Kerala rate is decided", "കേരളത്തിലെ സ്വർണവില എങ്ങനെ നിശ്ചയിക്കുന്നു", False),
     ("guide-22k-916-vs-24k-vs-18k-gold-kerala.html", "22K vs 24K vs 18K", "22K, 24K, 18K വ്യത്യാസം", False),
