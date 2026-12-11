@@ -1402,7 +1402,7 @@ function qaMsg(k){var ms=document.querySelectorAll('.qa-m'),i;for(i=0;i<ms.lengt
 function qaText(){
  var t=DATA&&DATA.today,l=t&&latest(t);if(!l)return'';var b=Number(l[1]),en=LANG!=='ml';
  return(en?'Kerala gold rate today (':'കേരള സ്വർണവില (')+dlabel(t.date)+'): 22K '+f0.format(b)+(en?' per gram':'/ഗ്രാം')+', '+(en?'1 pavan ':'1 പവൻ ')+f0.format(b*8)+'. https://keralagoldrates.in/'}
-function qaCard(){
+function qaCardPlain(){
  return new Promise(function(res,rej){
   var t=DATA&&DATA.today,l=t&&latest(t);if(!l){rej();return}
   var b=Number(l[1]),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
@@ -1427,6 +1427,33 @@ function qaCard(){
   T('keralagoldrates.in',1236,'700 46px '+ss,'#E2BC55');
   T('AKGSMA board rate',1282,'500 30px '+ss,'#8FA79A');
   c.toBlob(function(bl){bl?res(bl):rej()},'image/png')})}
+/* rate card on the supplied artwork (share-bg.jpg, 1122x1402 design space); the plain card above is the fallback */
+function qaCard(){
+ return new Promise(function(res,rej){
+  var img=new Image();
+  img.onload=function(){try{qaArt(img,res,rej)}catch(e){qaCardPlain().then(res,rej)}};
+  img.onerror=function(){qaCardPlain().then(res,rej)};
+  img.src='share-bg.jpg?v=1'})}
+function qaArt(img,res,rej){
+ var t=DATA&&DATA.today,l=t&&latest(t);if(!l){rej();return}
+ var b=Number(l[1]),c=document.createElement('canvas');c.width=1080;c.height=1350;
+ var x=c.getContext('2d');if(!x){rej();return}
+ x.drawImage(img,0,0,1080,1350);x.setTransform(1080/1122,0,0,1350/1402,0,0);
+ var sf=getComputedStyle(document.documentElement).getPropertyValue('--serif')||'Georgia,serif',ss='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+ x.textAlign='center';x.textBaseline='alphabetic';
+ var T=function(s,cx,y,f,col,sh){x.font=f;x.fillStyle=col;if(sh){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=sh;x.shadowOffsetY=3}x.fillText(s,cx,y);x.shadowBlur=0;x.shadowOffsetY=0};
+ T(dlabel(t.date),537,172,'600 46px '+ss,'#F4F6EE');
+ x.font='600 29px '+ss;var pw=x.measureText(dlabel(t.date)).width;T(dlabel(t.date),960,108,'600 '+Math.min(29,Math.floor(29*160/pw))+'px '+ss,'#FFFFFF');
+ T(f0.format(b*8),562,955,'700 124px '+sf,'#FBEBB0',8);
+ T('22K · '+tr('1 pavan (8 g)'),562,1007,'600 35px '+ss,'#FFFFFF');
+ T('22K · '+tr('per gram'),328,1087,'500 31px '+ss,'#F4F6EE');T(f0.format(b),328,1152,'700 74px '+sf,'#FBEBB0',6);
+ T('18K · '+tr('per gram'),796,1087,'500 31px '+ss,'#F4F6EE');T(f0.format(b*18/22),796,1152,'700 74px '+sf,'#FBEBB0',6);
+ if(HIST.length){var d=b-HIST[HIST.length-1]/FK,col=d>0?'#6EDC98':d<0?'#FF8F85':'#F4F6EE',
+   txt=d===0?tr('No change since yesterday'):(d>0?'▲ ':'▼ ')+f0.format(Math.abs(d)*8)+' '+tr('per pavan vs yesterday');
+  x.font='700 37px '+ss;var w=x.measureText(txt).width+56;
+  x.fillStyle='rgba(4,38,24,.62)';x.beginPath();if(x.roundRect)x.roundRect(562-w/2,1190,w,52,26);else x.rect(562-w/2,1190,w,52);x.fill();
+  T(txt,562,1228,'700 37px '+ss,col)}
+ c.toBlob(function(bl){bl?res(bl):rej()},'image/png')}
 function qaDownload(bl){var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='kerala-gold-rate-'+TODAYD+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 function qaInit(){
  var bs=document.querySelectorAll('.qa-sh'),i;
