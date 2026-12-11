@@ -171,6 +171,115 @@ def bill(rate, grams):
     return gold, gold * (1 + MAKING) * (1 + GST)
 
 
+
+MONTHS_LONG_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MIN_MONTH_PAGE_DAYS = 7   # same rule as month_gen: a month page exists when this many days are saved
+
+
+def city_extras(lang, city, cname, rate, date, ds, pre):
+    """Text sections for a district page, built from the saved daily rates: a month-by-month table,
+    what moves the rate (with the last 30 days in numbers), and four buyer questions.
+    Returns (month_html, drivers_html, extra_faqs)."""
+    ml = lang == "ml"
+    g = inr(rate)
+    upto = [(d_, v) for d_, v in ds if d_ <= date]
+    # ---- month by month (last 6 months that have at least 3 saved days)
+    groups = {}
+    for d_, v in upto:
+        groups.setdefault(d_[:7], []).append((d_, v))
+    full = {ym for ym, lst in groups.items() if len(lst) >= MIN_MONTH_PAGE_DAYS}
+    yms = [ym for ym in sorted(groups) if len(groups[ym]) >= 3][-6:][::-1]
+    rows = ""
+    for ym in yms:
+        lst = groups[ym]
+        lo, hi = min(v for _, v in lst), max(v for _, v in lst)
+        df = lst[-1][1] - lst[0][1]
+        pc = df / lst[0][1] * 100 if lst[0][1] else 0
+        chg = "–" if df == 0 else ("▲ +" if df > 0 else "▼ −") + "₹" + inr(abs(df) * 8) + f"<br><small>{abs(pc):.1f}%</small>"
+        y, m = ym.split("-")
+        if ml:
+            label = f"{MONTHS['ml'][int(m) - 1]} {y}"
+        else:
+            label = f"{MONTHS['en'][int(m) - 1]} {y}"
+            if ym in full:
+                label = f'<a href="gold-rate-kerala-{MONTHS_LONG_EN[int(m) - 1].lower()}-{y}.html" title="{MONTHS_LONG_EN[int(m) - 1]} {y} gold rate in Kerala">{label}</a>'
+        rows += f"<tr><td>{label}</td><td>₹{inr(lo * 8)}</td><td>₹{inr(hi * 8)}</td><td>{chg}</td></tr>"
+    month_html = ""
+    if rows:
+        if ml:
+            month_html = (f"<h2>{city[5]} സ്വർണവില: മാസംതോറും</h2>"
+                          f"<p>{city[5]} 22K സ്വർണത്തിന്റെ പവൻ വില (8 ഗ്രാം), ഓരോ മാസത്തെയും ഏറ്റവും കുറഞ്ഞതും കൂടിയതും.</p>"
+                          f'<div style="overflow-x:auto"><table class="rt sm m"><tr><th>മാസം</th><th>കുറവ്</th><th>കൂടുതൽ</th><th>മാറ്റം</th></tr>{rows}</table></div>'
+                          f'<p class="small">മാറ്റം: മാസത്തിലെ ആദ്യത്തെയും അവസാനത്തെയും രേഖപ്പെടുത്തിയ വിലകളുടെ വ്യത്യാസം (പവന്). നിലവിലെ മാസം ഇന്നുവരെ.</p>')
+        else:
+            month_html = (f"<h2>{esc(cname)} gold rate by month</h2>"
+                          f"<p>22K gold in {esc(cname)} per pavan (8 g), month by month. Each month links to its daily table.</p>"
+                          f'<div style="overflow-x:auto"><table class="rt sm m"><tr><th>Month</th><th>Lowest</th><th>Highest</th><th>Change</th></tr>{rows}</table></div>'
+                          f'<p class="small">Change is the last saved rate of the month minus the first, per pavan. The current month counts up to today.</p>')
+    # ---- what moves the rate, with the last 30 saved days in numbers
+    recent = upto[-30:]
+    drivers_html = ""
+    moves = [(recent[i][0], recent[i][1] - recent[i - 1][1]) for i in range(1, len(recent))]
+    if len(recent) >= 10 and moves:
+        n = len(recent)
+        k = sum(1 for _, d_ in moves if d_ != 0)
+        bd, bv = max(moves, key=lambda x: abs(x[1]))
+        avg = sum(v for _, v in recent) / n
+        pct = abs(rate - avg) / avg * 100
+        if ml:
+            move_p = (f"അടുത്തിടെയുള്ള ചലനം: രേഖപ്പെടുത്തിയ കഴിഞ്ഞ {n} ദിവസത്തിൽ {k} ദിവസം വില മാറി. "
+                      + (f"ഒറ്റദിവസത്തെ ഏറ്റവും വലിയ മാറ്റം {dlabel(bd, lang)}-ന് ഗ്രാമിന് ₹{inr(abs(bv))} (പവന് ₹{inr(abs(bv) * 8)}) {'കൂടിയതാണ്' if bv > 0 else 'കുറഞ്ഞതാണ്'}. " if bv else "")
+                      + f"ഇന്നത്തെ ഗ്രാമിന് ₹{g} എന്ന വില {n} ദിവസത്തെ ശരാശരിയായ ₹{inr(avg)}-നേക്കാൾ {pct:.1f}% {'കൂടുതലാണ്' if rate > avg else 'കുറവാണ്' if rate < avg else 'തുല്യമാണ്'}.")
+            drivers_html = (
+                f"<h2>{city[5]} സ്വർണവിലയെ സ്വാധീനിക്കുന്നത് എന്തെല്ലാം</h2>"
+                f"<p>കേരളത്തിൽ എല്ലായിടത്തും AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ നിരക്കാണ്; {city[6]} ഇതുതന്നെയാണ് നിരക്ക്. ആ നിരക്കിനെ സ്വാധീനിക്കുന്ന കാര്യങ്ങൾ:</p>"
+                '<ul class="list">'
+                "<li><strong>അന്താരാഷ്ട്ര സ്വർണവില:</strong> കേരളത്തിലെ നിരക്ക് ഡോളറിലുള്ള അന്താരാഷ്ട്ര വിലയെ പിന്തുടരുന്നു. ലോകവില കൂടിയാൽ കേരളത്തിലെ നിരക്കും സാധാരണയായി ഒരു ദിവസത്തിനകം കൂടും.</li>"
+                "<li><strong>ഡോളർ–രൂപ നിരക്ക്:</strong> സ്വർണത്തിന് ഡോളറിലാണ് വില. രൂപയുടെ മൂല്യം കുറഞ്ഞാൽ ലോകവില മാറിയില്ലെങ്കിലും രൂപയിൽ വില കൂടും.</li>"
+                "<li><strong>ഇറക്കുമതി തീരുവയും നികുതിയും:</strong> ഇന്ത്യ സ്വർണം കൂടുതലും ഇറക്കുമതി ചെയ്യുന്നതിനാൽ ഇറക്കുമതി തീരുവയിലെ മാറ്റം വിലയെ ബാധിക്കും. ബില്ലിൽ 3% ജിഎസ്ടി കൂടി ചേർക്കും.</li>"
+                "<li><strong>പ്രാദേശിക ആവശ്യം:</strong> വിവാഹ സീസൺ, അക്ഷയതൃതീയ, ഓണം, വിഷു എന്നിവ കേരളത്തിൽ സ്വർണം വാങ്ങൽ കൂട്ടും; ഇത് വിലയെ പിന്തുണച്ചേക്കാം.</li></ul>"
+                f"<p>{esc(move_p)}</p>"
+                f'<p class="small"><a href="{pre}gold-guides.html">കേരള സ്വർണം വാങ്ങൽ ഗൈഡുകൾ</a> (English)</p>')
+        else:
+            drivers_html = (
+                f"<h2>What moves the gold rate in {esc(cname)}</h2>"
+                f"<p>{esc(cname)} has no gold rate of its own. It follows the daily AKGSMA rate for Kerala, and that rate follows four things:</p>"
+                '<ul class="list">'
+                "<li><strong>World gold price.</strong> Kerala’s rate follows the international price in US dollars. When world gold rises, the Kerala rate usually rises within a day.</li>"
+                "<li><strong>Dollar-rupee rate.</strong> Gold is priced in dollars, so a weaker rupee makes gold dearer in rupees even when the world price is flat.</li>"
+                "<li><strong>Import duty and tax.</strong> India imports most of its gold, so a change in import duty moves the price. GST of 3% is added on your bill.</li>"
+                "<li><strong>Local demand.</strong> Weddings, Akshaya Tritiya, Onam and Vishu raise buying in Kerala and can support the price.</li></ul>"
+                f"<p>Recent movement: in the last {n} saved days the rate changed on {k} days. "
+                + (f"The biggest one-day move was ₹{inr(abs(bv))} per gram (₹{inr(abs(bv) * 8)} per pavan) {'up' if bv > 0 else 'down'} on {dlabel(bd, lang)}. " if bv else "")
+                + f"Today’s ₹{g} per gram is {pct:.1f}% {'above' if rate > avg else 'below' if rate < avg else 'equal to'} the {n}-day average of ₹{inr(avg)}.</p>"
+                f'<p class="small">Planning a purchase? See the <a href="{pre}gold-guides.html">Kerala gold buying guides</a>.</p>')
+    # ---- buyer questions (these also go into the FAQ structured data)
+    one_pct = inr(rate * 8 * 0.01)
+    if ml:
+        faqs = [
+            (f"{city[6]} ജ്വല്ലറികൾ സാധാരണ എത്ര പണിക്കൂലി ഈടാക്കും?",
+             f"കടയും ഡിസൈനും അനുസരിച്ച് മാറും. സാധാരണ ചെയിനുകൾക്കും നാണയങ്ങൾക്കും പണിക്കൂലി കുറവായിരിക്കും; ടെമ്പിൾ, ആന്റിക്, വിവാഹ ആഭരണങ്ങൾക്ക് കൂടുതലും. സ്വർണത്തിന്റെ വിലയുടെ ശതമാനമായാണ് പല കടകളും പറയുക; ശതമാനം എഴുതി വാങ്ങി രണ്ടോ മൂന്നോ കടകളിൽ താരതമ്യം ചെയ്യുക. ഇന്നത്തെ നിരക്കിൽ ഒരു പവന് ഓരോ 1% പണിക്കൂലിയും ഏകദേശം ₹{one_pct} ആണ്."),
+            (f"{city[6]} വാങ്ങുന്ന സ്വർണത്തിന്റെ പരിശുദ്ധി എങ്ങനെ പരിശോധിക്കാം?",
+             "ഓരോ ആഭരണത്തിലും BIS ഹാൾമാർക്ക് നോക്കുക. BIS ലോഗോ, പരിശുദ്ധി (22K916 എന്നാൽ 22 കാരറ്റ്, 91.6% സ്വർണം), 6 അക്ഷരങ്ങളുള്ള HUID കോഡ് എന്നിവ ഉണ്ടാകും. BIS Care ആപ്പിൽ HUID പരിശോധിക്കാം. തൂക്കം, പരിശുദ്ധി, നിരക്ക്, പണിക്കൂലി എന്നിവ രേഖപ്പെടുത്തിയ ബിൽ സൂക്ഷിക്കുക."),
+            (f"{city[6]} പഴയ സ്വർണത്തിന് എത്ര വില കിട്ടും?",
+             f"പഴയ സ്വർണത്തിന് ജ്വല്ലറികൾ സാധാരണ അന്നത്തെ നിരക്കിനേക്കാൾ കുറവാണ് നൽകുക; പരിശുദ്ധി പരിശോധിക്കുകയും ഉരുക്കുമ്പോഴുള്ള നഷ്ടം കണക്കാക്കുകയും ചെയ്യും. ഇന്ന് 22K-ക്ക് ഗ്രാമിന് ₹{g} ആണ് അടിസ്ഥാന നിരക്ക്. പരിശോധനാഫലം ചോദിക്കുക, രണ്ട് കടകളിലെ വാഗ്ദാനം താരതമ്യം ചെയ്യുക, മാറ്റി വാങ്ങുമ്പോൾ ആ തുക പുതിയ ബില്ലിൽ നിന്ന് കുറയ്ക്കുന്നുണ്ടോ എന്ന് ഉറപ്പാക്കുക."),
+            (f"{city[6]} സ്വർണവില എപ്പോഴാണ് മാറുന്നത്?",
+             f"കേരളത്തിലെ നിരക്ക് സാധാരണ രാവിലെ ഏകദേശം 9:30 മുതൽ 10:30 വരെ AKGSMA പ്രഖ്യാപിക്കും; ചില ദിവസങ്ങളിൽ പിന്നീട് വീണ്ടും മാറ്റും. എല്ലാ ജില്ലകളിലും ഒരേ നിരക്കായതിനാൽ കേരളത്തിലെ നിരക്ക് മാറുമ്പോൾ {city[5]} നിരക്കും മാറും. ഈ പേജ് ദിവസവും പല തവണ പുതിയ നിരക്ക് പരിശോധിക്കുന്നു."),
+        ]
+    else:
+        faqs = [
+            (f"What making charge do jewellers in {cname} usually take?",
+             f"It differs by shop and by design. Plain chains and coins usually carry a lower making charge, and detailed temple, antique or bridal jewellery carries more. Many shops quote it as a percentage of the gold value, so ask for the percentage in writing and compare two or three shops. At today’s rate, each 1% of making charge on one pavan is about ₹{one_pct}."),
+            (f"How can I check the purity of gold bought in {cname}?",
+             "Look for the BIS hallmark on each piece. It shows the BIS logo, the purity (22K916 means 22 carat, 91.6% gold) and a 6-character HUID code. You can verify the HUID in the BIS Care app. Keep the bill, which should list the weight, purity, rate and making charge."),
+            (f"What price will I get for old gold in {cname}?",
+             f"Jewellers usually pay less than the day’s rate for old gold, because they test the purity and allow for melting loss. The 22K reference rate today is ₹{g} per gram. Ask for the test result, compare offers from two shops, and check that the exchange value is taken off the new bill."),
+            (f"When does the gold rate change in {cname}?",
+             f"The Kerala rate is usually announced by AKGSMA in the morning, around 9:30 to 10:30, and on some days it is revised again later. The same rate applies in all districts, so the {cname} rate changes when the Kerala rate changes. This page checks for a new rate several times a day."),
+        ]
+    return month_html, drivers_html, faqs
+
+
 # ---------------------------------------------------------------- text
 TX = {
     "en": {
@@ -339,6 +448,10 @@ def build_page(base, lang, city, rate, date, updated, days):
     # change versus the previous saved day
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
+    month_html = drivers_html = ""
+    if city:
+        month_html, drivers_html, _xf = city_extras(lang, city, cname, rate, date, ds, pre)
+        faqs += _xf
     change = ""
     if prev:
         pd, pv = prev[-1]
@@ -598,6 +711,8 @@ def build_page(base, lang, city, rate, date, updated, days):
 <p class="small"><a href="{pre}gold-rate-history.html">{"2025 മുതലുള്ള കേരള സ്വർണവില ചരിത്രം" if lang == "ml" else "Full Kerala gold rate history since 2025"}</a></p>
 {year_html}
 {range_html}
+{month_html}
+{drivers_html}
 
 <div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
 
