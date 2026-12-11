@@ -243,20 +243,19 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 
 /* ===== share + month high/low strip ===== */
 .qa{margin:14px 0 0}.qa[hidden]{display:none}
-.qa-s{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--glass,var(--card));border:1px solid var(--line);border-radius:14px;padding:14px}
-.qa-t{flex:1 1 100%;min-width:0}.qa-t b{display:block;font-size:15px}.qa-t span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.4}
-.qa-b{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-.qa-b button{flex:1 1 140px;width:auto;margin:0;box-shadow:none;white-space:nowrap;font:700 14px/1 system-ui,sans-serif;padding:0 18px;min-height:46px;height:auto;border-radius:999px;border:1px solid var(--gold);background:var(--hero);color:var(--hero-ink);cursor:pointer}
-.qa-b button:focus-visible,.qa-c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.qa-b button:disabled{opacity:.6;cursor:wait}
 .qa-m{margin:6px 2px 0;font-size:12.5px;color:var(--muted);min-height:0}.qa-m:empty{display:none}
-.qa-c{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
-.qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
+.qa-c{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+.qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
 @media (min-width:1000px){.qa{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.qa[hidden]{display:none}.qa-c{margin-top:0}.qa-m{grid-column:1/-1;margin-top:0}.qa-m:empty{display:none}}
 .nt .nt-c{grid-column:1/-1;margin-top:0;padding:10px 12px;background:var(--bg);font-size:13.5px}
-.nt .nt-sh{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
-.nt .nt-sh .qa-b button{min-height:46px;padding:0 18px;font-size:14px}
 .nt:not([hidden]) ~ .qa{display:none}
+.qa-s{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;background:var(--glass,var(--card));border:1px solid var(--line);border-radius:14px}
+.qa-sx{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--hero-ink)}
+.qa-ti{flex:1;min-width:0;font-size:13.5px;line-height:1.25}
+.qa-sh{flex:none;width:auto;margin:0;box-shadow:none;white-space:nowrap;font:700 13px/1 system-ui,sans-serif;padding:0 16px;min-height:36px;height:auto;border-radius:999px;border:0;background:linear-gradient(135deg,#F6DC8A,#D9A63A);color:#2A1D00;cursor:pointer}
+.qa-sh:hover{filter:brightness(1.06)}.qa-sh:disabled{opacity:.6;cursor:wait}
+.qa-sh:focus-visible,.qa-c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nt .nt-sh{grid-column:1/-1}.nt .nt-sh .qa-s{background:var(--bg);padding:6px 6px 6px 8px}
 /* ===== karat selector ===== */
 .kt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .kt button{width:auto;margin-top:0;box-shadow:none;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;min-height:34px}
@@ -514,16 +513,13 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification every morning around 10 am, as soon as the new Kerala rate is posted. No sign-up.</p>
 <div class="na"><button type="button" class="nb1" id="nt-go" data-i18n>Notify me</button><button type="button" class="nb2" id="nt-no" data-i18n>Not now</button></div></div>
 <button type="button" class="nx" id="nt-x" aria-label="Close">&times;</button>
-<a class="qa-c nt-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
-<div class="nt-sh"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
-<div class="qa-b"><button type="button" class="qa-sh" id="nt-sh" data-i18n>Share today's rate</button></div>
-<p class="qa-m" role="status" aria-live="polite"></p></div>
+<a class="qa-c nt-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller? <b>Work out your bill</b></span></a>
+<div class="nt-sh"><div class="qa-s"><span class="qa-sx" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><b class="qa-ti" data-i18n>Send today's rate to family</b><button type="button" class="qa-sh" id="nt-sh" data-i18n>Share</button></div><p class="qa-m" role="status" aria-live="polite"></p></div>
 </section>
 <section class="qa" id="qa" aria-label="Share and calculate" hidden>
-<div class="qa-s"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
-<div class="qa-b"><button type="button" class="qa-sh" id="qa-sh" data-i18n>Share today's rate</button></div></div>
+<div class="qa-s"><span class="qa-sx" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><b class="qa-ti" data-i18n>Send today's rate to family</b><button type="button" class="qa-sh" id="qa-sh" data-i18n>Share</button></div>
 <p class="qa-m" role="status" aria-live="polite"></p>
-<a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
+<a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller? <b>Work out your bill</b></span></a>
 </section>
 
 <section class="blk b-30" id="b30" hidden>
@@ -842,10 +838,11 @@ var ML={
 "What past falls tell us":"മുൻകാല വിലയിടിവുകൾ പറയുന്നത്",
 "Weight (grams)":"തൂക്കം (ഗ്രാം)",
 "Making charge (%)":"പണിക്കൂലി (%)",
-"Send today's rate to your family":"ഇന്നത്തെ വില വീട്ടുകാർക്ക് അയയ്ക്കൂ",
+"Send today's rate to family":"വില വീട്ടുകാർക്ക് അയയ്ക്കൂ",
 "Shares a rate card image to WhatsApp, Instagram or anywhere.":"വിലക്കാർഡ് ചിത്രം വാട്സാപ്പിലോ ഇൻസ്റ്റഗ്രാമിലോ എവിടെയും പങ്കിടാം.",
 "Share today's rate":"ഇന്നത്തെ വില പങ്കിടുക",
-"qa_calc":"ഇന്ന് ജ്വല്ലറിയിൽ പോകുന്നുണ്ടോ? <b>പണിക്കൂലിയും ജിഎസ്ടിയും ചേർത്ത് ബിൽ കണക്കാക്കൂ</b>",
+"Share":"പങ്കിടുക",
+"#qa_calc":"ജ്വല്ലറിയിൽ പോകുന്നുണ്ടോ? <b>ബിൽ കണക്കാക്കൂ</b>",
 "1 pavan (8 g)":"1 പവൻ (8 ഗ്രാം)",
 "Kerala gold rate":"കേരള സ്വർണവില",
 "Rate card ready. Choose where to send it.":"വിലക്കാർഡ് തയ്യാർ. എവിടെ അയയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കൂ.",
