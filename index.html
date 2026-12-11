@@ -253,6 +253,9 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .qa-c{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
 .qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
 @media (min-width:1000px){.qa{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.qa[hidden]{display:none}.qa-c{margin-top:0}.qa-m{grid-column:1/-1;margin-top:0}.qa-m:empty{display:none}}
+.nt .nt-c{grid-column:1/-1;margin-top:0;padding:10px 12px;background:var(--bg);font-size:13.5px}
+.nt:not([hidden]) ~ .qa .qa-c{display:none}
+@media (min-width:1000px){.nt:not([hidden]) ~ .qa .qa-s{grid-column:1/-1}}
 /* ===== karat selector ===== */
 .kt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .kt button{width:auto;margin-top:0;box-shadow:none;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;min-height:34px}
@@ -505,17 +508,18 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <p class="lead sr" id="lead">Kerala gold rate today (11 Dec 2026): 22K gold is ₹11,780 per gram and ₹94,240 per pavan (8 g). Updated 4:19 PM IST.</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
-<section class="qa" id="qa" aria-label="Share and calculate" hidden>
-<div class="qa-s"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
-<div class="qa-b"><button type="button" id="qa-sh" data-i18n>Share today's rate</button></div></div>
-<p class="qa-m" id="qa-m" role="status" aria-live="polite"></p>
-<a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
-</section>
 <section class="nt" id="nt" role="region" aria-labelledby="nt-t" hidden>
 <div class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg></div>
 <div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification every morning around 10 am, as soon as the new Kerala rate is posted. No sign-up.</p>
 <div class="na"><button type="button" class="nb1" id="nt-go" data-i18n>Notify me</button><button type="button" class="nb2" id="nt-no" data-i18n>Not now</button></div></div>
 <button type="button" class="nx" id="nt-x" aria-label="Close">&times;</button>
+<a class="qa-c nt-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
+</section>
+<section class="qa" id="qa" aria-label="Share and calculate" hidden>
+<div class="qa-s"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
+<div class="qa-b"><button type="button" id="qa-sh" data-i18n>Share today's rate</button></div></div>
+<p class="qa-m" id="qa-m" role="status" aria-live="polite"></p>
+<a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
 </section>
 
 <section class="blk b-30" id="b30" hidden>
