@@ -309,7 +309,9 @@ def build_page(base, lang, city, rate, date, updated, days):
         ft["c"] = f"{cname} ({dist})"
     title = (t["city_title"] if city else t["home_title"]).format(**ft)
     if city and lang == "en" and slug in TITLE_TEST:
-        title = f"Gold Rate in {ft['c']} Today: 1 Pavan ₹{p} | 22K ₹{g}/g"
+        title = f"Gold Rate in {cname} Today: 1 Pavan ₹{p} | 22K ₹{g}/g"
+        if len(title) > 62:   # a long district name: keep the prices inside what Google shows
+            title = f"Gold Rate in {cname}: 1 Pavan ₹{p} | ₹{g}/g"
     desc = (t["city_desc"] if city else t["home_desc"]).format(**f)
     h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
