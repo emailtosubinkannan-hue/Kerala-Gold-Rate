@@ -247,15 +247,12 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .qa-t{flex:1 1 100%;min-width:0}.qa-t b{display:block;font-size:15px}.qa-t span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.4}
 .qa-b{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .qa-b button{flex:1 1 140px;width:auto;margin:0;box-shadow:none;white-space:nowrap;font:700 14px/1 system-ui,sans-serif;padding:0 18px;min-height:46px;height:auto;border-radius:999px;border:1px solid var(--gold);background:var(--hero);color:var(--hero-ink);cursor:pointer}
-.qa-b button.sec{background:transparent;color:var(--text);border-color:var(--line);font-weight:600}
 .qa-b button:focus-visible,.qa-c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .qa-b button:disabled{opacity:.6;cursor:wait}
 .qa-m{margin:6px 2px 0;font-size:12.5px;color:var(--muted);min-height:0}.qa-m:empty{display:none}
 .qa-c{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
 .qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
-.qa-hl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:12px;padding:9px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-.qa-hl:empty{display:none}.qa-hl>b{color:var(--gold)}.qa-hl .u{color:var(--gn)}.qa-hl .d{color:var(--rd)}.qa-hl span b{color:var(--text)}
-@media (min-width:1000px){.qa{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.qa[hidden]{display:none}.qa-c{margin-top:0}.qa-m,.qa-hl{grid-column:1/-1;margin-top:0}.qa-m:empty{display:none}}
+@media (min-width:1000px){.qa{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.qa[hidden]{display:none}.qa-c{margin-top:0}.qa-m{grid-column:1/-1;margin-top:0}.qa-m:empty{display:none}}
 /* ===== karat selector ===== */
 .kt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .kt button{width:auto;margin-top:0;box-shadow:none;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;min-height:34px}
@@ -510,10 +507,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
 <section class="qa" id="qa" aria-label="Share and calculate" hidden>
 <div class="qa-s"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
-<div class="qa-b"><button type="button" id="qa-sh" data-i18n>Share today's rate</button><button type="button" class="sec" id="qa-sv" data-i18n>Save image</button></div></div>
+<div class="qa-b"><button type="button" id="qa-sh" data-i18n>Share today's rate</button></div></div>
 <p class="qa-m" id="qa-m" role="status" aria-live="polite"></p>
 <a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
-<div class="qa-hl" id="qa-hl"></div>
 </section>
 <section class="nt" id="nt" role="region" aria-labelledby="nt-t" hidden>
 <div class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg></div>
@@ -841,7 +837,6 @@ var ML={
 "Send today's rate to your family":"ഇന്നത്തെ വില വീട്ടുകാർക്ക് അയയ്ക്കൂ",
 "Shares a rate card image to WhatsApp, Instagram or anywhere.":"വിലക്കാർഡ് ചിത്രം വാട്സാപ്പിലോ ഇൻസ്റ്റഗ്രാമിലോ എവിടെയും പങ്കിടാം.",
 "Share today's rate":"ഇന്നത്തെ വില പങ്കിടുക",
-"Save image":"ചിത്രം സേവ് ചെയ്യുക",
 "qa_calc":"ഇന്ന് ജ്വല്ലറിയിൽ പോകുന്നുണ്ടോ? <b>പണിക്കൂലിയും ജിഎസ്ടിയും ചേർത്ത് ബിൽ കണക്കാക്കൂ</b>",
 "1 pavan (8 g)":"1 പവൻ (8 ഗ്രാം)",
 "Kerala gold rate":"കേരള സ്വർണവില",
@@ -1395,17 +1390,6 @@ function render(d){
  computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();gcx();budget();ktSync();strategy();qaShow();ready()}
 
 /* ---- share card + month high/low strip ---- */
-function qaStrip(){
- var el=$('qa-hl');if(!el)return;
- var pre=TODAYD.slice(0,7),ks=Object.keys(AD).filter(function(k){return k.slice(0,7)===pre&&AD[k]>0}).sort();
- if(ks.length<2){el.innerHTML='';return}
- var hi=ks[0],lo=ks[0],i;
- for(i=1;i<ks.length;i++){if(AD[ks[i]]>=AD[hi])hi=ks[i];if(AD[ks[i]]<AD[lo])lo=ks[i]}
- var dd=function(k){return(+k.slice(8))+' '+MON[+k.slice(5,7)-1]};
- if(AD[hi]===AD[lo]){el.innerHTML='';return}
- el.innerHTML='<b>'+MON[+pre.slice(5,7)-1]+' · '+KLBL+'</b>'+
-  '<span class="u">▲ '+tr('High')+': <b>'+f0.format(AD[hi])+'</b> ('+dd(hi)+')</span>'+
-  '<span class="d">▼ '+tr('Low')+': <b>'+f0.format(AD[lo])+'</b> ('+dd(lo)+')</span>'}
 function qaMsg(k){var m=$('qa-m');if(m)m.textContent=k?tr(k):''}
 function qaText(){
  var t=DATA&&DATA.today,l=t&&latest(t);if(!l)return'';var b=Number(l[1]),en=LANG!=='ml';
@@ -1437,8 +1421,8 @@ function qaCard(){
   c.toBlob(function(bl){bl?res(bl):rej()},'image/png')})}
 function qaDownload(bl){var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='kerala-gold-rate-'+TODAYD+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
 function qaInit(){
- var sh=$('qa-sh'),sv=$('qa-sv');if(!sh||sh._qa)return;sh._qa=1;
- var busy=function(on){sh.disabled=on;sv.disabled=on};
+ var sh=$('qa-sh');if(!sh||sh._qa)return;sh._qa=1;
+ var busy=function(on){sh.disabled=on};
  sh.onclick=function(){qaMsg('');busy(true);
   qaCard().then(function(bl){busy(false);
    var f=null;try{f=new File([bl],'kerala-gold-rate-'+TODAYD+'.png',{type:'image/png'})}catch(e){}
@@ -1448,9 +1432,8 @@ function qaInit(){
    qaDownload(bl);
    var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
    qaMsg('Image saved. Attach it in WhatsApp or Instagram.')
-  }).catch(function(){busy(false);qaMsg('Could not make the image on this device.')})};
- sv.onclick=function(){qaMsg('');busy(true);qaCard().then(function(bl){busy(false);qaDownload(bl);qaMsg('Image saved. Attach it in WhatsApp or Instagram.')}).catch(function(){busy(false);qaMsg('Could not make the image on this device.')})}}
-function qaShow(){var q=$('qa');if(!q)return;q.hidden=!(rate>0);qaInit();qaStrip()}
+  }).catch(function(){busy(false);qaMsg('Could not make the image on this device.')})};}
+function qaShow(){var q=$('qa');if(!q)return;q.hidden=!(rate>0);qaInit()}
 
 function stats(){var all=HIST.concat([rate]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
  return{all:all,mn:mn,mx:mx,p:mx>mn?(rate-mn)/(mx-mn):0.5,avg:HIST.reduce(function(a,b){return a+b},0)/HIST.length}}
