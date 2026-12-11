@@ -241,6 +241,21 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .b-daily .row>span:first-child,.b-monthly .row>span:first-child,.b-yearly .row>span:first-child{white-space:nowrap}
 .b-daily .row>span:last-child,.b-monthly .row>span:last-child,.b-yearly .row>span:last-child{margin-left:auto}}
 
+/* ===== share + month high/low strip ===== */
+.qa{margin:14px 0 0}.qa[hidden]{display:none}
+.qa-s{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--glass,var(--card));border:1px solid var(--line);border-radius:14px;padding:14px}
+.qa-t{flex:1 1 100%;min-width:0}.qa-t b{display:block;font-size:15px}.qa-t span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.4}
+.qa-b{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.qa-b button{flex:1 1 140px;width:auto;margin:0;box-shadow:none;white-space:nowrap;font:700 14px/1 system-ui,sans-serif;padding:0 18px;min-height:46px;height:auto;border-radius:999px;border:1px solid var(--gold);background:var(--hero);color:var(--hero-ink);cursor:pointer}
+.qa-b button.sec{background:transparent;color:var(--text);border-color:var(--line);font-weight:600}
+.qa-b button:focus-visible,.qa-c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.qa-b button:disabled{opacity:.6;cursor:wait}
+.qa-m{margin:6px 2px 0;font-size:12.5px;color:var(--muted);min-height:0}.qa-m:empty{display:none}
+.qa-c{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+.qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
+.qa-hl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:12px;padding:9px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.qa-hl:empty{display:none}.qa-hl>b{color:var(--gold)}.qa-hl .u{color:var(--gn)}.qa-hl .d{color:var(--rd)}.qa-hl span b{color:var(--text)}
+@media (min-width:1000px){.qa{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.qa[hidden]{display:none}.qa-c{margin-top:0}.qa-m,.qa-hl{grid-column:1/-1;margin-top:0}.qa-m:empty{display:none}}
 /* ===== karat selector ===== */
 .kt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .kt button{width:auto;margin-top:0;box-shadow:none;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;min-height:34px}
@@ -493,6 +508,13 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <p class="lead sr" id="lead">Kerala gold rate today (11 Dec 2026): 22K gold is ₹11,780 per gram and ₹94,240 per pavan (8 g). Updated 4:19 PM IST.</p>
 <!--LEAD:end-->
 <noscript><p class="lead">Turn on JavaScript to see the charts, market analysis and calculator.</p></noscript>
+<section class="qa" id="qa" aria-label="Share and calculate" hidden>
+<div class="qa-s"><div class="qa-t"><b data-i18n>Send today's rate to your family</b><span data-i18n>Shares a rate card image to WhatsApp, Instagram or anywhere.</span></div>
+<div class="qa-b"><button type="button" id="qa-sh" data-i18n>Share today's rate</button><button type="button" class="sec" id="qa-sv" data-i18n>Save image</button></div></div>
+<p class="qa-m" id="qa-m" role="status" aria-live="polite"></p>
+<a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller today? <b>Work out your bill with making charge and GST</b></span></a>
+<div class="qa-hl" id="qa-hl"></div>
+</section>
 <section class="nt" id="nt" role="region" aria-labelledby="nt-t" hidden>
 <div class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg></div>
 <div class="nbx"><div class="nh" id="nt-t" data-i18n>Get tomorrow's gold rate</div><p id="nt-s" data-i18n>One free notification every morning around 10 am, as soon as the new Kerala rate is posted. No sign-up.</p>
@@ -816,6 +838,19 @@ var ML={
 "What past falls tell us":"മുൻകാല വിലയിടിവുകൾ പറയുന്നത്",
 "Weight (grams)":"തൂക്കം (ഗ്രാം)",
 "Making charge (%)":"പണിക്കൂലി (%)",
+"Send today's rate to your family":"ഇന്നത്തെ വില വീട്ടുകാർക്ക് അയയ്ക്കൂ",
+"Shares a rate card image to WhatsApp, Instagram or anywhere.":"വിലക്കാർഡ് ചിത്രം വാട്സാപ്പിലോ ഇൻസ്റ്റഗ്രാമിലോ എവിടെയും പങ്കിടാം.",
+"Share today's rate":"ഇന്നത്തെ വില പങ്കിടുക",
+"Save image":"ചിത്രം സേവ് ചെയ്യുക",
+"qa_calc":"ഇന്ന് ജ്വല്ലറിയിൽ പോകുന്നുണ്ടോ? <b>പണിക്കൂലിയും ജിഎസ്ടിയും ചേർത്ത് ബിൽ കണക്കാക്കൂ</b>",
+"1 pavan (8 g)":"1 പവൻ (8 ഗ്രാം)",
+"Kerala gold rate":"കേരള സ്വർണവില",
+"Rate card ready. Choose where to send it.":"വിലക്കാർഡ് തയ്യാർ. എവിടെ അയയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കൂ.",
+"Image saved. Attach it in WhatsApp or Instagram.":"ചിത്രം സേവ് ചെയ്തു. വാട്സാപ്പിലോ ഇൻസ്റ്റഗ്രാമിലോ അറ്റാച്ച് ചെയ്യാം.",
+"Opened WhatsApp with today's rate.":"ഇന്നത്തെ വിലയുമായി വാട്സാപ്പ് തുറന്നു.",
+"Could not make the image on this device.":"ഈ ഉപകരണത്തിൽ ചിത്രം ഉണ്ടാക്കാനായില്ല.",
+"per pavan vs yesterday":"ഒരു പവന് ഇന്നലത്തേക്കാൾ",
+"{0} gold rate":"{0} സ്വർണവില",
 "Gold purity":"സ്വർണത്തിന്റെ കാരറ്റ്",
 "Gram":"ഗ്രാം","Pavan (8 g)":"പവൻ (8 ഗ്രാം)","Tola (11.66 g)":"തോല (11.66 ഗ്രാം)",
 "Incl. 3% GST":"3% GST ഉൾപ്പെടെ","Excl. GST":"GST ഇല്ലാതെ",
@@ -1357,7 +1392,65 @@ function render(d){
  var ld=$('lead');
  if(ld)ld.textContent=rate>0?tr('Kerala gold rate today ({0}): 22K gold is {1} per gram and {2} per pavan (8 g).',dlabel(t.date<iso?iso:t.date),f0.format(rate),f0.format(rate*8)):'';
  setTitle();
- computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();gcx();budget();ktSync();strategy();ready()}
+ computeMA();guide();chart();mchart();t30();ychart();analysis();globalSec();gulfSec();dayHist();gcx();budget();ktSync();strategy();qaShow();ready()}
+
+/* ---- share card + month high/low strip ---- */
+function qaStrip(){
+ var el=$('qa-hl');if(!el)return;
+ var pre=TODAYD.slice(0,7),ks=Object.keys(AD).filter(function(k){return k.slice(0,7)===pre&&AD[k]>0}).sort();
+ if(ks.length<2){el.innerHTML='';return}
+ var hi=ks[0],lo=ks[0],i;
+ for(i=1;i<ks.length;i++){if(AD[ks[i]]>=AD[hi])hi=ks[i];if(AD[ks[i]]<AD[lo])lo=ks[i]}
+ var dd=function(k){return(+k.slice(8))+' '+MON[+k.slice(5,7)-1]};
+ if(AD[hi]===AD[lo]){el.innerHTML='';return}
+ el.innerHTML='<b>'+MON[+pre.slice(5,7)-1]+' · '+KLBL+'</b>'+
+  '<span class="u">▲ '+tr('High')+': <b>'+f0.format(AD[hi])+'</b> ('+dd(hi)+')</span>'+
+  '<span class="d">▼ '+tr('Low')+': <b>'+f0.format(AD[lo])+'</b> ('+dd(lo)+')</span>'}
+function qaMsg(k){var m=$('qa-m');if(m)m.textContent=k?tr(k):''}
+function qaText(){
+ var t=DATA&&DATA.today,l=t&&latest(t);if(!l)return'';var b=Number(l[1]),en=LANG!=='ml';
+ return(en?'Kerala gold rate today (':'കേരള സ്വർണവില (')+dlabel(t.date)+'): 22K '+f0.format(b)+(en?' per gram':'/ഗ്രാം')+', '+(en?'1 pavan ':'1 പവൻ ')+f0.format(b*8)+'. https://keralagoldrates.in/'}
+function qaCard(){
+ return new Promise(function(res,rej){
+  var t=DATA&&DATA.today,l=t&&latest(t);if(!l){rej();return}
+  var b=Number(l[1]),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+  var x=c.getContext('2d');if(!x){rej();return}
+  var sf=getComputedStyle(document.documentElement).getPropertyValue('--serif')||'Georgia,serif',ss='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0B2D22');g.addColorStop(1,'#07140F');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#C8962E';x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);x.strokeStyle='rgba(226,188,85,.35)';x.lineWidth=1.5;x.strokeRect(52,52,W-104,H-104);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  var T=function(s,y,f,col){x.font=f;x.fillStyle=col;x.fillText(s,W/2,y)};
+  T(tr('Kerala gold rate'),178,'700 62px '+sf,'#E2BC55');
+  T(dlabel(t.date),240,'500 38px '+ss,'#B9C9BF');
+  T('22K · '+tr('per gram'),400,'600 42px '+ss,'#B9C9BF');
+  T(f0.format(b),575,'700 190px '+sf,'#F4D77A');
+  T('22K · '+tr('1 pavan (8 g)'),690,'600 42px '+ss,'#B9C9BF');
+  T(f0.format(b*8),800,'700 112px '+sf,'#F6EBCB');
+  var bx=function(px,lab,val){x.fillStyle='rgba(246,235,203,.08)';x.strokeStyle='rgba(226,188,85,.4)';x.lineWidth=2;
+   x.beginPath();if(x.roundRect)x.roundRect(px,880,400,190,24);else x.rect(px,880,400,190);x.fill();x.stroke();
+   x.fillStyle='#B9C9BF';x.font='600 36px '+ss;x.fillText(lab,px+200,940);x.fillStyle='#F6EBCB';x.font='700 72px '+sf;x.fillText(val,px+200,1030)};
+  bx(116,'24K · '+tr('per gram'),f0.format(b*24/22));bx(564,'18K · '+tr('per gram'),f0.format(b*18/22));
+  if(HIST.length){var d=b-HIST[HIST.length-1]/FK,col=d>0?'#6EDC98':d<0?'#FF9188':'#B9C9BF';
+   T(d===0?tr('No change since yesterday'):(d>0?'▲ ':'▼ ')+f0.format(Math.abs(d)*8)+' '+tr('per pavan vs yesterday'),1150,'600 40px '+ss,col)}
+  T('keralagoldrates.in',1236,'700 46px '+ss,'#E2BC55');
+  T('AKGSMA board rate',1282,'500 30px '+ss,'#8FA79A');
+  c.toBlob(function(bl){bl?res(bl):rej()},'image/png')})}
+function qaDownload(bl){var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='kerala-gold-rate-'+TODAYD+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function qaInit(){
+ var sh=$('qa-sh'),sv=$('qa-sv');if(!sh||sh._qa)return;sh._qa=1;
+ var busy=function(on){sh.disabled=on;sv.disabled=on};
+ sh.onclick=function(){qaMsg('');busy(true);
+  qaCard().then(function(bl){busy(false);
+   var f=null;try{f=new File([bl],'kerala-gold-rate-'+TODAYD+'.png',{type:'image/png'})}catch(e){}
+   var text=qaText();
+   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+    return navigator.share({files:[f],text:text}).catch(function(e){if(e&&e.name!=='AbortError'){qaDownload(bl);qaMsg('Image saved. Attach it in WhatsApp or Instagram.')}})}
+   qaDownload(bl);
+   var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+   qaMsg('Image saved. Attach it in WhatsApp or Instagram.')
+  }).catch(function(){busy(false);qaMsg('Could not make the image on this device.')})};
+ sv.onclick=function(){qaMsg('');busy(true);qaCard().then(function(bl){busy(false);qaDownload(bl);qaMsg('Image saved. Attach it in WhatsApp or Instagram.')}).catch(function(){busy(false);qaMsg('Could not make the image on this device.')})}}
+function qaShow(){var q=$('qa');if(!q)return;q.hidden=!(rate>0);qaInit();qaStrip()}
 
 function stats(){var all=HIST.concat([rate]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
  return{all:all,mn:mn,mx:mx,p:mx>mn?(rate-mn)/(mx-mn):0.5,avg:HIST.reduce(function(a,b){return a+b},0)/HIST.length}}
