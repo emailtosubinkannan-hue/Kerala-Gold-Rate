@@ -115,14 +115,14 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         f = {"d": pages_gen.dlabel(date, "ml"), "g": g, "p": p, "g24": inr(rate * 24 / 22), "g18": inr(rate * 18 / 22)}
         title, desc = t["home_title"].format(**f), t["home_desc"].format(**f)
         url, pre, loc, alt_loc, inlang = base + "ml/", "../", "ml_IN", "en_IN", "ml-IN"
-        img_alt = "ഇന്നത്തെ കേരള സ്വർണവില: 22K ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും"
+        img_alt = f"ഇന്നത്തെ കേരള സ്വർണവില ({pages_gen.dlabel(date, 'ml')}): 22K ഒരു പവൻ ₹{p}, ഗ്രാമിന് ₹{g}"
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
         title = f"Kerala Gold Rate Today {date_short(date)}: 1 Pavan ₹{p} | 22K ₹{g}"
         desc = (f"Kerala gold rate today ({label(date)}), AKGSMA-based: 1 pavan ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}, "
                 f"18K ₹{inr(rate * 18 / 22)}. Updated daily around 10 am. Charts and calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
-        img_alt = "Kerala Gold Rate Today: 22K gold price per gram and pavan, charts and buying guide"
+        img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
     faq_ld = [{"@type": "Question", "name": q,
                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (faqs or FAQ)]
@@ -134,7 +134,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
          "sameAs": ["https://www.instagram.com/keralagoldrates.in/"]},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
          "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated, "isBasedOn": pages_gen.BASED_ON,
-         "primaryImageOfPage": {"@type": "ImageObject", "url": base + "og-image.png", "width": 1200, "height": 630},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": base + "img/rate-kerala.jpg", "width": 1200, "height": 630, "caption": img_alt},
          "about": {"@type": "Thing", "name": "Gold price in Kerala"}},
         {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": faq_ld},
     ]}
@@ -152,7 +152,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{base}og-image.png">',
+        f'<meta property="og:image" content="{base}img/rate-kerala.jpg">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{esc(img_alt)}">',
@@ -162,7 +162,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(title)}">',
         f'<meta name="twitter:description" content="{esc(desc)}">',
-        f'<meta name="twitter:image" content="{base}og-image.png">',
+        f'<meta name="twitter:image" content="{base}img/rate-kerala.jpg">',
         f'<meta name="twitter:image:alt" content="{esc(img_alt)}">',
         f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{pre}icon-192.png" sizes="192x192" type="image/png">',
@@ -352,6 +352,16 @@ def info_pages(base):
     return changed
 
 
+def _img_tag(base, u):
+    """Image-sitemap entry for district pages (English and Malayalam)."""
+    import re
+    m = re.search(r"gold-rate-([a-z]+)\.html$", u)
+    if not m or m.group(1) not in {c[0] for c in pages_gen.CITIES}:
+        return ""
+    name = next(c[1] for c in pages_gen.CITIES if c[0] == m.group(1))
+    return f"    <image:image><image:loc>{base}img/rate-{m.group(1)}.jpg</image:loc><image:title>{name} gold rate today</image:title></image:image>\n"
+
+
 def refresh(data=None):
     if data is None:
         with open(os.path.join(ROOT, "data.json"), encoding="utf-8") as f:
@@ -363,6 +373,11 @@ def refresh(data=None):
     base = base_url()
     date = today["date"]
     updated = data.get("updated") or date
+    try:
+        import cards_gen
+        cards_gen.make_all(data, [(c[0], c[1]) for c in pages_gen.CITIES])
+    except Exception as e:  # Pillow missing: keep the last images
+        print("rate cards skipped:", e)
     path = os.path.join(ROOT, "index.html")
     with open(path, encoding="utf-8") as f:
         text = f.read()
@@ -401,12 +416,12 @@ def refresh(data=None):
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"  <url>\n    <loc>{base}</loc>\n    <lastmod>{updated}</lastmod>\n"
-        "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n"
+        f"    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n    <image:image><image:loc>{base}img/rate-kerala.jpg</image:loc><image:title>Kerala gold rate today</image:title></image:image>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{base}{n}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n"
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
-        + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n{_img_tag(base, u)}  </url>\n"
                   for u in pages_gen.page_urls(base) + [base + history_gen.SLUG] + month_gen.page_urls(base, data.get("days", {})) + [base + s for s in extra])
         + "</urlset>\n")
     changed |= info_pages(base)

@@ -28,6 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Pillow (draws the daily rate-card images)
+        continue-on-error: true
+        run: pip install pillow
       - name: Fetch rate
         run: python update_rates.py
       - name: Fetch international gold, USD/INR and news
@@ -45,7 +48,7 @@ jobs:
         run: |
           git config user.name "gold-rate-bot"
           git config user.email "gold-rate-bot@users.noreply.github.com"
-          git add data.json index.html sitemap.xml robots.txt
+          git add data.json index.html sitemap.xml robots.txt img/
           git add gold-rate-*.html gold-rate-*.csv highest-gold-rate-*.html guide-*.html gold-guides.html ml/
           if [ -f global.json ]; then git add global.json; fi
           if [ -f market.json ]; then git add market.json; fi

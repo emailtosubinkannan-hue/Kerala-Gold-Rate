@@ -138,7 +138,7 @@ def build(base, ym, days, rate, date, updated):
         '<meta name="theme-color" content="#0E3B2E">',
         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kerala Gold Rate">',
         f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
-        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{base}og-image.png">',
+        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{base}img/rate-kerala.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Kerala gold rate today: 22K gold price per pavan and per gram">', f'<meta name="twitter:image" content="{base}img/rate-kerala.jpg">',
         '<meta property="og:locale" content="en_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',

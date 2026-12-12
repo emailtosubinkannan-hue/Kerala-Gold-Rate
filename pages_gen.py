@@ -463,9 +463,16 @@ def build_page(base, lang, city, rate, date, updated, days):
     crumbs = [{"@type": "ListItem", "position": 1, "name": t["bc_home"], "item": _urls(base, lang)}]
     if city:
         crumbs.append({"@type": "ListItem", "position": 2, "name": h1, "item": url})
+    img_url = f"{base}img/rate-{slug or 'kerala'}.jpg"
+    if lang == "ml":
+        img_alt = f"{cname or 'കേരള'} സ്വർണവില ഇന്ന് ({dlabel(date, lang)}): 22K ഒരു പവൻ ₹{inr(rate * 8)}, ഗ്രാമിന് ₹{inr(rate)}"
+    else:
+        img_alt = (f"{cname or 'Kerala'} gold rate today ({dlabel(date, lang)}): 1 pavan 22K ₹{inr(rate * 8)}, "
+                   f"22K ₹{inr(rate)}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
-         "inLanguage": t["lang"], "dateModified": updated, "isBasedOn": BASED_ON, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
+         "inLanguage": t["lang"], "dateModified": updated, "isBasedOn": BASED_ON, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": img_url, "width": 1200, "height": 630, "caption": img_alt}},
         {"@type": "BreadcrumbList", "itemListElement": crumbs},
         {"@type": "FAQPage", "mainEntity": ld_faq},
     ]}
@@ -493,9 +500,6 @@ def build_page(base, lang, city, rate, date, updated, days):
             ch = "–" if df == 0 else ("+" if df > 0 else "−") + "₹" + inr(abs(df))
         hist += f"<tr><td>{dlabel(d_, lang)}</td><td>₹{inr(v)}</td><td>{ch}</td></tr>"
 
-    city_links = "".join(
-        f'<li><a href="{("" if lang == "en" else "")}gold-rate-{c[0]}.html">{(c[1] + " gold rate") if lang == "en" else (c[2] + " സ്വർണവില")}</a></li>'
-        for c in CITIES if c[0] != slug)
     note = (t["city_note"] if city else t["home_note"]).format(**f)
     if city and lang == "en" and slug in CITY_INFO:
         note = note + " " + CITY_INFO[slug]
@@ -680,10 +684,17 @@ def build_page(base, lang, city, rate, date, updated, days):
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{base}og-image.png">',
+        f'<meta property="og:image" content="{img_url}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{esc(img_alt)}">',
         f'<meta property="og:locale" content="{t["locale"]}">',
         f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(desc)}">',
+        f'<meta name="twitter:image" content="{img_url}">',
+        f'<meta name="twitter:image:alt" content="{esc(img_alt)}">',
         f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
         f'<link rel="stylesheet" href="{pre}pages.css">',
@@ -724,6 +735,8 @@ def build_page(base, lang, city, rate, date, updated, days):
 
 <h2>{t["h_faq"]}</h2>
 <div class="faq">{faq_html}</div>
+
+<figure class="rc"><img src="{pre}img/rate-{slug or 'kerala'}.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="{esc(img_alt)}"><figcaption>{esc(cname or ("കേരള" if lang == "ml" else "Kerala"))} {"സ്വർണവില" if lang == "ml" else "gold rate card"}, {dlabel(date, lang)}</figcaption></figure>
 
 {districts_grid(lang, exclude=slug)}
 </main>
