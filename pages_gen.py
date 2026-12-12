@@ -703,12 +703,14 @@ def build_page(base, lang, city, rate, date, updated, days):
     ]
     setlang = f"try{{localStorage.setItem('kgr_lang','{lang}')}}catch(e){{}}"
     body = f"""<header class="top"><div class="top-in"><a class="brand" href="./"><img src="{pre}logo-mark.svg" width="30" height="30" alt=""><span>{t["brand"]}</span></a><nav aria-label="Pages">{nav}</nav></div><div class="zari" aria-hidden="true"></div></header>
-<main class="page">
+<section class="phero"><div class="phero-in">
 <h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p>
 {stamp_html(updated, lang)}
 <div class="rate-card"><div><span class="rk">22K {t["per_g"]}</span><span class="rv">₹{g}</span></div><div><span class="rk">22K {t["per_p"]}</span><span class="rv">₹{p}</span></div></div>
 <p class="small">{esc(change)}</p>
+</div></section>
+<main class="page">
 
 {pur_html}
 {chart_html}

@@ -110,3 +110,12 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 @media (max-width:350px){.dn{font-size:11.5px;letter-spacing:-.2px}}
 @media (min-width:640px){.dg{grid-template-columns:repeat(3,1fr)}}
 .rc{margin:28px 0 0}.rc img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;border:1px solid var(--line,rgba(0,0,0,.12))}.rc figcaption{margin-top:8px;font-size:.85rem;opacity:.75}
+/* district page intro: green and gold pattern, same as the home page */
+.phero{background:linear-gradient(90deg,rgba(6,40,24,.72) 0%,rgba(6,40,24,.6) 62%,rgba(6,40,24,.12) 100%),linear-gradient(180deg,rgba(6,40,24,.08) 0%,rgba(6,40,24,.3) 100%),url(/hero-pattern.jpg) 100% 0/cover no-repeat,var(--hero);color:var(--hero-ink);border-bottom:3px solid var(--zari)}
+.phero-in{max-width:720px;margin:0 auto;padding:6px 16px 26px}
+.phero h1{color:var(--hero-ink);margin:18px 0 6px}
+.phero .lead,.phero .stamp,.phero .small{color:var(--hero-mute)}
+.phero .stamp{margin:4px 0 12px}
+.phero .rate-card>div{background:rgba(6,40,24,.62);border:1px solid rgba(235,203,120,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.phero .small{margin:10px 0 0}
+@media (min-width:900px){.phero{background-position:0 0,0 0,50% 40%,0 0}.phero{background-image:linear-gradient(90deg,rgba(6,40,24,.66) 0%,rgba(6,40,24,.25) 60%,rgba(6,40,24,.05) 100%),linear-gradient(180deg,rgba(6,40,24,.08) 0%,rgba(6,40,24,.3) 100%),url(/hero-pattern.jpg),none}}
