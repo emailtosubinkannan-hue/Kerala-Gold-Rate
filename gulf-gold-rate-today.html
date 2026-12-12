@@ -38,23 +38,23 @@
 <h2>Buy in the Gulf or in Kerala?</h2><ul class="list"><li><strong>Import duty.</strong> Kerala's price reflects India's import duty on gold, which Gulf shop rates do not include. That is the main reason gold can look cheaper in the Gulf.</li><li><strong>Taxes and making charges.</strong> The UAE adds 5% VAT on jewellery and Kerala adds GST. Making charges differ by shop and design in both places and can change the final bill more than the rate does.</li><li><strong>Hallmark and resale.</strong> Jewellery with a BIS hallmark and HUID is easy to sell or exchange at jewellers in Kerala. For gold bought in the Gulf, ask the shop for its buy-back and exchange terms in writing.</li><li><strong>Convenience.</strong> For a wedding, many families buy in Kerala on the day's rate, with a relative at the shop, instead of carrying gold home. Share this page's Kerala rate so both sides see the same number.</li></ul>
 <h2>Bringing gold from the Gulf to Kerala: customs rules</h2><ul class="list"><li>Under the Baggage Rules, 2026, <a href="https://www.khaleejtimes.com/uae/how-much-gold-jewellery-can-nris-uae-take-to-india" rel="noopener" target="_blank">as reported by Khaleej Times</a>, Indian travellers who have stayed abroad for more than one year can bring up to 40 g of gold jewellery (women) or 20 g (men) without duty. The earlier value caps are no longer part of the rule.</li><li>Gold bars, coins and biscuits are not covered by this allowance.</li><li>Gold above the limit is not banned, but it must be declared and duty paid on the excess. Not declaring it can lead to penalties or seizure. Keep your purchase invoices.</li><li>Rules change. Check the current notice on the customs (CBIC) website before you travel.</li></ul>
 <section class="cc" id="customs-calc" aria-labelledby="cc-h">
-<h2 id="cc-h">Customs duty calculator: gold jewellery from the Gulf</h2><p class="small">Estimate the duty on jewellery above your free allowance. Edit the duty rate to match the current customs notice.</p>
+<h2 id="cc-h">Customs duty calculator: gold jewellery from the Gulf</h2><p class="small">Estimate the duty on jewellery above your free allowance. Enter the duty rate from the current customs notice.</p>
 <div class="cc-f">
 <label>Passenger<select id="cc-who"><option value="40">Woman</option><option value="20" selected>Man or other</option></select></label>
 <label>Time lived abroad<select id="cc-stay"><option value="1" selected>More than 1 year</option><option value="0">1 year or less</option></select></label>
 <label>Jewellery weight (g)<input id="cc-g" type="number" inputmode="decimal" min="0" step="0.1" value="50"></label>
 <label>Value per gram (₹)<input id="cc-v" type="number" inputmode="decimal" min="0" step="1" value="11865"></label>
-<label>Duty rate on the excess (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="6"></label>
+<label>Duty rate on the excess (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="%"></label>
 </div>
 <div class="cc-o" aria-live="polite">
 <div><span>Free allowance</span><b id="cc-fa">–</b></div><div><span>Taxable weight</span><b id="cc-tw">–</b></div>
 <div><span>Taxable value</span><b id="cc-tv">–</b></div><div class="cc-t"><span>Estimated duty</span><b id="cc-d">–</b></div>
 </div>
-<p class="small">Estimate only. The 40 g (women) and 20 g (men) allowance applies to people who lived abroad for more than one year; for shorter stays no allowance is assumed here, so check customs. The duty rate is not confirmed on this page: confirm the current rate and how customs values your jewellery on the CBIC website. Gold bars and coins are dutiable from the first gram.</p>
-<script>(function(){var $=function(i){return document.getElementById(i)},U="g",N="No free allowance";
+<p class="small">Estimate only. The 40 g (women) and 20 g (men) allowance applies to people who lived abroad for more than one year; for shorter stays no allowance is assumed here, so check customs. This page does not state a duty rate because it is not given in the official notices we could read: enter the current rate from the CBIC website, where you can also check how customs values jewellery. Gold bars and coins are dutiable from the first gram.</p>
+<script>(function(){var $=function(i){return document.getElementById(i)},U="g",N="No free allowance",E="Enter rate";
 function f(n){return Math.round(n).toString().replace(/\B(?=(\d{2})*\d{3}(?!\d))/g,",")}
 function c(){var w=+$("cc-g").value||0,v=+$("cc-v").value||0,r=+$("cc-r").value||0,a=$("cc-stay").value==="1"?+$("cc-who").value:0,tw=Math.max(0,w-a),tv=tw*v;
-$("cc-fa").textContent=a?a+" "+U:N;$("cc-tw").textContent=(Math.round(tw*100)/100)+" "+U;$("cc-tv").textContent="₹"+f(tv);$("cc-d").textContent="₹"+f(tv*r/100)}
+$("cc-fa").textContent=a?a+" "+U:N;$("cc-tw").textContent=(Math.round(tw*100)/100)+" "+U;$("cc-tv").textContent="₹"+f(tv);$("cc-d").textContent=$("cc-r").value===""?E:"₹"+f(tv*r/100)}
 ["cc-who","cc-stay","cc-g","cc-v","cc-r"].forEach(function(i){$(i).addEventListener("input",c)});c()})();</script>
 </section>
 <h2>Questions about Gulf gold prices</h2>
