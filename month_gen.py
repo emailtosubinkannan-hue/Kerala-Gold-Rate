@@ -144,7 +144,11 @@ def build(base, ym, days, rate, date, updated):
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
         '<link rel="stylesheet" href="pages.css">', '<script src="bg.js" defer></script>', f'<script type="application/ld+json">{ld_json}</script>',
     ]
-    other = "".join(f'<li><a href="{slug(m)}">{esc(name(m))}</a></li>' for m in reversed(ms) if m != ym)
+    cal = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>')
+    arr = ('<svg class="da" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
+    other = "".join(f'<a class="dc" href="{slug(m)}"><span class="dp">{cal}</span>{arr}<span class="dn">{esc(name(m))}</span><span class="dt">Daily rates</span></a>' for m in reversed(ms) if m != ym)
     body = f"""{HEADER}
 <main class="page">
 <p class="crumb"><a href="./">Home</a> › <a href="gold-rate-history.html">Gold rate history</a></p>
@@ -162,8 +166,7 @@ def build(base, ym, days, rate, date, updated):
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts and the jewellery price calculator.</p></div>
 
-<h2>Other months</h2>
-<ul class="cities">{other}</ul>
+<section class="blk b-dist" id="months" aria-labelledby="s-mon"><h2 id="s-mon">Other months</h2><p class="dsub">Kerala gold rate, month by month</p><div class="dg">{other}</div></section>
 <p class="small">All months in one table, with a free CSV download: <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative; your jeweller's final price can differ.</p>
 </main>
 {FOOTER}"""

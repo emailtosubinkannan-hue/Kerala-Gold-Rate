@@ -134,7 +134,6 @@ def build(base, rate, date, updated, days):
     ]}
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
-    city_links = "".join(f'<li><a href="gold-rate-{c[0]}.html">{c[1]}</a></li>' for c in pg.CITIES)
     head = [
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">',
@@ -177,8 +176,7 @@ def build(base, rate, date, updated, days):
 <h2>Questions about the gold rate history</h2>
 <div class="faq">{faq_html}</div>
 
-<h2>Gold rate in Kerala cities</h2>
-<ul class="cities">{city_links}</ul>
+{pg.districts_grid("en")}
 <p class="small">Rates are indicative: your jeweller's final price can differ, and making charges, GST and hallmarking are extra. Sources: <a href="about.html#sources">how the rates are collected</a>.</p>
 </main>
 <footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="widget.html">Website widget</a> · <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" target="_blank">Instagram</a></p></div></footer>"""
