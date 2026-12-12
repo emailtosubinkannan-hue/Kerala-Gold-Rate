@@ -340,7 +340,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 #langm{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px;background:rgba(6,26,19,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ask #langm{display:flex}
 .lm-card{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:28px 22px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.lm-coin{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--serif);color:#5B3D05;background:radial-gradient(circle at 34% 28%,#FCEBB0,#E3B64F 52%,#A9781B);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 6px rgba(120,80,5,.38)}
+.lm-coin{display:block;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;filter:drop-shadow(0 3px 8px rgba(120,80,5,.35))}
 .lm-t{font:600 22px/1.3 var(--serif)}.lm-t2{font:600 19px/1.5 system-ui,"Noto Sans Malayalam","Nirmala UI",sans-serif;color:var(--muted);margin-top:2px}
 .lm-card button.lm-b{margin-top:14px;padding:16px;font-size:20px;line-height:1.3}
 .lm-card button.lm-b.alt{background:var(--card);color:var(--text);border:2px solid var(--hero);box-shadow:none}
@@ -462,7 +462,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <body>
 <div id="langm" role="dialog" aria-modal="true" aria-labelledby="lm-t">
 <div class="lm-card">
-<div class="lm-coin" aria-hidden="true">22K</div>
+<img class="lm-coin" src="icon-192.png" alt="" width="64" height="64">
 <div class="lm-t" id="lm-t">Choose your language</div>
 <div class="lm-t2" lang="ml">ഭാഷ തിരഞ്ഞെടുക്കുക</div>
 <button type="button" class="lm-b" id="lm-en" lang="en">English</button>
