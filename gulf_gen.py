@@ -90,6 +90,24 @@ Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function
 </section>'''
 
 
+def _notify_card(lang, rows):
+    """Pick Gulf countries, get a push at about 10 am local time, install the app."""
+    ml = lang == "ml"
+    T = (dict(h="എല്ലാ ദിവസവും രാവിലെ 10 മണിക്ക് സ്വർണവില", sub="നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കൂ. ആ രാജ്യത്തെ 22K, 24K വില ദിർഹം/റിയാൽ/ദിനാറിൽ, കേരള വിലയോടൊപ്പം രാവിലെ 10 മണിക്ക് (അവിടത്തെ സമയം) നോട്ടിഫിക്കേഷനായി ലഭിക്കും.",
+              on="നോട്ടിഫിക്കേഷൻ ഓണാക്കുക", off="ഓഫാക്കുക", app="ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക", note="ഒന്നിലധികം രാജ്യങ്ങൾ തിരഞ്ഞെടുത്താൽ ഓരോന്നിനും ഓരോ സന്ദേശം വരും. എപ്പോൾ വേണമെങ്കിലും ഓഫാക്കാം.")
+         if ml else
+         dict(h="Gold rate every morning at 10 am", sub="Pick your countries. At 10 am local time you get that country's 22K and 24K rate in dirhams, riyals or dinars, next to the Kerala rate.",
+              on="Turn on notifications", off="Turn off", app="Install the app", note="Pick more than one country and you get one message for each. Turn it off any time."))
+    chips = "".join(f'<label class="gp-c"><input type="checkbox" value="{x["code"]}"><span>{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1].split()[0]}</span></label>' for x in rows)
+    return f'''<section class="cur gp" id="gp" data-lang="{lang}" aria-labelledby="gp-h">
+<h2 id="gp-h">{T["h"]}</h2><p class="small">{T["sub"]}</p>
+<div class="gp-n"><div class="gp-chips" role="group" aria-label="{T["h"]}">{chips}</div>
+<div class="gp-act"><button type="button" class="btn gp-go">{T["on"]}</button><button type="button" class="gp-off" hidden>{T["off"]}</button></div>
+<p class="gp-msg" role="status" aria-live="polite"></p><p class="small">{T["note"]}</p></div>
+<div class="gp-a"><button type="button" class="gp-inst">📲 {T["app"]}</button><span class="small gp-ih"></span></div>
+</section>'''
+
+
 def _build(lang, base, rate, date, updated, c):
     ml = lang == "ml"
     names = CUR_ML if ml else CUR_EN
@@ -184,14 +202,14 @@ def _build(lang, base, rate, date, updated, c):
     sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
     buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
-    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n"
+    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n{_notify_card(lang, rows)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
             + customs_calc.build(lang, rate)
             + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
-    if ml:
-        return gm._page(base, SLUG, title, desc, updated, [node], crumb, main)
-    return eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG)
+    page = (gm._page(base, SLUG, title, desc, updated, [node], crumb, main) if ml
+            else eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG))
+    return page.replace("</head>", '<link rel="manifest" href="/manifest.webmanifest">\n<script src="/gulf-push.js" defer></script>\n</head>', 1)
 
 
 def all_pages(base, rate, date, updated, g):

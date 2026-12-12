@@ -1,0 +1,46 @@
+name: Gulf morning push
+
+on:
+  schedule:
+    # 10:00 local time is 06:00 UTC in the UAE and Oman and 07:00 UTC in Saudi Arabia, Qatar, Kuwait and Bahrain.
+    # GitHub starts scheduled runs late and sometimes skips them, so each window is tried several times;
+    # the script sends once per country per day and only between 10:00 and 13:00 local time.
+    - cron: "5,25,45 6,7,8 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run prints the messages only, force sends now to every country even outside 10:00"
+        type: choice
+        options: [dry-run, normal, force]
+        default: dry-run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gulf-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Send the Gulf morning push
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID || vars.ONESIGNAL_APP_ID }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          case "$MODE" in
+            dry-run) python send_push_gulf.py --dry-run --force ;;
+            force) python send_push_gulf.py --force ;;
+            *) python send_push_gulf.py ;;
+          esac

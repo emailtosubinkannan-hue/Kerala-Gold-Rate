@@ -165,3 +165,17 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .cur-d{margin:12px 0 4px;font-size:1rem}
 .cur-g .cur-c b{font-size:1.4rem}
 .cur-g{grid-template-columns:1fr 1fr}
+
+/* gulf notification card */
+.gp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gp-c{cursor:pointer}
+.gp-c input{position:absolute;opacity:0;width:1px;height:1px}
+.gp-c span{display:inline-block;padding:9px 13px;border-radius:999px;border:1px solid var(--line,#c9c2ad);min-height:44px;line-height:26px;font-weight:600}
+.gp-c input:checked+span{background:#d9a82e;border-color:#d9a82e;color:#1b1b1b}
+.gp-c input:focus-visible+span{outline:2px solid #d9a82e;outline-offset:2px}
+.gp-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gp-off{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.gp-msg{margin:8px 0;min-height:1.2em;font-size:.95rem}.gp-msg.bad{color:#c0392b}
+.gp-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#d9d2bd)}
+.gp-inst{font:inherit;font-weight:600;padding:9px 14px;border-radius:12px;border:1px solid var(--line,#c9c2ad);background:transparent;color:inherit;min-height:44px;cursor:pointer}
+[hidden]{display:none!important}
