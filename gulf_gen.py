@@ -4,6 +4,7 @@ if the Gulf data is missing the pages are simply not written."""
 import html
 import json
 
+import customs_calc
 import extra_gen as eg
 import guides_ml_gen as gm
 import pages_gen as pg
@@ -160,7 +161,7 @@ def _build(lang, base, rate, date, updated, c):
             + sec(h_t1, n_t1, tb(t1, h1))
             + sec(h_t2, n_t2, tb(t2, h2))
             + sec(h_t3, n_t3, tb(t3, h3))
-            + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'
+            + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n{customs_calc.build(lang, rate)}\n'
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     if ml:
         return gm._page(base, SLUG, title, desc, updated, [node], crumb, main)

@@ -130,3 +130,16 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 @keyframes gtw{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}78%{opacity:1;transform:scale(1) rotate(25deg)}90%{opacity:.35;transform:scale(.6) rotate(45deg)}}
 @media (min-width:900px){.gems{display:none}}
 @media (prefers-reduced-motion:reduce){.phero::after{animation:none;display:none}.gems i{animation:none;opacity:0}}
+
+/* customs duty calculator */
+.cc{margin:22px 0;padding:16px;border:1px solid var(--line,#d9d2bd);border-radius:14px;background:rgba(255,255,255,.04)}
+.cc h2{margin-top:0}
+.cc-f{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.cc-f label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.cc-f select,.cc-f input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#c9c2ad);background:var(--card,#fff);color:inherit;min-height:44px}
+.cc-o{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.cc-o div{padding:10px 12px;border-radius:10px;border:1px solid var(--line,#d9d2bd)}
+.cc-o span{display:block;font-size:.8rem;opacity:.75}
+.cc-o b{font-size:1.05rem}
+.cc-o .cc-t{grid-column:1/-1;border-color:#b8892e}.cc-o .cc-t b{font-size:1.4rem}
+@media(min-width:700px){.cc-f{grid-template-columns:1fr 1fr}}

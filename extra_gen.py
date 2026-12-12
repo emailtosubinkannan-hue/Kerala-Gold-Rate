@@ -1,6 +1,7 @@
 """Two search-landing pages built from real saved data:
 highest-gold-rate-kerala.html (record highs from data.json) and gold-rate-dubai-vs-kerala.html (Gulf shop rates and USD/INR from global.json)."""
 import html
+import customs_calc
 import json
 
 import month_gen as mg
@@ -153,7 +154,7 @@ def dubai(base, rate, date, updated, g):
          f"On {gd} the UAE 22K shop rate converts to about ₹{pg.inr(inr_g * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala, "
          f"so it is {'cheaper' if cheaper else 'costlier'} by about ₹{pg.inr(abs(diff) * 8)} per pavan. This compares the gold itself; making charges, VAT, GST and customs rules are extra."),
         ("Why can gold be cheaper in the UAE?",
-         "Kerala's price includes India's import duty on gold, which the UAE does not charge, and the exchange rate also moves the comparison. Making charges and taxes differ in each country."),
+         "Kerala's price reflects India's import duty on gold, which Gulf shop rates do not include, and the exchange rate also moves the comparison. Making charges and taxes differ in each country."),
         ("Can I bring gold from Dubai to Kerala?",
          "Indian customs allow only a limited amount of gold to be brought in without duty, and the rules and limits change. Check the current customs rules before you buy."),
         ("Where do these Gulf prices come from?",
@@ -170,6 +171,8 @@ def dubai(base, rate, date, updated, g):
 <p class="small">Gulf shop rates for 22K gold ({esc(gd)}), converted at ₹{usd:.2f} per US dollar. Making charges, VAT and taxes are not included. Kerala: ₹{pg.inr(rate)} per gram, ₹{pg.inr(rate * 8)} per pavan.</p>
 
 <div class="box"><a class="btn" href="./#s-gulf">Compare other karats and weights</a><p class="small">The home page compares 18K to 24K and any weight with the Gulf price.</p></div>
+
+{customs_calc.build("en", rate)}
 
 <h2>Questions about Dubai and Kerala gold prices</h2>
 <div class="faq">{faq_html}</div>
