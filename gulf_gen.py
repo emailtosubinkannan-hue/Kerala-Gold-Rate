@@ -84,7 +84,7 @@ function f(v,d){{return v.toLocaleString("en-US",{{minimumFractionDigits:d,maxim
 function r(v){{return "₹"+Math.round(v).toString().replace(/\\B(?=(\\d{{2}})*\\d{{3}}(?!\\d))/g,",")}}
 function u(){{var c=C.value,x=D[c],w=+W.value,a=x.g[k]*w,b=x.k[k]*w,ia=x.i[k]*w,ib=K[k]*w,df=ib-ia,p=Math.abs(df)/ib*100;
 $("cm-a").textContent=c+" "+f(a,x.d);$("cm-ai").textContent="≈ "+r(ia);$("cm-b").textContent=c+" "+f(b,x.d);$("cm-bi").textContent=r(ib);
-$("cm-d").innerHTML=DF+": <b>"+r(Math.abs(df))+" ("+p.toFixed(1)+"%) "+(df>=0?CH:CO)+"</b> · "+x.n}}
+$("cm-d").innerHTML=DF+": <b>"+r(Math.abs(df))+" ("+p.toFixed(1)+"%) "+(df>=0?CH:CO)+"</b>"}}
 C.addEventListener("change",u);W.addEventListener("change",u);
 Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function(bt){{bt.addEventListener("click",function(){{k=+bt.dataset.k;Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function(o){{o.classList.toggle("on",o===bt)}});u()}})}});u()}})();</script>
 </section>'''
