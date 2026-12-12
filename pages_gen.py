@@ -479,6 +479,8 @@ def build_page(base, lang, city, rate, date, updated, days):
         gold, b = bill(rate, n)
         lbl = t["wt_lbl"][tag].format(n=n)
         wt += f"<tr><td>{lbl}</td><td>₹{inr(gold)}</td><td>₹{inr(b)}</td></tr>"
+    # district pages already show weights by purity ("Gold price by weight and purity"), so this table would repeat it
+    wt_block = "" if city else (f'<h2>{t["h_wt"]}</h2>\n<table class="rt"><tr><th>{t["wt_cols"][0]}</th><th>{t["wt_cols"][1]}</th><th>{t["wt_cols"][2]}</th></tr>{wt}</table>\n<p class="small">{t["wt_note"]}</p>')
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -702,9 +704,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 {calc_html}
 {purwt_html}
 
-<h2>{t["h_wt"]}</h2>
-<table class="rt"><tr><th>{t["wt_cols"][0]}</th><th>{t["wt_cols"][1]}</th><th>{t["wt_cols"][2]}</th></tr>{wt}</table>
-<p class="small">{t["wt_note"]}</p>
+{wt_block}
 
 <h2>{t["h_hist"]}</h2>
 <table class="rt"><tr><th>{t["hist_cols"][0]}</th><th>{t["hist_cols"][1]}</th><th>{t["hist_cols"][2]}</th></tr>{hist}</table>
