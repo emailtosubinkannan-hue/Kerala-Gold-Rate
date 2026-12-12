@@ -22,6 +22,7 @@ MONTHS = {
 }
 
 # slug, English, Malayalam, district English, district Malayalam, Malayalam "of/in X" (genitive), "in X" (locative)
+from district_content import LOCAL
 CITIES = [
     ("kochi", "Kochi", "കൊച്ചി", "Ernakulam", "എറണാകുളം", "കൊച്ചിയിലെ", "കൊച്ചിയിൽ"),
     ("thiruvananthapuram", "Thiruvananthapuram", "തിരുവനന്തപുരം", "Thiruvananthapuram", "തിരുവനന്തപുരം", "തിരുവനന്തപുരത്തെ", "തിരുവനന്തപുരത്ത്"),
@@ -452,6 +453,8 @@ def build_page(base, lang, city, rate, date, updated, days):
     if city:
         month_html, drivers_html, _xf = city_extras(lang, city, cname, rate, date, ds, pre)
         faqs += _xf
+        if slug in LOCAL:
+            faqs += LOCAL[slug][lang][2]
     change = ""
     if prev:
         pd, pv = prev[-1]
@@ -501,8 +504,11 @@ def build_page(base, lang, city, rate, date, updated, days):
         hist += f"<tr><td>{dlabel(d_, lang)}</td><td>₹{inr(v)}</td><td>{ch}</td></tr>"
 
     note = (t["city_note"] if city else t["home_note"]).format(**f)
-    if city and lang == "en" and slug in CITY_INFO:
-        note = note + " " + CITY_INFO[slug]
+    local_html = ""
+    if city and slug in LOCAL:
+        _l = LOCAL[slug][lang]
+        _h = f"{city[6]} സ്വർണം വാങ്ങുമ്പോൾ" if lang == "ml" else f"Buying gold in {cname}"
+        local_html = f"<h2>{esc(_h)}</h2><p>{esc(_l[0])}</p><p>{esc(_l[1])}</p>"
     range_html = ""
     near_html = ""
     more_html = ""
@@ -731,6 +737,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 
 <h2>{t["h_note"]}</h2>
 <p>{esc(note)}</p>
+{local_html}
 {near_html}
 {more_html}
 <p class="small">{t["src"].format(p=pre)}</p>

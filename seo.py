@@ -22,6 +22,7 @@ import pages_gen
 import history_gen
 import month_gen
 import extra_gen
+import gulf_gen
 import guides_gen
 import qa_gen
 import qa_ml_gen
@@ -194,6 +195,7 @@ GUIDE_LINKS = [
     ("guide-who-controls-gold-price-buyers-sellers.html", "Who controls the gold price", "സ്വർണവില ആരാണ് നിയന്ത്രിക്കുന്നത്", True),
     ("guide-world-gold-price-to-kerala-rate.html", "World gold price to Kerala rate", "ലോക സ്വർണവിലയും കേരള നിരക്കും", True),
     ("guide-festival-wedding-demand-kerala-gold-rate.html", "Festival and wedding demand", "ഉത്സവ, വിവാഹ ഡിമാൻഡ്", True),
+    ("gulf-gold-rate-today.html", "Gulf gold rate today", "ഗൾഫ് സ്വർണവില ഇന്ന്", True),
     ("gold-rate-dubai-vs-kerala.html", "Dubai vs Kerala gold rate", "ദുബായ് vs കേരള സ്വർണവില", False),
     ("gold-rate-history.html", "Gold rate history", "സ്വർണവില ചരിത്രം", False),
     ("gold-guides.html", "All gold guides", "എല്ലാ ഗൈഡുകളും", False),
@@ -412,6 +414,7 @@ def refresh(data=None):
     extra.update(guides_ml_gen.all_pages(base, rate, date, updated))
     extra.update(qa_gen.all_pages(base, rate, date, updated, data.get("days", {})))
     extra.update(qa_ml_gen.all_pages(base, rate, date, updated, data.get("days", {})))
+    extra.update(gulf_gen.all_pages(base, rate, date, updated, gdata))
     for rel, content in extra.items():
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),

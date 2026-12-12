@@ -1,0 +1,174 @@
+"""Dedicated Gulf page for Gulf Malayalis: gulf-gold-rate-today.html (English) and ml/gulf-gold-rate-today.html (Malayalam).
+Built from the saved Gulf shop rates and USD/INR in global.json plus today's Kerala rate. Nothing is invented:
+if the Gulf data is missing the pages are simply not written."""
+import html
+import json
+
+import extra_gen as eg
+import guides_ml_gen as gm
+import pages_gen as pg
+
+SLUG = "gulf-gold-rate-today.html"
+SOURCE_KT = "https://www.khaleejtimes.com/uae/how-much-gold-jewellery-can-nris-uae-take-to-india"
+CUR_ML = {"AE": "യുഎഇ (ദുബായ്)", "SA": "സൗദി അറേബ്യ", "QA": "ഖത്തർ", "KW": "കുവൈറ്റ്", "OM": "ഒമാൻ", "BH": "ബഹ്റൈൻ"}
+CUR_EN = {"AE": "UAE (Dubai)", "SA": "Saudi Arabia", "QA": "Qatar", "KW": "Kuwait", "OM": "Oman", "BH": "Bahrain"}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def _calc(rate, g):
+    gulf = (g or {}).get("gulf") or {}
+    r = gulf.get("r") or {}
+    fx = (g or {}).get("usdinr") or {}
+    if not r.get("AE") or not fx:
+        return None
+    fk = sorted(fx)[-1]
+    usd = float(fx[fk])
+    rows = []
+    for code, name, cur, peg, dec in eg.GULF:
+        p = r.get(code)
+        if not p:
+            continue
+        l22 = p.get("22") or (p.get("24") or 0) * 22 / 24
+        l24 = p.get("24") or (p.get("22") or 0) * 24 / 22
+        if not l22:
+            continue
+        inr_g = l22 * usd / peg
+        rows.append({"code": code, "cur": cur, "peg": peg, "dec": dec, "l22": l22, "l24": l24, "inr": inr_g, "diff": rate - inr_g})
+    if not any(x["code"] == "AE" for x in rows):
+        return None
+    return {"rows": rows, "usd": usd, "fk": fk, "gdate": gulf.get("date", ""), "src": gulf.get("src", "a public gold-rate site")}
+
+
+def _nd(v, dec):
+    return f"{v:,.{dec}f}"
+
+
+def _build(lang, base, rate, date, updated, c):
+    ml = lang == "ml"
+    names = CUR_ML if ml else CUR_EN
+    rows, usd, fk = c["rows"], c["usd"], c["fk"]
+    ae = next(x for x in rows if x["code"] == "AE")
+    gd = pg.dlabel(c["gdate"], lang) if c["gdate"] else ("ഏറ്റവും പുതിയ അപ്ഡേറ്റ്" if ml else "the latest update")
+    kd = pg.dlabel(date, lang)
+    cheaper = ae["diff"] >= 0
+    diff_p = abs(ae["diff"]) * 8
+    pct = abs(ae["diff"]) / rate * 100
+    # ---- table 1: Gulf shop rates
+    t1 = []
+    for x in rows:
+        d = x["diff"] * 8
+        word = (("കുറവ്" if d >= 0 else "കൂടുതൽ") if ml else ("cheaper" if d >= 0 else "costlier"))
+        t1.append(f"<tr><td>{names[x['code']]}</td><td>{x['cur']} {_nd(x['l24'], x['dec'])}</td><td>{x['cur']} {_nd(x['l22'], x['dec'])}</td>"
+                  f"<td>₹{pg.inr(x['inr'])}</td><td>₹{pg.inr(x['inr'] * 8)}</td><td>₹{pg.inr(abs(d))} {word}</td></tr>")
+    h1 = (["രാജ്യം", "24K (പ്രാദേശിക)", "22K (പ്രാദേശിക)", "22K ഗ്രാമിന് (₹)", "പവന് (₹)", "കേരളത്തെ അപേക്ഷിച്ച് (പവന്)"] if ml
+          else ["Country", "24K (local)", "22K (local)", "22K per gram (₹)", "Per pavan (₹)", "Against Kerala (per pavan)"])
+    # ---- table 2: Kerala rate in Gulf currencies
+    t2 = []
+    for label, grams in ((("22K 1 ഗ്രാം" if ml else "22K, 1 gram"), 1), (("22K 1 പവൻ (8 ഗ്രാം)" if ml else "22K, 1 pavan (8 g)"), 8),
+                         (("22K 10 ഗ്രാം" if ml else "22K, 10 g"), 10)):
+        cells = "".join(f"<td>{x['cur']} {_nd(rate * grams / usd * x['peg'], x['dec'])}</td>" for x in rows)
+        t2.append(f"<tr><td>{label}</td><td>₹{pg.inr(rate * grams)}</td>{cells}</tr>")
+    h2 = ["ഭാരം" if ml else "Weight", "₹ (കേരളം)" if ml else "₹ (Kerala)"] + [x["cur"] for x in rows]
+    # ---- table 3: what a set costs
+    t3 = []
+    for pv in (1, 2, 4, 8):
+        cells = "".join(f"<td>{x['cur']} {_nd(rate * 8 * pv / usd * x['peg'], x['dec'])}</td>" for x in rows)
+        t3.append(f"<tr><td>{pv} {'പവൻ' if ml else ('pavan' if pv == 1 else 'pavan')} ({pv * 8} g)</td><td>₹{pg.inr(rate * 8 * pv)}</td>{cells}</tr>")
+    h3 = ["പവൻ" if ml else "Pavan", "₹"] + [x["cur"] for x in rows]
+    tb = lambda rr, hh, cls="sm m": eg._table(rr, hh, cls)
+
+    if ml:
+        title = "ഗൾഫ് സ്വർണവില ഇന്ന്: യുഎഇ, സൗദി, ഖത്തർ, കുവൈറ്റ് | കേരളവുമായി താരതമ്യം"
+        desc = (f"യുഎഇയിൽ ഇന്ന് 22K സ്വർണം ഗ്രാമിന് AED {ae['l22']:,.2f}, ഏകദേശം ₹{pg.inr(ae['inr'] * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
+                "സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ വിലകളും കേരള വില ദിർഹത്തിലും റിയാലിലും.")
+        h_main = "ഗൾഫിലെ ഇന്നത്തെ സ്വർണവില (പ്രവാസികൾക്ക്)"
+        lead = (f"{gd}-ന് യുഎഇയിൽ 22K സ്വർണത്തിന് ഗ്രാമിന് AED {ae['l22']:,.2f} ആണ്; ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ ഇത് ഏകദേശം ഗ്രാമിന് ₹{pg.inr(ae['inr'])}, "
+                f"പവന് ₹{pg.inr(ae['inr'] * 8)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)} (പവന് ₹{pg.inr(rate * 8)}). "
+                f"സ്വർണത്തിന്റെ വില മാത്രം നോക്കിയാൽ യുഎഇയിൽ പവന് ഏകദേശം ₹{pg.inr(diff_p)} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}.")
+        h_t1, n_t1 = "ഗൾഫ് രാജ്യങ്ങളിലെ 22K, 24K വില", f"ജ്വല്ലറി നിരക്കുകൾ ({esc(gd)}), ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ രൂപയിലേക്ക് മാറ്റിയത്. പണിക്കൂലിയും നികുതികളും ഉൾപ്പെടുന്നില്ല. 22K വില ലഭ്യമല്ലാത്ത രാജ്യങ്ങളിൽ 24K വിലയിൽ നിന്ന് കണക്കാക്കിയതാണ്."
+        h_t2, n_t2 = "കേരളത്തിലെ ഇന്നത്തെ വില ഗൾഫ് കറൻസിയിൽ", f"നാട്ടിൽ കുടുംബം ഇന്ന് നൽകുന്ന 22K വില, ഇന്നത്തെ നിരക്കിൽ ദിർഹം, റിയാൽ, ദിനാർ എന്നിവയിലേക്ക് മാറ്റിയത്. ({kd}, ഒരു ഡോളറിന് ₹{usd:.2f}). പണിക്കൂലിയും ജിഎസ്ടിയും ഇല്ലാതെ."
+        h_t3, n_t3 = "കേരളത്തിൽ ആഭരണം വാങ്ങാൻ എത്ര പണം അയയ്ക്കണം?", "സ്വർണത്തിന്റെ വില മാത്രം; പണിക്കൂലി, ജിഎസ്ടി, ബാങ്ക് ഫീസ്, വിനിമയ നിരക്കിലെ വ്യത്യാസം എന്നിവ അധികമാണ്."
+        h_buy = "ഗൾഫിൽ വാങ്ങണോ, കേരളത്തിൽ വാങ്ങണോ?"
+        buy = [("ഇറക്കുമതി തീരുവ:", "കേരളത്തിലെ വിലയിൽ ഇന്ത്യയുടെ ഇറക്കുമതി തീരുവ പ്രതിഫലിക്കുന്നു; ഗൾഫ് ഷോപ്പ് നിരക്കുകളിൽ അത് ഉൾപ്പെടുന്നില്ല. അതുകൊണ്ടാണ് ഗൾഫിൽ സ്വർണത്തിന് വില കുറഞ്ഞു കാണുന്നത്."),
+               ("നികുതിയും പണിക്കൂലിയും:", "യുഎഇയിൽ ആഭരണങ്ങൾക്ക് 5% വാറ്റ് ഉണ്ട്; കേരളത്തിൽ ജിഎസ്ടി ബാധകം. രണ്ടിടത്തും പണിക്കൂലി കടയും ഡിസൈനും അനുസരിച്ച് മാറും; ഇത് അന്തിമ ബില്ലിൽ വലിയ വ്യത്യാസം വരുത്തും."),
+               ("ഹാൾമാർക്കും മാറ്റി വാങ്ങലും:", "കേരളത്തിൽ BIS ഹാൾമാർക്കും HUID-യും ഉള്ള ആഭരണം നാട്ടിലെ ജ്വല്ലറികളിൽ വിൽക്കാനും മാറ്റി വാങ്ങാനും എളുപ്പമാണ്. ഗൾഫിൽ വാങ്ങിയ ആഭരണത്തിന് മാറ്റി വാങ്ങൽ വ്യവസ്ഥകൾ കടയോട് ചോദിച്ച് എഴുതി വാങ്ങുക."),
+               ("യാത്രാച്ചെലവ്:", "നാട്ടിലേക്ക് കൊണ്ടുവരുമ്പോൾ കസ്റ്റംസ് പരിധി ശ്രദ്ധിക്കണം; വിവാഹം പോലെ വലിയ വാങ്ങൽ നാട്ടിൽ കുടുംബം വഴി അന്നത്തെ നിരക്കിൽ ചെയ്യുന്നതും പലർക്കും സൗകര്യമാണ്.")]
+        h_cus = "ഗൾഫിൽ നിന്ന് സ്വർണം കൊണ്ടുവരാനുള്ള കസ്റ്റംസ് നിയമം"
+        cus = [f"ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ച ശേഷം മടങ്ങുന്നവർക്ക് ബാഗേജ് ചട്ടം 2026 പ്രകാരം തീരുവയില്ലാതെ സ്ത്രീകൾക്ക് 40 ഗ്രാം വരെയും പുരുഷന്മാർക്ക് 20 ഗ്രാം വരെയും സ്വർണാഭരണം കൊണ്ടുവരാം എന്ന് <a href=\"{SOURCE_KT}\" rel=\"noopener\" target=\"_blank\">ഖലീജ് ടൈംസ് റിപ്പോർട്ട് ചെയ്യുന്നു</a>; മുമ്പുണ്ടായിരുന്ന മൂല്യപരിധി ഇപ്പോഴില്ല.",
+               "സ്വർണക്കട്ടി, നാണയം, ബിസ്കറ്റ് എന്നിവ ഈ ഇളവിൽ ഉൾപ്പെടുന്നില്ല.",
+               "പരിധിക്ക് മുകളിലുള്ള സ്വർണം നിരോധിച്ചിട്ടില്ല; പക്ഷേ അത് വെളിപ്പെടുത്തി (ഡിക്ലയർ ചെയ്ത്) തീരുവ അടയ്ക്കണം. വെളിപ്പെടുത്താതിരുന്നാൽ പിഴയോ പിടിച്ചെടുക്കലോ വരാം. വാങ്ങിയതിന്റെ ബിൽ സൂക്ഷിക്കുക.",
+               "ചട്ടങ്ങൾ മാറാം. യാത്രയ്ക്ക് മുമ്പ് കസ്റ്റംസ് (CBIC) വെബ്സൈറ്റിലെ നിലവിലെ ചട്ടം പരിശോധിക്കുക."]
+        h_faq = "ഗൾഫ് സ്വർണവിലയെക്കുറിച്ച് സാധാരണ ചോദ്യങ്ങൾ"
+        faqs = [
+            ("ഗൾഫിൽ സ്വർണം കേരളത്തേക്കാൾ വിലകുറവാണോ?", f"{gd}-ന് യുഎഇ 22K വില പവന് ഏകദേശം ₹{pg.inr(ae['inr'] * 8)} ആണ്; കേരളത്തിൽ ₹{pg.inr(rate * 8)}. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, കസ്റ്റംസ് നിയമം എന്നിവ അധികമാണ്."),
+            ("ദുബായ് സ്വർണവില ദിർഹത്തിൽ എത്രയാണ്?", f"{gd}-ന് 22K ഗ്രാമിന് AED {ae['l22']:,.2f}, 24K ഗ്രാമിന് AED {ae['l24']:,.2f}."),
+            ("കേരളത്തിലെ സ്വർണവില ദിർഹത്തിൽ എത്രയാണ്?", f"{kd}-ന് 22K ഒരു പവന് (8 ഗ്രാം) ₹{pg.inr(rate * 8)}; ഇത് ഇന്നത്തെ നിരക്കിൽ ഏകദേശം AED {_nd(rate * 8 / usd * 3.6725, 2)}."),
+            ("ഗൾഫിലെ നിരക്ക് എവിടെ നിന്നാണ്?", f"ഓരോ രാജ്യത്തെയും പ്രസിദ്ധീകരിച്ച ജ്വല്ലറി നിരക്കുകൾ ({c['src']}, {gd}) {pg.dlabel(fk, 'ml')}-ലെ ഡോളർ–രൂപ വിനിമയ നിരക്കിൽ (₹{usd:.2f}) മാറ്റിയതാണ്."),
+            ("നാട്ടിലെ കുടുംബത്തിന് ഏത് നിരക്കാണ് ബാധകം?", "കേരളത്തിലെ എല്ലാ ജില്ലകളിലും ഒരേ ദിവസ AKGSMA നിരക്കാണ്. കട തിരഞ്ഞെടുക്കുമ്പോൾ പണിക്കൂലി ശതമാനം എഴുതി വാങ്ങി താരതമ്യം ചെയ്യുക; ഹാൾമാർക്കും HUID-യും പരിശോധിക്കുക."),
+        ]
+        crumb = "ഗൾഫ് സ്വർണവില"
+        links = (f'<p class="small"><a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../index.html#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
+                 '<a href="gold-rate-kochi.html">ജില്ലകളിലെ വില</a>. വില ഏകദേശമാണ്.</p>')
+        cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
+        h_intro = "ഗൾഫ് സ്വർണവില ഇന്ന്"
+    else:
+        title = "Gulf Gold Rate Today: UAE, Saudi, Qatar, Kuwait in ₹ | Kerala Comparison"
+        desc = (f"UAE 22K gold today: AED {ae['l22']:,.2f} per gram, about ₹{pg.inr(ae['inr'] * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala. "
+                "Saudi, Qatar, Kuwait, Oman and Bahrain too, plus the Kerala rate in dirhams and riyals.")
+        h_intro = "Gulf Gold Rate Today for Malayalis"
+        h_main = ""
+        lead = (f"On {gd}, 22K gold in the UAE costs AED {ae['l22']:,.2f} per gram, about ₹{pg.inr(ae['inr'])} per gram or ₹{pg.inr(ae['inr'] * 8)} per pavan "
+                f"at ₹{usd:.2f} to the US dollar. Kerala's rate on {kd} is ₹{pg.inr(rate)} per gram (₹{pg.inr(rate * 8)} per pavan), so the gold itself is "
+                f"{'cheaper' if cheaper else 'costlier'} in the UAE by about ₹{pg.inr(diff_p)} per pavan ({pct:.1f}%).")
+        h_t1, n_t1 = "22K and 24K gold in the Gulf, in rupees", (f"Gulf shop rates ({esc(gd)}), converted at ₹{usd:.2f} per US dollar. Making charges, VAT and other taxes are not included. "
+                                                                  "Where a country shows no 22K rate, it is worked out from the 24K rate.")
+        h_t2, n_t2 = "Today's Kerala gold rate in Gulf currencies", f"What your family pays in Kerala for 22K gold ({kd}), converted at ₹{usd:.2f} per US dollar. Making charge and GST are extra."
+        h_t3, n_t3 = "What does a pavan set cost in dirhams and riyals?", "Gold value only. Making charge, GST, bank fees and the exchange margin of your remittance are extra."
+        h_buy = "Buy in the Gulf or in Kerala?"
+        buy = [("Import duty.", "Kerala's price reflects India's import duty on gold, which Gulf shop rates do not include. That is the main reason gold can look cheaper in the Gulf."),
+               ("Taxes and making charges.", "The UAE adds 5% VAT on jewellery and Kerala adds GST. Making charges differ by shop and design in both places and can change the final bill more than the rate does."),
+               ("Hallmark and resale.", "Jewellery with a BIS hallmark and HUID is easy to sell or exchange at jewellers in Kerala. For gold bought in the Gulf, ask the shop for its buy-back and exchange terms in writing."),
+               ("Convenience.", "For a wedding, many families buy in Kerala on the day's rate, with a relative at the shop, instead of carrying gold home. Share this page's Kerala rate so both sides see the same number.")]
+        h_cus = "Bringing gold from the Gulf to Kerala: customs rules"
+        cus = [f"Under the Baggage Rules, 2026, <a href=\"{SOURCE_KT}\" rel=\"noopener\" target=\"_blank\">as reported by Khaleej Times</a>, Indian travellers who have stayed abroad for more than one year can bring up to 40 g of gold jewellery (women) or 20 g (men) without duty. The earlier value caps are no longer part of the rule.",
+               "Gold bars, coins and biscuits are not covered by this allowance.",
+               "Gold above the limit is not banned, but it must be declared and duty paid on the excess. Not declaring it can lead to penalties or seizure. Keep your purchase invoices.",
+               "Rules change. Check the current notice on the customs (CBIC) website before you travel."]
+        h_faq = "Questions about Gulf gold prices"
+        faqs = [
+            ("Is gold cheaper in the Gulf than in Kerala?", f"On {gd} the UAE 22K shop rate converts to about ₹{pg.inr(ae['inr'] * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala, so it is {'cheaper' if cheaper else 'costlier'} by about ₹{pg.inr(diff_p)} per pavan. This compares the gold only; making charges, VAT, GST and customs rules are extra."),
+            ("What is the 22K gold rate in Dubai in dirhams?", f"On {gd} it is AED {ae['l22']:,.2f} per gram for 22K and AED {ae['l24']:,.2f} per gram for 24K."),
+            ("What is the Kerala gold rate in dirhams?", f"On {kd} one pavan (8 g) of 22K gold is ₹{pg.inr(rate * 8)} in Kerala, which is about AED {_nd(rate * 8 / usd * 3.6725, 2)} at today's rate."),
+            ("Where do the Gulf prices on this page come from?", f"They are shop rates published for each country ({c['src']}, {gd}), converted to rupees at the dollar–rupee exchange rate of {pg.dlabel(fk, 'en')} (₹{usd:.2f})."),
+            ("Which rate applies to my family in Kerala?", "The same daily AKGSMA rate applies in every Kerala district. When your family chooses a shop, compare the making charge percentage in writing and check the BIS hallmark and HUID."),
+        ]
+        crumb = "Gulf gold rate today"
+        links = (f'<p class="small"><a href="{eg.DUBAI_SLUG}">Gold rate Dubai vs Kerala</a> · <a href="./#s-gulf">Compare any karat and weight</a> · '
+                 '<a href="gold-rate-kochi.html">District rates in Kerala</a> · <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative.</p>')
+        cta = '<div class="box"><a class="btn" href="./">Kerala gold rate today</a><p class="small">22K, 24K and 18K rates, charts and the bill calculator.</p></div>'
+
+    node, faq_html = eg._faq(faqs)
+    pre = "../" if ml else ""
+    crumb_home = f'<p class="crumb"><a href="{"./" if ml else "./"}">{"ഹോം" if ml else "Home"}</a> › {crumb}</p>'
+    sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
+    buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
+    cus_html = "".join(f"<li>{x}</li>" for x in cus)
+    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n"
+            + sec(h_t1, n_t1, tb(t1, h1))
+            + sec(h_t2, n_t2, tb(t2, h2))
+            + sec(h_t3, n_t3, tb(t3, h3))
+            + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'
+            + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
+    if ml:
+        return gm._page(base, SLUG, title, desc, updated, [node], crumb, main)
+    return eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG)
+
+
+def all_pages(base, rate, date, updated, g):
+    c = _calc(rate, g)
+    if not c:
+        return {}
+    return {SLUG: _build("en", base, rate, date, updated, c), "ml/" + SLUG: _build("ml", base, rate, date, updated, c)}
