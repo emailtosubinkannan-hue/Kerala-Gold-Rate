@@ -47,6 +47,36 @@ def _nd(v, dec):
     return f"{v:,.{dec}f}"
 
 
+CUR_NAME = {"AED": ("🇦🇪", "UAE Dirham", "യുഎഇ ദിർഹം"), "SAR": ("🇸🇦", "Saudi Riyal", "സൗദി റിയാൽ"), "QAR": ("🇶🇦", "Qatari Riyal", "ഖത്തർ റിയാൽ"),
+            "KWD": ("🇰🇼", "Kuwaiti Dinar", "കുവൈറ്റ് ദിനാർ"), "OMR": ("🇴🇲", "Omani Rial", "ഒമാനി റിയാൽ"), "BHD": ("🇧🇭", "Bahraini Dinar", "ബഹ്റൈൻ ദിനാർ")}
+
+
+def _currency_card(lang, rows, rate, usd, fk):
+    """Pick a Gulf currency and see today's Kerala 22K and 24K rate in it, per gram and per pavan."""
+    ml = lang == "ml"
+    r24 = round(rate * 24 / 22)
+    data = {x["cur"]: {"d": x["dec"], "a": round(rate / usd * x["peg"], 6), "b": round(r24 / usd * x["peg"], 6)} for x in rows}
+    opts = "".join(f'<option value="{x["cur"]}">{CUR_NAME[x["cur"]][0]} {x["cur"]} — {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
+    T = (dict(h="കേരള സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ", sub="ഇന്നത്തെ കേരള ബോർഡ് നിരക്ക്, തത്സമയ വിനിമയ നിരക്കിൽ മാറ്റിയത്.", pv="/പവൻ (8 ഗ്രാം)", g="/ഗ്രാം",
+              note=f"കേരള ബോർഡ് നിരക്ക് (22K ഗ്രാമിന് ₹{pg.inr(rate)}) {pg.dlabel(fk, 'ml')}-ലെ വിനിമയ നിരക്കിൽ (₹{usd:.2f} = 1 ഡോളർ) മാറ്റിയത്. സ്വർണത്തിന്റെ വില മാത്രം; പണിക്കൂലി, ജിഎസ്ടി, ഇറക്കുമതി തീരുവ എന്നിവ ഉൾപ്പെടുന്നില്ല.", sel="കറൻസി")
+         if ml else
+         dict(h="Kerala gold rate in your currency", sub="Today's Kerala board rate, converted at the latest exchange rate.", pv="/pavan (8 g)", g="/g",
+              note=f"Converted from the Kerala board rate (₹{pg.inr(rate)}/g for 22K) at the exchange rate of {pg.dlabel(fk, 'en')} (₹{usd:.2f} to the US dollar). Gold value only: making charges, GST and import duties are not included.", sel="Currency"))
+    j = json.dumps(data, separators=(",", ":"))
+    return f'''<section class="cur" id="gulf-currency" aria-labelledby="cur-h">
+<h2 id="cur-h">{T["h"]}</h2><p class="small">{T["sub"]}</p>
+<label class="cur-s"><span class="sr">{T["sel"]}</span><select id="cur-sel" aria-label="{T["sel"]}">{opts}</select></label>
+<div class="cur-g"><div class="cur-c sel"><span>22K (916)</span><b id="cur-a"></b><small id="cur-ap"></small></div>
+<div class="cur-c"><span>24K (999)</span><b id="cur-b"></b><small id="cur-bp"></small></div></div>
+<p class="small">{T["note"]}</p>
+<script>(function(){{var D={j},S=document.getElementById("cur-sel"),G="{T["g"]}",P="{T["pv"]}";
+function f(v,d){{return v.toLocaleString("en-US",{{minimumFractionDigits:d,maximumFractionDigits:d}})}}
+function u(){{var c=S.value,x=D[c];document.getElementById("cur-a").innerHTML=c+" "+f(x.a,x.d)+" <i>"+G+"</i>";document.getElementById("cur-b").innerHTML=c+" "+f(x.b,x.d)+" <i>"+G+"</i>";
+document.getElementById("cur-ap").textContent=c+" "+f(x.a*8,x.d)+" "+P;document.getElementById("cur-bp").textContent=c+" "+f(x.b*8,x.d)+" "+P}}
+S.addEventListener("change",u);u()}})();</script>
+</section>'''
+
+
 def _build(lang, base, rate, date, updated, c):
     ml = lang == "ml"
     names = CUR_ML if ml else CUR_EN
@@ -157,7 +187,7 @@ def _build(lang, base, rate, date, updated, c):
     sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
     buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
-    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n"
+    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_currency_card(lang, rows, rate, usd, fk)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
             + sec(h_t2, n_t2, tb(t2, h2))
             + sec(h_t3, n_t3, tb(t3, h3))

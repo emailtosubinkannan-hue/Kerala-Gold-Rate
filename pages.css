@@ -143,3 +143,17 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .cc-o b{font-size:1.05rem}
 .cc-o .cc-t{grid-column:1/-1;border-color:#b8892e}.cc-o .cc-t b{font-size:1.4rem}
 @media(min-width:700px){.cc-f{grid-template-columns:1fr 1fr}}
+
+/* gold rate in your currency */
+.cur{margin:22px 0;padding:16px;border:1px solid var(--line,#d9d2bd);border-radius:14px}
+.cur h2{margin-top:0}
+.cur-s select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#c9c2ad);background:var(--card,#fff);color:inherit;min-height:44px;max-width:100%;margin:8px 0 12px}
+.cur-g{display:grid;grid-template-columns:1fr;gap:10px}
+.cur-c{padding:14px;border-radius:12px;border:1px solid var(--line,#d9d2bd)}
+.cur-c.sel{border-color:#d9a82e;background:rgba(217,168,46,.08)}
+.cur-c span{display:block;font-size:.85rem;opacity:.75}
+.cur-c b{display:block;font-size:1.6rem;line-height:1.2;margin:4px 0}
+.cur-c b i{font-size:.9rem;font-weight:400;font-style:normal;opacity:.7}
+.cur-c small{font-size:.95rem;opacity:.85}
+@media(min-width:600px){.cur-g{grid-template-columns:1fr 1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
