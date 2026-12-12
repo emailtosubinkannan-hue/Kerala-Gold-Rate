@@ -2,7 +2,7 @@
    Makes the site installable and lets it open without a connection.
    Pages and the rate files are fetched from the network first, so the rate is never older than it has to be;
    the saved copy is used only when the network fails. */
-var CACHE = 'kgr-v83';
+var CACHE = 'kgr-v84';
 var SHELL = ['./', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 var FRESH = /\/(data|global|market)\.json$/;
 

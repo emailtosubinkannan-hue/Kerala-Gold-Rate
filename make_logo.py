@@ -59,8 +59,23 @@ def coin(size):
 def tile(size, scale, bg=(15, 59, 46, 255)):
     t = Image.new("RGBA", (size, size), bg)
     c = int(size * scale)
-    t.alpha_composite(coin(c), ((size - c) // 2, (size - c) // 2))
+    k = coin(c)
+    if c > size:                       # coin larger than the tile: crop to the centre
+        o = (c - size) // 2
+        k = k.crop((o, o, o + size, o + size))
+        c = size
+    t.alpha_composite(k, ((size - c) // 2, (size - c) // 2))
     return t
+
+
+def _rim():
+    """Average colour of the coin's outer rim (first opaque pixels on the centre row), used for the corners outside a round mask."""
+    px = [SRC.getpixel((x, 256)) for x in range(0, 40)]
+    solid = [p for p in px if p[3] > 250][3:9]
+    return tuple(sum(p[i] for p in solid) // len(solid) for i in range(3)) + (255,)
+
+
+RIM = _rim()
 
 
 def lockup():
@@ -98,8 +113,8 @@ if __name__ == "__main__":
     write("logo.svg", lockup())
     coin(192).save(os.path.join(ROOT, "icon-192.png"), optimize=True)
     coin(512).save(os.path.join(ROOT, "icon-512.png"), optimize=True)
-    tile(512, .66).save(os.path.join(ROOT, "icon-maskable-512.png"), optimize=True)
-    tile(180, .8).convert("RGB").save(os.path.join(ROOT, "apple-touch-icon.png"), optimize=True)
+    tile(512, 1.04, RIM).save(os.path.join(ROOT, "icon-maskable-512.png"), optimize=True)   # coin fills the whole round icon, no green background
+    tile(180, 1.04, RIM).convert("RGB").save(os.path.join(ROOT, "apple-touch-icon.png"), optimize=True)
     coin(48).save(os.path.join(ROOT, "favicon-48.png"), optimize=True)
     og()
     print("logo files written")
