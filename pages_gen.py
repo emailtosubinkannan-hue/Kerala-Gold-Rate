@@ -725,8 +725,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 <h2>{t["h_faq"]}</h2>
 <div class="faq">{faq_html}</div>
 
-<h2>{t["h_cities"]}</h2>
-<ul class="cities">{city_links}</ul>
+{districts_grid(lang, exclude=slug)}
 </main>
 <footer><div class="foot-in"><p>{t["foot"]} <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" target="_blank">Instagram</a></p></div></footer>"""
     doc = f'<!doctype html>\n<html lang="{t["lang"]}">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"
@@ -757,7 +756,7 @@ def page_urls(base):
     return urls
 
 
-def districts_grid(lang="en"):
+def districts_grid(lang="en", exclude=None):
     """Home page: a 2-column grid of district cards that link to every district page (static HTML for crawlers)."""
     pin = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>')
@@ -769,7 +768,7 @@ def districts_grid(lang="en"):
         h, sub, tag, idx = "Gold rate across Kerala", "Today\u2019s rate in every district", "Today\u2019s rate", 1
     cards = "".join(
         f'<a class="dc" href="gold-rate-{c[0]}.html"><span class="dp">{pin}</span>{arr}<span class="dn">{c[idx]}</span><span class="dt">{tag}</span></a>'
-        for c in CITIES)
+        for c in CITIES if c[0] != exclude)
     return (f'<section class="blk b-dist" id="districts" aria-labelledby="s-dist"><h2 id="s-dist">{h}</h2>'
             f'<p class="dsub">{sub}</p><div class="dg">{cards}</div></section>')
 

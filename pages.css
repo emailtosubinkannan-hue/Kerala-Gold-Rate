@@ -96,3 +96,16 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 @keyframes lcd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes lcf{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lc-an.lc-ln,.lc-an.lc-ar{animation:none}.lc-tip{transition:none}}
 #kp .sg{margin-bottom:8px}#kp .row b{font:700 20px/1.3 var(--serif);font-variant-numeric:tabular-nums}#kp .row:last-child{border-bottom:0}
+
+/* district card grid (same design as the home page) */
+.b-dist{margin-top:28px}.b-dist .dsub{margin:-2px 0 0;color:var(--muted);font-size:14px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dc{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 12px 11px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
+.dc:hover{border-color:var(--gold)}.dc:active{transform:scale(.985)}.dc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dp{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(200,150,46,.16);color:var(--gold);margin-bottom:6px}
+.da{position:absolute;top:12px;right:12px;color:var(--muted);opacity:.7}
+.dn{font:700 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+.dt{font-size:12.5px;color:var(--muted)}
+@media (max-width:420px){.dc{padding:12px 10px 11px}.dn{font-size:13px;letter-spacing:-.1px}}
+@media (max-width:350px){.dn{font-size:11.5px;letter-spacing:-.2px}}
+@media (min-width:640px){.dg{grid-template-columns:repeat(3,1fr)}}
