@@ -70,6 +70,17 @@ main{position:relative;z-index:1}
 .hero{background:linear-gradient(90deg,rgba(6,40,24,.62) 0%,rgba(6,40,24,.18) 62%,rgba(6,40,24,0) 100%),linear-gradient(180deg,rgba(6,40,24,.08) 0%,rgba(6,40,24,.25) 60%,rgba(6,40,24,.55) 100%),url(/hero-pattern.jpg) 100% 0/cover no-repeat,var(--hero)}
 .hero::before{opacity:.35}
 @media (min-width:900px){.hero{background-position:0 0,0 0,50% 40%,0 0}}
+/* jewellery light: a soft sweep across the hero and a few sparkles on the gems (transform/opacity only) */
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,236,170,.20) 50%,transparent 100%);transform:translateX(-120%) skewX(-18deg);animation:jsweep 8s ease-in-out infinite 1.5s;will-change:transform}
+@keyframes jsweep{0%{transform:translateX(-120%) skewX(-18deg)}38%,100%{transform:translateX(260%) skewX(-18deg)}}
+.gems{position:absolute;inset:0;z-index:0;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,214,110,.9))}
+.gems i{position:absolute;width:5.4vw;height:5.4vw;max-width:26px;max-height:26px;background:#FFF6D2;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;transform:scale(.2);animation:gtw 3.6s ease-in-out infinite}
+.gems i:nth-child(1){right:28.2vw;top:5.6vw}.gems i:nth-child(2){right:18.5vw;top:15.9vw;animation-delay:.6s}
+.gems i:nth-child(3){right:5.6vw;top:20vw;animation-delay:1.3s}.gems i:nth-child(4){right:23vw;top:37.9vw;animation-delay:1.9s}
+.gems i:nth-child(5){right:14.6vw;top:46.9vw;animation-delay:2.5s}.gems i:nth-child(6){right:5.1vw;top:52.5vw;animation-delay:.9s}
+@keyframes gtw{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}78%{opacity:1;transform:scale(1) rotate(25deg)}90%{opacity:.35;transform:scale(.6) rotate(45deg)}}
+@media (min-width:900px){.gems{display:none}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none;display:none}.gems i{animation:none;opacity:0}}
 .hero.has-photo{background:linear-gradient(180deg,rgba(7,36,27,.50),rgba(7,36,27,.90)),var(--photo) center/cover no-repeat,var(--hero)}
 /* gold coin */
 .coin{position:absolute;top:22px;right:18px;width:62px;height:62px;z-index:1;perspective:520px;pointer-events:none}
@@ -489,6 +500,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </div>
 <canvas id="bgdust" aria-hidden="true"></canvas>
 <header class="hero" id="today">
+<span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="coin" aria-hidden="true"><div class="cw"><i class="cf"><img src="../icon-192.png" alt="" width="62" height="62"></i><i class="cb"><img src="../icon-192.png" alt="" width="62" height="62"></i></div></div>
 <div class="hero-in">
