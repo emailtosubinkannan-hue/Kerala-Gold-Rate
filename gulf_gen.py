@@ -186,7 +186,8 @@ def _build(lang, base, rate, date, updated, c):
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
     main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
-            + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n{customs_calc.build(lang, rate)}\n'
+            + customs_calc.build(lang, rate)
+            + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     if ml:
         return gm._page(base, SLUG, title, desc, updated, [node], crumb, main)
