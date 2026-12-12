@@ -157,3 +157,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .cur-c small{font-size:.95rem;opacity:.85}
 @media(min-width:600px){.cur-g{grid-template-columns:1fr 1fr}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cur-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+.cur-bar select{font:inherit;font-weight:600;padding:9px 10px;border-radius:12px;border:1px solid var(--line,#c9c2ad);background:var(--card,#fff);color:inherit;min-height:44px;flex:1 1 140px;min-width:0}
+.cur-k{display:flex;border:1px solid var(--line,#c9c2ad);border-radius:12px;overflow:hidden;flex:0 0 auto}
+.cur-k button{font:inherit;font-weight:700;padding:9px 14px;min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer}
+.cur-k button.on{background:#d9a82e;color:#1b1b1b}
+.cur-d{margin:12px 0 4px;font-size:1rem}
+.cur-g .cur-c b{font-size:1.4rem}
+.cur-g{grid-template-columns:1fr 1fr}

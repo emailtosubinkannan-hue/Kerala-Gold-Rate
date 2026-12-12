@@ -51,29 +51,42 @@ CUR_NAME = {"AED": ("🇦🇪", "UAE Dirham", "യുഎഇ ദിർഹം"), "
             "KWD": ("🇰🇼", "Kuwaiti Dinar", "കുവൈറ്റ് ദിനാർ"), "OMR": ("🇴🇲", "Omani Rial", "ഒമാനി റിയാൽ"), "BHD": ("🇧🇭", "Bahraini Dinar", "ബഹ്റൈൻ ദിനാർ")}
 
 
-def _currency_card(lang, rows, rate, usd, fk):
-    """Pick a Gulf currency and see today's Kerala 22K and 24K rate in it, per gram and per pavan."""
+def _compare_card(lang, rows, rate, usd, fk, gd):
+    """One compact tool: pick country, karat and weight; see the Gulf shop price, the Kerala price in the same currency and the gap."""
     ml = lang == "ml"
     r24 = round(rate * 24 / 22)
-    data = {x["cur"]: {"d": x["dec"], "a": round(rate / usd * x["peg"], 6), "b": round(r24 / usd * x["peg"], 6)} for x in rows}
-    opts = "".join(f'<option value="{x["cur"]}">{CUR_NAME[x["cur"]][0]} {x["cur"]} — {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
-    T = (dict(h="കേരള സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ", sub="ഇന്നത്തെ കേരള ബോർഡ് നിരക്ക്, തത്സമയ വിനിമയ നിരക്കിൽ മാറ്റിയത്.", pv="/പവൻ (8 ഗ്രാം)", g="/ഗ്രാം",
-              note=f"കേരള ബോർഡ് നിരക്ക് (22K ഗ്രാമിന് ₹{pg.inr(rate)}) {pg.dlabel(fk, 'ml')}-ലെ വിനിമയ നിരക്കിൽ (₹{usd:.2f} = 1 ഡോളർ) മാറ്റിയത്. സ്വർണത്തിന്റെ വില മാത്രം; പണിക്കൂലി, ജിഎസ്ടി, ഇറക്കുമതി തീരുവ എന്നിവ ഉൾപ്പെടുന്നില്ല.", sel="കറൻസി")
+    data = {x["cur"]: {"n": CUR_NAME[x["cur"]][0] + " " + CUR_NAME[x["cur"]][2 if ml else 1], "d": x["dec"],
+                       "g": [round(x["l22"], 4), round(x["l24"], 4)], "k": [round(rate / usd * x["peg"], 6), round(r24 / usd * x["peg"], 6)],
+                       "i": [round(x["l22"] * usd / x["peg"], 4), round(x["l24"] * usd / x["peg"], 4)]} for x in rows}
+    kerala = [rate, r24]
+    opts = "".join(f'<option value="{x["cur"]}">{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
+    wts = [(1, "1 ഗ്രാം" if ml else "1 gram"), (8, "1 പവൻ (8 ഗ്രാം)" if ml else "1 pavan (8 g)"), (10, "10 ഗ്രാം" if ml else "10 g"),
+           (16, "2 പവൻ" if ml else "2 pavan"), (32, "4 പവൻ" if ml else "4 pavan"), (64, "8 പവൻ" if ml else "8 pavan"), (100, "100 ഗ്രാം" if ml else "100 g")]
+    wopts = "".join(f'<option value="{g}"{" selected" if g == 8 else ""}>{t}</option>' for g, t in wts)
+    T = (dict(h="ഗൾഫ് vs കേരള സ്വർണവില: താരതമ്യം", c="രാജ്യം", w="തൂക്കം", gulf="ഗൾഫ് ജ്വല്ലറി", ker="കേരളം", diff="വ്യത്യാസം", ch="കുറവ്", co="കൂടുതൽ", inw="ൽ", sel="രാജ്യം, കാരറ്റ്, തൂക്കം",
+              note=f"ഗൾഫ് ജ്വല്ലറി നിരക്ക് ({gd}), കേരള ബോർഡ് നിരക്ക് ({pg.dlabel(fk, 'ml')}-ലെ വിനിമയ നിരക്ക്, ₹{usd:.2f} = 1 ഡോളർ). സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, ഇറക്കുമതി തീരുവ എന്നിവ ഉൾപ്പെടുന്നില്ല. ഒമാനിൽ 22K വില 24K-യിൽ നിന്ന് കണക്കാക്കിയത്.")
          if ml else
-         dict(h="Kerala gold rate in your currency", sub="Today's Kerala board rate, converted at the latest exchange rate.", pv="/pavan (8 g)", g="/g",
-              note=f"Converted from the Kerala board rate (₹{pg.inr(rate)}/g for 22K) at the exchange rate of {pg.dlabel(fk, 'en')} (₹{usd:.2f} to the US dollar). Gold value only: making charges, GST and import duties are not included.", sel="Currency"))
-    j = json.dumps(data, separators=(",", ":"))
-    return f'''<section class="cur" id="gulf-currency" aria-labelledby="cur-h">
-<h2 id="cur-h">{T["h"]}</h2><p class="small">{T["sub"]}</p>
-<label class="cur-s"><span class="sr">{T["sel"]}</span><select id="cur-sel" aria-label="{T["sel"]}">{opts}</select></label>
-<div class="cur-g"><div class="cur-c sel"><span>22K (916)</span><b id="cur-a"></b><small id="cur-ap"></small></div>
-<div class="cur-c"><span>24K (999)</span><b id="cur-b"></b><small id="cur-bp"></small></div></div>
+         dict(h="Gulf vs Kerala gold price: compare", c="Country", w="Weight", gulf="Gulf shop", ker="Kerala", diff="Difference", ch="cheaper", co="costlier", inw="in", sel="Country, karat and weight",
+              note=f"Gulf shop rates ({gd}) against the Kerala board rate, at the exchange rate of {pg.dlabel(fk, 'en')} (₹{usd:.2f} to the US dollar). Gold value only: making charges, VAT, GST and import duties are not included. Oman's 22K is worked out from its 24K rate."))
+    j = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return f'''<section class="cur" id="gulf-compare" aria-label="{T["sel"]}">
+<h2>{T["h"]}</h2>
+<div class="cur-bar"><select id="cm-c" aria-label="{T["c"]}">{opts}</select>
+<div class="cur-k" role="group" aria-label="Karat"><button type="button" class="on" data-k="0">22K</button><button type="button" data-k="1">24K</button></div>
+<select id="cm-w" aria-label="{T["w"]}">{wopts}</select></div>
+<div class="cur-g"><div class="cur-c"><span>{T["gulf"]}</span><b id="cm-a"></b><small id="cm-ai"></small></div>
+<div class="cur-c"><span>{T["ker"]}</span><b id="cm-b"></b><small id="cm-bi"></small></div></div>
+<p class="cur-d" id="cm-d" aria-live="polite"></p>
 <p class="small">{T["note"]}</p>
-<script>(function(){{var D={j},S=document.getElementById("cur-sel"),G="{T["g"]}",P="{T["pv"]}";
+<script>(function(){{var D={j},K={json.dumps(kerala)},CH="{T["ch"]}",CO="{T["co"]}",DF="{T["diff"]}",k=0,
+C=document.getElementById("cm-c"),W=document.getElementById("cm-w"),$=function(i){{return document.getElementById(i)}};
 function f(v,d){{return v.toLocaleString("en-US",{{minimumFractionDigits:d,maximumFractionDigits:d}})}}
-function u(){{var c=S.value,x=D[c];document.getElementById("cur-a").innerHTML=c+" "+f(x.a,x.d)+" <i>"+G+"</i>";document.getElementById("cur-b").innerHTML=c+" "+f(x.b,x.d)+" <i>"+G+"</i>";
-document.getElementById("cur-ap").textContent=c+" "+f(x.a*8,x.d)+" "+P;document.getElementById("cur-bp").textContent=c+" "+f(x.b*8,x.d)+" "+P}}
-S.addEventListener("change",u);u()}})();</script>
+function r(v){{return "₹"+Math.round(v).toString().replace(/\\B(?=(\\d{{2}})*\\d{{3}}(?!\\d))/g,",")}}
+function u(){{var c=C.value,x=D[c],w=+W.value,a=x.g[k]*w,b=x.k[k]*w,ia=x.i[k]*w,ib=K[k]*w,df=ib-ia,p=Math.abs(df)/ib*100;
+$("cm-a").textContent=c+" "+f(a,x.d);$("cm-ai").textContent="≈ "+r(ia);$("cm-b").textContent=c+" "+f(b,x.d);$("cm-bi").textContent=r(ib);
+$("cm-d").innerHTML=DF+": <b>"+r(Math.abs(df))+" ("+p.toFixed(1)+"%) "+(df>=0?CH:CO)+"</b> · "+x.n}}
+C.addEventListener("change",u);W.addEventListener("change",u);
+Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function(bt){{bt.addEventListener("click",function(){{k=+bt.dataset.k;Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function(o){{o.classList.toggle("on",o===bt)}});u()}})}});u()}})();</script>
 </section>'''
 
 
@@ -97,18 +110,6 @@ def _build(lang, base, rate, date, updated, c):
     h1 = (["രാജ്യം", "24K (പ്രാദേശിക)", "22K (പ്രാദേശിക)", "22K ഗ്രാമിന് (₹)", "പവന് (₹)", "കേരളത്തെ അപേക്ഷിച്ച് (പവന്)"] if ml
           else ["Country", "24K (local)", "22K (local)", "22K per gram (₹)", "Per pavan (₹)", "Against Kerala (per pavan)"])
     # ---- table 2: Kerala rate in Gulf currencies
-    t2 = []
-    for label, grams in ((("22K 1 ഗ്രാം" if ml else "22K, 1 gram"), 1), (("22K 1 പവൻ (8 ഗ്രാം)" if ml else "22K, 1 pavan (8 g)"), 8),
-                         (("22K 10 ഗ്രാം" if ml else "22K, 10 g"), 10)):
-        cells = "".join(f"<td>{x['cur']} {_nd(rate * grams / usd * x['peg'], x['dec'])}</td>" for x in rows)
-        t2.append(f"<tr><td>{label}</td><td>₹{pg.inr(rate * grams)}</td>{cells}</tr>")
-    h2 = ["ഭാരം" if ml else "Weight", "₹ (കേരളം)" if ml else "₹ (Kerala)"] + [x["cur"] for x in rows]
-    # ---- table 3: what a set costs
-    t3 = []
-    for pv in (1, 2, 4, 8):
-        cells = "".join(f"<td>{x['cur']} {_nd(rate * 8 * pv / usd * x['peg'], x['dec'])}</td>" for x in rows)
-        t3.append(f"<tr><td>{pv} {'പവൻ' if ml else ('pavan' if pv == 1 else 'pavan')} ({pv * 8} g)</td><td>₹{pg.inr(rate * 8 * pv)}</td>{cells}</tr>")
-    h3 = ["പവൻ" if ml else "Pavan", "₹"] + [x["cur"] for x in rows]
     tb = lambda rr, hh, cls="sm m": eg._table(rr, hh, cls)
 
     if ml:
@@ -120,8 +121,6 @@ def _build(lang, base, rate, date, updated, c):
                 f"പവന് ₹{pg.inr(ae['inr'] * 8)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)} (പവന് ₹{pg.inr(rate * 8)}). "
                 f"സ്വർണത്തിന്റെ വില മാത്രം നോക്കിയാൽ യുഎഇയിൽ പവന് ഏകദേശം ₹{pg.inr(diff_p)} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}.")
         h_t1, n_t1 = "ഗൾഫ് രാജ്യങ്ങളിലെ 22K, 24K വില", f"ജ്വല്ലറി നിരക്കുകൾ ({esc(gd)}), ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ രൂപയിലേക്ക് മാറ്റിയത്. പണിക്കൂലിയും നികുതികളും ഉൾപ്പെടുന്നില്ല. 22K വില ലഭ്യമല്ലാത്ത രാജ്യങ്ങളിൽ 24K വിലയിൽ നിന്ന് കണക്കാക്കിയതാണ്."
-        h_t2, n_t2 = "കേരളത്തിലെ ഇന്നത്തെ വില ഗൾഫ് കറൻസിയിൽ", f"നാട്ടിൽ കുടുംബം ഇന്ന് നൽകുന്ന 22K വില, ഇന്നത്തെ നിരക്കിൽ ദിർഹം, റിയാൽ, ദിനാർ എന്നിവയിലേക്ക് മാറ്റിയത്. ({kd}, ഒരു ഡോളറിന് ₹{usd:.2f}). പണിക്കൂലിയും ജിഎസ്ടിയും ഇല്ലാതെ."
-        h_t3, n_t3 = "കേരളത്തിൽ ആഭരണം വാങ്ങാൻ എത്ര പണം അയയ്ക്കണം?", "സ്വർണത്തിന്റെ വില മാത്രം; പണിക്കൂലി, ജിഎസ്ടി, ബാങ്ക് ഫീസ്, വിനിമയ നിരക്കിലെ വ്യത്യാസം എന്നിവ അധികമാണ്."
         h_buy = "ഗൾഫിൽ വാങ്ങണോ, കേരളത്തിൽ വാങ്ങണോ?"
         buy = [("ഇറക്കുമതി തീരുവ:", "കേരളത്തിലെ വിലയിൽ ഇന്ത്യയുടെ ഇറക്കുമതി തീരുവ പ്രതിഫലിക്കുന്നു; ഗൾഫ് ഷോപ്പ് നിരക്കുകളിൽ അത് ഉൾപ്പെടുന്നില്ല. അതുകൊണ്ടാണ് ഗൾഫിൽ സ്വർണത്തിന് വില കുറഞ്ഞു കാണുന്നത്."),
                ("നികുതിയും പണിക്കൂലിയും:", "യുഎഇയിൽ ആഭരണങ്ങൾക്ക് 5% വാറ്റ് ഉണ്ട്; കേരളത്തിൽ ജിഎസ്ടി ബാധകം. രണ്ടിടത്തും പണിക്കൂലി കടയും ഡിസൈനും അനുസരിച്ച് മാറും; ഇത് അന്തിമ ബില്ലിൽ വലിയ വ്യത്യാസം വരുത്തും."),
@@ -156,8 +155,6 @@ def _build(lang, base, rate, date, updated, c):
                 f"{'cheaper' if cheaper else 'costlier'} in the UAE by about ₹{pg.inr(diff_p)} per pavan ({pct:.1f}%).")
         h_t1, n_t1 = "22K and 24K gold in the Gulf, in rupees", (f"Gulf shop rates ({esc(gd)}), converted at ₹{usd:.2f} per US dollar. Making charges, VAT and other taxes are not included. "
                                                                   "Where a country shows no 22K rate, it is worked out from the 24K rate.")
-        h_t2, n_t2 = "Today's Kerala gold rate in Gulf currencies", f"What your family pays in Kerala for 22K gold ({kd}), converted at ₹{usd:.2f} per US dollar. Making charge and GST are extra."
-        h_t3, n_t3 = "What does a pavan set cost in dirhams and riyals?", "Gold value only. Making charge, GST, bank fees and the exchange margin of your remittance are extra."
         h_buy = "Buy in the Gulf or in Kerala?"
         buy = [("Import duty.", "Kerala's price reflects India's import duty on gold, which Gulf shop rates do not include. That is the main reason gold can look cheaper in the Gulf."),
                ("Taxes and making charges.", "The UAE adds 5% VAT on jewellery and Kerala adds GST. Making charges differ by shop and design in both places and can change the final bill more than the rate does."),
@@ -187,10 +184,8 @@ def _build(lang, base, rate, date, updated, c):
     sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
     buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
-    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_currency_card(lang, rows, rate, usd, fk)}\n"
+    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
-            + sec(h_t2, n_t2, tb(t2, h2))
-            + sec(h_t3, n_t3, tb(t3, h3))
             + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n{customs_calc.build(lang, rate)}\n'
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     if ml:
