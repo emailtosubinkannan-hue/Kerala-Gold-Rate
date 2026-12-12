@@ -1,4 +1,5 @@
-"""Daily Instagram post: one carousel (three pictures) and one Reel with its own cover, published after the morning rate arrives.
+"""Daily Instagram Story (a 9:16 picture that disappears after 24 hours), published after the morning rate arrives.
+The carousel post (POST_CAROUSEL=1) and the Reel (POST_REEL=1) are switched off unless you turn them on.
 
     python daily_post.py --check            exit 0 and print go=true/false (is it time, is there a new rate, secrets set?)
     python daily_post.py                    build, host on the website, wait for 10:00 India time, publish
@@ -19,7 +20,8 @@ PUBLISH_FROM = (10, 0)            # India time: never publish before this
 BUILD_FROM = (9, 50)              # India time: start building from here
 STATE = "social/posted.json"
 WITH_REEL = os.environ.get("POST_REEL") == "1"   # the Reel is off unless POST_REEL=1
-ITEMS = ["carousel", "reel"] if WITH_REEL else ["carousel"]
+WITH_CAROUSEL = os.environ.get("POST_CAROUSEL") == "1"   # the feed carousel is off unless POST_CAROUSEL=1
+ITEMS = ["story"] + (["carousel"] if WITH_CAROUSEL else []) + (["reel"] if WITH_REEL else [])
 # 28 tags (Instagram allows 30): the daily rate searches, gold purity, Kerala cities and the Gulf Malayali audience, plus Malayalam tags
 HASHTAGS = ("#goldrate #goldratetoday #todaygoldrate #keralagoldrate #goldratekerala #keralagoldratetoday #goldrateinkerala "
             "#pavan #pavangoldrate #22kgold #24kgold #916gold #goldprice #goldpricetoday #gold #goldjewellery #goldmarket "
@@ -179,6 +181,66 @@ def build_cover(day):
     return fn
 
 
+STORY_HTML = """<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"Manjari","Noto Sans Malayalam","Noto Sans","DejaVu Sans",sans-serif;color:#fbefcf;
+background:linear-gradient(90deg,rgba(6,40,24,.55) 0%,rgba(6,40,24,.1) 70%),url(data:image/jpeg;base64,__BG__) center/cover no-repeat,#0b3a28}
+.brand{position:absolute;top:250px;left:70px;display:flex;align-items:center;gap:20px;font:700 40px "DejaVu Sans",sans-serif;color:#ecce7d;letter-spacing:1px}
+.brand img{width:84px;height:84px}
+.ml{position:absolute;top:372px;left:70px;font-size:104px;font-weight:700;line-height:1.28;color:#f8e2a0;text-shadow:0 4px 28px rgba(0,0,0,.45)}
+.en{position:absolute;top:660px;left:74px;font:600 40px "DejaVu Sans",sans-serif;color:#cfe0d6}
+.date{position:absolute;top:735px;left:70px;padding:12px 32px;border-radius:50px;border:3px solid #d9a93f;background:rgba(6,40,24,.55);font:700 38px "DejaVu Sans",sans-serif;color:#f8e2a0}
+.panel{position:absolute;top:880px;left:70px;right:70px;padding:44px 20px 40px;border-radius:44px;text-align:center;background:rgba(6,40,24,.74);border:3px solid rgba(236,206,125,.75);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.lab{font:700 38px "DejaVu Sans",sans-serif;color:#ecce7d;letter-spacing:2px}
+.big{font:800 176px/1.1 "DejaVu Sans",sans-serif;color:#fbefcf;letter-spacing:-3px;margin:8px 0 10px}
+.chip{display:inline-block;padding:14px 38px;border-radius:50px;font:700 40px "DejaVu Sans",sans-serif;background:rgba(0,0,0,.35);border:3px solid __CHIPC__;color:__CHIPC__}
+.rows{position:absolute;top:1405px;left:70px;right:70px;display:flex;gap:22px}
+.rows div{flex:1;padding:26px 10px;border-radius:30px;text-align:center;background:rgba(6,40,24,.74);border:2px solid rgba(236,206,125,.6)}
+.rows b{display:block;font:700 32px "DejaVu Sans",sans-serif;color:#cfe0d6}
+.rows span{display:block;font:800 50px "DejaVu Sans",sans-serif;color:#f8e2a0;margin-top:6px}
+.foot{position:absolute;top:1610px;left:190px;right:190px;padding:20px 0 18px;border-radius:60px;text-align:center;background:rgba(6,40,24,.82);border:2px solid rgba(236,206,125,.65)}
+.foot b{display:block;font:700 46px "DejaVu Sans",sans-serif;color:#ecce7d}
+.foot i{display:block;font:500 28px "DejaVu Sans",sans-serif;font-style:normal;color:#b9d0c3;margin-top:4px}
+</style>
+<div class="brand"><img src="data:image/png;base64,__COIN__">KERALA GOLD RATE</div>
+<div class="ml">ഇന്നത്തെ<br>സ്വർണവില</div>
+<div class="en">Kerala gold rate today</div>
+<div class="date">__DATE__</div>
+<div class="panel"><div class="lab">22K &middot; 1 PAVAN (8 g)</div><div class="big">__PAVAN__</div><div class="chip">__CHIP__</div></div>
+<div class="rows"><div><b>22K / gram</b><span>__G22__</span></div><div><b>24K / gram</b><span>__G24__</span></div><div><b>18K / gram</b><span>__G18__</span></div></div>
+<div class="foot"><b>keralagoldrates.in</b><i>Before making charges and GST</i></div>"""
+
+
+def build_story(day):
+    """1080x1920 Story picture on the green and gold artwork. Keeps the top 250 px and bottom 230 px free of key content (Instagram's own buttons sit there)."""
+    from playwright.sync_api import sync_playwright
+    t, g, prev = rates()
+    date = dt.date.fromisoformat(t["date"])
+    diff = (g - prev) * 8 if prev else 0
+    if diff > 0:
+        chip, col = f"\u25b2 \u20b9{inr(diff)} up from yesterday", "#7be0a0"
+    elif diff < 0:
+        chip, col = f"\u25bc \u20b9{inr(-diff)} down from yesterday", "#ff9a8a"
+    else:
+        chip, col = "No change from yesterday", "#e9d7a8"
+    g18 = t.get("r18") or round(g * 18 / 22)
+    b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode()
+    html = (STORY_HTML.replace("__BG__", b64("hero-pattern.jpg")).replace("__COIN__", b64("icon-192.png"))
+            .replace("__PAVAN__", "\u20b9" + inr(g * 8)).replace("__CHIP__", chip).replace("__CHIPC__", col)
+            .replace("__DATE__", f"{date.day} {date.strftime('%b %Y')}")
+            .replace("__G22__", "\u20b9" + inr(g)).replace("__G24__", "\u20b9" + inr(g * 24 / 22)).replace("__G18__", "\u20b9" + inr(g18)))
+    fn = f"social/kerala-gold-rate-story-{day}.jpg"
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.set_content(html)
+        pg.wait_for_timeout(900)
+        pg.screenshot(path=fn, type="jpeg", quality=92)
+        b.close()
+    log("story", fn)
+    return fn
+
+
 def build_reel(day):
     env = dict(os.environ)
     env["REEL_RATE"] = env.get("REEL_RATE") or "+10%"
@@ -312,6 +374,13 @@ def publish_reel(url, caption, cover_url=None):
     return api(f"{IGID}/media_publish", {"creation_id": cid})["id"]
 
 
+def publish_story(url):
+    """A Story takes a picture only (no caption). It stays visible for 24 hours."""
+    cid = api(f"{IGID}/media", {"media_type": "STORIES", "image_url": url})["id"]
+    wait_container(cid)
+    return api(f"{IGID}/media_publish", {"creation_id": cid})["id"]
+
+
 def publish_carousel(urls, alts, caption):
     kids = []
     for key in ("today", "pavan", "30days"):
@@ -369,21 +438,28 @@ def main():
     st = load_state()
     done = st.setdefault(today.isoformat(), {})
 
-    caps = build_pictures(day)
+    caps = build_pictures(day) if WITH_CAROUSEL else {"today": reel_caption()}
+    story = build_story(day)
     cover = build_cover(day) if WITH_REEL else None
     reel = build_reel(day) if WITH_REEL else None
-    pics = [f"social/kerala-gold-rate-{n}-{day}.jpg" for n in ("today-royal", "pavan-list-royal", "30-days-royal")]
-    files = pics + ([cover] if cover else []) + ([reel] if reel else [])
+    pics = [f"social/kerala-gold-rate-{n}-{day}.jpg" for n in ("today-royal", "pavan-list-royal", "30-days-royal")] if WITH_CAROUSEL else []
+    files = [story] + pics + ([cover] if cover else []) + ([reel] if reel else [])
     if dry:
         log("dry run: built", files, "- nothing committed or published")
         return
     commit_push(f"Daily Instagram media for {today.isoformat()}", files, remove=prune(today))
-    urls = {}
-    for key, f in zip(["today", "pavan", "30days"] + (["cover"] if cover else []) + (["reel"] if reel else []), files):
-        urls[key] = wait_public(f)
-        log("live:", urls[key])
+    urls = {"story": wait_public(story)}
+    log("live:", urls["story"])
+    if WITH_CAROUSEL:
+        for key, f in zip(["today", "pavan", "30days"], pics):
+            urls[key] = wait_public(f)
+            log("live:", urls[key])
+    if cover:
+        urls["cover"] = wait_public(cover)
+    if reel:
+        urls["reel"] = wait_public(reel)
     if host_only:
-        log("HOSTED " + json.dumps({"urls": urls, "carousel_caption": carousel_caption(caps["today"]), "reel_caption": reel_caption(), "alts": alt_texts()}, ensure_ascii=False))
+        log("HOSTED " + json.dumps({"urls": urls}, ensure_ascii=False))
         log("host only: media built and live, nothing published")
         return
     if not force:
@@ -394,7 +470,9 @@ def main():
         if key in done and not force:
             continue
         try:
-            if key == "carousel":
+            if key == "story":
+                done[key] = publish_story(urls["story"])
+            elif key == "carousel":
                 done[key] = publish_carousel(urls, alts, carousel_caption(caps["today"]))
             else:
                 if "reel" not in urls:
@@ -402,14 +480,14 @@ def main():
                 done[key] = publish_reel(urls["reel"], reel_caption(), urls.get("cover"))
             log("published", key, done[key])
             save_state(st)
-            commit_push(f"Record Instagram post {key} {today.isoformat()}", [STATE])
+            commit_push(f"Record Instagram {key} {today.isoformat()}", [STATE])
         except SystemExit as e:
             log("FAILED", key, e)
             failed.append(key)
         time.sleep(20)
     if failed:
         raise SystemExit("not published: " + ", ".join(failed))
-    log("carousel" + (" and Reel" if WITH_REEL else "") + " published")
+    log("Story" + (" and carousel" if WITH_CAROUSEL else "") + (" and Reel" if WITH_REEL else "") + " published")
 
 
 if __name__ == "__main__":

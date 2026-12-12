@@ -1,7 +1,7 @@
-name: Daily Instagram post
+name: Daily Instagram Story
 
-# Publishes one carousel post (three pictures, swipe); the Reel is switched off (set POST_REEL=1 to bring it back)
-# to Instagram after the morning rate arrives.
+# Publishes one Instagram Story (a 9:16 picture that disappears after 24 hours) after the morning rate arrives.
+# The feed carousel (POST_CAROUSEL=1) and the Reel (POST_REEL=1) are switched off.
 # Starts building at 09:50 India time, publishes from 10:00, and keeps trying until
 # 12:20 in case the board posts late. It posts once a day (the record is social/posted.json).
 # Nothing happens until the secrets IG_ACCESS_TOKEN and IG_USER_ID are added to the repository.
@@ -43,6 +43,8 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_API_HOST: ${{ vars.IG_API_HOST }}
       IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+      POST_CAROUSEL: ${{ vars.POST_CAROUSEL }}
+      POST_REEL: ${{ vars.POST_REEL }}
       REEL_VARIANT: ${{ github.event.inputs.variant || vars.REEL_VARIANT || 'female' }}
       MODE: ${{ github.event.inputs.mode || 'auto' }}
       FORCE: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
@@ -83,6 +85,7 @@ jobs:
         with:
           name: dry-run-media
           path: |
+            social/kerala-gold-rate-story-*.jpg
             social/kerala-gold-rate-*-royal-*.jpg
             social/kerala-gold-rate-reel-cover-*.jpg
             reel-out/*.mp4
