@@ -775,14 +775,10 @@ def districts_grid(lang="en"):
 
 
 def cities_nav(base, lang="en"):
-    """Footer links on the home page (static HTML so crawlers find every page)."""
+    """Footer of the home page: only the language switch. The district links live in the district grid (districts_grid)."""
     if lang == "ml":
-        links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[2]} സ്വർണവില</a>' for c in CITIES)
-        return ('<nav class="fl" aria-label="നഗരം അനുസരിച്ചുള്ള സ്വർണവില">' + links +
-                '<a href="../" lang="en" hreflang="en-IN">English</a></nav>')
-    links = "".join(f'<a href="gold-rate-{c[0]}.html">{c[1]} gold rate</a>' for c in CITIES)
-    return ('<nav class="fl" aria-label="Gold rate by city">' + links +
-            '<a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>')
+        return '<nav class="fl" aria-label="Language"><a href="../" lang="en" hreflang="en-IN">English</a></nav>'
+    return '<nav class="fl" aria-label="Language"><a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>'
 
 
 def home_rates_html(rate, r18, date, days):
