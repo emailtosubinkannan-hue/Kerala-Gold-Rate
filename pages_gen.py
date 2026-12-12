@@ -757,6 +757,23 @@ def page_urls(base):
     return urls
 
 
+def districts_grid(lang="en"):
+    """Home page: a 2-column grid of district cards that link to every district page (static HTML for crawlers)."""
+    pin = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>')
+    arr = ('<svg class="da" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
+    if lang == "ml":
+        h, sub, tag, idx = "കേരളത്തിലെ ജില്ലകളിലെ സ്വർണവില", "എല്ലാ ജില്ലകളിലെയും ഇന്നത്തെ വില", "ഇന്നത്തെ വില", 2
+    else:
+        h, sub, tag, idx = "Gold rate across Kerala", "Today\u2019s rate in every district", "Today\u2019s rate", 1
+    cards = "".join(
+        f'<a class="dc" href="gold-rate-{c[0]}.html"><span class="dp">{pin}</span>{arr}<span class="dn">{c[idx]}</span><span class="dt">{tag}</span></a>'
+        for c in CITIES)
+    return (f'<section class="blk b-dist" id="districts" aria-labelledby="s-dist"><h2 id="s-dist">{h}</h2>'
+            f'<p class="dsub">{sub}</p><div class="dg">{cards}</div></section>')
+
+
 def cities_nav(base, lang="en"):
     """Footer links on the home page (static HTML so crawlers find every page)."""
     if lang == "ml":

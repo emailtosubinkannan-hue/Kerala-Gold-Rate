@@ -308,6 +308,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "STAMP", pages_gen.stamp_html(updated, "ml", short=True))
     out = swap(out, "FAQ", faq_block(faqs, ml=True))
     out = swap(out, "CITIES", pages_gen.cities_nav(base, "ml"))
+    out = swap(out, "DISTRICTS", pages_gen.districts_grid("ml"))
     out = swap(out, "GUIDES", guides_nav("ml"))
     out = ml_top(out)
     return out
@@ -371,6 +372,7 @@ def refresh(data=None):
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
+    text = swap(text, "DISTRICTS", pages_gen.districts_grid("en"))
     text = swap(text, "GUIDES", guides_nav())
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
