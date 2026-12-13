@@ -52,7 +52,7 @@ CUR_NAME = {"AED": ("🇦🇪", "UAE Dirham", "യുഎഇ ദിർഹം"), "
             "KWD": ("🇰🇼", "Kuwaiti Dinar", "കുവൈറ്റ് ദിനാർ"), "OMR": ("🇴🇲", "Omani Rial", "ഒമാനി റിയാൽ"), "BHD": ("🇧🇭", "Bahraini Dinar", "ബഹ്റൈൻ ദിനാർ")}
 
 
-def _compare_card(lang, rows, rate, usd, fk, gd):
+def _compare_card(lang, rows, rate, usd, fk, gd, pre=None):
     """One compact tool: pick country, karat and weight; see the Gulf shop price, the Kerala price in the same currency and the gap."""
     ml = lang == "ml"
     r24 = round(rate * 24 / 22)
@@ -60,7 +60,7 @@ def _compare_card(lang, rows, rate, usd, fk, gd):
                        "g": [round(x["l22"], 4), round(x["l24"], 4)], "k": [round(rate / usd * x["peg"], 6), round(r24 / usd * x["peg"], 6)],
                        "i": [round(x["l22"] * usd / x["peg"], 4), round(x["l24"] * usd / x["peg"], 4)]} for x in rows}
     kerala = [rate, r24]
-    opts = "".join(f'<option value="{x["cur"]}">{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
+    opts = "".join(f'<option value="{x["cur"]}"{" selected" if x["cur"] == pre else ""}>{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
     wts = [(1, "1 ഗ്രാം" if ml else "1 gram"), (8, "1 പവൻ (8 ഗ്രാം)" if ml else "1 pavan (8 g)"), (10, "10 ഗ്രാം" if ml else "10 g"),
            (16, "2 പവൻ" if ml else "2 pavan"), (32, "4 പവൻ" if ml else "4 pavan"), (64, "8 പവൻ" if ml else "8 pavan"), (100, "100 ഗ്രാം" if ml else "100 g")]
     wopts = "".join(f'<option value="{g}"{" selected" if g == 8 else ""}>{t}</option>' for g, t in wts)
@@ -91,7 +91,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function
 </section>'''
 
 
-def _notify_card(lang, rows):
+def _notify_card(lang, rows, pre=None):
     """Pick Gulf countries, get a push at about 10 am local time, install the app."""
     ml = lang == "ml"
     T = (dict(h="എല്ലാ ദിവസവും രാവിലെ 10 മണിക്ക് സ്വർണവില", sub="നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കൂ. ആ രാജ്യത്തെ 22K, 24K വില ദിർഹം/റിയാൽ/ദിനാറിൽ, കേരള വിലയോടൊപ്പം രാവിലെ 10 മണിക്ക് (അവിടത്തെ സമയം) നോട്ടിഫിക്കേഷനായി ലഭിക്കും.",
@@ -99,7 +99,7 @@ def _notify_card(lang, rows):
          if ml else
          dict(h="Gold rate every morning at 10 am", sub="Pick your countries. At 10 am local time you get that country's 22K and 24K rate in dirhams, riyals or dinars, next to the Kerala rate.",
               on="Turn on notifications", off="Turn off", app="Install the app", note="Pick more than one country and you get one message for each. Turn it off any time."))
-    chips = "".join(f'<label class="gp-c"><input type="checkbox" value="{x["code"]}"><span>{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1].split()[0]}</span></label>' for x in rows)
+    chips = "".join(f'<label class="gp-c"><input type="checkbox" value="{x["code"]}"{" checked" if x["code"] == pre else ""}><span>{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1].split()[0]}</span></label>' for x in rows)
     return f'''<section class="cur gp" id="gp" data-lang="{lang}" aria-labelledby="gp-h">
 <h2 id="gp-h">{T["h"]}</h2><p class="small">{T["sub"]}</p>
 <div class="gp-n"><div class="gp-chips" role="group" aria-label="{T["h"]}">{chips}</div>
@@ -159,7 +159,8 @@ def _build(lang, base, rate, date, updated, c):
             ("നാട്ടിലെ കുടുംബത്തിന് ഏത് നിരക്കാണ് ബാധകം?", "കേരളത്തിലെ എല്ലാ ജില്ലകളിലും ഒരേ ദിവസ AKGSMA നിരക്കാണ്. കട തിരഞ്ഞെടുക്കുമ്പോൾ പണിക്കൂലി ശതമാനം എഴുതി വാങ്ങി താരതമ്യം ചെയ്യുക; ഹാൾമാർക്കും HUID-യും പരിശോധിക്കുക."),
         ]
         crumb = "ഗൾഫ് സ്വർണവില"
-        links = (f'<p class="small"><a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../index.html#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
+        links = (f'<p class="small"><a href="uae-gold-rate-today.html">യുഎഇ</a> · <a href="saudi-gold-rate-today.html">സൗദി</a> · <a href="qatar-gold-rate-today.html">ഖത്തർ</a> · <a href="kuwait-gold-rate-today.html">കുവൈറ്റ്</a> · '
+                 f'<a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../index.html#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
                  '<a href="gold-rate-kochi.html">ജില്ലകളിലെ വില</a>. വില ഏകദേശമാണ്.</p>')
         cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
         h_intro = "ഗൾഫ് സ്വർണവില ഇന്ന്"
@@ -193,7 +194,8 @@ def _build(lang, base, rate, date, updated, c):
             ("Which rate applies to my family in Kerala?", "The same daily AKGSMA rate applies in every Kerala district. When your family chooses a shop, compare the making charge percentage in writing and check the BIS hallmark and HUID."),
         ]
         crumb = "Gulf gold rate today"
-        links = (f'<p class="small"><a href="{eg.DUBAI_SLUG}">Gold rate Dubai vs Kerala</a> · <a href="./#s-gulf">Compare any karat and weight</a> · '
+        links = (f'<p class="small"><a href="uae-gold-rate-today.html">UAE gold rate</a> · <a href="saudi-gold-rate-today.html">Saudi gold rate</a> · <a href="qatar-gold-rate-today.html">Qatar gold rate</a> · <a href="kuwait-gold-rate-today.html">Kuwait gold rate</a> · '
+                 f'<a href="{eg.DUBAI_SLUG}">Gold rate Dubai vs Kerala</a> · <a href="./#s-gulf">Compare any karat and weight</a> · '
                  '<a href="gold-rate-kochi.html">District rates in Kerala</a> · <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative.</p>')
         cta = '<div class="box"><a class="btn" href="./">Kerala gold rate today</a><p class="small">22K, 24K and 18K rates, charts and the bill calculator.</p></div>'
 
@@ -222,6 +224,10 @@ def _build(lang, base, rate, date, updated, c):
     page = (gm._page(base, SLUG, title, desc, updated, [node], crumb, main) if ml
             else eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG))
     page = page.replace('<main class="page">', hero + '<main class="page">', 1)
+    return _finish(page, ml)
+
+
+def _finish(page, ml):
     # the page links (Home, About, Contact, Privacy, language) sit at the bottom of the Gulf pages, not in the header
     m = re.search(r'<nav aria-label="Pages">.*?</nav>', page, re.S)
     if m:

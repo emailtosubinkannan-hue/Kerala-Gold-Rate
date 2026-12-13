@@ -15,6 +15,7 @@ unless called with --force. Standard library only.
 import csv
 import io
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -150,6 +151,28 @@ def pick_karat(text, karat, expect):
             if abs(v / expect - 1) <= 0.04:
                 return v
     return None
+
+
+GULF_HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gulf_history.json")
+
+
+def save_gulf_history(day, rates):
+    """Keep one row per day of the shop rates read for each country (the country pages draw their own history from it).
+    A country that could not be read on a day is simply missing that day; nothing is estimated or filled in."""
+    try:
+        with open(GULF_HIST, encoding="utf-8") as f:
+            hist = json.load(f)
+    except Exception:
+        hist = {}
+    row = hist.get(day, {})
+    for code, r in rates.items():
+        row[code] = r
+    hist[day] = row
+    keep = sorted(hist)[-800:]
+    hist = {k: hist[k] for k in keep}
+    with open(GULF_HIST, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
 
 
 def fetch_gulf(gold_usd, diag):
@@ -304,6 +327,7 @@ def main():
         sources["news"] = "Google News"
     if gulf:
         new["gulf"] = {"date": d_str(now), "src": "GoodReturns", "r": gulf}
+        save_gulf_history(d_str(now), gulf)
     new["sources"] = sources
     new["diag"] = diag
     for line in diag:

@@ -1,0 +1,306 @@
+"""One page per Gulf country for Gulf Malayalis: UAE, Saudi Arabia, Qatar, Kuwait (English and Malayalam).
+Every page is built from that country's own saved shop rates (global.json and gulf_history.json), the world gold price
+converted at the country's fixed currency peg, and facts that were checked at their official or published source.
+Nothing is invented: when the data for a country is missing, its page is simply not written."""
+import html
+import json
+import os
+import re
+
+import customs_calc
+import extra_gen as eg
+import gulf_gen as gg
+import guides_ml_gen as gm
+import pages_gen as pg
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+TOLA = 11.6638          # grams in one tola
+OZ = 31.1035            # grams in one troy ounce
+
+# Facts below were read at the source named in "src" (checked December 2026). If a rule changes, edit it here.
+COUNTRIES = [
+    dict(code="AE", slug="uae-gold-rate-today.html", en="UAE", ml="യുഎഇ", cur="AED", dec=2, peg=3.6725,
+         cn_en="dirham", cn_ml="ദിർഹം",
+         cities_en="Abu Dhabi, Dubai, Sharjah, Ajman and Al Ain", cities_ml="അബുദാബി, ദുബായ്, ഷാർജ, അജ്മാൻ, അൽ ഐൻ",
+         vat_en="The UAE charges 5% VAT. The Federal Tax Authority lists \"certain investment grade precious metals (e.g. gold, silver, of 99% purity)\" among supplies taxed at 0%. Ask the shop how VAT is shown on a jewellery invoice.",
+         vat_ml="യുഎഇയിൽ 5% വാറ്റ് ഉണ്ട്. 99% ശുദ്ധിയുള്ള നിക്ഷേപ ഗ്രേഡ് സ്വർണം, വെള്ളി പോലുള്ള ചില വിലയേറിയ ലോഹങ്ങൾക്ക് 0% നിരക്കാണെന്ന് ഫെഡറൽ ടാക്സ് അതോറിറ്റി പറയുന്നു. ആഭരണ ബില്ലിൽ വാറ്റ് എങ്ങനെ കാണിക്കുന്നു എന്ന് കടയിൽ ചോദിക്കുക.",
+         src=("UAE Federal Tax Authority, VAT FAQ", "https://tax.gov.ae/en/faq.aspx?keyword=What+sectors+will+be+zero+rated%3F"),
+         other_en="Gold rate Dubai vs Kerala", other_slug=eg.DUBAI_SLUG),
+    dict(code="SA", slug="saudi-gold-rate-today.html", en="Saudi Arabia", ml="സൗദി അറേബ്യ", cur="SAR", dec=2, peg=3.75,
+         cn_en="riyal", cn_ml="റിയാൽ",
+         cities_en="Riyadh, Jeddah, Dammam, Madinah and Makkah", cities_ml="റിയാദ്, ജിദ്ദ, ദമാം, മദീന, മക്ക",
+         vat_en="Most supplies in Saudi Arabia are taxed at the standard VAT rate of 15%, according to the Zakat, Tax and Customs Authority. Ask the shop to show VAT separately on the invoice.",
+         vat_ml="സൗദി അറേബ്യയിൽ മിക്ക വിൽപ്പനകൾക്കും 15% സ്റ്റാൻഡേർഡ് വാറ്റ് ബാധകമാണെന്ന് സകാത്ത്, ടാക്സ് ആൻഡ് കസ്റ്റംസ് അതോറിറ്റി (ZATCA) പറയുന്നു. ഇൻവോയ്സിൽ വാറ്റ് പ്രത്യേകം കാണിക്കാൻ കടയോട് ആവശ്യപ്പെടുക.",
+         src=("ZATCA, Guideline for the Retail Sector under VAT", "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-Retail-Sector-under-VAT-Provisions.pdf"),
+         other_en=None, other_slug=None),
+    dict(code="QA", slug="qatar-gold-rate-today.html", en="Qatar", ml="ഖത്തർ", cur="QAR", dec=2, peg=3.64,
+         cn_en="riyal", cn_ml="റിയാൽ",
+         cities_en="Doha", cities_ml="ദോഹ",
+         vat_en="Qatar does not charge VAT at present, so a Qatari shop price has no VAT added. A GCC-wide VAT of about 5% has been expected for years but is not in force.",
+         vat_ml="ഖത്തറിൽ നിലവിൽ വാറ്റ് ഇല്ല; അതുകൊണ്ട് ഖത്തറിലെ കടവിലയിൽ വാറ്റ് ചേർക്കപ്പെടുന്നില്ല. ജിസിസി തലത്തിൽ ഏകദേശം 5% വാറ്റ് വർഷങ്ങളായി പ്രതീക്ഷിക്കുന്നുണ്ടെങ്കിലും ഇതുവരെ നടപ്പായിട്ടില്ല.",
+         src=("PwC Worldwide Tax Summaries, Qatar (reviewed 17 September 2026)", "https://taxsummaries.pwc.com/qatar/corporate/other-taxes"),
+         other_en=None, other_slug=None),
+    dict(code="KW", slug="kuwait-gold-rate-today.html", en="Kuwait", ml="കുവൈറ്റ്", cur="KWD", dec=3, peg=0.307,
+         cn_en="dinar", cn_ml="ദിനാർ",
+         cities_en="Kuwait City, Salmiya, Hawally and Fahaheel", cities_ml="കുവൈറ്റ് സിറ്റി, സാൽമിയ, ഹവല്ലി, ഫഹാഹീൽ",
+         vat_en="Kuwait has no VAT in force. The GCC VAT agreement is still under discussion in its Parliament, so a Kuwaiti shop price has no VAT added.",
+         vat_ml="കുവൈറ്റിൽ വാറ്റ് നിലവിലില്ല. ജിസിസി വാറ്റ് കരാർ ഇപ്പോഴും പാർലമെന്റിൽ ചർച്ചയിലാണ്; അതുകൊണ്ട് കുവൈറ്റിലെ കടവിലയിൽ വാറ്റ് ചേർക്കപ്പെടുന്നില്ല.",
+         src=("PwC Worldwide Tax Summaries, Kuwait (reviewed 22 July 2026)", "https://taxsummaries.pwc.com/kuwait/corporate/other-taxes"),
+         other_en=None, other_slug=None),
+]
+BY_CODE = {c["code"]: c for c in COUNTRIES}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def _nd(v, dec):
+    return f"{v:,.{dec}f}"
+
+
+def _load(name):
+    try:
+        with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _karats(p):
+    """24K and 22K come from the shop rates; 21K and 18K are worked out from the 24K rate (pure-gold share)."""
+    l24 = p.get("24") or (p.get("22") or 0) * 24 / 22
+    l22 = p.get("22") or l24 * 22 / 24
+    if not l24:
+        return None
+    return {24: (l24, False), 22: (l22, "22" not in p), 21: (l24 * 21 / 24, True), 18: (l24 * 18 / 24, True)}
+
+
+def _world(g, c):
+    """The world gold price (USD per ounce) as 24K per gram in the country's currency, for the last ~30 days."""
+    gold = (g or {}).get("gold") or {}
+    ks = sorted(gold)[-31:]
+    if len(ks) < 10:
+        return None
+    return [(k, float(gold[k]) / OZ * c["peg"]) for k in ks]
+
+
+def _spark(pts, dec):
+    w, h, p = 320, 84, 6
+    vs = [v for _, v in pts]
+    lo, hi = min(vs), max(vs)
+    span = (hi - lo) or 1
+    xy = [(p + i * (w - 2 * p) / (len(vs) - 1), p + (h - 2 * p) * (1 - (v - lo) / span)) for i, v in enumerate(vs)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    area = f"{xy[0][0]:.1f},{h - p} " + line + f" {xy[-1][0]:.1f},{h - p}"
+    return (f'<svg class="wsp" viewBox="0 0 {w} {h}" role="img" aria-label="30-day line"><defs><linearGradient id="wsg" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" style="stop-color:#1fc58e;stop-opacity:.45"/><stop offset="1" style="stop-color:#1fc58e;stop-opacity:.03"/></linearGradient></defs>'
+            f'<polygon points="{area}" fill="url(#wsg)"/><polyline points="{line}" fill="none" stroke="#1fc58e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="{xy[-1][0]:.1f}" cy="{xy[-1][1]:.1f}" r="4" fill="#1fc58e" stroke="#fff" stroke-width="1.5"/></svg>')
+
+
+def _build(c, lang, base, rate, date, updated, calc, g, hist):
+    ml = lang == "ml"
+    code, cur, dec, peg = c["code"], c["cur"], c["dec"], c["peg"]
+    row = next((x for x in calc["rows"] if x["code"] == code), None)
+    p = ((g.get("gulf") or {}).get("r") or {}).get(code)
+    if not row or not p:
+        return None
+    usd, fk = calc["usd"], calc["fk"]
+    kt = _karats(p)
+    to_inr = lambda v: v * usd / peg
+    gd = pg.dlabel(calc["gdate"], lang) if calc["gdate"] else ("ഏറ്റവും പുതിയ അപ്ഡേറ്റ്" if ml else "the latest update")
+    kd = pg.dlabel(date, lang)
+    nm = c["ml"] if ml else c["en"]
+    l22, l24 = kt[22][0], kt[24][0]
+    inr22 = to_inr(l22)
+    diff8 = (rate - inr22) * 8
+    cheaper = diff8 >= 0
+    pct = abs(rate - inr22) / rate * 100
+    cities = c["cities_ml"] if ml else c["cities_en"]
+    vat = c["vat_ml"] if ml else c["vat_en"]
+    src_t, src_u = c["src"]
+
+    # ---- rate table: karat x (gram, pavan, tola)
+    def cell(v):
+        return (f'<span style="white-space:nowrap">{cur} {_nd(v, dec)}</span><br>'
+                f'<small style="white-space:nowrap">≈ ₹{pg.inr(to_inr(v))}</small>')
+    trs = []
+    for k in (24, 22, 21, 18):
+        v, calc_flag = kt[k]
+        tag = (" <small>(കണക്കാക്കിയത്)</small>" if ml else " <small>(calculated)</small>") if calc_flag else ""
+        trs.append(f"<tr><td><b>{k}K</b>{tag}</td><td>{cell(v)}</td><td>{cell(v * 8)}</td><td>{cell(v * TOLA)}</td></tr>")
+    th = (["കാരറ്റ്", "ഗ്രാമിന്", "പവന് (8 ഗ്രാം)", f"തോല (11.66 ഗ്രാം)"] if ml else ["Karat", "Per gram", "Per pavan (8 g)", "Per tola (11.66 g)"])
+    t_rates = eg._table(trs, th, "sm m")
+
+    # ---- the country's own saved shop-rate record
+    days = sorted(d for d in hist if hist[d].get(code))[-14:]
+    hrows = []
+    for i, d in enumerate(days):
+        q = hist[d][code]
+        v22 = q.get("22") or (q.get("24") or 0) * 22 / 24
+        pv = None
+        if i > 0:
+            pq = hist[days[i - 1]][code]
+            pv = pq.get("22") or (pq.get("24") or 0) * 22 / 24
+        ch = ""
+        if pv:
+            dv = v22 - pv
+            ch = "—" if abs(dv) < 10 ** -(dec + 1) else (("▲ +" if dv > 0 else "▼ −") + _nd(abs(dv), dec))
+        hrows.append(f"<tr><td>{pg.dlabel(d, lang)}</td><td>{cur} {_nd(v22, dec)}</td><td>₹{pg.inr(to_inr(v22))}</td><td>{ch or '—'}</td></tr>")
+    hrows.reverse()
+    hh = (["തീയതി", f"22K ({cur})", "22K ₹ ഗ്രാമിന്", "മാറ്റം"] if ml else ["Date", f"22K ({cur})", "22K in ₹ per gram", "Change"])
+    first = pg.dlabel(days[0], lang) if days else gd
+    if ml:
+        hist_note = (f"ഈ രാജ്യത്തെ ജ്വല്ലറി നിരക്ക് ഞങ്ങൾ {first} മുതൽ ദിവസവും സൂക്ഷിക്കുന്നു; ഓരോ ദിവസവും ഒരു വരി കൂടി ചേരും. "
+                     "ഒരു ദിവസത്തെ നിരക്ക് വായിക്കാൻ കഴിയാതെ പോയാൽ ആ ദിവസം വിട്ടുപോകും; ഒന്നും ഊഹിച്ച് ചേർക്കില്ല.")
+    else:
+        hist_note = (f"We have saved this country's shop rate every day since {first}, and each new day adds a row. "
+                     "If a day's rate could not be read, that day is left out; nothing is filled in by guesswork.")
+    t_hist = eg._table(hrows, hh, "sm m") if hrows else ""
+
+    # ---- world price converted at the peg (30 days)
+    wp = _world(g, c)
+    if wp:
+        a, b = wp[0][1], wp[-1][1]
+        wchg = (b - a) / a * 100
+        hi = max(wp, key=lambda x: x[1])
+        lo = min(wp, key=lambda x: x[1])
+        spark = _spark(wp, dec)
+        if ml:
+            wtxt = (f"ലോക സ്വർണവില {cur}-ൽ (24K, ഗ്രാമിന്): {pg.dlabel(wp[0][0], 'ml')}-ന് {_nd(a, dec)} → {pg.dlabel(wp[-1][0], 'ml')}-ന് {_nd(b, dec)} "
+                    f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). ഉയർന്നത് {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'ml')}), താഴ്ന്നത് {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'ml')}).")
+            wnote = f"ഇത് ലോക സ്വർണവില ({cur} ഒരു യുഎസ് ഡോളറിന് {peg:g} എന്ന സ്ഥിര നിരക്കിൽ) മാറ്റിയതാണ്, കടയിലെ വിലയല്ല. കടകൾ ഇതിന് മുകളിൽ അവരുടെ മാർജിൻ ചേർക്കുന്നതിനാൽ കടവില ഇതിൽ നിന്ന് വ്യത്യസ്തമാണ്."
+        else:
+            wtxt = (f"World gold price in {cur} (24K, per gram): {_nd(a, dec)} on {pg.dlabel(wp[0][0], 'en')} to {_nd(b, dec)} on {pg.dlabel(wp[-1][0], 'en')} "
+                    f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). High {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'en')}), low {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'en')}).")
+            wnote = (f"This is the world gold price converted at the fixed rate of {peg:g} {cur} to the US dollar. It is not a shop price: shops add their own margin, "
+                     "so the shop rate above will differ from it.")
+        w_html = f'<div class="wp">{spark}<p>{wtxt}</p></div><p class="small">{wnote}</p>'
+    else:
+        w_html = ""
+
+    # ---- text
+    t24 = f"{cur} {_nd(l24, dec)}"
+    t22 = f"{cur} {_nd(l22, dec)}"
+    if ml:
+        titles = {
+            "AE": f"യുഎഇ സ്വർണവില ഇന്ന്: 22K, 24K ദിർഹത്തിലും ₹-ലും | അബുദാബി, ദുബായ്",
+            "SA": f"സൗദി സ്വർണവില ഇന്ന്: 24K, 22K, 21K റിയാലിലും ₹-ലും | റിയാദ്, ജിദ്ദ",
+            "QA": f"ഖത്തർ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ഇന്ത്യൻ രൂപയിലും",
+            "KW": f"കുവൈറ്റ് സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും"}
+        title = titles[code]
+        desc = (f"{nm}-ൽ ഇന്ന് 22K സ്വർണം ഗ്രാമിന് {t22}, 24K {t24}; ഏകദേശം ₹{pg.inr(inr22 * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
+                f"21K, 18K, തോല വിലയും 30 ദിവസത്തെ ചലനവും.")
+        h1 = f"{nm} സ്വർണവില ഇന്ന്"
+        short = (f"{nm} 22K പവന് ഏകദേശം ₹{pg.inr(inr22 * 8)}; കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
+                 f"സ്വർണവില മാത്രം നോക്കിയാൽ ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}.")
+        rk1, rk2 = f"{nm} 22K ഗ്രാമിന്", "കേരളം 22K ഗ്രാമിന്"
+        hero_note = "സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്."
+        h_rates, n_rates = f"{nm}: കാരറ്റ് അനുസരിച്ച് ഇന്നത്തെ വില", (f"ജ്വല്ലറി നിരക്ക് ({esc(gd)}); ₹ കണക്ക് ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ. "
+                                                                  "21K, 18K എന്നിവ 24K നിരക്കിൽ നിന്ന് കണക്കാക്കിയതാണ്. പണിക്കൂലിയും നികുതിയും ഉൾപ്പെടുന്നില്ല.")
+        h_kerala = f"{nm} vs കേരളം"
+        kerala_txt = (f"{gd}-ന് {nm}-ലെ 22K ഗ്രാമിന് {t22} ആണ്, ഏകദേശം ₹{pg.inr(inr22)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)}. "
+                      f"പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}. ഇതിൽ ഇറക്കുമതി തീരുവ, ജിഎസ്ടി, പണിക്കൂലി എന്നിവ ഇല്ല; "
+                      "കേരള വിലയിൽ ഇന്ത്യയുടെ ഇറക്കുമതി തീരുവ ഉൾപ്പെട്ടിരിക്കുന്നു.")
+        h_hist, h_world = f"{nm}: ദിവസേനയുള്ള ജ്വല്ലറി നിരക്ക്", f"ലോക സ്വർണവില {cur}-ൽ: 30 ദിവസം"
+        h_local = f"{nm}-ൽ വാങ്ങും മുമ്പ്"
+        local = [("വാറ്റ്:", vat),
+                 ("നഗരങ്ങൾ:", f"ഈ പേജ് {nm}-ലെ ഒരു റഫറൻസ് ജ്വല്ലറി നിരക്കാണ്. {cities} എന്നിവിടങ്ങളിലെ ഓരോ കടയും അവരുടെ സ്വന്തം വിലയും പണിക്കൂലിയും നിശ്ചയിക്കുന്നു."),
+                 ("തോല:", f"ഒരു തോല 11.66 ഗ്രാം ആണ്. ഇന്നത്തെ 22K തോല വില {cur} {_nd(l22 * TOLA, dec)} (≈ ₹{pg.inr(inr22 * TOLA)}).")]
+        h_faq = f"{nm} സ്വർണവിലയെക്കുറിച്ച് ചോദ്യങ്ങൾ"
+        faqs = [
+            (f"{nm}-ൽ ഇന്ന് സ്വർണവില എത്രയാണ്?", f"{gd}-ന് 24K ഗ്രാമിന് {t24}, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}."),
+            (f"{nm} സ്വർണവില ഇന്ത്യൻ രൂപയിൽ എത്രയാണ്?", f"22K ഗ്രാമിന് ഏകദേശം ₹{pg.inr(inr22)}, പവന് (8 ഗ്രാം) ഏകദേശം ₹{pg.inr(inr22 * 8)} (ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ)."),
+            (f"{nm}-ൽ സ്വർണം കേരളത്തേക്കാൾ വിലകുറവാണോ?", f"{gd}-ന് 22K പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; നികുതി, പണിക്കൂലി, കസ്റ്റംസ് എന്നിവ കൂടി നോക്കണം."),
+            (f"{nm}-ൽ ഒരു തോല സ്വർണത്തിന് എത്ര?", f"22K ഒരു തോല (11.66 ഗ്രാം) {cur} {_nd(l22 * TOLA, dec)}, 24K {cur} {_nd(l24 * TOLA, dec)}."),
+        ]
+        crumb = f"{nm} സ്വർണവില"
+        back = f'<a href="gulf-gold-rate-today.html">ഗൾഫ് സ്വർണവില</a>'
+        others = " · ".join(f'<a href="{x["slug"]}">{x["ml"]}</a>' for x in COUNTRIES if x["code"] != code)
+        links = f'<p class="small">{back} · {others} · <a href="./">കേരള സ്വർണവില ഇന്ന്</a>. വില ഏകദേശമാണ്.</p>'
+        cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
+        src_lbl = "ഉറവിടം"
+        h_cust = "നാട്ടിലേക്ക് സ്വർണം കൊണ്ടുവരുമ്പോൾ"
+    else:
+        titles = {
+            "AE": "UAE Gold Rate Today: 22K, 24K in AED and ₹ | Abu Dhabi, Dubai",
+            "SA": "Saudi Gold Rate Today: 24K, 22K, 21K in SAR and ₹ | Riyadh, Jeddah",
+            "QA": "Qatar Gold Rate Today: 22K, 24K per Gram in QAR and Indian Rupees",
+            "KW": "Kuwait Gold Rate Today: 22K, 24K per Gram in KWD and Indian Rupees"}
+        title = titles[code]
+        desc = (f"{nm} gold rate today: 22K {t22} per gram, 24K {t24}; about ₹{pg.inr(inr22 * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala. "
+                "21K, 18K and tola prices, the daily record and the 30-day world price.")
+        h1 = f"{nm} Gold Rate Today"
+        short = (f"{nm} 22K is about ₹{pg.inr(inr22 * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala: "
+                 f"about ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'}.")
+        rk1, rk2 = f"{nm} 22K per gram", "Kerala 22K per gram"
+        hero_note = "Gold value only. Making charges, VAT, GST and duties are extra."
+        h_rates, n_rates = f"{nm} gold rate by karat, today", (f"Shop rates ({esc(gd)}); rupee amounts at ₹{usd:.2f} to the US dollar. 21K and 18K are worked out from the 24K rate"
+                                                                  f"{', and 22K from the 24K rate' if kt[22][1] else ''}. Making charges and taxes are not included.")
+        h_kerala = f"{nm} against Kerala"
+        kerala_txt = (f"On {gd}, 22K gold in {nm} is {t22} per gram, about ₹{pg.inr(inr22)}. Kerala's rate on {kd} is ₹{pg.inr(rate)} per gram. "
+                      f"That makes the gold about ₹{pg.inr(abs(diff8))} per pavan ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'} in {nm}. "
+                      "This leaves out import duty, GST and making charges: Kerala's price includes India's import duty on gold, which Gulf shop rates do not.")
+        h_hist, h_world = f"{nm}: the shop rate, day by day", f"World gold price in {cur}: last 30 days"
+        h_local = f"Buying gold in {nm}: what to know"
+        local = [("VAT.", vat),
+                 ("Cities.", f"This page gives one reference shop rate for {nm}. Jewellers in {cities} each set their own price and making charge, so compare at the counter."),
+                 ("Tola.", f"One tola is 11.66 g. Today's 22K tola price is {cur} {_nd(l22 * TOLA, dec)} (about ₹{pg.inr(inr22 * TOLA)}).")]
+        h_faq = f"Questions about gold in {nm}"
+        faqs = [
+            (f"What is the gold rate in {nm} today?", f"On {gd}: 24K {t24} per gram, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}. 21K and 18K are worked out from the 24K rate."),
+            (f"What is the {nm} gold rate in Indian rupees?", f"22K is about ₹{pg.inr(inr22)} per gram and ₹{pg.inr(inr22 * 8)} per pavan (8 g), at ₹{usd:.2f} to the US dollar. 24K is about ₹{pg.inr(to_inr(l24))} per gram."),
+            (f"Is gold cheaper in {nm} than in Kerala?", f"On {gd} the 22K rate in {nm} is about ₹{pg.inr(abs(diff8))} per pavan ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'} than Kerala's. That compares the gold only; making charges, taxes and Indian customs duty on gold brought home change the real cost."),
+            (f"How much is one tola of gold in {nm}?", f"One tola is 11.66 g. In {nm}, 22K is {cur} {_nd(l22 * TOLA, dec)} per tola and 24K is {cur} {_nd(l24 * TOLA, dec)}."),
+            (f"Is there VAT on gold in {nm}?", vat),
+        ]
+        crumb = f"{nm} gold rate today"
+        back = '<a href="gulf-gold-rate-today.html">Gulf gold rate today</a>'
+        others = " · ".join(f'<a href="{x["slug"]}">{x["en"]}</a>' for x in COUNTRIES if x["code"] != code)
+        dub = f' · <a href="{c["other_slug"]}">{c["other_en"]}</a>' if c.get("other_slug") else ""
+        links = f'<p class="small">{back} · {others}{dub} · <a href="./">Kerala gold rate today</a>. Rates are indicative.</p>'
+        cta = '<div class="box"><a class="btn" href="./">Kerala gold rate today</a><p class="small">22K, 24K and 18K rates, charts and the bill calculator.</p></div>'
+        src_lbl = "Source"
+        h_cust = "Bringing gold home to Kerala"
+
+    node, faq_html = eg._faq(faqs)
+    pre = "../" if ml else ""
+    crumb_home = f'<p class="crumb"><a href="./">{"ഹോം" if ml else "Home"}</a> › <a href="gulf-gold-rate-today.html">{"ഗൾഫ് സ്വർണവില" if ml else "Gulf gold rate"}</a> › {crumb}</p>'
+    local_html = "".join(f"<li><strong>{a}</strong> {esc(b)}</li>" for a, b in local)
+    src_html = f'<p class="small">{src_lbl}: <a href="{src_u}" rel="noopener" target="_blank">{esc(src_t)}</a></p>'
+    hero = (f'<section class="phero"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="phero-in">\n'
+            f'<h1>{h1}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_html(updated, lang)}\n'
+            f'<div class="rate-card"><div><span class="rk">{rk1}</span><span class="rv">{cur} {_nd(l22, dec)}</span></div>'
+            f'<div><span class="rk">{rk2}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n<p class="small">{hero_note}</p>\n</div></section>\n')
+    cust_intro = ("ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ചവർക്ക് സ്ത്രീകൾക്ക് 40 ഗ്രാം, പുരുഷന്മാർക്ക് 20 ഗ്രാം വരെ ആഭരണങ്ങൾ തീരുവയില്ലാതെ കൊണ്ടുവരാം. അധികമുള്ളത് വെളിപ്പെടുത്തി തീരുവ അടയ്ക്കണം. താഴെ കണക്കാക്കി നോക്കൂ."
+                  if ml else "Indian travellers who have lived abroad for more than a year can bring 40 g of jewellery (women) or 20 g (men) without duty; anything above must be declared and duty paid. Work it out below.")
+    main = (f"{crumb_home}\n"
+            f"<h2>{h_rates}</h2>{t_rates}<p class=\"small\">{n_rates}</p>\n"
+            f"{gg._compare_card(lang, calc['rows'], rate, usd, fk, gd, pre=cur)}\n"
+            f"<h2>{h_kerala}</h2><p>{esc(kerala_txt)}</p>\n"
+            f"{gg._notify_card(lang, calc['rows'], pre=code)}\n"
+            f"<h2>{h_hist}</h2>{t_hist}<p class=\"small\">{hist_note}</p>\n"
+            + (f"<h2>{h_world}</h2>{w_html}\n" if w_html else "")
+            + f"<h2>{h_local}</h2><ul class=\"list\">{local_html}</ul>{src_html}\n"
+            + f"<h2>{h_cust}</h2><p>{cust_intro}</p>\n{customs_calc.build(lang, rate)}\n{cta}\n"
+            + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
+    page = (gm._page(base, c["slug"], title, desc, updated, [node], crumb, main) if ml
+            else eg._page(base, c["slug"], title, desc, updated, [node], crumb, main, alt=base + "ml/" + c["slug"]))
+    page = page.replace('<main class="page">', hero + '<main class="page">', 1)
+    return gg._finish(page, ml)
+
+
+def all_pages(base, rate, date, updated, g):
+    calc = gg._calc(rate, g)
+    if not calc:
+        return {}
+    hist = _load("gulf_history.json")
+    out = {}
+    for c in COUNTRIES:
+        en = _build(c, "en", base, rate, date, updated, calc, g, hist)
+        mlp = _build(c, "ml", base, rate, date, updated, calc, g, hist)
+        if en and mlp:
+            out[c["slug"]] = en
+            out["ml/" + c["slug"]] = mlp
+    return out

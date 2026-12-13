@@ -49,8 +49,9 @@ jobs:
           git config user.name "gold-rate-bot"
           git config user.email "gold-rate-bot@users.noreply.github.com"
           git add data.json index.html sitemap.xml robots.txt img/
-          git add gold-rate-*.html gold-rate-*.csv highest-gold-rate-*.html guide-*.html gold-guides.html ml/
+          git add gold-rate-*.html gold-rate-*.csv highest-gold-rate-*.html guide-*.html gold-guides.html ml/ *-gold-rate-today.html
           if [ -f global.json ]; then git add global.json; fi
+          if [ -f gulf_history.json ]; then git add gulf_history.json; fi
           if [ -f market.json ]; then git add market.json; fi
           if ! git diff --staged --quiet; then
             git commit -m "Update gold rate"
