@@ -168,7 +168,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         f'<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{pre}icon-192.png" sizes="192x192" type="image/png">',
         f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">',
-        f'<link rel="manifest" href="{pre}manifest.webmanifest">',
+        f'<link rel="manifest" href="{pre}manifest.webmanifest?v=5">',
         f'<script type="application/ld+json">{ld_json}</script>',
     ]
     return "\n".join(lines)
