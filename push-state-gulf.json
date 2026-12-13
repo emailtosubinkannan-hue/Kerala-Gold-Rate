@@ -1,0 +1,86 @@
+{
+ "AE": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T11:56+00:00",
+  "sent": {
+   "en": {
+    "id": "70b4f41a-f346-48b3-9aeb-02ac1618ef06",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ },
+ "SA": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T10:56+00:00",
+  "sent": {
+   "en": {
+    "id": "b3c32be8-a08b-4a14-8f0a-091b27e230e2",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ },
+ "QA": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T10:56+00:00",
+  "sent": {
+   "en": {
+    "id": "",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ },
+ "KW": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T10:56+00:00",
+  "sent": {
+   "en": {
+    "id": "",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ },
+ "OM": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T11:56+00:00",
+  "sent": {
+   "en": {
+    "id": "",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ },
+ "BH": {
+  "date": "2026-12-13",
+  "sent_at": "2026-12-13T10:56+00:00",
+  "sent": {
+   "en": {
+    "id": "",
+    "recipients": null
+   },
+   "ml": {
+    "id": "",
+    "recipients": null
+   }
+  }
+ }
+}
