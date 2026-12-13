@@ -202,8 +202,14 @@ def _build(lang, base, rate, date, updated, c):
     sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
     buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
+    if ml:
+        short = (f"യുഎഇയിൽ 22K പവന് ഏകദേശം ₹{pg.inr(ae['inr'] * 8)}; കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
+                 f"സ്വർണവില മാത്രം നോക്കിയാൽ ഏകദേശം ₹{pg.inr(diff_p)} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}.")
+    else:
+        short = (f"UAE 22K is about ₹{pg.inr(ae['inr'] * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala: "
+                 f"about ₹{pg.inr(diff_p)} ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'}.")
     hero = (f'<section class="phero"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="phero-in">\n'
-            f'<h1>{h_intro}</h1>\n<p class="lead">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n'
+            f'<h1>{h_intro}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_html(updated, lang)}\n'
             f'<div class="rate-card"><div><span class="rk">{"യുഎഇ 22K ഗ്രാമിന്" if ml else "UAE 22K per gram"}</span><span class="rv">AED {ae["l22"]:,.2f}</span></div>'
             f'<div><span class="rk">{"കേരളം 22K ഗ്രാമിന്" if ml else "Kerala 22K per gram"}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n'
             f'<p class="small">{"സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്." if ml else "Gold value only. Making charges, VAT, GST and duties are extra."}</p>\n</div></section>\n')
