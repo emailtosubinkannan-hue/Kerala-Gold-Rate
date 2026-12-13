@@ -1,6 +1,7 @@
 """Dedicated Gulf page for Gulf Malayalis: gulf-gold-rate-today.html (English) and ml/gulf-gold-rate-today.html (Malayalam).
 Built from the saved Gulf shop rates and USD/INR in global.json plus today's Kerala rate. Nothing is invented:
 if the Gulf data is missing the pages are simply not written."""
+import re
 import html
 import json
 
@@ -221,6 +222,11 @@ def _build(lang, base, rate, date, updated, c):
     page = (gm._page(base, SLUG, title, desc, updated, [node], crumb, main) if ml
             else eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG))
     page = page.replace('<main class="page">', hero + '<main class="page">', 1)
+    # the page links (Home, About, Contact, Privacy, language) sit at the bottom of the Gulf pages, not in the header
+    m = re.search(r'<nav aria-label="Pages">.*?</nav>', page, re.S)
+    if m:
+        page = page.replace(m.group(0), "", 1).replace('<div class="foot-in">', '<div class="foot-in">' + m.group(0).replace('<nav ', '<nav class="foot-nav" ', 1), 1)
+        page = page.replace('<a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · ', '', 1)
     page = page.replace('<link rel="apple-touch-icon" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
     page = page.replace('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
     man = "/manifest-gulf-ml.webmanifest" if ml else "/manifest-gulf.webmanifest"
