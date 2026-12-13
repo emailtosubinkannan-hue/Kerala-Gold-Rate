@@ -62,7 +62,7 @@ def payload(app, code, lang, title, text):
         "filters": [{"field": "tag", "key": f"gulf_{code}", "relation": "=", "value": "1"},
                     {"field": "tag", "key": "glang", "relation": "=", "value": lang}],
         "headings": {"en": title}, "contents": {"en": text}, "url": url,
-        "chrome_web_icon": sp.SITE + "/icon-192.png", "chrome_web_badge": sp.SITE + "/icon-96.png", "firefox_icon": sp.SITE + "/icon-192.png",
+        "chrome_web_icon": sp.SITE + "/icon-gulf-192.png", "chrome_web_badge": sp.SITE + "/icon-96.png", "firefox_icon": sp.SITE + "/icon-gulf-192.png",
         "web_push_topic": f"kgr-gulf-{code.lower()}", "ttl": 43200, "priority": 10,
     }
 

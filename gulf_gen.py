@@ -104,7 +104,7 @@ def _notify_card(lang, rows):
 <div class="gp-n"><div class="gp-chips" role="group" aria-label="{T["h"]}">{chips}</div>
 <div class="gp-act"><button type="button" class="btn gp-go">{T["on"]}</button><button type="button" class="gp-off" hidden>{T["off"]}</button></div>
 <p class="gp-msg" role="status" aria-live="polite"></p><p class="small">{T["note"]}</p></div>
-<div class="gp-a"><button type="button" class="gp-inst">📲 {T["app"]}</button><span class="small gp-ih"></span></div>
+<div class="gp-a"><img src="/icon-gulf-192.png" width="44" height="44" alt="" class="gp-ic"><button type="button" class="gp-inst">{T["app"]}</button><span class="small gp-ih"></span></div>
 </section>'''
 
 
@@ -209,7 +209,10 @@ def _build(lang, base, rate, date, updated, c):
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     page = (gm._page(base, SLUG, title, desc, updated, [node], crumb, main) if ml
             else eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG))
-    return page.replace("</head>", '<link rel="manifest" href="/manifest.webmanifest">\n<script src="/gulf-push.js" defer></script>\n</head>', 1)
+    page = page.replace('<link rel="apple-touch-icon" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
+    page = page.replace('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
+    man = "/manifest-gulf-ml.webmanifest" if ml else "/manifest-gulf.webmanifest"
+    return page.replace("</head>", f'<link rel="manifest" href="{man}">\n<meta name="apple-mobile-web-app-title" content="Gulf Gold">\n<script src="/gulf-push.js" defer></script>\n</head>', 1)
 
 
 def all_pages(base, rate, date, updated, g):
