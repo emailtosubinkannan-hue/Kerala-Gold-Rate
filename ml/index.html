@@ -177,15 +177,21 @@ input:focus-visible,button:focus-visible,.tabs a:focus-visible{outline:2px solid
 
 /* charts */
 #chart svg,#mchart svg,#ychart svg{width:100%;height:auto;display:block}
-#chart text,#mchart text,#ychart text{fill:var(--text);font-size:9px}#chart .bar{fill:var(--gold);opacity:.55}
-#mchart,#ychart{--lc:#0e9f6e;--lcbg:#0f2a24}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mchart,:root:not([data-theme="light"]) #ychart{--lc:#1fc58e;--lcbg:#0b1d1a}}
-:root[data-theme="dark"] #mchart,:root[data-theme="dark"] #ychart{--lc:#1fc58e;--lcbg:#0b1d1a}
+#chart text,#mchart text,#ychart text{fill:var(--text);font-size:9px}#chart .bar{fill:url(#dgp)}#chart .bt{filter:drop-shadow(0 0 7px var(--glow,rgba(46,158,79,.55)))}
+#chart .gl{stroke:var(--line);stroke-width:1}#chart .av{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 4;opacity:.85}
+#chart .bv{font-size:8.5px;opacity:.78}#chart .bv.t{font-size:10px;font-weight:700;opacity:1}#chart .bl{font-size:9px;opacity:.7}#chart .bl.t{font-weight:700;opacity:1}
+#chart .bg{fill:var(--lc);opacity:.07}
+#chart .bar,#chart .bt{transform-box:fill-box;transform-origin:50% 100%;animation:barin .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barin{from{transform:scaleY(.04);opacity:0}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#chart .bar,#chart .bt{animation:none}}
+#chart,#mchart,#ychart{--lc:#0e9f6e;--lcbg:#0f2a24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #chart,:root:not([data-theme="light"]) #mchart,:root:not([data-theme="light"]) #ychart{--lc:#1fc58e;--lcbg:#0b1d1a}}
+:root[data-theme="dark"] #chart,:root[data-theme="dark"] #mchart,:root[data-theme="dark"] #ychart{--lc:#1fc58e;--lcbg:#0b1d1a}
 #mchart .ln,#ychart .ln{fill:none;stroke:var(--lc);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 #mchart .ar,#ychart .ar{opacity:1}#mchart .gl,#ychart .gl{stroke:var(--line);stroke-width:1}
 #ychart .rg{stroke:var(--lc);stroke-width:3;stroke-linecap:round;opacity:.3}
-#mchart .cur,#ychart .cur{stroke:var(--lc)!important}#mchart .curd,#ychart .curd{stroke:var(--lc)!important}
-#mchart .tip,#ychart .tip{background:var(--lcbg);color:#E8EFE6;border-color:var(--lc);border-radius:10px}#mchart .tip b,#ychart .tip b{color:var(--lc)}
+#chart .cur,#mchart .cur,#ychart .cur{stroke:var(--lc)!important}#chart .curd,#mchart .curd,#ychart .curd{stroke:var(--lc)!important}
+#chart .tip,#mchart .tip,#ychart .tip{background:var(--lcbg);color:#E8EFE6;border-color:var(--lc);border-radius:10px}#chart .tip b,#mchart .tip b,#ychart .tip b{color:var(--lc)}
 #chart,#mchart,#ychart,#achart,#gchart{position:relative}
 #chart svg,#mchart svg,#ychart svg,#achart svg,#gchart svg{touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
 #achart svg,#gchart svg{width:100%;height:auto;display:block}
@@ -1609,18 +1615,25 @@ function guide(){var g=$('guide');
  $('gr').textContent=tr('Recent range (22K/g): {0} to {1} · now {2}% of the way up',fmt.format(s.mn),fmt.format(s.mx),Math.round(p*100))}
 
 function chart(){var el=$('chart');if(!ok()){el.innerHTML='';return}
- var s=stats(),v=s.all,lab=DAYS.concat([tr('Today')]),lo=s.mn-100,hi=s.mx+100,W=360,H=190,L=8,B=24,T=16,bw=(W-2*L)/v.length;
+ var s=stats(),v=s.all,lab=DAYS.concat([tr('Today')]),lo=s.mn-100,hi=s.mx+100,W=360,H=190,L=8,B=24,T=18,bw=(W-2*L)/v.length,gw=bw-14;
  var y=function(x){return T+(H-T-B)*(1-(x-lo)/(hi-lo))};
- var tc=s.p<=0.33?'#2e9e4f':s.p<=0.66?'#f08a1c':'#d63a3a',o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+tr('Daily 22K gold price comparison')+'">';
- for(var i=0;i<v.length;i++){var x=L+i*bw+4,yy=y(v[i]),last=i==v.length-1;
-  o+='<rect class="'+(last?'':'bar')+'" x="'+x+'" y="'+yy+'" width="'+(bw-8)+'" height="'+(H-B-yy)+'" rx="3"'+(last?' style="fill:'+tc+'"':'')+'/>';
-  o+='<text x="'+(x+(bw-8)/2)+'" y="'+(yy-3)+'" text-anchor="middle">'+Math.round(v[i]).toLocaleString('en-IN')+'</text>';
-  o+='<text x="'+(x+(bw-8)/2)+'" y="'+(H-9)+'" text-anchor="middle">'+lab[i]+'</text>'}
- o+='<line x1="'+L+'" x2="'+(W-L)+'" y1="'+y(s.avg)+'" y2="'+y(s.avg)+'" stroke="#888" stroke-dasharray="4 3"/>';
+ var tc=s.p<=0.33?'#2e9e4f':s.p<=0.66?'#f08a1c':'#d63a3a',
+  rr=function(x,yy,w,h,r){r=Math.min(r,h/2,w/2);return'M'+x+','+(yy+h)+'V'+(yy+r)+'Q'+x+','+yy+' '+(x+r)+','+yy+'H'+(x+w-r)+'Q'+(x+w)+','+yy+' '+(x+w)+','+(yy+r)+'V'+(yy+h)+'Z'};
+ var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+tr('Daily 22K gold price comparison')+'" style="--glow:'+tc+'66">'
+  +'<defs><linearGradient id="dgp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lc);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--lc);stop-opacity:.14"/></linearGradient>'
+  +'<linearGradient id="dgt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+tc+'"/><stop offset="1" stop-color="'+tc+'" stop-opacity=".55"/></linearGradient></defs>';
+ for(var g=0;g<4;g++){var gy=T+(H-T-B)*g/3;o+='<line class="gl" x1="'+L+'" x2="'+(W-L)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'"/>'}
+ var n=v.length;
+ o+='<rect class="bg" x="'+(L+(n-1)*bw+2)+'" y="'+(T-12)+'" width="'+(bw-4)+'" height="'+(H-B-T+12)+'" rx="8"/>';
+ for(var i=0;i<n;i++){var x=L+i*bw+7,yy=y(v[i]),last=i==n-1,h=H-B-yy,cx=x+gw/2;
+  o+='<path class="'+(last?'bt':'bar')+'" d="'+rr(x,yy,gw,h,6)+'"'+(last?' fill="url(#dgt)"':'')+' style="animation-delay:'+(i*55)+'ms"/>';
+  o+='<text class="bv'+(last?' t':'')+'" x="'+cx+'" y="'+(yy-5)+'" text-anchor="middle">'+Math.round(v[i]).toLocaleString('en-IN')+'</text>';
+  o+='<text class="bl'+(last?' t':'')+'" x="'+cx+'" y="'+(H-9)+'" text-anchor="middle">'+lab[i]+'</text>'}
+ o+='<line class="av" x1="'+L+'" x2="'+(W-L)+'" y1="'+y(s.avg)+'" y2="'+y(s.avg)+'"/>';
  o+='<line class="cur" y1="'+T+'" y2="'+(H-B)+'" style="display:none"/><circle class="curd" r="5" style="display:none"/>';
  el.innerHTML=o+'</svg><div class="tip" hidden></div>';
- var hp=[];for(i=0;i<v.length;i++){var last2=(i==v.length-1),pv=i>0?v[i]-v[i-1]:null;
-  hp.push({x:L+i*bw+4+(bw-8)/2,y:y(v[i]),t:tipP(last2?tr('Today · {0}',dlabel(TODAYD)):dlabel(HK[i]),v[i],pv,'{0} vs previous day')})}
+ var hp=[];for(i=0;i<n;i++){var last2=(i==n-1),pv=i>0?v[i]-v[i-1]:null;
+  hp.push({x:L+i*bw+7+gw/2,y:y(v[i]),t:tipP(last2?tr('Today · {0}',dlabel(TODAYD)):dlabel(HK[i]),v[i],pv,'{0} vs previous day')})}
  attach(el,W,H,hp)}
 
 /* ===== last 30 days: rolling 22K price per pavan, smooth line, range cards ===== */
