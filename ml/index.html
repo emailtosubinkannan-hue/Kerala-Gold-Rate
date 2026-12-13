@@ -311,7 +311,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .cx-bd .cx-l{margin:0 0 4px}
 .cx-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px;padding-top:12px;border-top:2px solid var(--line);font-weight:700}
 .cx-t b{font:700 28px/1.1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
-.wtb-d{margin-top:12px}.wtb-d summary{cursor:pointer;font:600 15px var(--serif);padding:6px 0}
+.gu-go{margin:12px 0 4px}.gu-go .btn{display:inline-block;background:var(--gold);color:#1b1b1b;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:12px;min-height:44px;box-sizing:border-box}.gu-d{border-top:0;padding-top:0}.wtb-d{margin-top:12px}.wtb-d summary{cursor:pointer;font:600 15px var(--serif);padding:6px 0}
 .wtb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px}
 .wtb th{font-weight:600;color:var(--muted);font-size:12px;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
 .wtb td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
@@ -641,6 +641,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 <section class="blk b-gulf">
 <h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2>
+<p class="gu-go"><a class="btn" href="gulf-gold-rate-today.html" data-i18n>Open the Gulf gold rate page</a></p>
+<p class="leg" data-i18n>Compare six countries with Kerala, a customs duty calculator and a 10 am alert for your country.</p>
+<details class="wtb-d gu-d"><summary data-i18n>Show rates by country</summary>
 <div class="card" id="gu" hidden>
 <div class="gd" id="gusum"></div>
 <div class="kt"></div>
@@ -649,6 +652,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <div class="leg" data-i18n-html="gu_leg"><b>How to read this.</b> Each card shows the gold price in the country’s currency, then the same amount converted to rupees at today’s dollar-rupee rate, then the Kerala rate for the same weight and purity. The saving is Kerala minus the Gulf price. It covers the price of the gold only. It leaves out the 5% VAT (UAE), making charges, bank or exchange fees, and Indian customs duty on gold you bring in. Gold jewellery brought home is duty-free only up to a limit (as reported in 2026: 20 g for men and 40 g for women who lived abroad for over a year; coins and bars are not covered), and the rules can change, so check Indian customs before you buy.</div>
 </div>
 <div class="card" id="gu0" hidden><div class="gd" id="gu0t"></div></div>
+</details>
 </section>
 
 <section class="blk b-analysis">
@@ -1247,6 +1251,9 @@ var ML={
 "vs afternoon":"ഉച്ചയ്ക്കത്തേതിനെ അപേക്ഷിച്ച്",
 "#day_leg":"ഓരോ ദിവസത്തെയും രാവിലെയും ഉച്ചയ്ക്കും വൈകുന്നേരവും പ്രഖ്യാപിച്ച നിരക്ക്, ദിവസത്തിനുള്ളിൽ വില എങ്ങനെ മാറിയെന്ന് കാണാൻ. “—” എന്നാൽ ആ സമയത്തെ നിരക്ക് സൂക്ഷിച്ചിട്ടില്ല. മുൻ ദിവസങ്ങളുടെ വിവരങ്ങൾ ഇനി മുതൽ നിറഞ്ഞുവരും.",
 "Gold rates for Gulf residents":"ഗൾഫ് നിവാസികൾക്കുള്ള സ്വർണവില",
+"Open the Gulf gold rate page":"ഗൾഫ് സ്വർണവില പേജ് തുറക്കുക",
+"Compare six countries with Kerala, a customs duty calculator and a 10 am alert for your country.":"ആറ് രാജ്യങ്ങളെ കേരളവുമായി താരതമ്യം ചെയ്യാം, കസ്റ്റംസ് ഡ്യൂട്ടി കാൽക്കുലേറ്റർ, നിങ്ങളുടെ രാജ്യത്തിന് രാവിലെ 10 മണിക്ക് അലർട്ട്.",
+"Show rates by country":"രാജ്യം തിരിച്ചുള്ള വില കാണിക്കുക",
 "Gulf":"ഗൾഫ്",
 "UAE":"യുഎഇ",
 "Saudi Arabia":"സൗദി അറേബ്യ",
