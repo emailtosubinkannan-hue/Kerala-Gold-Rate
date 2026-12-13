@@ -113,7 +113,14 @@ if __name__ == "__main__":
     write("logo.svg", lockup())
     coin(192).save(os.path.join(ROOT, "icon-192.png"), optimize=True)
     coin(512).save(os.path.join(ROOT, "icon-512.png"), optimize=True)
-    tile(512, 1.04, RIM).save(os.path.join(ROOT, "icon-maskable-512.png"), optimize=True)   # coin fills the whole round icon, no green background
+    # maskable (launcher / start-up icon): the whole round coin, 66% wide, on the same green as the start-up screen,
+    # so the system start-up screen shows only the coin (no gold square) and matches the round coin shown after it
+    _c = coin(512).convert("RGBA")
+    _bg = Image.new("RGBA", (512, 512), (14, 59, 46, 255))
+    _d = int(512 * 0.66)
+    _c = _c.resize((_d, _d), Image.LANCZOS)
+    _bg.paste(_c, ((512 - _d) // 2, (512 - _d) // 2), _c)
+    _bg.save(os.path.join(ROOT, "icon-maskable-512.png"), optimize=True)
     tile(180, 1.04, RIM).convert("RGB").save(os.path.join(ROOT, "apple-touch-icon.png"), optimize=True)
     coin(48).save(os.path.join(ROOT, "favicon-48.png"), optimize=True)
     og()
