@@ -129,8 +129,8 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (faqs or FAQ)]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": base + "#website", "url": base, "name": "Kerala Gold Rate",
-         "description": site_desc, "inLanguage": ["en-IN", "ml-IN"], "publisher": {"@id": base + "#org"}},
-        {"@type": "Organization", "@id": base + "#org", "name": "Kerala Gold Rate", "url": base,
+         "alternateName": BRAND_NAMES, "description": site_desc, "inLanguage": ["en-IN", "ml-IN"], "publisher": {"@id": base + "#org"}},
+        {"@type": "Organization", "@id": base + "#org", "name": "Kerala Gold Rate", "alternateName": BRAND_NAMES, "url": base,
          "logo": {"@type": "ImageObject", "url": base + "icon-512.png", "width": 512, "height": 512},
          "sameAs": ["https://www.instagram.com/keralagoldrates.in/"]},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
@@ -317,6 +317,20 @@ def ml_copy(text, base, rate, date, updated):
     return out
 
 
+BRAND_NAMES = ["keralagoldrates.in", "KeralaGoldRates", "Kerala Gold Rates"]
+
+
+def ssr_hero(text, rate):
+    """Put today's figures straight into the page HTML (the script keeps them live), so crawlers and AI tools that do not run
+    JavaScript read real numbers instead of a dash. data-v matches, so the count-up does not replay on load."""
+    r = int(round(rate))
+    text, n1 = re.subn(r'(<b id="r22")[^>]*>[^<]*(</b>)', lambda m: f'{m.group(1)} data-v="{r}">\u20b9{inr(r)}{m.group(2)}', text, count=1)
+    text, n2 = re.subn(r'(<div class="pv" id="rp")[^>]*>[^<]*(</div>)', lambda m: f'{m.group(1)} data-v="{r * 8}">\u20b9{inr(r * 8)}{m.group(2)}', text, count=1)
+    if not (n1 and n2):
+        raise SystemExit("hero figures not found in index.html")
+    return text
+
+
 def swap(text, name, new):
     pat = re.compile(r"(<!--" + name + r":start-->)(.*?)(<!--" + name + r":end-->)", re.S)
     if not pat.search(text):
@@ -392,6 +406,7 @@ def refresh(data=None):
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     text = swap(text, "DISTRICTS", pages_gen.districts_grid("en"))
     text = swap(text, "GUIDES", guides_nav())
+    text = ssr_hero(text, rate)
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
     if mltext:
