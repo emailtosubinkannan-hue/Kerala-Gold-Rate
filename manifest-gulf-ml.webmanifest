@@ -1,11 +1,11 @@
 {
- "id": "/gulf-gold-rate-today.html",
+ "id": "/ml/gulf-gold-rate-today.html",
  "name": "Gulf Gold Rate",
  "short_name": "Gulf Gold",
  "description": "Gold rate for Gulf Malayalis: UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain against Kerala, with a morning notification.",
  "lang": "ml-IN",
  "start_url": "/ml/gulf-gold-rate-today.html?source=pwa",
- "scope": "/",
+ "scope": "/ml/gulf-gold-rate-today.html",
  "display": "standalone",
  "background_color": "#0E3B2E",
  "theme_color": "#0E3B2E",
