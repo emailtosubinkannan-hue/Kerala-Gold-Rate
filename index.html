@@ -788,11 +788,14 @@ var f0=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFra
 var REDUCE=false;
 function count(el,to){
  if(!(to>0)){el.textContent='\u2014';el.removeAttribute('data-v');return}
- var from=+el.getAttribute('data-v')||0;
+ var from=+el.getAttribute('data-v')||0,first=!el._seen;el._seen=1;
  if(el._raf)cancelAnimationFrame(el._raf);
  el.setAttribute('data-v',to);
+ /* the page HTML already holds today's rate (for crawlers); on the first run replay the count-up from 0 */
+ if(first&&from===to&&!REDUCE)from=0;
  if(REDUCE||from===to){el.textContent=f0.format(to);return}
- var t0=null,dur=from?500:800;
+ el.textContent=f0.format(from);
+ var t0=null,dur=first?900:500;
  function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
   el.textContent=f0.format(Math.round(from+(to-from)*e));
   if(k<1)el._raf=requestAnimationFrame(step);else el.textContent=f0.format(to)}
