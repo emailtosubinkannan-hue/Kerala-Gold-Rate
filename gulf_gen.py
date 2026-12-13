@@ -202,13 +202,19 @@ def _build(lang, base, rate, date, updated, c):
     sec = lambda h, n, t: f"<h2>{h}</h2>{t}<p class=\"small\">{n}</p>"
     buy_html = "".join(f"<li><strong>{a}</strong> {b}</li>" for a, b in buy)
     cus_html = "".join(f"<li>{x}</li>" for x in cus)
-    main = (f"{crumb_home}\n<h1>{h_intro}</h1>\n<p class=\"lead\">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n{_notify_card(lang, rows)}\n"
+    hero = (f'<section class="phero"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="phero-in">\n'
+            f'<h1>{h_intro}</h1>\n<p class="lead">{esc(lead)}</p>\n{pg.stamp_html(updated, lang)}\n'
+            f'<div class="rate-card"><div><span class="rk">{"യുഎഇ 22K ഗ്രാമിന്" if ml else "UAE 22K per gram"}</span><span class="rv">AED {ae["l22"]:,.2f}</span></div>'
+            f'<div><span class="rk">{"കേരളം 22K ഗ്രാമിന്" if ml else "Kerala 22K per gram"}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n'
+            f'<p class="small">{"സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്." if ml else "Gold value only. Making charges, VAT, GST and duties are extra."}</p>\n</div></section>\n')
+    main = (f"{crumb_home}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n{_notify_card(lang, rows)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
             + customs_calc.build(lang, rate)
             + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     page = (gm._page(base, SLUG, title, desc, updated, [node], crumb, main) if ml
             else eg._page(base, SLUG, title, desc, updated, [node], crumb, main, alt=base + "ml/" + SLUG))
+    page = page.replace('<main class="page">', hero + '<main class="page">', 1)
     page = page.replace('<link rel="apple-touch-icon" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
     page = page.replace('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon-gulf.png">')
     man = "/manifest-gulf-ml.webmanifest" if ml else "/manifest-gulf.webmanifest"
