@@ -216,7 +216,8 @@ def _build(lang, base, rate, date, updated, c):
             f'<div class="rate-card"><div><span class="rk">{"യുഎഇ 22K ഗ്രാമിന്" if ml else "UAE 22K per gram"}</span><span class="rv">AED {ae["l22"]:,.2f}</span></div>'
             f'<div><span class="rk">{"കേരളം 22K ഗ്രാമിന്" if ml else "Kerala 22K per gram"}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n'
             f'<p class="small">{"സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്." if ml else "Gold value only. Making charges, VAT, GST and duties are extra."}</p>\n</div></section>\n')
-    main = (f"{crumb_home}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n{_notify_card(lang, rows)}\n"
+    import gulf_country_gen as gc
+    main = (f"{crumb_home}\n{gc.hub_cards(lang, rows)}\n{_compare_card(lang, rows, rate, usd, fk, gd)}\n{_notify_card(lang, rows)}\n"
             + sec(h_t1, n_t1, tb(t1, h1))
             + customs_calc.build(lang, rate)
             + f'\n{cta}\n<h2>{h_buy}</h2><ul class="list">{buy_html}</ul>\n<h2>{h_cus}</h2><ul class="list">{cus_html}</ul>\n'

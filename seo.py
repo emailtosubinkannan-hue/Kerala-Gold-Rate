@@ -292,6 +292,8 @@ def ml_copy(text, base, rate, date, updated):
         return f'{m.group(1)}="../{v}"'
     out = re.sub(r'\b(href|src)="([^"]*)"', up, text)
     out = out.replace('href="../gulf-gold-rate-today.html"', 'href="gulf-gold-rate-today.html"')   # the Malayalam Gulf page
+    for _s in ("uae", "saudi", "qatar", "kuwait"):   # the Malayalam country pages
+        out = out.replace(f'href="../{_s}-gold-rate-today.html"', f'href="{_s}-gold-rate-today.html"')
     out = out.replace("register('sw.js')", "register('../sw.js',{scope:'../'})")
     out = out.replace("fetch('market.json?'", "fetch('../market.json?'")
     out = out.replace("fetch('global.json?'", "fetch('../global.json?'").replace("fetch('data.json?'", "fetch('../data.json?'")

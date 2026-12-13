@@ -291,6 +291,21 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     return gg._finish(page, ml)
 
 
+def hub_cards(lang, rows):
+    """Four clickable country cards (flag, name, today's 22K rate) for the Gulf hub page."""
+    ml = lang == "ml"
+    out = []
+    for c in COUNTRIES:
+        x = next((r for r in rows if r["code"] == c["code"]), None)
+        if not x:
+            continue
+        flag = gg.CUR_NAME[c["cur"]][0]
+        out.append(f'<a class="cn4" href="{c["slug"]}"><span>{flag} {c["ml"] if ml else c["en"]}</span>'
+                   f'<b>{c["cur"]} {_nd(x["l22"], c["dec"])}</b><small>{"22K ഗ്രാമിന്" if ml else "22K per gram"}</small></a>')
+    h = "രാജ്യം തിരഞ്ഞെടുക്കൂ: സ്വർണവില ഇന്ന്" if ml else "Gold rate by country"
+    return f'<section class="cn4s" aria-label="{h}"><h2>{h}</h2><div class="cn4g">{"".join(out)}</div></section>'
+
+
 def all_pages(base, rate, date, updated, g):
     calc = gg._calc(rate, g)
     if not calc:

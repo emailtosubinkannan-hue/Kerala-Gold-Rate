@@ -176,7 +176,7 @@ def dubai(base, rate, date, updated, g):
 
 <h2>Questions about Dubai and Kerala gold prices</h2>
 <div class="faq">{faq_html}</div>
-<p class="small">More: <a href="gold-rate-history.html">Kerala gold rate history</a> · <a href="{HIGH_SLUG}">Highest gold rate in Kerala</a> · <a href="gulf-gold-rate-today.html">Gulf gold rate today (UAE, Saudi, Qatar, Kuwait)</a> · <a href="uae-gold-rate-today.html">UAE gold rate today</a>. Rates are indicative.</p>"""
+<p class="small">More: <a href="gold-rate-history.html">Kerala gold rate history</a> · <a href="{HIGH_SLUG}">Highest gold rate in Kerala</a> · <a href="gulf-gold-rate-today.html">Gulf gold rate today (UAE, Saudi, Qatar, Kuwait)</a> · <a href="uae-gold-rate-today.html">UAE gold rate today</a> · <a href="saudi-gold-rate-today.html">Saudi</a> · <a href="qatar-gold-rate-today.html">Qatar</a> · <a href="kuwait-gold-rate-today.html">Kuwait</a>. Rates are indicative.</p>"""
     return _page(base, DUBAI_SLUG, title, desc, updated, [node], "Gold rate Dubai vs Kerala", main)
 
 
