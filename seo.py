@@ -47,7 +47,7 @@ FAQ = [
     ("Is it a good time to buy gold today?",
      "See the purchasing guide, market analysis, global drivers and buying strategy on this page. They use the last year of 22K prices to show the trend, momentum, support and resistance, add international gold, the dollar-rupee rate and recent gold headlines, and suggest whether to buy now, buy in parts or wait. It is a rule-based guide, not financial advice."),
     ("Where do these rates come from?",
-     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. Until AKGSMA posts the day's rate, a provisional rate is shown and the label above the price reads “Not yet verified”; it switches to “Verified AKGSMA Board Rate” once AKGSMA publishes. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
+     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
     ("How much is 10 grams of 22K gold in Kerala?",
      "Multiply the 22K rate per gram by 10. The gold price calculator on this page works out the price for any weight in grams, pavan or tola, and adds making charges and 3% GST if you want them."),
     ("What is a tola, and does Kerala use it?",
@@ -55,7 +55,7 @@ FAQ = [
     ("What does 916 mean on gold jewellery?",
      "916 is the BIS hallmark purity mark for 22K gold, which is 91.6% pure. On a hallmarked piece, look for the BIS logo, the 916 purity mark and the 6-character HUID code."),
     ("What is the AKGSMA gold rate today?",
-     "The All Kerala Gold & Silver Merchants Association (AKGSMA) announces a daily board rate that most Kerala jewellers follow. This page shows that 22K rate per gram and per pavan (8 g) at the top, and works out 24K and 18K from it. It updates by itself when AKGSMA posts the new rate. Until then, a provisional rate is shown and marked “Not yet verified”."),
+     "The All Kerala Gold & Silver Merchants Association (AKGSMA) announces a daily board rate that most Kerala jewellers follow. This page shows that 22K rate per gram and per pavan (8 g) at the top, and works out 24K and 18K from it. It updates by itself when AKGSMA posts the new rate. Until then, the latest public rate is shown."),
     ("When is the Kerala gold rate announced each day?",
      "The day's rate is usually announced in the morning and can be revised later the same day if markets move sharply. This page updates by itself when the new rate is available."),
 ]
