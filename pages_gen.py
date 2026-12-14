@@ -22,7 +22,7 @@ MONTHS = {
 }
 
 # slug, English, Malayalam, district English, district Malayalam, Malayalam "of/in X" (genitive), "in X" (locative)
-from district_content import LOCAL
+from district_content import LOCAL, LOCAL_FACTS
 CITIES = [
     ("kochi", "Kochi", "കൊച്ചി", "Ernakulam", "എറണാകുളം", "കൊച്ചിയിലെ", "കൊച്ചിയിൽ"),
     ("thiruvananthapuram", "Thiruvananthapuram", "തിരുവനന്തപുരം", "Thiruvananthapuram", "തിരുവനന്തപുരം", "തിരുവനന്തപുരത്തെ", "തിരുവനന്തപുരത്ത്"),
@@ -206,17 +206,10 @@ def city_extras(lang, city, cname, rate, date, ds, pre):
                 label = f'<a href="gold-rate-kerala-{MONTHS_LONG_EN[int(m) - 1].lower()}-{y}.html" title="{MONTHS_LONG_EN[int(m) - 1]} {y} gold rate in Kerala">{label}</a>'
         rows += f"<tr><td>{label}</td><td>₹{inr(lo * 8)}</td><td>₹{inr(hi * 8)}</td><td>{chg}</td></tr>"
     month_html = ""
-    if rows:
-        if ml:
-            month_html = (f"<h2>{city[5]} സ്വർണവില: മാസംതോറും</h2>"
-                          f"<p>{city[5]} 22K സ്വർണത്തിന്റെ പവൻ വില (8 ഗ്രാം), ഓരോ മാസത്തെയും ഏറ്റവും കുറഞ്ഞതും കൂടിയതും.</p>"
-                          f'<div style="overflow-x:auto"><table class="rt sm m"><tr><th>മാസം</th><th>കുറവ്</th><th>കൂടുതൽ</th><th>മാറ്റം</th></tr>{rows}</table></div>'
-                          f'<p class="small">മാറ്റം: മാസത്തിലെ ആദ്യത്തെയും അവസാനത്തെയും രേഖപ്പെടുത്തിയ വിലകളുടെ വ്യത്യാസം (പവന്). നിലവിലെ മാസം ഇന്നുവരെ.</p>')
-        else:
-            month_html = (f"<h2>{esc(cname)} gold rate by month</h2>"
-                          f"<p>22K gold in {esc(cname)} per pavan (8 g), month by month. Each month links to its daily table.</p>"
-                          f'<div style="overflow-x:auto"><table class="rt sm m"><tr><th>Month</th><th>Lowest</th><th>Highest</th><th>Change</th></tr>{rows}</table></div>'
-                          f'<p class="small">Change is the last saved rate of the month minus the first, per pavan. The current month counts up to today.</p>')
+    if not ml:
+        links = [f'<a href="gold-rate-kerala-{MONTHS_LONG_EN[int(ym[5:7]) - 1].lower()}-{ym[:4]}.html">{MONTHS["en"][int(ym[5:7]) - 1]} {ym[:4]}</a>' for ym in yms if ym in full][:4]
+        if links:
+            month_html = f'<p class="small">Daily Kerala rates by month: {" · ".join(links)}.</p>'
     # ---- what moves the rate, with the last 30 saved days in numbers
     recent = upto[-30:]
     drivers_html = ""
@@ -233,23 +226,13 @@ def city_extras(lang, city, cname, rate, date, ds, pre):
                       + f"ഇന്നത്തെ ഗ്രാമിന് ₹{g} എന്ന വില {n} ദിവസത്തെ ശരാശരിയായ ₹{inr(avg)}-നേക്കാൾ {pct:.1f}% {'കൂടുതലാണ്' if rate > avg else 'കുറവാണ്' if rate < avg else 'തുല്യമാണ്'}.")
             drivers_html = (
                 f"<h2>{city[5]} സ്വർണവിലയെ സ്വാധീനിക്കുന്നത് എന്തെല്ലാം</h2>"
-                f"<p>കേരളത്തിൽ എല്ലായിടത്തും AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ നിരക്കാണ്; {city[6]} ഇതുതന്നെയാണ് നിരക്ക്. ആ നിരക്കിനെ സ്വാധീനിക്കുന്ന കാര്യങ്ങൾ:</p>"
-                '<ul class="list">'
-                "<li><strong>അന്താരാഷ്ട്ര സ്വർണവില:</strong> കേരളത്തിലെ നിരക്ക് ഡോളറിലുള്ള അന്താരാഷ്ട്ര വിലയെ പിന്തുടരുന്നു. ലോകവില കൂടിയാൽ കേരളത്തിലെ നിരക്കും സാധാരണയായി ഒരു ദിവസത്തിനകം കൂടും.</li>"
-                "<li><strong>ഡോളർ–രൂപ നിരക്ക്:</strong> സ്വർണത്തിന് ഡോളറിലാണ് വില. രൂപയുടെ മൂല്യം കുറഞ്ഞാൽ ലോകവില മാറിയില്ലെങ്കിലും രൂപയിൽ വില കൂടും.</li>"
-                "<li><strong>ഇറക്കുമതി തീരുവയും നികുതിയും:</strong> ഇന്ത്യ സ്വർണം കൂടുതലും ഇറക്കുമതി ചെയ്യുന്നതിനാൽ ഇറക്കുമതി തീരുവയിലെ മാറ്റം വിലയെ ബാധിക്കും. ബില്ലിൽ 3% ജിഎസ്ടി കൂടി ചേർക്കും.</li>"
-                "<li><strong>പ്രാദേശിക ആവശ്യം:</strong> വിവാഹ സീസൺ, അക്ഷയതൃതീയ, ഓണം, വിഷു എന്നിവ കേരളത്തിൽ സ്വർണം വാങ്ങൽ കൂട്ടും; ഇത് വിലയെ പിന്തുണച്ചേക്കാം.</li></ul>"
+                f"<p>കേരളത്തിൽ എല്ലായിടത്തും AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ നിരക്കാണ്; {city[6]} ഇതുതന്നെയാണ് നിരക്ക്. ആ നിരക്ക് അന്താരാഷ്ട്ര സ്വർണവില, ഡോളർ–രൂപ നിരക്ക്, ഇറക്കുമതി തീരുവ, പ്രാദേശിക ആവശ്യം എന്നിവയെ പിന്തുടരുന്നു.</p>"
                 f"<p>{esc(move_p)}</p>"
                 f'<p class="small"><a href="{pre}gold-guides.html">കേരള സ്വർണം വാങ്ങൽ ഗൈഡുകൾ</a> (English)</p>')
         else:
             drivers_html = (
                 f"<h2>What moves the gold rate in {esc(cname)}</h2>"
-                f"<p>{esc(cname)} has no gold rate of its own. It follows the daily AKGSMA rate for Kerala, and that rate follows four things:</p>"
-                '<ul class="list">'
-                "<li><strong>World gold price.</strong> Kerala’s rate follows the international price in US dollars. When world gold rises, the Kerala rate usually rises within a day.</li>"
-                "<li><strong>Dollar-rupee rate.</strong> Gold is priced in dollars, so a weaker rupee makes gold dearer in rupees even when the world price is flat.</li>"
-                "<li><strong>Import duty and tax.</strong> India imports most of its gold, so a change in import duty moves the price. GST of 3% is added on your bill.</li>"
-                "<li><strong>Local demand.</strong> Weddings, Akshaya Tritiya, Onam and Vishu raise buying in Kerala and can support the price.</li></ul>"
+                f"<p>{esc(cname)} has no gold rate of its own. It follows the daily AKGSMA rate for Kerala, and that rate follows the world gold price, the dollar-rupee rate, import duty and local demand. The guides explain each one.</p>"
                 f"<p>Recent movement: in the last {n} saved days the rate changed on {k} days. "
                 + (f"The biggest one-day move was ₹{inr(abs(bv))} per gram (₹{inr(abs(bv) * 8)} per pavan) {'up' if bv > 0 else 'down'} on {dlabel(bd, lang)}. " if bv else "")
                 + f"Today’s ₹{g} per gram is {pct:.1f}% {'above' if rate > avg else 'below' if rate < avg else 'equal to'} the {n}-day average of ₹{inr(avg)}.</p>"
@@ -426,7 +409,10 @@ def build_page(base, lang, city, rate, date, updated, days):
     h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
     lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
-    faqs = [(q.format(**f), a.format(**f)) for q, a in (t["faq_city"] if city else t["faq_home"])]
+    _fb = t["faq_city"] if city else t["faq_home"]
+    if city:
+        _fb = [_fb[0], _fb[2]]   # the other generic questions are the same on every district page; they live on the guide pages
+    faqs = [(q.format(**f), a.format(**f)) for q, a in _fb]
     if city and slug in NEARBY:
         _nm = {c_[0]: (c_[1] if lang == "en" else c_[2]) for c_ in CITIES}
         n1, n2 = _nm[NEARBY[slug][0]], _nm[NEARBY[slug][1]]
@@ -445,6 +431,7 @@ def build_page(base, lang, city, rate, date, updated, days):
                 (f"{cname}, {n1}, {n2} എന്നിവിടങ്ങളിലെ സ്വർണവില ഒന്നുതന്നെയാണോ?",
                  f"സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ AKGSMA-യുടെ ഒരേ ദിവസ നിരക്കാണ് പിന്തുടരുന്നത്; അതിനാൽ ഒരു ദിവസം ഈ സ്ഥലങ്ങളിൽ 22K വില ഒന്നുതന്നെ. പണിക്കൂലിയും ഓഫറുകളും കടകൾ തമ്മിൽ വ്യത്യാസപ്പെടും."),
             ]
+        faqs = faqs[:-2] + faqs[-1:]   # the per-gram question repeats the first one
 
     # change versus the previous saved day
     ds = sorted(days.items())
@@ -452,7 +439,7 @@ def build_page(base, lang, city, rate, date, updated, days):
     month_html = drivers_html = ""
     if city:
         month_html, drivers_html, _xf = city_extras(lang, city, cname, rate, date, ds, pre)
-        faqs += _xf
+        pass   # the four generic buyer questions are not repeated on every district page
         if slug in LOCAL:
             faqs += LOCAL[slug][lang][2]
     change = ""
@@ -509,6 +496,10 @@ def build_page(base, lang, city, rate, date, updated, days):
         _l = LOCAL[slug][lang]
         _h = f"{city[6]} സ്വർണം വാങ്ങുമ്പോൾ" if lang == "ml" else f"Buying gold in {cname}"
         local_html = f"<h2>{esc(_h)}</h2><p>{esc(_l[0])}</p><p>{esc(_l[1])}</p>"
+        if slug in LOCAL_FACTS:
+            _ft, _fs = LOCAL_FACTS[slug][lang]
+            _sl = " · ".join(f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>' for n, u in _fs)
+            local_html += f'<p>{esc(_ft)}</p><p class="small">{"ഉറവിടം" if lang == "ml" else "Sources"}: {_sl}</p>'
     range_html = ""
     near_html = ""
     more_html = ""
@@ -731,7 +722,6 @@ def build_page(base, lang, city, rate, date, updated, days):
 {year_html}
 {range_html}
 {month_html}
-{drivers_html}
 
 <div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
 

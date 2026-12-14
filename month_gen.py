@@ -114,6 +114,61 @@ def build(base, ym, days, rate, date, updated):
         th = "".join(f"<th>{h}</th>" for h in head)
         return f'<div style="overflow-x:auto"><table class="rt {cls}"><tr>{th}</tr>{"".join(rws)}</table></div>'
 
+    # ---- how the month unfolded (all numbers computed from the saved daily rates)
+    ups = sum(1 for m_, _ in moves if m_ > 0)
+    downs = sum(1 for m_, _ in moves if m_ < 0)
+    flats = sum(1 for m_, _ in moves if m_ == 0)
+
+    def _streak(sign):
+        best = cur = 0
+        for m_, _ in sorted(moves, key=lambda x: x[1]):
+            cur = cur + 1 if (m_ > 0 if sign > 0 else m_ < 0) else 0
+            best = max(best, cur)
+        return best
+
+    rise_run, fall_run = _streak(1), _streak(-1)
+    wk = []
+    for a, b in ((1, 7), (8, 14), (15, 21), (22, 31)):
+        seg = [(d, v) for d, v in pts if a <= int(d[8:10]) <= b]
+        if seg:
+            wk.append((a, b, seg))
+    wrows = []
+    for a, b, seg in wk:
+        lastday = int(seg[-1][0][8:10])
+        rng = f"{a}–{lastday if b == 31 else b} {MONTHS_LONG[int(ym[5:7]) - 1][:3]}"
+        f0, l0 = seg[0][1], seg[-1][1]
+        wrows.append(f"<tr><td>{rng}</td><td>₹{pg.inr(f0 * 8)}</td><td>₹{pg.inr(l0 * 8)}</td><td>{_signed((l0 - f0) * 8) if l0 != f0 else '–'}</td><td>₹{pg.inr(sum(v for _, v in seg) / len(seg) * 8)}</td></tr>")
+    month_avg = {m_: sum(v for d, v in allds if d[:7] == m_) / sum(1 for d, v in allds if d[:7] == m_) for m_ in ms}
+    rank_hi = sorted(month_avg, key=lambda m_: -month_avg[m_]).index(ym) + 1
+    prev_ym = ms[ms.index(ym) - 1] if ms.index(ym) > 0 else None
+    story_p = []
+    if len(pts) > 1:
+        sp = f"Across {len(pts)} saved days{so_far}, the rate went up on {ups} {'day' if ups == 1 else 'days'}, down on {downs} and was unchanged on {flats}."
+        if rise_run > 1 or fall_run > 1:
+            sp += " The longest unbroken run was " + " and ".join(
+                x for x in ((f"{rise_run} days of rises" if rise_run > 1 else ""), (f"{fall_run} days of falls" if fall_run > 1 else "")) if x) + "."
+        story_p.append(sp)
+    if prev_ym:
+        pa = month_avg[prev_ym]
+        story_p.append(f"The {label} average of ₹{pg.inr(avg * 8)} per pavan is {_pct(avg, pa).lstrip('+−').replace('%', '%')} "
+                       f"{'above' if avg > pa else 'below' if avg < pa else 'level with'} the {name(prev_ym)} average of ₹{pg.inr(pa * 8)}.")
+    if len(ms) > 2:
+        story_p.append(f"Of the {len(ms)} months saved on this site, {label} ranks number {rank_hi} by average rate (1 is the highest).")
+    story_html = ""
+    if len(pts) > 1:
+        story_html = (f"<h2>How the rate moved in {esc(label)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in story_p)
+                      + table(wrows, ["Days", "Start (per pavan)", "End (per pavan)", "Change", "Average (per pavan)"])
+                      + '<p class="small">Start and end are the first and last saved 22K rates in each part of the month, per pavan (8 g).</p>')
+    faqs = [
+        (f"What was the highest Kerala gold rate in {label}?",
+         f"The highest 22K rate{so_far} was ₹{pg.inr(hi_v * 8)} per pavan (₹{pg.inr(hi_v)} per gram) on {pg.dlabel(hi_d, 'en')}."),
+        (f"What was the lowest Kerala gold rate in {label}?",
+         f"The lowest 22K rate{so_far} was ₹{pg.inr(lo_v * 8)} per pavan (₹{pg.inr(lo_v)} per gram) on {pg.dlabel(lo_d, 'en')}."),
+        (f"What was the average Kerala gold rate in {label}?",
+         f"Across {len(pts)} saved days{so_far}, the average 22K rate was ₹{pg.inr(avg * 8)} per pavan (₹{pg.inr(avg)} per gram)."),
+    ]
+    faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
+
     i = ms.index(ym)
     nav = []
     if i > 0:
@@ -128,6 +183,7 @@ def build(base, ym, days, rate, date, updated):
             {"@type": "ListItem", "position": 1, "name": "Kerala Gold Rate", "item": base},
             {"@type": "ListItem", "position": 2, "name": "Gold rate history", "item": base + "gold-rate-history.html"},
             {"@type": "ListItem", "position": 3, "name": label, "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
     ]}
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     head = [
@@ -160,9 +216,14 @@ def build(base, ym, days, rate, date, updated):
 {table([sum_rows], ["", "Date", "Per gram", "Per pavan"])}
 <p class="small">22K gold, AKGSMA board rate. One pavan is 8 grams. Making charges, GST and hallmarking are extra.</p>
 
+{story_html}
+
 <h2>Daily Kerala gold rate, {esc(label)}</h2>
 {table(day_rows, ["Date", "Per gram", "Per pavan", "Change per gram"], "sm m")}
 {nav_html}
+
+<h2>{esc(label)}: common questions</h2>
+<div class="faq">{faq_html}</div>
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts and the jewellery price calculator.</p></div>
 

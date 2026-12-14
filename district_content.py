@@ -145,3 +145,29 @@ LOCAL = {
                 ("കാഞ്ഞങ്ങാട്, നീലേശ്വരം എന്നിവിടങ്ങളിൽ ഏത് നിരക്കാണ്?", "സംസ്ഥാനത്തെ മറ്റിടങ്ങളിലേതുപോലെ ഒരേ ദിവസ കേരള നിരക്ക്. പണിക്കൂലിയും ഇളവുകളും ഓരോ കടയിലും വ്യത്യാസപ്പെടും.")]),
     },
 }
+
+
+# Verified local facts with their sources, only for districts where reliable published facts exist.
+# slug -> lang -> (text, [(source name, url)])
+_SRC_NM = "https://www.thenewsminute.com/kerala/three-india-s-wealthiest-jewelers-hail-kerala-s-hardly-surprising-30433"
+_SRC_WIKI = "https://en.wikipedia.org/wiki/Gold_business_in_Thrissur"
+LOCAL_FACTS = {
+    "thrissur": {
+        "en": ("According to a published estimate quoted on Wikipedia, Thrissur city has about 3,000 gold ornament manufacturing units employing around 40,000 people, and most of Kerala’s gold jewellery is made within about 25 km of the city, in places such as Cherpu, Ollur, Velur and Ammadam. The News Minute reports that Kalyan Jewellers opened its first gold store in Thrissur in 1993.",
+               [("Wikipedia: Gold business in Thrissur", _SRC_WIKI), ("The News Minute", _SRC_NM)]),
+        "ml": ("വിക്കിപീഡിയയിൽ ഉദ്ധരിച്ച ഒരു കണക്ക് പ്രകാരം തൃശൂർ നഗരത്തിൽ ഏകദേശം 3,000 സ്വർണാഭരണ നിർമാണ യൂണിറ്റുകളുണ്ട്; അവയിൽ ഏകദേശം 40,000 പേർ ജോലി ചെയ്യുന്നു. കേരളത്തിലെ സ്വർണാഭരണങ്ങളിൽ ഭൂരിഭാഗവും തൃശൂരിൽ നിന്ന് ഏകദേശം 25 കിലോമീറ്റർ ചുറ്റളവിലാണ് (ചേർപ്പ്, ഒല്ലൂർ, വേലൂർ, അമ്മാടം തുടങ്ങിയ സ്ഥലങ്ങളിൽ) നിർമിക്കുന്നത്. കല്യാൺ ജൂവലേഴ്സ് ആദ്യത്തെ സ്വർണക്കട തുറന്നത് 1993-ൽ തൃശൂരിലാണെന്ന് ദി ന്യൂസ് മിനിറ്റ് റിപ്പോർട്ട് ചെയ്യുന്നു.",
+               [("വിക്കിപീഡിയ", _SRC_WIKI), ("ദി ന്യൂസ് മിനിറ്റ്", _SRC_NM)]),
+    },
+    "kozhikode": {
+        "en": ("Kozhikode is where Malabar Gold & Diamonds began. The News Minute reports that its founder, M P Ahammed, entered the jewellery business in Kozhikode in 1993, after running a spice and copra trade from 1981.",
+               [("The News Minute", _SRC_NM)]),
+        "ml": ("മലബാർ ഗോൾഡ് ആൻഡ് ഡയമണ്ട്സ് തുടങ്ങിയത് കോഴിക്കോട്ടാണ്. സ്ഥാപകൻ എം.പി. അഹമ്മദ് 1981 മുതൽ സുഗന്ധവ്യഞ്ജന, കൊപ്ര വ്യാപാരം നടത്തിയ ശേഷം 1993-ൽ കോഴിക്കോട്ട് ആഭരണ രംഗത്തേക്ക് വന്നതായി ദി ന്യൂസ് മിനിറ്റ് റിപ്പോർട്ട് ചെയ്യുന്നു.",
+               [("ദി ന്യൂസ് മിനിറ്റ്", _SRC_NM)]),
+    },
+    "alappuzha": {
+        "en": ("Alappuzha has one of Kerala’s oldest jewellery names. The News Minute reports that K. Bhima Bhattar opened what it describes as Kerala’s first ready-made gold jewellery shop in Alappuzha in 1925; the business grew into Bhima Jewellers.",
+               [("The News Minute", _SRC_NM)]),
+        "ml": ("കേരളത്തിലെ ഏറ്റവും പഴക്കമുള്ള ആഭരണ ബ്രാൻഡുകളിലൊന്ന് ആലപ്പുഴയിൽ നിന്നാണ്. കേരളത്തിലെ ആദ്യത്തെ റെഡിമെയ്ഡ് സ്വർണാഭരണക്കട കെ. ഭീമ ഭട്ടർ 1925-ൽ ആലപ്പുഴയിൽ തുറന്നതായും അത് പിന്നീട് ഭീമ ജൂവലേഴ്സ് ആയി വളർന്നതായും ദി ന്യൂസ് മിനിറ്റ് റിപ്പോർട്ട് ചെയ്യുന്നു.",
+               [("ദി ന്യൂസ് മിനിറ്റ്", _SRC_NM)]),
+    },
+}
