@@ -471,6 +471,8 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 @keyframes mkp{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 .mk-v{flex:1;min-width:0;overflow:hidden}
 .mk-t{display:flex;width:max-content;animation:mks var(--mkd,80s) linear infinite}
+.mk-t.st{animation:none}
+.src{margin:-2px 0 10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .mk-v:hover .mk-t,.mk-v:focus-within .mk-t,.mk-v:active .mk-t{animation-play-state:paused}
 @keyframes mks{to{transform:translateX(-50%)}}
 .mk-i{display:flex;align-items:baseline;gap:6px;padding:8px 16px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.09);font-variant-numeric:tabular-nums}
@@ -577,7 +579,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 
 <section class="blk b-30" id="b30" hidden>
-<h2 id="s-30" data-i18n>Gold rate chart</h2>
+<h2 id="s-30" data-i18n>Gold rate chart</h2><p class="src" data-i18n>Data: the daily 22K rates saved on this page. A record of past rates, not a forecast.</p>
 <div class="card"><div class="sub-h" id="t30t" hidden></div>
 <div class="rng"><div class="rtd"><span data-i18n>Today</span><b id="r30t">—</b><small id="r30c"></small></div><div class="rh"><span data-i18n>Range high</span><b id="r30h">—</b></div><div class="rl"><span data-i18n>Range low</span><b id="r30l">—</b></div></div>
 <div id="tchart"></div>
@@ -586,7 +588,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-guide">
-<h2 id="s-guide" data-i18n>Purchasing guide</h2>
+<h2 id="s-guide" data-i18n>Purchasing guide</h2><p class="src" data-i18n>Rule-based estimate from the price history. Not an AKGSMA rate and not financial advice.</p>
 <div class="card" id="guide" hidden>
 <div class="lights"><div class="light l-green" id="lg"></div><div class="light l-orange" id="lo"></div><div class="light l-red" id="lr"></div></div>
 <div class="gt" id="gt"></div>
@@ -609,7 +611,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-calc">
-<h2 id="s-calc" data-i18n>Jewellery price calculator</h2>
+<h2 id="s-calc" data-i18n>Jewellery price calculator</h2><p class="src" data-i18n>Estimate only. Your jeweller’s bill may differ with the design, making charge and offers.</p>
 <div class="calc-in">
 <div class="card" id="gcx">
 <div class="cx-l" id="cx-lk" data-i18n>Gold purity</div>
@@ -664,7 +666,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-gulf">
-<h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2>
+<h2 id="s-gulf" data-i18n>Gold rates for Gulf residents</h2><p class="src" data-i18n>Shop rates reported for each country, converted to rupees. 21K and 18K are calculated from 24K. Not AKGSMA rates.</p>
 <p class="gu-go"><a class="btn" href="gulf-gold-rate-today.html" data-i18n>Open the Gulf gold rate page</a></p>
 <p class="gu-cn"><a href="uae-gold-rate-today.html" data-i18n>🇦🇪 UAE</a><a href="saudi-gold-rate-today.html" data-i18n>🇸🇦 Saudi</a><a href="qatar-gold-rate-today.html" data-i18n>🇶🇦 Qatar</a><a href="kuwait-gold-rate-today.html" data-i18n>🇰🇼 Kuwait</a></p>
 <p class="leg" data-i18n>Compare six countries with Kerala, a customs duty calculator and a 10 am alert for your country.</p>
@@ -681,7 +683,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-analysis">
-<h2 id="s-analysis" data-i18n>Market analysis</h2>
+<h2 id="s-analysis" data-i18n>Market analysis</h2><p class="src" data-i18n>Rule-based analysis of past prices. An estimate, not an AKGSMA rate and not financial advice.</p>
 <div class="card" id="ma" hidden>
 <div class="cols"><div class="col">
 <span class="badge" id="mv"></span>
@@ -704,7 +706,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-global">
-<h2 id="s-global" data-i18n>Global drivers</h2>
+<h2 id="s-global" data-i18n>Global drivers</h2><p class="src" data-i18n>International market data and headlines. These explain the trend and are not AKGSMA rates.</p>
 <div class="card" id="gl" hidden>
 <div class="cols"><div class="col">
 <span class="badge" id="gv"></span>
@@ -723,7 +725,7 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 </section>
 
 <section class="blk b-strategy">
-<h2 id="s-strategy" data-i18n>Buying strategy</h2>
+<h2 id="s-strategy" data-i18n>Buying strategy</h2><p class="src" data-i18n>Rule-based plan from the price history. An estimate, not financial advice.</p>
 <div class="card" id="st" hidden>
 <div class="cols"><div class="col">
 <div id="sdec"></div>
@@ -834,7 +836,7 @@ var ML={
 "You check the gold rate often. Add the app to your home screen.":"നിങ്ങൾ സ്വർണവില പതിവായി നോക്കാറുണ്ട്. ആപ്പ് ഹോം സ്ക്രീനിൽ ചേർക്കൂ.",
 "Last updated":"അവസാനം പുതുക്കിയത്",
 "Verified AKGSMA Board Rate":"സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്",
-"AKGSMA Board Rate":"AKGSMA ബോർഡ് നിരക്ക്",
+"AKGSMA Board Rate":"AKGSMA ബോർഡ് നിരക്ക്","Data: the daily 22K rates saved on this page. A record of past rates, not a forecast.":"ഡാറ്റ: ഈ പേജിൽ സൂക്ഷിച്ചിരിക്കുന്ന ദിവസ 22K നിരക്കുകൾ. കഴിഞ്ഞ നിരക്കുകളുടെ രേഖയാണ്, പ്രവചനമല്ല.","Rule-based estimate from the price history. Not an AKGSMA rate and not financial advice.":"വില ചരിത്രത്തിൽ നിന്നുള്ള നിയമാധിഷ്ഠിത കണക്ക്. AKGSMA നിരക്കല്ല, സാമ്പത്തിക ഉപദേശവുമല്ല.","Estimate only. Your jeweller’s bill may differ with the design, making charge and offers.":"ഏകദേശ കണക്ക് മാത്രം. ഡിസൈൻ, പണിക്കൂലി, ഓഫറുകൾ എന്നിവ അനുസരിച്ച് ജ്വല്ലറി ബിൽ വ്യത്യാസപ്പെടാം.","Shop rates reported for each country, converted to rupees. 21K and 18K are calculated from 24K. Not AKGSMA rates.":"ഓരോ രാജ്യത്തെയും കടകളിലെ റിപ്പോർട്ട് ചെയ്ത നിരക്കുകൾ, രൂപയിലേക്ക് മാറ്റിയത്. 21K, 18K എന്നിവ 24K-ൽ നിന്ന് കണക്കാക്കിയതാണ്. AKGSMA നിരക്കുകളല്ല.","Rule-based analysis of past prices. An estimate, not an AKGSMA rate and not financial advice.":"കഴിഞ്ഞ വിലകളുടെ നിയമാധിഷ്ഠിത വിശകലനം. ഒരു കണക്കാണ്, AKGSMA നിരക്കല്ല, സാമ്പത്തിക ഉപദേശവുമല്ല.","International market data and headlines. These explain the trend and are not AKGSMA rates.":"അന്താരാഷ്ട്ര വിപണി ഡാറ്റയും വാർത്താ തലക്കെട്ടുകളും. പ്രവണത വിശദീകരിക്കാനുള്ളതാണ്, AKGSMA നിരക്കുകളല്ല.","Rule-based plan from the price history. An estimate, not financial advice.":"വില ചരിത്രത്തിൽ നിന്നുള്ള നിയമാധിഷ്ഠിത പ്ലാൻ. ഒരു കണക്കാണ്, സാമ്പത്തിക ഉപദേശമല്ല.",
 "22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.":"22K ആണ് AKGSMA കേരള ബോർഡിന്റെ ഔദ്യോഗിക നിരക്ക്. മറ്റ് കാരറ്റുകൾ ഇതിൽ നിന്ന് കണക്കാക്കുന്നതാണ്.",
 "The AKGSMA board rate for today is not posted yet. Showing the latest rate from public trackers.":"ഇന്നത്തെ AKGSMA ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. പൊതു റേറ്റ് ട്രാക്കറുകളിൽ നിന്നുള്ള ഏറ്റവും പുതിയ നിരക്കാണ് കാണിക്കുന്നത്.",
 "Got it":"ശരി",
@@ -2411,9 +2413,10 @@ function mkRender(){
       cl=m.c>0?'mu':m.c<0?'md':'',ar=m.c>0?'\u25B2':m.c<0?'\u25BC':'\u2013';
   h+='<span class="mk-i"><span class="n">'+tr(MKN[m.id]||m.id)+'</span><b>'+(m.u||'')+m.p.toLocaleString('en-IN',fm)+'</b>'+
    '<span class="'+cl+'">'+ar+' '+Math.abs(m.c).toLocaleString('en-IN',fm)+' ('+(m.d>0?'+':m.d<0?'\u2212':'')+Math.abs(m.d).toFixed(2)+'%)</span></span>'});
- $('mkt').innerHTML=h+'<span aria-hidden="true" style="display:contents">'+h+'</span>';
- $('mkt').style.setProperty('--mkd',Math.max(40,MK.items.length*8)+'s');
- box.hidden=false}
+ /* the strip is written once; a second, hidden copy is added only when it is wider than the screen and has to scroll in a loop */
+ var mt=$('mkt');mt.innerHTML=h;mt.className='mk-t st';box.hidden=false;
+ if(mt.offsetWidth>mt.parentNode.clientWidth){mt.innerHTML=h+'<span aria-hidden="true" inert data-nosnippet style="display:contents">'+h+'</span>';mt.className='mk-t'}
+ mt.style.setProperty('--mkd',Math.max(40,MK.items.length*8)+'s')}
 function mkLoad(){var off=function(){$('mk').className+=' off'};fetch('market.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){MK=j;mkRender()}else off()}).catch(off)}
 mkLoad();setInterval(mkLoad,300000);
 /* ===== install banner and offline support ===== */
