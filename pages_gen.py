@@ -210,6 +210,11 @@ def city_extras(lang, city, cname, rate, date, ds, pre):
         links = [f'<a href="gold-rate-kerala-{MONTHS_LONG_EN[int(ym[5:7]) - 1].lower()}-{ym[:4]}.html">{MONTHS["en"][int(ym[5:7]) - 1]} {ym[:4]}</a>' for ym in yms if ym in full][:4]
         if links:
             month_html = f'<p class="small">Daily Kerala rates by month: {" · ".join(links)}.</p>'
+    else:
+        import month_ml_gen
+        links = [f'<a href="gold-rate-kerala-{MONTHS_LONG_EN[int(ym[5:7]) - 1].lower()}-{ym[:4]}.html">{month_ml_gen.name(ym)}</a>' for ym in yms if ym in full][:4]
+        if links:
+            month_html = f'<p class="small">മാസംതോറുമുള്ള കേരള സ്വർണവില: {" · ".join(links)}.</p>'
     # ---- what moves the rate, with the last 30 saved days in numbers
     recent = upto[-30:]
     drivers_html = ""

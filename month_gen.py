@@ -190,6 +190,7 @@ def build(base, ym, days, rate, date, updated):
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">',
         f'<link rel="canonical" href="{url}">',
+        f'<link rel="alternate" hreflang="en-IN" href="{url}">', f'<link rel="alternate" hreflang="ml-IN" href="{base}ml/{slug(ym)}">', f'<link rel="alternate" hreflang="x-default" href="{url}">',
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
         '<meta name="theme-color" content="#0E3B2E">',
         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kerala Gold Rate">',
@@ -211,6 +212,7 @@ def build(base, ym, days, rate, date, updated):
 <h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p>
 {pg.stamp_html(updated, "en")}
+<p class="small"><a href="ml/{slug(ym)}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a></p>
 
 <h2>{esc(label)} at a glance</h2>
 {table([sum_rows], ["", "Date", "Per gram", "Per pavan"])}

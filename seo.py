@@ -21,6 +21,7 @@ import re
 import pages_gen
 import history_gen
 import month_gen
+import month_ml_gen
 import extra_gen
 import gulf_gen
 import gulf_country_gen
@@ -437,6 +438,7 @@ def refresh(data=None):
     extra.update(guides_ml_gen.all_pages(base, rate, date, updated))
     extra.update(qa_gen.all_pages(base, rate, date, updated, data.get("days", {})))
     extra.update(qa_ml_gen.all_pages(base, rate, date, updated, data.get("days", {})))
+    extra.update(month_ml_gen.all_pages(base, rate, date, updated, data.get("days", {})))
     extra.update(gulf_gen.all_pages(base, rate, date, updated, gdata))
     extra.update(gulf_country_gen.all_pages(base, rate, date, updated, gdata))
     for rel, content in extra.items():
