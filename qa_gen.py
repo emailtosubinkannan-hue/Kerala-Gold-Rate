@@ -54,9 +54,9 @@ def gram(base, rate, date, updated, days):
         chg = (f"That is {_signed(diff)} per gram compared with {pg.dlabel(pd_, 'en')}." if round(diff) else
                f"That is unchanged compared with {pg.dlabel(pd_, 'en')}.")
     rows = ""
-    for n in (1, 2, 4, 5, 8, 10, 20, 50, 100):
+    for n in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 20, 50, 100):
         gold, b = pg.bill(rate, n)
-        lab = f"{n} gram" + ("" if n == 1 else "s") + (" (1 pavan)" if n == 8 else "")
+        lab = f"{n:g} gram" + ("" if n == 1 else "s") + (" (1 pavan)" if n == 8 else "")
         rows += f"<tr><td>{lab}</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
     pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rate * k / 22)}</td><td>₹{pg.inr(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
     hist = ""

@@ -429,7 +429,7 @@ def pavan(base, rate, date, updated, days):
         chg = (f"That is {chg} ₹{pg.inr(abs(diff))} per pavan compared with {pg.dlabel(pd, 'en')}." if diff else
                f"That is unchanged compared with {pg.dlabel(pd, 'en')}.")
     rows = ""
-    for lbl, n in (("¼ pavan", 2), ("½ pavan", 4), ("1 pavan", 8), ("2 pavan", 16), ("3 pavan", 24), ("4 pavan", 32), ("5 pavan", 40), ("10 pavan", 80)):
+    for lbl, n in (("¼ pavan", 2), ("½ pavan", 4), ("1 pavan", 8), ("1½ pavan", 12), ("2 pavan", 16), ("2½ pavan", 20), ("3 pavan", 24), ("4 pavan", 32), ("5 pavan", 40), ("10 pavan", 80), ("15 pavan", 120), ("20 pavan", 160), ("25 pavan", 200), ("50 pavan", 400)):
         gold, b = pg.bill(rate, n)
         rows += f"<tr><td>{lbl} ({n} g)</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
     pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rate * k / 22)}</td><td>₹{pg.inr(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
@@ -451,7 +451,7 @@ def pavan(base, rate, date, updated, days):
         ("How much is 1 pavan in India?",
          f"A pavan is the Kerala unit for 8 grams of gold, and the rate here is the Kerala board rate: ₹{pv} on {pg.dlabel(date, 'en')}. "
          "India has no single national rate, so other states can differ slightly."),
-        ("How many grams is 1 pavan?", "One pavan is 8 grams. In English it is also called a sovereign."),
+        ("How many grams is 1 pavan?", "One pavan is 8 grams. It is also spelled pavan, pawan or pawn, and in English it is called a sovereign (8 g in this sense), so 1 sovereign of gold in Kerala means the same 8 grams."),
         ("What is the price of half a pavan?", f"Half a pavan is 4 grams. On {pg.dlabel(date, 'en')} that is ₹{pg.inr(rate * 4)} for the gold alone in 22K."),
         ("What is the price of 1 pavan in 24K and 18K?",
          f"On {pg.dlabel(date, 'en')}, 1 pavan of 24K gold is ₹{pg.inr(rate * 24 / 22 * 8)} and 1 pavan of 18K gold is ₹{pg.inr(rate * 18 / 22 * 8)}."),
