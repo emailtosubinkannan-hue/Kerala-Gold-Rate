@@ -411,7 +411,9 @@ def refresh(data=None):
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
-    text = swap(text, "SUMMARY", pages_gen.home_summary_html(rate, date, data.get("days", {})))
+    _sm = pages_gen.home_summary_lines(rate, date, data.get("days", {}))
+    for _k in ("CHART", "DAY", "CALC", "MA", "ST"):
+        text = swap(text, "SUM_" + _k, _sm.get(_k.lower(), ""))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     text = swap(text, "DISTRICTS", pages_gen.districts_grid("en"))
     text = swap(text, "GUIDES", guides_nav())

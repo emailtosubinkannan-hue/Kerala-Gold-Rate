@@ -839,39 +839,51 @@ def home_rates_html(rate, r18, date, days):
         + month_links + more_links +
         '</div>')
 
-def home_summary_html(rate, date, days):
-    """Short text summaries of the sections that are drawn by JavaScript (chart, day history, calculator, market
-    analysis, buying strategy), worked out only from the saved daily rates and written into the HTML.
-    Screen-reader text (class sr): the visible page is unchanged."""
+def home_summary_lines(rate, date, days):
+    """One short line (English + Malayalam) for each section the page draws with JavaScript, written into the HTML.
+    Worked out only from the saved daily rates. Returns {"chart","day","calc","ma","st"} -> html, or {} when too little data."""
     ds = sorted((d_, v) for d_, v in days.items() if d_ <= date)
     if len(ds) < 2:
-        return ""
-    P = lambda v: "\u20b9" + inr(v * 8)
+        return {}
     last7, last30 = ds[-7:], ds[-30:]
     avg7 = sum(v for _, v in last7) / len(last7)
-    hi, lo = max(last30, key=lambda x: (x[1], x[0])), min(last30, key=lambda x: (x[1], x[0]))
     avg30 = sum(v for _, v in last30) / len(last30)
+    hi, lo = max(last30, key=lambda x: (x[1], x[0])), min(last30, key=lambda x: (x[1], x[0]))
     first = last30[0]
     chg = rate - first[1]
     pos = (rate - lo[1]) / (hi[1] - lo[1]) * 100 if hi[1] != lo[1] else 50
-    mv = [(ds[i][1] - ds[i - 1][1]) for i in range(len(ds) - len(last30) + 1 if len(ds) > len(last30) else 1, len(ds))]
+    mv = [last30[i][1] - last30[i - 1][1] for i in range(1, len(last30))]
     ups, downs = sum(1 for m in mv if m > 0), sum(1 for m in mv if m < 0)
     gold, total = bill(rate, 10)
-    pv = ds[-2][1]
+    pd_, pv = ds[-2]
     dd = rate - pv
-    day = ("unchanged from" if dd == 0 else ("up \u20b9%s a gram from" % inr(abs(dd)) if dd > 0 else "down \u20b9%s a gram from" % inr(abs(dd))))
-    h = lambda x: x
-    return (
-        '<div class="sr" id="home-summary">'
-        f'<h2>Kerala gold rate summary, {dlabel(date, "en")}</h2>'
-        f'<p>Gold rate chart: over the last {len(last30)} saved days the 22K rate ranged from \u20b9{inr(lo[1])} a gram ({P(lo[1])} a pavan) on {dlabel(lo[0], "en")} '
-        f'to \u20b9{inr(hi[1])} a gram ({P(hi[1])} a pavan) on {dlabel(hi[0], "en")}. The average was \u20b9{inr(avg30)} a gram and the 7-day average is \u20b9{inr(avg7)} a gram ({P(avg7)} a pavan).</p>'
-        f'<p>Day history: today\u2019s 22K rate of \u20b9{inr(rate)} a gram is {day} \u20b9{inr(pv)} on {dlabel(ds[-2][0], "en")}. '
-        f'Over the last {len(last30)} saved days the rate rose on {ups} days and fell on {downs} days.</p>'
-        f'<p>Jewellery price calculator: a 10 g ornament at today\u2019s rate has gold worth \u20b9{inr(gold)}; with a 10% making charge and 3% GST the example bill is \u20b9{inr(total)}. The calculator on this page lets you change the weight, karat and making charge.</p>'
-        f'<p>Market analysis: compared with {dlabel(first[0], "en")}, the 22K rate is {"up" if chg > 0 else "down" if chg < 0 else "unchanged"}'
-        + (f' \u20b9{inr(abs(chg))} a gram ({abs(chg) / first[1] * 100:.1f}%)' if chg else '') +
-        f'. It is {inr(rate - avg30) if rate >= avg30 else inr(avg30 - rate)} rupees a gram {"above" if rate >= avg30 else "below"} the {len(last30)}-day average. This is a record of past rates, not a forecast.</p>'
-        f'<p>Buying strategy: today\u2019s rate sits {pos:.0f}% of the way from the {len(last30)}-day low to the {len(last30)}-day high. '
-        'The strategy section on this page turns the price history into a rule-based plan; it is an estimate and not financial advice.</p>'
-        '</div>')
+    dm = lambda d_, lg: f"{int(d_[8:10])} {MONTHS[lg][int(d_[5:7]) - 1]}"
+    R = lambda n: "\u20b9" + inr(n)
+    B = lambda t: f"<b>{t}</b>"
+    pct = f"{abs(chg) / first[1] * 100:.1f}%"
+    da = abs(rate - avg30)
+
+    def both(en, ml):
+        return f'<p class="sum"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></p>'
+
+    day_en = "unchanged from" if dd == 0 else f"{'up' if dd > 0 else 'down'} {R(abs(dd))} from"
+    day_ml = "മാറ്റമില്ല," if dd == 0 else f"{R(abs(dd))} {'കൂടി' if dd > 0 else 'കുറഞ്ഞു'},"
+    chg_en = "unchanged" if chg == 0 else f"{'up' if chg > 0 else 'down'} {R(abs(chg))} ({pct})"
+    chg_ml = "മാറ്റമില്ല" if chg == 0 else f"{R(abs(chg))} {'കൂടുതൽ' if chg > 0 else 'കുറവ്'} ({pct})"
+    return {
+        "chart": both(
+            f"30 days, per gram: high {B(R(hi[1]))} ({dm(hi[0], 'en')}) \u00b7 low {B(R(lo[1]))} ({dm(lo[0], 'en')}) \u00b7 7-day average {B(R(avg7))}",
+            f"30 ദിവസം, ഗ്രാമിന്: ഉയർന്നത് {B(R(hi[1]))} ({dm(hi[0], 'ml')}) \u00b7 കുറഞ്ഞത് {B(R(lo[1]))} ({dm(lo[0], 'ml')}) \u00b7 7 ദിവസ ശരാശരി {B(R(avg7))}"),
+        "day": both(
+            f"Today {B(R(rate))} per gram, {day_en} {R(pv)} on {dm(pd_, 'en')} \u00b7 {ups} rises and {downs} falls in 30 days",
+            f"ഇന്ന് ഗ്രാമിന് {B(R(rate))}; {dm(pd_, 'ml')}-ലെ {R(pv)}-നേക്കാൾ {day_ml.rstrip(',')} \u00b7 30 ദിവസത്തിൽ {ups} തവണ കൂടി, {downs} തവണ കുറഞ്ഞു"),
+        "calc": both(
+            f"Example: 10 g with 10% making charge and 3% GST \u2248 {B(R(total))} (gold alone {R(gold)})",
+            f"ഉദാഹരണം: 10 ഗ്രാം, 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും \u2248 {B(R(total))} (സ്വർണം മാത്രം {R(gold)})"),
+        "ma": both(
+            f"Since {dm(first[0], 'en')}: {B(chg_en)} per gram \u00b7 {R(da)} {'above' if rate >= avg30 else 'below'} the 30-day average",
+            f"{dm(first[0], 'ml')} മുതൽ ഗ്രാമിന് {B(chg_ml)} \u00b7 30 ദിവസ ശരാശരിയേക്കാൾ {R(da)} {'മുകളിൽ' if rate >= avg30 else 'താഴെ'}"),
+        "st": both(
+            f"Today sits {B(f'{pos:.0f}%')} of the way from the 30-day low to the 30-day high",
+            f"ഇന്നത്തെ വില 30 ദിവസത്തെ കുറഞ്ഞ വിലയിൽ നിന്ന് ഉയർന്ന വിലയിലേക്കുള്ള ദൂരത്തിന്റെ {B(f'{pos:.0f}%')} ആണ്"),
+    }

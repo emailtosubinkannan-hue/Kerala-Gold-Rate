@@ -471,6 +471,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 .mk-v{flex:1;min-width:0;overflow:hidden}
 .mk-t{display:flex;width:max-content;animation:mks var(--mkd,80s) linear infinite}
 .mk-t.st{animation:none}
+.sum{margin:2px 0 12px;padding:6px 10px;border-left:3px solid var(--zari);border-radius:0 8px 8px 0;background:rgba(176,138,46,.09);font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.sum b{color:var(--text);font-weight:650}
+html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml{display:none}
 .src{margin:-2px 0 10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .mk-v:hover .mk-t,.mk-v:focus-within .mk-t,.mk-v:active .mk-t{animation-play-state:paused}
 @keyframes mks{to{transform:translateX(-50%)}}
@@ -582,6 +585,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 <!--SUMMARY:end-->
 <section class="blk b-30" id="b30" hidden>
 <h2 id="s-30" data-i18n>Gold rate chart</h2><p class="src" data-i18n>Data: the daily 22K rates saved on this page. A record of past rates, not a forecast.</p>
+<!--SUM_CHART:start-->
+<p class="sum"><span class="s-en">30 days, per gram: high <b>₹12,615</b> (15 Nov) · low <b>₹11,300</b> (25 Nov) · 7-day average <b>₹11,904</b></span><span class="s-ml" lang="ml">30 ദിവസം, ഗ്രാമിന്: ഉയർന്നത് <b>₹12,615</b> (15 നവം) · കുറഞ്ഞത് <b>₹11,300</b> (25 നവം) · 7 ദിവസ ശരാശരി <b>₹11,904</b></span></p>
+<!--SUM_CHART:end-->
 <div class="card"><div class="sub-h" id="t30t" hidden></div>
 <div class="rng"><div class="rtd"><span data-i18n>Today</span><b id="r30t">—</b><small id="r30c"></small></div><div class="rh"><span data-i18n>Range high</span><b id="r30h">—</b></div><div class="rl"><span data-i18n>Range low</span><b id="r30l">—</b></div></div>
 <div id="tchart"></div>
@@ -603,6 +609,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 <section class="blk b-day">
 <h2 id="s-day" data-i18n>Day history</h2>
+<!--SUM_DAY:start-->
+<p class="sum"><span class="s-en">Today <b>₹11,775</b> per gram, down ₹90 from ₹11,865 on 13 Dec · 10 rises and 14 falls in 30 days</span><span class="s-ml" lang="ml">ഇന്ന് ഗ്രാമിന് <b>₹11,775</b>; 13 ഡിസം-ലെ ₹11,865-നേക്കാൾ ₹90 കുറഞ്ഞു · 30 ദിവസത്തിൽ 10 തവണ കൂടി, 14 തവണ കുറഞ്ഞു</span></p>
+<!--SUM_DAY:end-->
 <div class="card" id="dh" hidden>
 <div class="sub-h" data-i18n>Today, step by step</div>
 <div class="hz" id="dtoday"></div>
@@ -614,6 +623,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 <section class="blk b-calc">
 <h2 id="s-calc" data-i18n>Jewellery price calculator</h2><p class="src" data-i18n>Estimate only. Your jeweller’s bill may differ with the design, making charge and offers.</p>
+<!--SUM_CALC:start-->
+<p class="sum"><span class="s-en">Example: 10 g with 10% making charge and 3% GST ≈ <b>₹1,33,411</b> (gold alone ₹1,17,750)</span><span class="s-ml" lang="ml">ഉദാഹരണം: 10 ഗ്രാം, 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ≈ <b>₹1,33,411</b> (സ്വർണം മാത്രം ₹1,17,750)</span></p>
+<!--SUM_CALC:end-->
 <div class="calc-in">
 <div class="card" id="gcx">
 <div class="cx-l" id="cx-lk" data-i18n>Gold purity</div>
@@ -686,6 +698,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 <section class="blk b-analysis">
 <h2 id="s-analysis" data-i18n>Market analysis</h2><p class="src" data-i18n>Rule-based analysis of past prices. An estimate, not an AKGSMA rate and not financial advice.</p>
+<!--SUM_MA:start-->
+<p class="sum"><span class="s-en">Since 15 Nov: <b>down ₹840 (6.7%)</b> per gram · ₹76 below the 30-day average</span><span class="s-ml" lang="ml">15 നവം മുതൽ ഗ്രാമിന് <b>₹840 കുറവ് (6.7%)</b> · 30 ദിവസ ശരാശരിയേക്കാൾ ₹76 താഴെ</span></p>
+<!--SUM_MA:end-->
 <div class="card" id="ma" hidden>
 <div class="cols"><div class="col">
 <span class="badge" id="mv"></span>
@@ -728,6 +743,9 @@ html.loading main,html.loading .hero-in,html.loading .zari,html.loading .mk,html
 
 <section class="blk b-strategy">
 <h2 id="s-strategy" data-i18n>Buying strategy</h2><p class="src" data-i18n>Rule-based plan from the price history. An estimate, not financial advice.</p>
+<!--SUM_ST:start-->
+<p class="sum"><span class="s-en">Today sits <b>36%</b> of the way from the 30-day low to the 30-day high</span><span class="s-ml" lang="ml">ഇന്നത്തെ വില 30 ദിവസത്തെ കുറഞ്ഞ വിലയിൽ നിന്ന് ഉയർന്ന വിലയിലേക്കുള്ള ദൂരത്തിന്റെ <b>36%</b> ആണ്</span></p>
+<!--SUM_ST:end-->
 <div class="card" id="st" hidden>
 <div class="cols"><div class="col">
 <div id="sdec"></div>
