@@ -516,7 +516,7 @@ def build_page(base, lang, city, rate, date, updated, days):
                          f'<li><a href="gold-rate-history.html">Kerala gold rate history</a></li></ul>')
         else:
             more_html = (f'<h2>കൂടുതൽ സ്വർണവില പേജുകൾ</h2><ul class="list"><li><a href="gold-rate-1-gram-22k-today.html">1 ഗ്രാം 22K സ്വർണവില ഇന്ന്</a></li>'
-                         f'<li><a href="../gold-rate-1-pavan-kerala.html">1 പവൻ സ്വർണവില ഇന്ന് (English)</a></li>'
+                         f'<li><a href="gold-rate-1-pavan-kerala.html">1 പവൻ സ്വർണവില ഇന്ന്</a></li>'
                          f'<li><a href="will-gold-rate-increase-in-kerala.html">കേരളത്തിൽ സ്വർണവില കൂടുമോ?</a></li>'
                          f'<li><a href="../gold-rate-history.html">സ്വർണവില ചരിത്രം (English)</a></li></ul>')
     if city and lang == "en" and slug in NEARBY:

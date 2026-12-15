@@ -65,7 +65,7 @@ def _more(cur):
              (gg.G6, "ഉത്സവ, വിവാഹ ഡിമാൻഡ്: കേരളത്തിലെ സ്വർണവിലയെ ബാധിക്കുമോ?")]
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items if h != cur)
     return (f'<h2>കൂടുതൽ സ്വർണ ഗൈഡുകൾ</h2><ul class="list">{li}</ul>'
-            f'<p class="small">തത്സമയ വില: <a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a> · <a href="../{gg.PAVAN}">1 പവൻ സ്വർണവില (English)</a> · '
+            f'<p class="small">തത്സമയ വില: <a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a> · <a href="{gg.PAVAN}">1 പവൻ സ്വർണവില</a> · '
             f'<a href="../gold-rate-history.html">വില ചരിത്രം (English)</a>. സാമ്പത്തിക ഉപദേശമല്ല; വിലകൾ സൂചകമാണ്.</p>')
 
 

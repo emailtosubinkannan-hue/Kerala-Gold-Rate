@@ -100,9 +100,79 @@ def gram(base, rate, date, updated, days):
 <h2>ആളുകൾ ചോദിക്കുന്ന ചോദ്യങ്ങൾ</h2>
 <div class="faq">{faq_html}</div>
 <h2>കൂടുതൽ</h2>
-<ul class="list"><li><a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a></li><li><a href="../{gg.PAVAN}">1 പവൻ സ്വർണവില ഇന്ന് (English)</a></li><li><a href="{qa.WILL}">കേരളത്തിൽ സ്വർണവില കൂടുമോ?</a></li><li><a href="gold-rate-kochi.html">കൊച്ചിയിലെ സ്വർണവില</a></li></ul>
+<ul class="list"><li><a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a></li><li><a href="{gg.PAVAN}">1 പവൻ സ്വർണവില ഇന്ന്</a></li><li><a href="{qa.WILL}">കേരളത്തിൽ സ്വർണവില കൂടുമോ?</a></li><li><a href="gold-rate-kochi.html">കൊച്ചിയിലെ സ്വർണവില</a></li></ul>
 <p class="small">വിലകൾ സൂചകമാണ്; സാമ്പത്തിക ഉപദേശമല്ല.</p>"""
     return gm._page(base, qa.GRAM, title, desc, updated, [_art(base, qa.GRAM, title, desc, updated), node], "1 ഗ്രാം 22K സ്വർണവില", main)
+
+
+def pavan(base, rate, date, updated, days):
+    g, pv = pg.inr(rate), pg.inr(rate * 8)
+    dl = D(date)
+    title = f"1 പവൻ സ്വർണവില ഇന്ന് കേരളത്തിൽ: ₹{pv} (22K, 8 ഗ്രാം)"
+    desc = f"{dl}: കേരളത്തിൽ 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. അര പവൻ മുതൽ 50 പവൻ വരെ, 24K, 18K, പണിക്കൂലിയും ജിഎസ്ടിയും ചേർന്ന ബിൽ."
+    ds = sorted(days.items())
+    prev = [(d_, v) for d_, v in ds if d_ < date]
+    chg = ""
+    if prev:
+        pd_, pvv = prev[-1]
+        diff = round((rate - pvv) * 8)
+        chg = (f"{D(pd_)}-ലെ വിലയെക്കാൾ പവന് {_signed(diff)}." if diff else f"{D(pd_)}-ലെ വിലയിൽ നിന്ന് മാറ്റമില്ല.")
+    rows = ""
+    for lbl, n in (("¼ പവൻ", 2), ("½ പവൻ", 4), ("1 പവൻ", 8), ("1½ പവൻ", 12), ("2 പവൻ", 16), ("2½ പവൻ", 20), ("3 പവൻ", 24), ("4 പവൻ", 32),
+                   ("5 പവൻ", 40), ("10 പവൻ", 80), ("15 പവൻ", 120), ("20 പവൻ", 160), ("25 പവൻ", 200), ("50 പവൻ", 400)):
+        gold, b = pg.bill(rate, n)
+        rows += f"<tr><td>{lbl} ({n} ഗ്രാം)</td><td>{R(gold)}</td><td>{R(b)}</td></tr>"
+    pur = "".join(f"<tr><td>{k}K</td><td>{R(rate * k / 22)}</td><td>{R(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    hist = ""
+    last = ds[-10:][::-1]
+    for i, (d_, v) in enumerate(last):
+        j = len(ds) - 1 - i
+        pvv = ds[j - 1][1] if j > 0 else None
+        df = None if pvv is None else (v - pvv) * 8
+        ch = "–" if not df else ("+" if df > 0 else "−") + R(abs(df))
+        hist += f"<tr><td>{D(d_)}</td><td>{R(v * 8)}</td><td>{ch}</td></tr>"
+    b8 = pg.bill(rate, 8)[1]
+    faqs = [
+        ("ഇന്ന് 1 പവൻ സ്വർണത്തിന് കേരളത്തിൽ എത്രയാണ് വില?",
+         f"{dl}-ന് 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv} ആണ് (സ്വർണത്തിന്റെ വില മാത്രം). 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ ഏകദേശ ബിൽ ₹{pg.inr(b8)}."),
+        ("1 പവൻ എന്നാൽ എത്ര ഗ്രാം?",
+         "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഇംഗ്ലീഷിൽ ഇതിനെ സോവറിൻ (sovereign) എന്നും പവൻ, പവൺ, pawan, pawn എന്നും എഴുതാറുണ്ട്; 1 സോവറിൻ സ്വർണം എന്നാൽ കേരളത്തിൽ അതേ 8 ഗ്രാം തന്നെ."),
+        ("ഒരു പവൻ സ്വർണം എങ്ങനെ കണക്കാക്കാം?", f"ഗ്രാം നിരക്കിനെ 8 കൊണ്ട് ഗുണിക്കുക: ₹{g} × 8 = ₹{pv} ({dl})."),
+        ("അര പവന് ഇന്ന് എത്രയാണ് വില?", f"അര പവൻ എന്നാൽ 4 ഗ്രാം. {dl}-ന് 22K സ്വർണത്തിന് ₹{pg.inr(rate * 4)} (സ്വർണത്തിന്റെ വില മാത്രം)."),
+        ("24K, 18K സ്വർണത്തിൽ 1 പവന് എത്രയാണ്?", f"{dl}-ന് 1 പവൻ 24K സ്വർണത്തിന് ₹{pg.inr(rate * 24 / 22 * 8)}, 18K സ്വർണത്തിന് ₹{pg.inr(rate * 18 / 22 * 8)}."),
+        ("ജ്വല്ലറി പറയുന്ന പവൻ വില ഇവിടത്തെക്കാൾ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
+         "ഇവിടെ കാണിക്കുന്നത് സ്വർണത്തിന്റെ വില മാത്രമാണ്. ആഭരണ ബില്ലിൽ പണിക്കൂലി, 3% ജിഎസ്ടി, ചിലപ്പോൾ കല്ലുകൾക്കോ വേസ്റ്റേജിനോ ഉള്ള കിഴിവും ഉണ്ടാകും."),
+        ("കൊച്ചി, തൃശൂർ, കോഴിക്കോട് എന്നിവിടങ്ങളിൽ പവൻ വില ഒന്നുതന്നെയാണോ?",
+         "കേരളത്തിലെ ജ്വല്ലറികൾ മിക്കവാറും ഒരേ ദൈനംദിന ബോർഡ് നിരക്കാണ് പിന്തുടരുന്നത്, അതിനാൽ പവൻ നിരക്ക് സംസ്ഥാനത്ത് എല്ലായിടത്തും ഒന്നുതന്നെ. പണിക്കൂലിയും ഓഫറുകളും കടകൾ തോറും വ്യത്യാസപ്പെടും."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">ഹോം</a> › 1 പവൻ സ്വർണവില</p>
+<h1>ഇന്നത്തെ 1 പവൻ സ്വർണവില (കേരളം)</h1>
+<p class="lead">{esc(dl)}: കേരളത്തിൽ 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. ഗ്രാമിന് ₹{g}. {esc(chg)}</p>
+{pg.stamp_html(updated, "ml")}
+<p class="small"><a href="../{gg.PAVAN}" hreflang="en-IN" lang="en-IN">Read this page in English</a></p>
+<div class="rate-card"><div><span class="rk">22K 1 പവൻ (8 ഗ്രാം)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K ഗ്രാമിന്</span><span class="rv">₹{g}</span></div></div>
+
+<h2>പവൻ വില പട്ടിക (22K)</h2>
+<div style="overflow-x:auto"><table class="rt"><tr><th>തൂക്കം</th><th>സ്വർണത്തിന്റെ വില</th><th>ഏകദേശ ബിൽ</th></tr>{rows}</table></div>
+<p class="small">ഏകദേശ ബില്ലിൽ സ്വർണത്തിന്റെ വിലയോടൊപ്പം 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്തിട്ടുണ്ട്. യഥാർത്ഥ ബിൽ ജ്വല്ലറിയുടെ പണിക്കൂലി അനുസരിച്ച് മാറും.</p>
+
+<h2>പരിശുദ്ധി അനുസരിച്ച് 1 പവൻ</h2>
+<table class="rt"><tr><th>പരിശുദ്ധി</th><th>1 ഗ്രാം</th><th>1 പവൻ (8 ഗ്രാം)</th></tr>{pur}</table>
+
+<h2>1 പവൻ വില: കഴിഞ്ഞ 10 ദിവസം</h2>
+<table class="rt"><tr><th>തീയതി</th><th>1 പവൻ (22K)</th><th>മാറ്റം</th></tr>{hist}</table>
+<p class="small"><a href="../gold-rate-history.html">2025 മുതലുള്ള സ്വർണവില ചരിത്രം (English)</a></p>
+
+<h2>എന്താണ് പവൻ?</h2>
+<p>കേരളത്തിൽ സ്വർണത്തിന്റെ തൂക്കം പറയുന്ന അളവാണ് പവൻ. ഒരു പവൻ 8 ഗ്രാം ആണ്. പവൻ വില കിട്ടാൻ ഗ്രാം നിരക്കിനെ 8 കൊണ്ട് ഗുണിക്കുക: ₹{g} × 8 = ₹{pv}. സ്വർണ വ്യാപാരികളുടെ സംഘടന പ്രഖ്യാപിക്കുന്ന 22K (916) സ്വർണത്തിന്റെ രാവിലത്തെ ബോർഡ് നിരക്കാണ് ഇവിടെ കാണിക്കുന്നത്; കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഇത് പിന്തുടരുന്നു.</p>
+
+<h2>ആളുകൾ ചോദിക്കുന്ന ചോദ്യങ്ങൾ</h2>
+<div class="faq">{faq_html}</div>
+<h2>കൂടുതൽ</h2>
+<ul class="list"><li><a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a></li><li><a href="{qa.GRAM}">1 ഗ്രാം 22K സ്വർണവില ഇന്ന്</a></li><li><a href="{qa.WILL}">കേരളത്തിൽ സ്വർണവില കൂടുമോ?</a></li><li><a href="gold-rate-kochi.html">കൊച്ചിയിലെ സ്വർണവില</a></li><li><a href="gold-rate-thrissur.html">തൃശൂരിലെ സ്വർണവില</a></li><li><a href="gold-rate-kozhikode.html">കോഴിക്കോട്ടെ സ്വർണവില</a></li></ul>
+<p class="small">വിലകൾ സൂചകമാണ്; സാമ്പത്തിക ഉപദേശമല്ല.</p>"""
+    return gm._page(base, gg.PAVAN, title, desc, updated, [_art(base, gg.PAVAN, title, desc, updated), node], "1 പവൻ സ്വർണവില", main)
 
 
 def will(base, rate, date, updated, days):
@@ -191,14 +261,14 @@ def will(base, rate, date, updated, days):
 <h2>ആളുകൾ ചോദിക്കുന്ന ചോദ്യങ്ങൾ</h2>
 <div class="faq">{faq_html}</div>
 <h2>കൂടുതൽ</h2>
-<ul class="list"><li><a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a></li><li><a href="../{gg.PAVAN}">1 പവൻ സ്വർണവില ഇന്ന് (English)</a></li><li><a href="{qa.GRAM}">1 ഗ്രാം 22K സ്വർണവില ഇന്ന്</a></li></ul>
+<ul class="list"><li><a href="./">ഇന്നത്തെ കേരള സ്വർണവില</a></li><li><a href="{gg.PAVAN}">1 പവൻ സ്വർണവില ഇന്ന്</a></li><li><a href="{qa.GRAM}">1 ഗ്രാം 22K സ്വർണവില ഇന്ന്</a></li></ul>
 <p class="small">വിലകൾ സൂചകമാണ്; സാമ്പത്തിക ഉപദേശമല്ല.</p>"""
     return gm._page(base, qa.WILL, title, desc, updated, [_art(base, qa.WILL, title, desc, updated), node], "സ്വർണവില കൂടുമോ?", main)
 
 
 def all_pages(base, rate, date, updated, days=None):
     days = days or {}
-    out = {"ml/" + qa.GRAM: gram(base, rate, date, updated, days)}
+    out = {"ml/" + qa.GRAM: gram(base, rate, date, updated, days), "ml/" + gg.PAVAN: pavan(base, rate, date, updated, days)}
     w = will(base, rate, date, updated, days)
     if w:
         out["ml/" + qa.WILL] = w

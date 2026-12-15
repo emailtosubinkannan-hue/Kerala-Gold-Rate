@@ -465,6 +465,7 @@ def pavan(base, rate, date, updated, days):
 <h1>1 Pavan Gold Rate Today in Kerala</h1>
 <p class="lead">On {esc(pg.dlabel(date, 'en'))}, 1 pavan (8 grams) of 22K gold is ₹{pv} in Kerala. 22K gold is ₹{g} per gram. {esc(chg)}</p>
 {pg.stamp_html(updated, "en")}
+<p class="small"><a href="ml/{PAVAN}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div></div>
 <p lang="ml">ഇന്ന് 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. ഗ്രാമിന് ₹{g}.</p>
 
@@ -487,7 +488,7 @@ def pavan(base, rate, date, updated, days):
 <h2>More</h2>
 <ul class="list"><li><a href="./">Kerala gold rate today</a></li><li><a href="gold-rate-1-gram-22k-today.html">1 gram gold rate today</a></li><li><a href="will-gold-rate-increase-in-kerala.html">Will the gold rate increase in Kerala?</a></li><li><a href="gold-rate-kochi.html">Gold rate in Kochi</a></li><li><a href="gold-rate-thrissur.html">Gold rate in Thrissur</a></li><li><a href="gold-rate-kozhikode.html">Gold rate in Kozhikode</a></li><li><a href="{HUB}">Gold buying guides</a></li></ul>
 <p class="small">Rates are indicative and not financial advice.</p>"""
-    return eg._page(base, PAVAN, title, desc, updated, [node], "1 pavan gold rate", main)
+    return eg._page(base, PAVAN, title, desc, updated, [node], "1 pavan gold rate", main, alt=base + "ml/" + PAVAN)
 
 
 def hub(base, rate, date, updated):
