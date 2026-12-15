@@ -799,8 +799,10 @@ def cities_nav(base, lang="en"):
 
 def home_rates_html(rate, r18, date, days):
     """Static (no JavaScript) tables for the home page: all karats today and the last 10 days of the 22K rate."""
-    r24 = rate * 24 / 22
-    r18 = r18 or rate * 18 / 22
+    # one source value (the 22K rate): 24K and 18K are worked out from it and rounded to a whole-rupee gram rate,
+    # and pavan / 10 g are multiples of that rounded gram rate, so the table agrees with the meta description and JS
+    r24 = round(rate * 24 / 22)
+    r18 = round(rate * 18 / 22)
     rows = ""
     for k, r, tag in ((24, r24, ""), (22, rate, ' <small>916 Hallmark</small>'), (18, r18, "")):
         cls = ' class="sel"' if k == 22 else ""
@@ -835,4 +837,41 @@ def home_rates_html(rate, r18, date, days):
         f'{hist}</table></details>'
         '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
         + month_links + more_links +
+        '</div>')
+
+def home_summary_html(rate, date, days):
+    """Short text summaries of the sections that are drawn by JavaScript (chart, day history, calculator, market
+    analysis, buying strategy), worked out only from the saved daily rates and written into the HTML.
+    Screen-reader text (class sr): the visible page is unchanged."""
+    ds = sorted((d_, v) for d_, v in days.items() if d_ <= date)
+    if len(ds) < 2:
+        return ""
+    P = lambda v: "\u20b9" + inr(v * 8)
+    last7, last30 = ds[-7:], ds[-30:]
+    avg7 = sum(v for _, v in last7) / len(last7)
+    hi, lo = max(last30, key=lambda x: (x[1], x[0])), min(last30, key=lambda x: (x[1], x[0]))
+    avg30 = sum(v for _, v in last30) / len(last30)
+    first = last30[0]
+    chg = rate - first[1]
+    pos = (rate - lo[1]) / (hi[1] - lo[1]) * 100 if hi[1] != lo[1] else 50
+    mv = [(ds[i][1] - ds[i - 1][1]) for i in range(len(ds) - len(last30) + 1 if len(ds) > len(last30) else 1, len(ds))]
+    ups, downs = sum(1 for m in mv if m > 0), sum(1 for m in mv if m < 0)
+    gold, total = bill(rate, 10)
+    pv = ds[-2][1]
+    dd = rate - pv
+    day = ("unchanged from" if dd == 0 else ("up \u20b9%s a gram from" % inr(abs(dd)) if dd > 0 else "down \u20b9%s a gram from" % inr(abs(dd))))
+    h = lambda x: x
+    return (
+        '<div class="sr" id="home-summary">'
+        f'<h2>Kerala gold rate summary, {dlabel(date, "en")}</h2>'
+        f'<p>Gold rate chart: over the last {len(last30)} saved days the 22K rate ranged from \u20b9{inr(lo[1])} a gram ({P(lo[1])} a pavan) on {dlabel(lo[0], "en")} '
+        f'to \u20b9{inr(hi[1])} a gram ({P(hi[1])} a pavan) on {dlabel(hi[0], "en")}. The average was \u20b9{inr(avg30)} a gram and the 7-day average is \u20b9{inr(avg7)} a gram ({P(avg7)} a pavan).</p>'
+        f'<p>Day history: today\u2019s 22K rate of \u20b9{inr(rate)} a gram is {day} \u20b9{inr(pv)} on {dlabel(ds[-2][0], "en")}. '
+        f'Over the last {len(last30)} saved days the rate rose on {ups} days and fell on {downs} days.</p>'
+        f'<p>Jewellery price calculator: a 10 g ornament at today\u2019s rate has gold worth \u20b9{inr(gold)}; with a 10% making charge and 3% GST the example bill is \u20b9{inr(total)}. The calculator on this page lets you change the weight, karat and making charge.</p>'
+        f'<p>Market analysis: compared with {dlabel(first[0], "en")}, the 22K rate is {"up" if chg > 0 else "down" if chg < 0 else "unchanged"}'
+        + (f' \u20b9{inr(abs(chg))} a gram ({abs(chg) / first[1] * 100:.1f}%)' if chg else '') +
+        f'. It is {inr(rate - avg30) if rate >= avg30 else inr(avg30 - rate)} rupees a gram {"above" if rate >= avg30 else "below"} the {len(last30)}-day average. This is a record of past rates, not a forecast.</p>'
+        f'<p>Buying strategy: today\u2019s rate sits {pos:.0f}% of the way from the {len(last30)}-day low to the {len(last30)}-day high. '
+        'The strategy section on this page turns the price history into a rule-based plan; it is an estimate and not financial advice.</p>'
         '</div>')

@@ -122,8 +122,8 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
         title = f"Kerala Gold Rate Today {date_short(date)}: 1 Pavan ₹{p} | 22K ₹{g}"
-        desc = (f"Kerala gold rate today ({label(date)}), AKGSMA-based: 1 pavan ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}, "
-                f"18K ₹{inr(rate * 18 / 22)}. Updated daily around 10 am. Charts and calculator.")
+        desc = (f"Kerala gold rate today ({' '.join(label(date).split()[:2])}): 22K ₹{g}/g, 1 pavan ₹{p}. "
+                f"24K ₹{inr(round(rate * 24 / 22))}, 18K ₹{inr(round(rate * 18 / 22))} per gram. AKGSMA-based, updated daily. Charts, calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
@@ -411,6 +411,7 @@ def refresh(data=None):
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
+    text = swap(text, "SUMMARY", pages_gen.home_summary_html(rate, date, data.get("days", {})))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     text = swap(text, "DISTRICTS", pages_gen.districts_grid("en"))
     text = swap(text, "GUIDES", guides_nav())
