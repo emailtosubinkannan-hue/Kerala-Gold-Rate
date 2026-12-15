@@ -44,7 +44,7 @@ def gram(base, rate, date, updated, days):
     g24, g18 = pg.inr(rate * 24 / 22), pg.inr(rate * 18 / 22)
     dl = pg.dlabel(date, "en")
     title = f"1 Gram Gold Rate in Kerala Today: 22K ₹{g} | 24K ₹{g24}"
-    desc = (f"1 gram gold rate in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g prices, 1 pavan ₹{pv} and the bill with GST.")
+    desc = (f"1 gram gold rate in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g prices and the bill with GST.")
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
     chg = ""
@@ -54,7 +54,7 @@ def gram(base, rate, date, updated, days):
         chg = (f"That is {_signed(diff)} per gram compared with {pg.dlabel(pd_, 'en')}." if round(diff) else
                f"That is unchanged compared with {pg.dlabel(pd_, 'en')}.")
     rows = ""
-    for n in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 20, 50, 100):
+    for n in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 10, 20, 50, 100):
         gold, b = pg.bill(rate, n)
         lab = f"{n:g} gram" + ("" if n == 1 else "s") + (" (1 pavan)" if n == 8 else "")
         rows += f"<tr><td>{lab}</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
@@ -156,7 +156,7 @@ def will(base, rate, date, updated, days):
     if r30:
         tr30 = f"{eg._pct(rate, r30[1])} in 30 days"
     title = f"Will the Gold Rate Increase in Kerala? Data ({month_year})"
-    desc = (f"Will the Kerala gold rate increase? 1 pavan is ₹{pv} today ({dl})" + (f", {tr30}" if tr30 else "") +
+    desc = (f"Will the Kerala gold rate increase? 22K gold is ₹{pg.inr(rate)} per gram today ({dl})" + (f", {tr30}" if tr30 else "") +
             f". Last 7, 30 and 90 days, ups and downs, and what moves the rate.")
 
     def trow(n, label):

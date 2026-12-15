@@ -278,9 +278,9 @@ TX = {
         "home_h1": "Kerala Gold Rate Today",
         "city_h1": "Gold Rate in {c} Today",
         "home_title": "Kerala Gold Rate Today: 1 Pavan ₹{p} | 22K ₹{g}/g",
-        "city_title": "Gold Rate in {c} Today: 1 Pavan ₹{p}",
+        "city_title": "Gold Rate in {c} Today: 22K ₹{g}/g | 24K, 18K",
         "home_desc": "1 pavan gold rate in Kerala today ({d}): ₹{p}. 22K ₹{g}/g, 24K ₹{g24}, 18K ₹{g18}. Updated daily around 10 am.",
-        "city_desc": "1 pavan gold rate in {c} today ({d}): ₹{p}. 22K ₹{g}/g, 24K ₹{g24}, 18K ₹{g18}. Updated daily around 10 am.",
+        "city_desc": "{c} gold rate today ({d}): 22K ₹{g}/g, 24K ₹{g24}, 18K ₹{g18}. Price by weight, 10-day history and a jewellery price calculator.",
         "lead": "{where} gold rate on {d}: 22K gold is ₹{g} per gram and ₹{p} per pavan (8 g).",
         "where_home": "Kerala", "where_city": "{c}",
         "per_g": "per gram", "per_p": "per pavan (8 g)",
@@ -407,9 +407,9 @@ def build_page(base, lang, city, rate, date, updated, days):
         ft["c"] = f"{cname} ({dist})"
     title = (t["city_title"] if city else t["home_title"]).format(**ft)
     if city and lang == "en" and slug in TITLE_TEST:
-        title = f"Gold Rate in {cname} Today: 1 Pavan ₹{p} | 22K ₹{g}/g"
+        title = f"Gold Rate in {cname} Today: 22K ₹{g}/g | 24K, 18K"
         if len(title) > 62:   # a long district name: keep the prices inside what Google shows
-            title = f"Gold Rate in {cname}: 1 Pavan ₹{p} | ₹{g}/g"
+            title = f"Gold Rate in {cname}: 22K ₹{g}/g | 24K, 18K"
     desc = (t["city_desc"] if city else t["home_desc"]).format(**f)
     h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
@@ -537,7 +537,7 @@ def build_page(base, lang, city, rate, date, updated, days):
     purwt_html = chart_html = year_html = calc_html = ""
     if city:
         L = {
-            "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Gold value only. Making charge and GST are extra.",
+            "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Gold value only. Making charge and GST are extra. For prices in pavan, see the <a href=\"gold-rate-1-pavan-kerala.html\">1 pavan gold rate today</a>.",
                        h_ch="Gold rate chart", ch_lab="22K gold rate per gram. Touch or hover the chart to see 24K and 1 pavan.", h_yr="Gold rate a year ago",
                        h_calc="Gold price calculator", c_w="Weight (grams)", c_p="Purity", c_m="Making charge (%)", c_g="Add 3% GST",
                        r_gold="Gold value", r_mk="Making charge", r_gst="GST (3%)", r_tot="Total"),
@@ -548,7 +548,8 @@ def build_page(base, lang, city, rate, date, updated, days):
         }[lang]
         # B) weight x purity table
         rows = ""
-        for n, tag in ((1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (40, "p5"), (100, "")):
+        for n, tag in (((1, ""), (2, ""), (4, ""), (5, ""), (10, ""), (20, ""), (50, ""), (100, "")) if lang == "en" else
+                       ((1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (40, "p5"), (100, ""))):
             lbl = t["wt_lbl"][tag].format(n=n)
             rows += f"<tr><td>{lbl}</td>" + "".join(f"<td>₹{inr(rate * n * k / 22)}</td>" for k in (22, 24, 18)) + "</tr>"
         purwt_html = (f'<h2>{L["h_pw"]}</h2><div style="overflow-x:auto"><table class="rt"><tr>' + "".join(f"<th>{c_}</th>" for c_ in L["pw_cols"]) +

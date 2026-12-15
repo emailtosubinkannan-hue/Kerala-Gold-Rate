@@ -101,7 +101,7 @@ def g1(base, rate, date, updated):
 def g2(base, rate, date, updated):
     title = "Gold Jewellery Price in Kerala: Formula and Example"
     desc = ("Step-by-step formula for the price of gold jewellery in Kerala: gold value, making charge and GST, with a worked example "
-            "at today's rate and a table for 1 to 10 pavan.")
+            "at today's rate and a short list of weights.")
     rows = []
     for pav in (1, 2, 4, 5, 8, 10):
         gold, total = pg.bill(rate, pav * 8)
@@ -495,7 +495,7 @@ def hub(base, rate, date, updated):
     title = "Kerala Gold Buying Guides: Rate, Price Calculation and Purity"
     desc = "Plain guides for Kerala gold buyers: how the daily rate is decided, how to work out a jewellery bill, and 22K versus 24K versus 18K."
     cards = [(G1, "How Kerala's gold rate is decided every day", "Who announces the rate, what moves it and why your bill differs."),
-             (G2, "How to calculate gold jewellery price in Kerala", "Formula, a worked example at today's rate and a 1 to 10 pavan table."),
+             (G2, "How to calculate gold jewellery price in Kerala", "Formula, a worked example at today's rate and a table of weights."),
              (G3, "22K, 916, 24K and 18K gold: which to buy", "Purity, price by karat today and what each is best for."),
              (G4, "Who controls the gold price: buyers, sellers and the market", "Who buys, who sells, and what moves the price, with Q3 2026 figures."),
              (G5, "From London to Kerala: how the world gold price becomes your rate", "Dollar price, rupee, purity, 15% import duty, board rate and your bill."),
