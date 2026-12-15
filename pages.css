@@ -1,9 +1,10 @@
+@font-face{font-family:"KGR Flags";src:url(/fonts/flags.woff) format("woff");unicode-range:U+1F1E6-1F1FF;font-display:swap}
 /* shared style for About, Contact and Privacy */
 :root{--bg:#F0F3EA;--card:#FBFCF8;--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--hero:#0E3B2E;--hero-ink:#F6EBCB;--hero-mute:#A9C4B5;--zari:#C8962E;--zari2:#EBCB78;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0A1612;--card:#11231C;--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--hero:#0F3A2C;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "KGR Flags",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .top{background:var(--hero);color:var(--hero-ink);padding:calc(18px + env(safe-area-inset-top,0px)) 0 0}
 .top-in,.page,.foot-in{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
 .top-in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;padding-bottom:16px}

@@ -52,7 +52,8 @@ window.addEventListener("load",function(){setTimeout(function(){if(window.reques
 *{box-sizing:border-box}
 html{scroll-padding-top:56px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+@font-face{font-family:"KGR Flags";src:url(/fonts/flags.woff) format("woff");unicode-range:U+1F1E6-1F1FF;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "KGR Flags",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 
 /* page-wide background: drifting glow + gold dust, fixed behind the cards */
@@ -401,7 +402,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .tabs .lgt:hover{background:var(--glass);filter:none}
 @media (min-width:1000px){.tabs .lgt{margin:auto 0 auto 16px;box-shadow:none;position:static}}
 html[lang=ml]{--serif:"Noto Serif Malayalam","Noto Sans Malayalam",Manjari,"Nirmala UI",Kartika,FreeSerif,serif}
-html[lang=ml] body{font-family:"Noto Sans Malayalam","Noto Sans Malayalam UI",Manjari,"Nirmala UI",Kartika,system-ui,sans-serif;line-height:1.75}
+html[lang=ml] body{font-family:"KGR Flags","Noto Sans Malayalam","Noto Sans Malayalam UI",Manjari,"Nirmala UI",Kartika,system-ui,sans-serif;line-height:1.75}
 html[lang=ml] button,html[lang=ml] input{font-family:inherit}
 html[lang=ml] h1,html[lang=ml] h2,html[lang=ml] .sec,html[lang=ml] .gt,html[lang=ml] .pv-l{letter-spacing:0;line-height:1.45}
 html[lang=ml] .badge{letter-spacing:0}
@@ -961,7 +962,8 @@ var ML={
 "Rate for {0}. Updates automatically.":"{0}-ലെ നിരക്ക്. സ്വയമേവ അപ്ഡേറ്റ് ആകുന്നു.",
 " Today’s rate is not available yet, so this is the latest ({0}).":" ഇന്നത്തെ നിരക്ക് ഇതുവരെ ലഭ്യമല്ല, അതിനാൽ ഇത് ഏറ്റവും പുതിയതാണ് ({0}).",
 "Based on the {0} rate.":"{0} നിരക്കിനെ അടിസ്ഥാനമാക്കി.",
-"Today\u2019s board rate is not posted yet. Showing the last verified AKGSMA rate, from {0}.":"ഇന്നത്തെ ബോർഡ് നിരക്ക് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല. {0}-ലെ സ്ഥിരീകരിച്ച അവസാന AKGSMA നിരക്കാണ് കാണിക്കുന്നത്.",
+"Showing the verified AKGSMA rate from {0}. Next update today at 10:00 am IST.":"{0}-ലെ സ്ഥിരീകരിച്ച AKGSMA നിരക്കാണ് കാണിക്കുന്നത്. അടുത്ത അപ്ഡേറ്റ് ഇന്ന് രാവിലെ 10:00-ന് (IST).",
+"Showing the verified AKGSMA rate from {0}. It updates as soon as AKGSMA posts today\u2019s rate.":"{0}-ലെ സ്ഥിരീകരിച്ച AKGSMA നിരക്കാണ് കാണിക്കുന്നത്. AKGSMA ഇന്നത്തെ നിരക്ക് പ്രസിദ്ധീകരിച്ചാലുടൻ ഇത് പുതുക്കും.",
 "morning":"രാവിലത്തെ","afternoon":"ഉച്ചയ്ക്കുള്ള","evening":"വൈകുന്നേരത്തെ",
 "No rate available":"നിരക്ക് ലഭ്യമല്ല",
 "{0} /g · 22K":"{0} /ഗ്രാം · 22K",
@@ -1468,8 +1470,8 @@ function render(d){
  up.textContent='';
  var tm=d.updated?stamp(d.updated):null;
  if(tm){var tt=document.querySelector('#stamp time');if(tt){tt.setAttribute('datetime',d.updated);tt.textContent=dlabel(tm.d)+', '+tm.t+' IST'}}
- var vok=!!t.v,vnew=vok&&t.date>=iso;$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
- $('vn').textContent=vnew?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):vok?tr('Today\u2019s board rate is not posted yet. Showing the last verified AKGSMA rate, from {0}.',dlabel(t.date)):'';
+ var vok=!!t.v,vnew=vok&&t.date>=iso,ist=new Date(Date.now()+19800000),ist=ist.getUTCHours()*60+ist.getUTCMinutes();$('vf').className='vf'+(vok?' on':'');$('vft').textContent=tr(vok?'Verified AKGSMA Board Rate':'AKGSMA Board Rate');
+ $('vn').textContent=vnew?tr('22K is the official AKGSMA Kerala board rate. Other karats are calculated from it.'):vok?tr(ist<10*60?'Showing the verified AKGSMA rate from {0}. Next update today at 10:00 am IST.':'Showing the verified AKGSMA rate from {0}. It updates as soon as AKGSMA posts today\u2019s rate.',dlabel(t.date)):'';
  $('latest').textContent=(l?tr('Based on the {0} rate.',tr(l[0])):tr('No rate available'))+(GST?' '+tr('Prices include 3% GST.'):'');
  count($('r22'),rate>0?rate:0);
  $('nbp').textContent=rate>0?tr('{0} /g · 22K',f0.format(rate)):'';
