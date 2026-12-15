@@ -388,6 +388,50 @@ def _img_tag(base, u):
     return f"    <image:image><image:loc>{base}img/rate-{m.group(1)}.jpg</image:loc><image:title>{name} gold rate today</image:title></image:image>\n"
 
 
+def llms_txt(base, days):
+    """llms.txt for AI agents: generated so it always lists every main page (kept short, plain Markdown)."""
+    L = lambda path, text, desc="": f"- [{text}]({base}{path})" + (f": {desc}" if desc else "")
+    cities = ", ".join(f"[{c[1]}]({base}gold-rate-{c[0]}.html)" for c in pages_gen.CITIES)
+    months = ", ".join(f"[{month_gen.name(m)}]({base}{month_gen.slug(m)})" for m in sorted(month_gen.months(days), reverse=True)[:6])
+    out = [
+        "# Kerala Gold Rate",
+        "",
+        "> Free, ad-free website showing today's Kerala 22K gold rate per gram and per pavan (8 g), with 24K and 18K rates, charts, history, guides and a jewellery price calculator. English and Malayalam.",
+        "",
+        "The 22K rate is the daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA) when it is available. Until AKGSMA posts the day's rate, the latest rate from public Kerala gold-rate websites is shown, and the page says so. The site is independent and not connected to AKGSMA. Rates are indicative; making charges, GST and hallmarking are extra. Updated several times a day.",
+        "",
+        "## Main pages",
+        L("", "Gold rate today in Kerala", "22K, 24K and 18K rates, charts, buy-or-wait guide, calculator"),
+        L("ml/", "Malayalam version", "ഇന്നത്തെ സ്വർണവില"),
+        L("gold-rate-1-pavan-kerala.html", "1 pavan gold rate today", "price by weight, from a quarter pavan to 50 pavan"),
+        L("gold-rate-1-gram-22k-today.html", "1 gram gold rate today", "22K per gram and by weight"),
+        L("gold-rate-history.html", "Kerala gold rate history", "monthly average, highest and lowest 22K price since 2025"),
+        L("highest-gold-rate-kerala.html", "Highest gold rate in Kerala", "record 22K price and date"),
+        L("will-gold-rate-increase-in-kerala.html", "Will the gold rate increase in Kerala?"),
+        L("about.html", "About and data sources"),
+        "",
+        "## District pages",
+        cities,
+        "",
+        "## Gulf gold rates",
+        ", ".join(f"[{n}]({base}{s})" for n, s in [("Gulf hub", "gulf-gold-rate-today.html"), ("UAE", "uae-gold-rate-today.html"), ("Saudi Arabia", "saudi-gold-rate-today.html"), ("Qatar", "qatar-gold-rate-today.html"), ("Kuwait", "kuwait-gold-rate-today.html"), ("Dubai vs Kerala", "gold-rate-dubai-vs-kerala.html")]),
+        "",
+        "## Guides",
+        L("gold-guides.html", "All gold buying guides"),
+    ]
+    out += [L(h, A_[0]) for h, A_ in linkboost.A.items() if h.startswith("guide-")]
+    if months:
+        out += ["", "## Monthly daily-rate pages", months]
+    out += [
+        "",
+        "## Data",
+        L("gold-rate-kerala.csv", "Kerala gold rate data (CSV)", "every saved day, 22K per gram and pavan plus 24K and 18K per gram; free to reuse with a link to the history page"),
+        L("data.json", "data.json", "saved daily 22K rates per gram (JSON)"),
+        "",
+    ]
+    return "\n".join(out)
+
+
 def refresh(data=None):
     if data is None:
         with open(os.path.join(ROOT, "data.json"), encoding="utf-8") as f:
@@ -459,7 +503,8 @@ def refresh(data=None):
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),
-        f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
+        f"User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nSitemap: {base}sitemap.xml\n")
+    changed |= write_if_changed(os.path.join(ROOT, "llms.txt"), llms_txt(base, data.get("days", {})))
     return changed
 
 
