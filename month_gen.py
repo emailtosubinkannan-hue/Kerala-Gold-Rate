@@ -205,7 +205,7 @@ def build(base, ym, days, rate, date, updated):
            'stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>')
     arr = ('<svg class="da" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
-    other = "".join(f'<a class="dc" href="{slug(m)}"><span class="dp">{cal}</span>{arr}<span class="dn">{esc(name(m))}</span><span class="dt">Daily rates</span></a>' for m in reversed(ms) if m != ym)
+    other = "".join(f'<a class="dc" href="{slug(m)}"><span class="dp">{cal}</span>{arr}<span class="sr">Kerala gold rate </span><span class="dn">{esc(name(m))}</span><span class="dt">Daily rates</span></a>' for m in reversed(ms) if m != ym)
     body = f"""{HEADER}
 <main class="page">
 <p class="crumb"><a href="./">Home</a> › <a href="gold-rate-history.html">Gold rate history</a></p>

@@ -784,8 +784,9 @@ def districts_grid(lang="en", exclude=None):
         h, sub, tag, idx = "കേരളത്തിലെ ജില്ലകളിലെ സ്വർണവില", "എല്ലാ ജില്ലകളിലെയും ഇന്നത്തെ വില", "ഇന്നത്തെ വില", 2
     else:
         h, sub, tag, idx = "Gold rate across Kerala", "Today\u2019s rate in every district", "Today\u2019s rate", 1
+    pre, post = ('', '<span class="sr"> സ്വർണവില</span>') if lang == "ml" else ('<span class="sr">Gold rate in </span>', '')
     cards = "".join(
-        f'<a class="dc" href="gold-rate-{c[0]}.html"><span class="dp">{pin}</span>{arr}<span class="dn">{c[idx]}</span><span class="dt">{tag}</span></a>'
+        f'<a class="dc" href="gold-rate-{c[0]}.html"><span class="dp">{pin}</span>{arr}{pre}<span class="dn">{c[idx]}</span>{post}<span class="dt">{tag}</span></a>'
         for c in CITIES if c[0] != exclude)
     return (f'<section class="blk b-dist" id="districts" aria-labelledby="s-dist"><h2 id="s-dist">{h}</h2>'
             f'<p class="dsub">{sub}</p><div class="dg">{cards}</div></section>')
