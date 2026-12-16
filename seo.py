@@ -122,9 +122,9 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
         img_alt = f"ഇന്നത്തെ കേരള സ്വർണവില ({pages_gen.dlabel(date, 'ml')}): 22K ഒരു പവൻ ₹{p}, ഗ്രാമിന് ₹{g}"
         site_desc = "കേരളത്തിലെ ഇന്നത്തെ 22K സ്വർണവില ഗ്രാമിനും പവനും, ചാർട്ടുകളും വാങ്ങൽ ഗൈഡും."
     else:
-        title = f"Kerala Gold Rate Today {date_short(date)}: 22K ₹{g}/g | AKGSMA Rate"
-        desc = (f"AKGSMA-based Kerala gold rate today ({' '.join(label(date).split()[:2])}): 22K ₹{g}/g, pavan ₹{p}. "
-                f"24K ₹{inr(round(rate * 24 / 22))}, 18K ₹{inr(round(rate * 18 / 22))} per gram. Updated daily. Charts, calculator.")
+        title = f"Kerala Gold Rate Today {date_short(date)}: 22 Carat ₹{g}/g | AKGSMA"
+        desc = (f"AKGSMA-based Kerala gold rate today ({' '.join(label(date).split()[:2])}): 22 carat ₹{g}/g, pavan ₹{p}. "
+                f"24 carat ₹{inr(round(rate * 24 / 22))}, 18 carat ₹{inr(round(rate * 18 / 22))} per gram. Updated daily. Charts, calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
@@ -184,7 +184,7 @@ def lead_text(rate, date, updated=""):
         t = f" Updated {dt.hour % 12 or 12}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST."
     except Exception:
         pass
-    return (f"Kerala gold rate today ({label(date)}): 22K gold is ₹{inr(rate)} per gram "
+    return (f"Kerala gold rate today ({label(date)}): 22 carat (22K) gold is ₹{inr(rate)} per gram "
             f"and ₹{inr(rate * 8)} per pavan (8 g)." + t)
 
 
@@ -462,6 +462,7 @@ def refresh(data=None):
     except (OSError, ValueError):
         _g = {}
     text = swap(text, "UPDATE", pages_gen.home_daily_update(rate, date, data.get("days", {}), _g))
+    text = swap(text, "JUMP", pages_gen.home_jump_index())
     _sm = pages_gen.home_summary_lines(rate, date, data.get("days", {}))
     for _k in ("CHART", "DAY", "CALC", "MA", "ST"):
         text = swap(text, "SUM_" + _k, _sm.get(_k.lower(), ""))

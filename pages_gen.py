@@ -278,9 +278,9 @@ TX = {
         "home_h1": "Kerala Gold Rate Today",
         "city_h1": "Gold Rate in {c} Today",
         "home_title": "Kerala Gold Rate Today: 1 Pavan ₹{p} | 22K ₹{g}/g",
-        "city_title": "Gold Rate in {c} Today: 22K ₹{g}/g | 24K, 18K",
+        "city_title": "Gold Rate in {c} Today: 22 Carat ₹{g}/g | 24K, 18K",
         "home_desc": "1 pavan gold rate in Kerala today ({d}): ₹{p}. 22K ₹{g}/g, 24K ₹{g24}, 18K ₹{g18}. Updated daily around 10 am.",
-        "city_desc": "{c} gold rate today ({d}): 22K ₹{g}/g, 24K ₹{g24}, 18K ₹{g18}. Price by weight, 10-day history and a jewellery price calculator.",
+        "city_desc": "{c} gold rate today ({d}): 22 carat ₹{g}/g, 24 carat ₹{g24}, 18 carat ₹{g18}. Price by weight, 10-day history and a jewellery price calculator.",
         "lead": "{where} gold rate on {d}: 22K gold is ₹{g} per gram and ₹{p} per pavan (8 g).",
         "where_home": "Kerala", "where_city": "{c}",
         "per_g": "per gram", "per_p": "per pavan (8 g)",
@@ -799,6 +799,44 @@ def cities_nav(base, lang="en"):
     return '<nav class="fl" aria-label="Language"><a href="ml/" lang="ml" hreflang="ml-IN">മലയാളത്തിൽ</a></nav>'
 
 
+def home_months_block(days, date):
+    """Collapsed 'gold price movement by month' list for the home page: for each of the last 6 months the first and last
+    saved 22K rate, the highest and lowest day and the change in %, with a link to that month's page. Worked out from saved days only."""
+    import month_gen, month_ml_gen
+    ms = month_gen.months(days)[::-1][:6]
+    if not ms:
+        return ""
+    R = lambda n: "\u20b9" + inr(n)
+    dd = lambda d_, lg: f"{int(d_[8:10])} {MONTHS[lg][int(d_[5:7]) - 1]}"
+    bi = lambda en, ml: f'<span class="bi"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></span>'
+    items = ""
+    for ym in ms:
+        rows = sorted((d_, v) for d_, v in days.items() if d_[:7] == ym and d_ <= date)
+        if not rows:
+            continue
+        first, last = rows[0], rows[-1]
+        hi, lo = max(rows, key=lambda x: (x[1], x[0])), min(rows, key=lambda x: (x[1], x[0]))
+        tr = (last[1] - first[1]) / first[1] * 100
+        arrow = "\u25b2" if tr > 0 else ("\u25bc" if tr < 0 else "\u2013")
+        word_en = "Rising" if tr > 0 else ("Falling" if tr < 0 else "Flat")
+        word_ml = "കൂടുന്നു" if tr > 0 else ("കുറയുന്നു" if tr < 0 else "മാറ്റമില്ല")
+        mn_en = month_gen.name(ym)
+        mn_ml = f"{month_ml_gen.MONTHS_ML[int(ym[5:7]) - 1]} {ym[:4]}"
+        items += (
+            f'<details class="wtb-d mv"><summary>{bi(f"Gold price movement in Kerala, {mn_en}", f"{mn_ml}: കേരളത്തിലെ സ്വർണവില മാറ്റം")} '
+            f'<small class="{"u" if tr > 0 else "d" if tr < 0 else "z"}">{arrow} {abs(tr):.1f}%</small></summary>'
+            '<table class="wtb">'
+            f'<tr><td>{bi("First rate", "ആദ്യ നിരക്ക്")} ({dd(first[0], "en")})</td><td>{R(first[1])}</td></tr>'
+            f'<tr><td>{bi("Last rate", "അവസാന നിരക്ക്")} ({dd(last[0], "en")})</td><td>{R(last[1])}</td></tr>'
+            f'<tr><td>{bi("Highest rate", "ഏറ്റവും ഉയർന്നത്")} ({dd(hi[0], "en")})</td><td>{R(hi[1])}</td></tr>'
+            f'<tr><td>{bi("Lowest rate", "ഏറ്റവും കുറഞ്ഞത്")} ({dd(lo[0], "en")})</td><td>{R(lo[1])}</td></tr>'
+            f'<tr><td>{bi("Price trend", "വില പ്രവണത")}</td><td>{bi(word_en, word_ml)} ({"+" if tr > 0 else "\u2212" if tr < 0 else ""}{abs(tr):.2f}%)</td></tr>'
+            f'</table><p class="leg"><a href="{month_gen.slug(ym)}">{bi(f"Daily rates for {mn_en}", f"{mn_ml}: ദിവസ നിരക്കുകൾ")}</a></p></details>')
+    return (
+        '<details class="wtb-d" id="monthly"><summary>' + bi("Kerala gold rate by month (22K per gram)", "മാസംതോറുമുള്ള കേരള സ്വർണവില (22K ഗ്രാമിന്)") + '</summary>'
+        + items + '</details>')
+
+
 def home_rates_html(rate, r18, date, days):
     """Static (no JavaScript) tables for the home page: all karats today and the last 10 days of the 22K rate."""
     # one source value (the 22K rate): 24K and 18K are worked out from it and rounded to a whole-rupee gram rate,
@@ -819,7 +857,7 @@ def home_rates_html(rate, r18, date, days):
             return ""
         return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
 
-    for k, r, tag in ((24, r24, ""), (22, rate, ' <small>916 Hallmark</small>'), (18, r18, "")):
+    for k, r, tag in ((24, r24, ' <small>24 carat</small>'), (22, rate, ' <small>22 carat \u00b7 916 Hallmark</small>'), (18, r18, ' <small>18 carat</small>')):
         cls = ' class="sel"' if k == 22 else ""
         rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}{_chg(k, r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
     gold10 = rate * 10
@@ -850,16 +888,36 @@ def home_rates_html(rate, r18, date, days):
             ch = "\u2013" if df == 0 else ("+" if df > 0 else "\u2212") + "\u20b9" + inr(abs(df))
         hist += f"<tr><td>{dlabel(d_, 'en')}</td><td>\u20b9{inr(v)}</td><td>\u20b9{inr(v * 8)}</td><td>{ch}</td></tr>"
     return (
-        '<div class="card">'
-        '<div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by karat</div>'
-        '<table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
+        '<div class="card" id="rates">'
+        '<div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by carat (22K, 24K, 18K)</div>'
+        '<table class="wtb"><tr><th data-i18n>Carat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
         f'{rows}</table>' + bill_p +
         '<details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary>'
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
         f'{hist}</table></details>'
+        + home_months_block(days, date) +
         '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
         + month_links + more_links +
         '</div>')
+
+def home_jump_index():
+    """Collapsed 'On this page' list: keyword links to the sections of the home page (English + Malayalam)."""
+    bi = lambda en, ml: f'<span class="bi"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></span>'
+    items = [
+        ("rates", "Kerala gold rate today by carat (22K, 24K, 18K)", "ഇന്നത്തെ കേരള സ്വർണവില കാരറ്റ് അനുസരിച്ച്"),
+        ("update", "Latest update on the Kerala gold rate", "കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം"),
+        ("monthly", "Gold price movement in Kerala by month", "മാസംതോറുമുള്ള സ്വർണവില മാറ്റം"),
+        ("b30", "Kerala gold rate chart: 7 days to all time", "കേരള സ്വർണവില ചാർട്ട്"),
+        ("dh", "Gold rate in Kerala day by day", "ദിവസേനയുള്ള സ്വർണവില"),
+        ("gcx", "Gold jewellery price calculator", "സ്വർണാഭരണ വില കാൽക്കുലേറ്റർ"),
+        ("guide", "Good time to buy gold in Kerala?", "സ്വർണം വാങ്ങാൻ നല്ല സമയമാണോ?"),
+        ("districts", "Gold rate in every Kerala district", "കേരളത്തിലെ എല്ലാ ജില്ലകളിലെയും സ്വർണവില"),
+        ("qa", "Kerala gold rate FAQ", "സ്വർണവില: സാധാരണ ചോദ്യങ്ങൾ"),
+    ]
+    lis = "".join(f'<li><a href="#{i}">{bi(en, ml)}</a></li>' for i, en, ml in items)
+    return ('<div class="card jump"><details class="wtb-d"><summary>' + bi("On this page", "ഈ പേജിൽ") + '</summary>'
+            f'<ul class="list">{lis}</ul></details></div>')
+
 
 THEME_ML = {
     "Fed and interest rates": "ഫെഡറൽ റിസർവും പലിശ നിരക്കും", "US dollar": "യുഎസ് ഡോളർ", "Rupee": "രൂപ",
@@ -930,7 +988,7 @@ def home_daily_update(rate, date, days, gdata=None):
     src = both(
         "Kerala rate: AKGSMA board rate once posted (about 10 am IST). Global figures: Yahoo Finance gold futures and ECB exchange rates; headline themes are counted from Google News. Rates are indicative and not a forecast.",
         "കേരള നിരക്ക്: AKGSMA ബോർഡ് നിരക്ക് (ഏകദേശം രാവിലെ 10 മണിക്ക്). ആഗോള കണക്കുകൾ: Yahoo Finance ഗോൾഡ് ഫ്യൂച്ചേഴ്സും ECB വിനിമയ നിരക്കും; വാർത്താ വിഷയങ്ങൾ Google News-ൽ നിന്ന് എണ്ണിയത്. നിരക്കുകൾ സൂചകം മാത്രം, പ്രവചനമല്ല.")
-    return ('<div class="card daily-up"><details class="wtb-d"><summary><span class="s-en">Latest update on the Kerala gold rate</span>'
+    return ('<div class="card daily-up" id="update"><details class="wtb-d"><summary><span class="s-en">Latest update on the Kerala gold rate</span>'
             '<span class="s-ml" lang="ml">കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം</span></summary>' + p1 + p2 + p3 + src + '</details></div>')
 
 
