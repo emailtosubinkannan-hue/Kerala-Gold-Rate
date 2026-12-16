@@ -806,10 +806,30 @@ def home_rates_html(rate, r18, date, days):
     r24 = round(rate * 24 / 22)
     r18 = round(rate * 18 / 22)
     rows = ""
+    ds = sorted(days.items())
+    prev = [v for d_, v in ds if d_ < date]
+    pv22 = prev[-1] if prev else None
+
+    def _chg(k, r):
+        """small up/down note against the previous saved day (same rounding as today's rate)"""
+        if pv22 is None:
+            return ""
+        df = r - round(pv22 * k / 22)
+        if df == 0:
+            return ""
+        return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
+
     for k, r, tag in ((24, r24, ""), (22, rate, ' <small>916 Hallmark</small>'), (18, r18, "")):
         cls = ' class="sel"' if k == 22 else ""
-        rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
-    ds = sorted(days.items())
+        rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}{_chg(k, r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
+    gold10 = rate * 10
+    mk = round(gold10 * MAKING)
+    gs = round((gold10 + mk) * GST)
+    bill_p = (
+        '<p class="sum"><span class="s-en"><b>Example bill, 10 g of 22K today:</b> gold \u20b9' + inr(gold10) + ' + making charge \u20b9' + inr(mk)
+        + ' (10% assumed; each jeweller sets its own) + GST \u20b9' + inr(gs) + ' (3%) = about \u20b9' + inr(gold10 + mk + gs) + '. Change arrows compare with the previous day.</span>'
+        '<span class="s-ml" lang="ml"><b>ഇന്നത്തെ നിരക്കിൽ 10 ഗ്രാം 22K ആഭരണത്തിന്റെ ഏകദേശ ബിൽ:</b> സ്വർണം \u20b9' + inr(gold10) + ' + പണിക്കൂലി \u20b9' + inr(mk)
+        + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ നിരക്കുമായുള്ള വ്യത്യാസമാണ്.</span></p>')
     import month_gen
     ms = month_gen.months(days)[::-1][:6]
     import os
@@ -833,7 +853,7 @@ def home_rates_html(rate, r18, date, days):
         '<div class="card">'
         '<div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by karat</div>'
         '<table class="wtb"><tr><th data-i18n>Karat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
-        f'{rows}</table>'
+        f'{rows}</table>' + bill_p +
         '<details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary>'
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
         f'{hist}</table></details>'
