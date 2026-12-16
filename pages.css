@@ -185,3 +185,19 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .cn4s h2{margin-bottom:8px}.cn4g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cn4{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--text);min-height:44px}.cn4 span{font-weight:600;font-size:14px}.cn4 b{font:700 18px var(--serif);color:var(--text)}.cn4 small{color:var(--muted);font-size:12px}.cn4:hover{border-color:var(--gold)}
 @media (min-width:640px){.cn4g{grid-template-columns:repeat(4,1fr)}}
 .daylist{padding-left:20px;margin:8px 0 14px}.daylist li{margin:0 0 9px;line-height:1.55}
+
+/* header actions on every inner page: notification bell and Install app */
+.top-act{display:inline-flex;align-items:center;gap:8px;flex:none}
+.top-act button{font:600 13px/1 system-ui,sans-serif;margin:0;cursor:pointer;color:var(--hero-ink);background:rgba(246,235,203,.1);border:1px solid rgba(235,203,120,.55);border-radius:999px;height:34px;box-shadow:none}
+.top-act button:hover{background:rgba(246,235,203,.2)}
+.top-act button:focus-visible{outline:2px solid var(--zari2);outline-offset:2px}
+.kbell{position:relative;width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.kbell .bo{display:none}.kbell.off .bo{display:block}
+.kbell .bd{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#E8730C;border:2px solid var(--hero);box-sizing:content-box;display:none}
+.kbell.off .bd{display:block}
+.kinst{padding:0 14px;white-space:nowrap}.kinst[hidden]{display:none}
+.ktoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:var(--hero);color:var(--hero-ink);border:1px solid rgba(235,203,120,.55);font:500 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35)}.ktoast[hidden]{display:none}
+/* same gold-shimmer hero on every page (the heading banner the district pages use) */
+.phero-gen .crumb{margin:14px 0 0;font-size:13.5px;color:var(--hero-mute)}.phero-gen .crumb a{color:var(--zari2)}
+.phero-gen h1{margin-top:10px}.phero-gen .lead{margin:6px 0 10px}
+.phero-gen .phero-in{padding-bottom:22px}

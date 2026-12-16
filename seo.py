@@ -23,6 +23,7 @@ import history_gen
 import month_gen
 import month_ml_gen
 import linkboost
+import pagefx
 import extra_gen
 import gulf_gen
 import gulf_country_gen
@@ -359,6 +360,8 @@ def swap(text, name, new):
 
 
 def write_if_changed(path, content):
+    if path.endswith('.html'):
+        content = pagefx.decorate(os.path.relpath(path, ROOT), content)
     old = None
     try:
         with open(path, encoding="utf-8") as f:

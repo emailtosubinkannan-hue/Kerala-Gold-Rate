@@ -1,0 +1,80 @@
+"""Shared page furniture for every inner page (everything except the two home pages):
+the gold-shimmer hero heading used on the district pages, a notification bell and an Install app button in the
+header, the web-app manifest link and the site-ui.js script. decorate() is idempotent, so running it on an already
+decorated page changes nothing."""
+import re
+
+SKIP = ("index.html", "ml/index.html", "404.html", "embed.html", "explainer.html", "widget.html")
+
+BELL = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/>'
+        '<path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i>')
+TXT = {
+    "en": ("Turn on rate notifications", "Install app"),
+    "ml": ("വില അറിയിപ്പുകൾ ഓണാക്കുക", "ആപ്പ് ഇൻസ്റ്റാൾ"),
+}
+
+
+def eligible(rel):
+    rel = rel.replace("\\", "/")
+    return rel.endswith(".html") and rel not in SKIP and not rel.startswith("google")
+
+
+def _hero(html):
+    if 'class="phero"' in html:
+        return html
+    m = re.search(r'<main class="page">\n?', html)
+    if not m:
+        return html
+    start = m.end()
+    h1 = re.search(r'<h1[^>]*>.*?</h1>', html[start:], re.S)
+    if not h1:
+        return html
+    seg_end = start + h1.end()
+    # only the crumb (before the h1) and the lead and stamp lines (right after it) move into the hero
+    before = html[start:start + h1.start()]
+    crumb = re.fullmatch(r'\s*(<p class="crumb">.*?</p>)?\s*', before, re.S)
+    if not crumb:
+        return html
+    parts = [crumb.group(1) or "", h1.group(0)]
+    pos = seg_end
+    for cls in ("lead", "stamp"):
+        mm = re.match(r'\s*(<p class="%s"[^>]*>.*?</p>)' % cls, html[pos:], re.S)
+        if mm:
+            parts.append(mm.group(1))
+            pos += mm.end()
+    hero = ('<section class="phero phero-gen"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
+            '<div class="phero-in">' + "\n".join(p for p in parts if p) + '\n</div></section>\n')
+    return html[:m.start()] + hero + '<main class="page">\n' + html[pos:].lstrip("\n")
+
+
+def _header(html, ml):
+    if 'class="top-act"' in html or '<div class="zari"' not in html:
+        return html
+    bell_t, inst_t = TXT["ml" if ml else "en"]
+    act = ('<span class="top-act"><button type="button" class="kbell" id="kbell" aria-label="%s" title="%s">%s</button>'
+           '<button type="button" class="kinst" id="kinst">%s</button></span>' % (bell_t, bell_t, BELL, inst_t))
+    return html.replace('</div><div class="zari"', act + '</div><div class="zari"', 1)
+
+
+def _head(html, ml):
+    pre = "../" if ml else ""
+    if 'rel="manifest"' not in html:
+        html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
+                            '<link rel="manifest" href="/manifest.webmanifest?v=5">\n<meta name="theme-color" content="#0E3B2E">\n'
+                            '<link rel="stylesheet" href="%spages.css">' % pre, 1)
+    if "site-ui.js" not in html:
+        html = html.replace('<script src="%sbg.js" defer></script>' % pre,
+                            '<script src="%sbg.js" defer></script>\n<script src="/site-ui.js?v=1" defer></script>' % pre, 1)
+    return html
+
+
+def decorate(rel, html):
+    rel = rel.replace("\\", "/")
+    if not eligible(rel) or '<header class="top">' not in html:
+        return html
+    ml = rel.startswith("ml/")
+    html = _hero(html)
+    html = _header(html, ml)
+    html = _head(html, ml)
+    return html
