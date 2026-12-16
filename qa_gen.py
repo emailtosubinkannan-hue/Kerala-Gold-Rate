@@ -97,14 +97,14 @@ def gram(base, rate, date, updated, days):
 <div class="rate-card"><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div></div>
 <p lang="ml">ഇന്ന് 1 ഗ്രാം 22K സ്വർണത്തിന് ₹{g}. 1 പവന് ₹{pv}.</p>
 
-<h2>1 gram by purity: 22K, 24K and 18K</h2>
+<h2>1 gram gold rate in Kerala by purity: 22K, 24K and 18K</h2>
 <table class="rt"><tr><th>Purity</th><th>1 gram</th><th>1 pavan (8 g)</th></tr>{pur}</table>
 
-<h2>22K gold price by weight</h2>
+<h2>Gold rate by weight in Kerala: 1 gram to 100 grams (22K)</h2>
 <div style="overflow-x:auto"><table class="rt"><tr><th>Weight</th><th>Gold value</th><th>Example bill</th></tr>{rows}</table></div>
 <p class="small">The example bill adds a 10% making charge and 3% GST to the gold value. Your jeweller's making charge decides the real amount. See <a href="{gg.G2}">how to calculate the price</a>.</p>
 
-<h2>1 gram 22K price, last 10 days</h2>
+<h2>1 gram gold rate in Kerala, last 10 days (22K)</h2>
 <table class="rt"><tr><th>Date</th><th>1 gram (22K)</th><th>Change</th></tr>{hist}</table>
 <p class="small"><a href="gold-rate-history.html">Full Kerala gold rate history since 2025</a></p>
 

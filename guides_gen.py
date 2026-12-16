@@ -469,14 +469,14 @@ def pavan(base, rate, date, updated, days):
 <div class="rate-card"><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div></div>
 <p lang="ml">ഇന്ന് 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. ഗ്രാമിന് ₹{g}.</p>
 
-<h2>Pavan price table (22K)</h2>
+<h2>1 pavan gold rate today in Kerala: half pavan to 10 pavan (22K)</h2>
 <table class="rt"><tr><th>Weight</th><th>Gold value</th><th>Example bill</th></tr>{rows}</table>
 <p class="small">The example bill adds a 10% making charge and 3% GST to the gold value. Your jeweller's making charge decides the real amount. See <a href="{G2}">how to calculate the price</a>.</p>
 
-<h2>1 pavan by purity</h2>
+<h2>1 pavan gold rate by purity: 22K, 24K and 18K</h2>
 <table class="rt"><tr><th>Purity</th><th>Per gram</th><th>Per pavan (8 g)</th></tr>{pur}</table>
 
-<h2>1 pavan price, last 10 days</h2>
+<h2>1 pavan gold rate in Kerala, last 10 days</h2>
 <table class="rt"><tr><th>Date</th><th>1 pavan (22K)</th><th>Change</th></tr>{hist}</table>
 <p class="small"><a href="gold-rate-history.html">Full Kerala gold rate history since 2025</a></p>
 

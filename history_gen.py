@@ -82,8 +82,8 @@ def build(base, rate, date, updated, days):
     full_start = pg.dlabel(months[full[0][0]][0][0], "en") if full else ""
     g_now, p_now = pg.inr(rate), pg.inr(rate * 8)
     title = f"Kerala Gold Rate History since {MONTHS_LONG[int(first_d[5:7]) - 1][:3]} {first_d[:4]}: 22K per Gram, Pavan"
-    desc = (f"Kerala 22K gold rate month by month since {MONTHS_LONG[int(first_d[5:7]) - 1]} {first_d[:4]}: average, high and low per gram and pavan, "
-            f"record high ₹{pg.inr(hi_v * 8)} per pavan, biggest one-day moves.")
+    desc = (f"Kerala gold rate history, month by month since {MONTHS_LONG[int(first_d[5:7])-1][:3]} {first_d[:4]}: average, high, low per gram and pavan, "
+            f"record ₹{pg.inr(hi_v * 8)} per pavan.")
     h1 = "Kerala Gold Rate History (22K, per gram and per pavan)"
     lead = (f"Kerala 22K gold has gone from \u20b9{pg.inr(first_v)} per gram on {since} to \u20b9{g_now} per gram "
             f"(\u20b9{p_now} per pavan) on {pg.dlabel(date, 'en')}, {'a rise' if rate >= first_v else 'a fall'} of {_pct(rate, first_v).lstrip('+\u2212')}. "
@@ -154,7 +154,7 @@ def build(base, rate, date, updated, days):
 <p class="lead">{esc(lead)}</p>
 {pg.stamp_html(updated, "en")}
 
-<h2>Highlights</h2>
+<h2>Kerala gold rate history: highlights</h2>
 {table([hl_rows + mv], ["Record", "Date", "Per gram", "Per pavan"])}
 
 <h2>Monthly Kerala gold rate since {esc(full_start)}</h2>
@@ -168,7 +168,7 @@ def build(base, rate, date, updated, days):
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts, the buying guide and the jewellery price calculator.</p></div>
 
-<h2>Download the data</h2>
+<h2>Download the Kerala gold rate history (CSV)</h2>
 <p>All {len(ds)} saved days as one CSV file: date, 22K per gram, 22K per pavan, and 24K and 18K per gram. It opens in Excel and Google Sheets and updates every day. You can use it free of charge if you credit <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">keralagoldrates.in under CC BY 4.0</a>.</p>
 <p><a class="btn" href="{CSV}" download>Download gold-rate-kerala.csv</a></p>
 <p class="small">Free to use in articles, videos and reports. Please credit "Kerala Gold Rate" with a link to <a href="{SLUG}">this page</a>. The 22K rate is the AKGSMA board rate; 24K and 18K are worked out from it. Before {mlabel(full[0][0]) if full else ""} only the rate on the 15th of each month was saved.</p>

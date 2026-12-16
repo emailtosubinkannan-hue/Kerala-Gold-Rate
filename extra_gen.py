@@ -69,8 +69,8 @@ def highest(base, rate, date, updated, days):
     below = rate < hi_v
     first_d = ds[0][0]
     title = "Highest Gold Rate in Kerala: Record High per Gram and Pavan"
-    desc = (f"Kerala's record 22K gold rate was ₹{pg.inr(hi_v)} per gram (₹{pg.inr(hi_v * 8)} per pavan) on {pg.dlabel(hi_d, 'en')}. "
-            f"Top 10 highest days and the high of every month.")
+    desc = (f"Highest gold rate in Kerala: record 22K ₹{pg.inr(hi_v)}/g (₹{pg.inr(hi_v * 8)} per pavan) on {pg.dlabel(hi_d, 'en')}. "
+            f"Top 10 days and monthly highs.")
     lead = (f"The highest 22K gold rate in Kerala in our records is ₹{pg.inr(hi_v)} per gram, or ₹{pg.inr(hi_v * 8)} per pavan, on {pg.dlabel(hi_d, 'en')}. "
             f"Today ({pg.dlabel(date, 'en')}) the rate is ₹{pg.inr(rate)} per gram, which is {off.lstrip('+−')} {'below' if below else 'above'} that peak.")
     rows_top = "".join(f"<tr><td>{i + 1}</td><td>{pg.dlabel(d, 'en')}</td><td>₹{pg.inr(v)}</td><td>₹{pg.inr(v * 8)}</td></tr>" for i, (d, v) in enumerate(top))
@@ -98,11 +98,11 @@ def highest(base, rate, date, updated, days):
 <p class="lead">{esc(lead)}</p>
 {pg.stamp_html(updated, "en")}
 
-<h2>Top 10 highest days</h2>
+<h2>Top 10 highest gold rate days in Kerala</h2>
 {_table([rows_top], ["#", "Date", "Per gram", "Per pavan"])}
 <p class="small">22K gold, AKGSMA board rate, one pavan is 8 grams. Records start {esc(pg.dlabel(first_d, 'en'))}; daily from December 2025.</p>
 
-<h2>Highest and lowest rate of each month</h2>
+<h2>Highest and lowest gold rate in Kerala each month</h2>
 {_table(rows_m, ["Month", "High per pavan", "On", "Low per pavan"], "sm m")}
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts and the jewellery price calculator.</p></div>
