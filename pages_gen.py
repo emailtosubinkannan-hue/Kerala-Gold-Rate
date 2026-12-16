@@ -930,8 +930,8 @@ def home_daily_update(rate, date, days, gdata=None):
     src = both(
         "Kerala rate: AKGSMA board rate once posted (about 10 am IST). Global figures: Yahoo Finance gold futures and ECB exchange rates; headline themes are counted from Google News. Rates are indicative and not a forecast.",
         "കേരള നിരക്ക്: AKGSMA ബോർഡ് നിരക്ക് (ഏകദേശം രാവിലെ 10 മണിക്ക്). ആഗോള കണക്കുകൾ: Yahoo Finance ഗോൾഡ് ഫ്യൂച്ചേഴ്സും ECB വിനിമയ നിരക്കും; വാർത്താ വിഷയങ്ങൾ Google News-ൽ നിന്ന് എണ്ണിയത്. നിരക്കുകൾ സൂചകം മാത്രം, പ്രവചനമല്ല.")
-    return ('<div class="card daily-up"><div class="sub-h" style="margin-top:0"><span class="s-en">Latest update on the Kerala gold rate</span>'
-            '<span class="s-ml" lang="ml">കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം</span></div>' + p1 + p2 + p3 + src + '</div>')
+    return ('<div class="card daily-up"><details class="wtb-d"><summary><span class="s-en">Latest update on the Kerala gold rate</span>'
+            '<span class="s-ml" lang="ml">കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം</span></summary>' + p1 + p2 + p3 + src + '</details></div>')
 
 
 def home_summary_lines(rate, date, days):
