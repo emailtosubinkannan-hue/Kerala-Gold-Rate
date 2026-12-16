@@ -79,6 +79,25 @@ def build(base, ym, days, rate, date, updated):
         ch = "–" if not p or mg._ymd(d) - mg._ymd(p[0]) != timedelta(days=1) else _signed(v - p[1])
         day_rows.append(f"<tr><td>{D(d)}</td><td>{R(v)}</td><td>{R(v * 8)}</td><td>{ch}</td></tr>")
 
+    def _dsent(d, v):
+        p = prev_of.get(d)
+        dl = f"{int(d[8:10])} {MONTHS_ML[int(d[5:7]) - 1]} {d[:4]}"
+        t = f"{dl}-ലെ കേരള സ്വർണവില: 22K ഗ്രാമിന് {R(v)}, പവന് (8 ഗ്രാം) {R(v * 8)}"
+        if p and mg._ymd(d) - mg._ymd(p[0]) == timedelta(days=1):
+            df = v - p[1]
+            t += (f"; തലേദിവസത്തേക്കാൾ ഗ്രാമിന് {R(df)} കൂടി." if df > 0 else
+                  f"; തലേദിവസത്തേക്കാൾ ഗ്രാമിന് {R(-df)} കുറഞ്ഞു." if df < 0 else "; തലേദിവസത്തെ അതേ വില.")
+        else:
+            t += "."
+        return t
+
+    _ds = [_dsent(d, v) for d, v in reversed(pts)]
+    day_list = '<ul class="list daylist">' + "".join(f"<li>{esc(x)}</li>" for x in _ds[:7]) + "</ul>"
+    if len(_ds) > 7:
+        day_list += (f'<div class="faq"><details><summary>{esc(label)}: മുൻ ദിവസങ്ങൾ കാണുക</summary>'
+                     f'<ul class="list daylist">{"".join(f"<li>{esc(x)}</li>" for x in _ds[7:])}</ul></details></div>')
+    day_html = f"<h2>{esc(label)}: ദിവസംതോറുമുള്ള കേരള സ്വർണവില</h2>{day_list}"
+
     # how the month unfolded
     ups = sum(1 for m_, _ in moves if m_ > 0)
     downs = sum(1 for m_, _ in moves if m_ < 0)
@@ -153,6 +172,8 @@ def build(base, ym, days, rate, date, updated):
 
 <h2>{esc(label)}: ദിവസേനയുള്ള കേരള സ്വർണവില</h2>
 {_table(day_rows, ["തീയതി", "ഗ്രാമിന്", "പവന്", "ഗ്രാമിന് മാറ്റം"], "sm m")}
+
+{day_html}
 
 <h2>{esc(label)}: സാധാരണ ചോദ്യങ്ങൾ</h2>
 <div class="faq">{faq_html}</div>

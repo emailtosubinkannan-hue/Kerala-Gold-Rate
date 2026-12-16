@@ -36,8 +36,8 @@ GITHUB_URL = "https://emailtosubinkannan-hue.github.io/Kerala-Gold-Rate/"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 FAQ = [
-    ("How many grams are in one pavan of gold?",
-     "One pavan is 8 grams. To get the price of one pavan, multiply the per-gram rate by 8."),
+    ('How many grams are in 1 pavan of gold?',
+     '1 pavan (also written sovereign) is 8 grams. To get the price of 1 pavan, multiply the per-gram rate by 8. Half a pavan is 4 grams and a quarter pavan is 2 grams.'),
     ("What is the difference between 22K and 24K gold?",
      "24K gold is almost pure (99.9%) and is mostly sold as coins and bars. 22K gold is about 91.6% gold mixed with other metals such as copper or silver, which makes it strong enough for jewellery. Kerala jewellers price ornaments at the 22K rate."),
     ("Why is the price at the jeweller higher than the gold rate?",
@@ -60,6 +60,14 @@ FAQ = [
      "The All Kerala Gold & Silver Merchants Association (AKGSMA) announces a daily board rate that most Kerala jewellers follow. This page shows that 22K rate per gram and per pavan (8 g) at the top, and works out 24K and 18K from it. It updates by itself when AKGSMA posts the new rate. Until then, the latest public rate is shown."),
     ("When is the Kerala gold rate announced each day?",
      "The day's rate is usually announced in the morning and can be revised later the same day if markets move sharply. This page updates by itself when the new rate is available."),
+    ('What is the 22 carat gold rate in Kerala today?',
+     "22 carat (22K, 916) is the gold Kerala jewellers use for ornaments, and the AKGSMA board rate is quoted for it. Today's 22 carat rate per gram and per pavan (8 g) is at the top of this page and in the carat table, with its change from yesterday. It is 91.6% pure gold; the rest is copper or silver for strength."),
+    ('What is the 24 carat gold rate in Kerala today?',
+     "24 carat (24K) is 99.9% pure gold, sold mostly as coins and bars. This page works it out from the 22 carat board rate (24 ÷ 22 of the 22 carat price). The carat table shows today's 24 carat rate per gram, per pavan and per 10 grams. Jewellery is priced at 22 carat, so you do not pay the 24 carat rate for ornaments."),
+    ('What is the 18 carat gold rate in Kerala today?',
+     "18 carat (18K) is 75% gold and is often used for diamond-studded and lightweight jewellery. This page works it out as 18 ÷ 22 of the 22 carat board rate. Today's 18 carat rate per gram, per pavan and per 10 grams is in the carat table. Shops can price 18 carat pieces differently, so check with your jeweller."),
+    ('Is the gold rate the same in every Kerala district?',
+     'Usually yes. Kerala jewellers mostly follow one daily AKGSMA rate, so the 22 carat rate is the same in Thiruvananthapuram, Kochi (Ernakulam), Kozhikode, Thrissur, Kannur and every other district on a given day. Making charges, discounts and offers differ from shop to shop. Each district also has its own page on this site.'),
 ]
 
 

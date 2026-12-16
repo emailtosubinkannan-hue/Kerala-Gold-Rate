@@ -110,6 +110,25 @@ def build(base, ym, days, rate, date, updated):
         ch = "–" if not p or _ymd(d) - _ymd(p[0]) != timedelta(days=1) else _signed(v - p[1])
         day_rows.append(f"<tr><td>{pg.dlabel(d, 'en')}</td><td>₹{pg.inr(v)}</td><td>₹{pg.inr(v * 8)}</td><td>{ch}</td></tr>")
 
+    def _dsent(d, v):
+        p = prev_of.get(d)
+        dl = f"{int(d[8:10])} {MONTHS_LONG[int(d[5:7]) - 1]} {d[:4]}"
+        t = f"Gold rate in Kerala on {dl}: 22K ₹{pg.inr(v)} per gram and ₹{pg.inr(v * 8)} per pavan (8 g)"
+        if p and _ymd(d) - _ymd(p[0]) == timedelta(days=1):
+            df = v - p[1]
+            t += (f", up ₹{pg.inr(df)} per gram from the previous day." if df > 0 else
+                  f", down ₹{pg.inr(-df)} per gram from the previous day." if df < 0 else ", unchanged from the previous day.")
+        else:
+            t += "."
+        return t
+
+    _ds = [_dsent(d, v) for d, v in reversed(pts)]
+    day_list = "<ul class=\"list daylist\">" + "".join(f"<li>{esc(x)}</li>" for x in _ds[:7]) + "</ul>"
+    if len(_ds) > 7:
+        day_list += (f'<div class="faq"><details><summary>Show earlier days of {esc(label)}</summary>'
+                     f'<ul class="list daylist">{"".join(f"<li>{esc(x)}</li>" for x in _ds[7:])}</ul></details></div>')
+    day_html = f"<h2>Kerala gold rate day by day in {esc(label)}</h2>{day_list}"
+
     def table(rws, head, cls="sm"):
         th = "".join(f"<th>{h}</th>" for h in head)
         return f'<div style="overflow-x:auto"><table class="rt {cls}"><tr>{th}</tr>{"".join(rws)}</table></div>'
@@ -222,6 +241,8 @@ def build(base, ym, days, rate, date, updated):
 
 <h2>Daily Kerala gold rate, {esc(label)}</h2>
 {table(day_rows, ["Date", "Per gram", "Per pavan", "Change per gram"], "sm m")}
+
+{day_html}
 {nav_html}
 
 <h2>{esc(label)}: common questions</h2>
