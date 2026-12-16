@@ -63,9 +63,10 @@ def _head(html, ml):
         html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
                             '<link rel="manifest" href="/manifest.webmanifest?v=5">\n<meta name="theme-color" content="#0E3B2E">\n'
                             '<link rel="stylesheet" href="%spages.css">' % pre, 1)
+    html = re.sub(r'site-ui\.js\?v=\d+', 'site-ui.js?v=2', html)
     if "site-ui.js" not in html:
         html = html.replace('<script src="%sbg.js" defer></script>' % pre,
-                            '<script src="%sbg.js" defer></script>\n<script src="/site-ui.js?v=1" defer></script>' % pre, 1)
+                            '<script src="%sbg.js" defer></script>\n<script src="/site-ui.js?v=2" defer></script>' % pre, 1)
     return html
 
 

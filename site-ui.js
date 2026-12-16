@@ -13,6 +13,7 @@
     sdk: ['The notification service could not load. Turn off your ad blocker for this site and try again.', 'അറിയിപ്പ് സേവനം ലോഡ് ചെയ്യാനായില്ല. ആഡ് ബ്ലോക്കർ ഓഫാക്കി വീണ്ടും ശ്രമിക്കുക.'],
     ios: ['On iPhone: tap the Share button, then Add to Home Screen.', 'iPhone-ൽ: Share ബട്ടൺ അമർത്തി Add to Home Screen തിരഞ്ഞെടുക്കുക.'],
     menu: ['To install: open your browser menu, then tap Install app or Add to Home screen.', 'ഇൻസ്റ്റാൾ ചെയ്യാൻ: ബ്രൗസർ മെനു തുറന്ന് Install app അല്ലെങ്കിൽ Add to Home screen തിരഞ്ഞെടുക്കുക.'],
+    done: ['App installed', 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു'],
     turnon: ['Turn on rate notifications', 'വില അറിയിപ്പുകൾ ഓണാക്കുക'],
     turnoff: ['Rate notifications are on. Tap to turn off', 'വില അറിയിപ്പുകൾ ഓണാണ്. ഓഫാക്കാൻ അമർത്തുക']
   };
@@ -27,12 +28,12 @@
 
   /* ---- install ---- */
   var inst = document.getElementById('kinst'), dp = null;
-  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true || /^android-app:/.test(document.referrer || '');
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   if (inst) {
-    if (standalone) inst.hidden = true;
+    if (standalone) { inst.textContent = '\u2713 ' + t('done'); inst.disabled = true; inst.className += ' done'; }
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; });
-    window.addEventListener('appinstalled', function () { inst.hidden = true; });
+    window.addEventListener('appinstalled', function () { inst.textContent = '\u2713 ' + t('done'); inst.disabled = true; inst.className += ' done'; });
     inst.addEventListener('click', function () {
       if (dp) { var p = dp; dp = null; p.prompt(); if (p.userChoice) p.userChoice.catch(function () {}); return; }
       say(t(ios ? 'ios' : 'menu'));
