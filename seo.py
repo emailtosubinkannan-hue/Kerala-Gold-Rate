@@ -456,6 +456,12 @@ def refresh(data=None):
     text = swap(text, "STAMP", pages_gen.stamp_html(updated, "en", short=True))
     text = swap(text, "FAQ", faq_block())
     text = swap(text, "RATES", pages_gen.home_rates_html(rate, today.get("r18"), date, data.get("days", {})))
+    try:
+        with open(os.path.join(ROOT, "global.json"), encoding="utf-8") as f:
+            _g = json.load(f)
+    except (OSError, ValueError):
+        _g = {}
+    text = swap(text, "UPDATE", pages_gen.home_daily_update(rate, date, data.get("days", {}), _g))
     _sm = pages_gen.home_summary_lines(rate, date, data.get("days", {}))
     for _k in ("CHART", "DAY", "CALC", "MA", "ST"):
         text = swap(text, "SUM_" + _k, _sm.get(_k.lower(), ""))

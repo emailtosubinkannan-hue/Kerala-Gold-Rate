@@ -861,6 +861,79 @@ def home_rates_html(rate, r18, date, days):
         + month_links + more_links +
         '</div>')
 
+THEME_ML = {
+    "Fed and interest rates": "ഫെഡറൽ റിസർവും പലിശ നിരക്കും", "US dollar": "യുഎസ് ഡോളർ", "Rupee": "രൂപ",
+    "Inflation and jobs data": "പണപ്പെരുപ്പവും തൊഴിൽ കണക്കുകളും", "Geopolitics and safe haven": "ഭൗമരാഷ്ട്രീയവും സുരക്ഷിത നിക്ഷേപവും",
+    "Trade and tariffs": "വ്യാപാരവും തീരുവയും", "Central bank buying": "കേന്ദ്ര ബാങ്കുകളുടെ വാങ്ങൽ", "ETF and demand": "ഇടിഎഫും ഡിമാൻഡും",
+}
+
+
+def home_daily_update(rate, date, days, gdata=None):
+    """A short written daily update (English + Malayalam) for the home page. Every sentence is worked out from saved data:
+    the Kerala rate history (data.json) and, when present, the global gold / USD-INR series and headline themes (global.json).
+    No cause is stated that the data does not show."""
+    ds = sorted((d_, v) for d_, v in days.items() if d_ <= date)
+    if len(ds) < 3:
+        return ""
+    r24, r18 = round(rate * 24 / 22), round(rate * 18 / 22)
+    pd_, pv = ds[-2]
+    dd = rate - pv
+    last7, last30 = ds[-7:], ds[-30:]
+    avg7 = round(sum(v for _, v in last7) / len(last7))
+    hi, lo = max(last30, key=lambda x: (x[1], x[0])), min(last30, key=lambda x: (x[1], x[0]))
+    pos = (rate - lo[1]) / (hi[1] - lo[1]) * 100 if hi[1] != lo[1] else 50
+    R = lambda n: "\u20b9" + inr(n)
+    dm = lambda d_, lg: f"{int(d_[8:10])} {MONTHS[lg][int(d_[5:7]) - 1]}"
+    full = lambda d_: f"{int(d_[8:10])} {MONTHS_LONG_EN[int(d_[5:7]) - 1]} {d_[:4]}"
+    B = lambda s: f"<b>{s}</b>"
+
+    def both(en, ml):
+        return f'<p class="sum"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></p>'
+
+    if dd == 0:
+        ch_en = f"unchanged from {dm(pd_, 'en')}"
+        ch_ml = f"{dm(pd_, 'ml')}-ലെ നിരക്കിൽ മാറ്റമില്ല"
+    else:
+        up = dd > 0
+        ch_en = f"{'up' if up else 'down'} {R(abs(dd))} per gram ({R(abs(dd) * 8)} per pavan) from {dm(pd_, 'en')}"
+        ch_ml = f"{dm(pd_, 'ml')}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് {R(abs(dd))} ({R(abs(dd) * 8)} പവന്) {'കൂടി' if up else 'കുറഞ്ഞു'}"
+    p1 = both(
+        f"{B('Kerala gold rate today, ' + full(date))}: 22K gold is {B(R(rate))} per gram ({B(R(rate * 8))} per pavan), 24K {R(r24)} and 18K {R(r18)} per gram. The 22K rate is {ch_en}.",
+        f"{B('ഇന്നത്തെ കേരള സ്വർണവില, ' + dm(date, 'ml') + ' ' + date[:4])}: 22K ഗ്രാമിന് {B(R(rate))} (പവന് {B(R(rate * 8))}), 24K {R(r24)}, 18K {R(r18)}. 22K നിരക്ക് {ch_ml}.")
+    p2 = both(
+        f"Over the last {len(last7)} saved days the 22K rate averaged {R(avg7)} per gram, so today is {R(abs(rate - avg7))} {'above' if rate >= avg7 else 'below'} that average. "
+        f"In the last {len(last30)} days it has been as high as {R(hi[1])} ({dm(hi[0], 'en')}) and as low as {R(lo[1])} ({dm(lo[0], 'en')}); today sits {pos:.0f}% of the way up that range.",
+        f"കഴിഞ്ഞ {len(last7)} ദിവസത്തെ 22K ശരാശരി ഗ്രാമിന് {R(avg7)}; ഇന്നത്തെ നിരക്ക് അതിനേക്കാൾ {R(abs(rate - avg7))} {'കൂടുതലാണ്' if rate >= avg7 else 'കുറവാണ്'}. "
+        f"കഴിഞ്ഞ {len(last30)} ദിവസത്തിൽ ഉയർന്നത് {R(hi[1])} ({dm(hi[0], 'ml')}), കുറഞ്ഞത് {R(lo[1])} ({dm(lo[0], 'ml')}); ഇന്ന് ആ പരിധിയുടെ {pos:.0f}% ഭാഗത്താണ്.")
+    p3 = ""
+    g = (gdata or {}).get("gold") or {}
+    gk = sorted(g)
+    if len(gk) >= 2:
+        a, b = gk[-2], gk[-1]
+        gp = (g[b] - g[a]) / g[a] * 100
+        fx = (gdata or {}).get("usdinr") or {}
+        fk = sorted(fx)
+        fx_en = f" USD/INR was {fx[fk[-1]]:.2f} on {dm(fk[-1], 'en')}." if fk else ""
+        fx_ml = f" {dm(fk[-1], 'ml')}-ന് ഡോളർ-രൂപ നിരക്ക് {fx[fk[-1]]:.2f} ആയിരുന്നു." if fk else ""
+        th = ((gdata or {}).get("themes") or {})
+        cn = th.get("counts") or {}
+        top = sorted(((k, v) for k, v in cn.items() if v > 0), key=lambda x: -x[1])[:3]
+        n = th.get("n") or 0
+        th_en = th_ml = ""
+        if top and n:
+            names = [f"{k if k in ('US dollar', 'Fed and interest rates') else k.lower()} ({v})" for k, v in top]
+            th_en = f" Of the latest {n} gold headlines we track, the most common themes are " + (", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]) + "."
+            th_ml = f" ഞങ്ങൾ നിരീക്ഷിക്കുന്ന ഏറ്റവും പുതിയ {n} സ്വർണ വാർത്തകളിൽ " + ", ".join(f"{v} എണ്ണം {THEME_ML.get(k, k)} പരാമർശിക്കുന്നു" for k, v in top) + "."
+        p3 = both(
+            f"International gold futures were {B('$' + format(g[b], ',.0f'))} an ounce on {dm(b, 'en')}, {'up' if gp > 0 else 'down'} {abs(gp):.1f}% from {dm(a, 'en')}.{fx_en}{th_en}",
+            f"അന്താരാഷ്ട്ര സ്വർണ ഫ്യൂച്ചേഴ്സ് {dm(b, 'ml')}-ന് ഔൺസിന് {B('$' + format(g[b], ',.0f'))}; {dm(a, 'ml')}-നെ അപേക്ഷിച്ച് {abs(gp):.1f}% {'കൂടി' if gp > 0 else 'കുറഞ്ഞു'}.{fx_ml}{th_ml}")
+    src = both(
+        "Kerala rate: AKGSMA board rate once posted (about 10 am IST). Global figures: Yahoo Finance gold futures and ECB exchange rates; headline themes are counted from Google News. Rates are indicative and not a forecast.",
+        "കേരള നിരക്ക്: AKGSMA ബോർഡ് നിരക്ക് (ഏകദേശം രാവിലെ 10 മണിക്ക്). ആഗോള കണക്കുകൾ: Yahoo Finance ഗോൾഡ് ഫ്യൂച്ചേഴ്സും ECB വിനിമയ നിരക്കും; വാർത്താ വിഷയങ്ങൾ Google News-ൽ നിന്ന് എണ്ണിയത്. നിരക്കുകൾ സൂചകം മാത്രം, പ്രവചനമല്ല.")
+    return ('<div class="card daily-up"><div class="sub-h" style="margin-top:0"><span class="s-en">Latest update on the Kerala gold rate</span>'
+            '<span class="s-ml" lang="ml">കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം</span></div>' + p1 + p2 + p3 + src + '</div>')
+
+
 def home_summary_lines(rate, date, days):
     """One short line (English + Malayalam) for each section the page draws with JavaScript, written into the HTML.
     Worked out only from the saved daily rates. Returns {"chart","day","calc","ma","st"} -> html, or {} when too little data."""
