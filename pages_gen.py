@@ -911,8 +911,9 @@ def home_jump_index():
         ("dh", "Gold rate in Kerala day by day", "ദിവസേനയുള്ള സ്വർണവില"),
         ("gcx", "Gold jewellery price calculator", "സ്വർണാഭരണ വില കാൽക്കുലേറ്റർ"),
         ("guide", "Good time to buy gold in Kerala?", "സ്വർണം വാങ്ങാൻ നല്ല സമയമാണോ?"),
+        ("faq", "Kerala gold rate FAQ", "സ്വർണവില: സാധാരണ ചോദ്യങ്ങൾ"),
         ("districts", "Gold rate in every Kerala district", "കേരളത്തിലെ എല്ലാ ജില്ലകളിലെയും സ്വർണവില"),
-        ("qa", "Kerala gold rate FAQ", "സ്വർണവില: സാധാരണ ചോദ്യങ്ങൾ"),
+        ("more-an", "Market analysis, global drivers and buying strategy", "വിപണി വിശകലനം, ആഗോള ഘടകങ്ങൾ, വാങ്ങൽ തന്ത്രം"),
     ]
     lis = "".join(f'<li><a href="#{i}">{bi(en, ml)}</a></li>' for i, en, ml in items)
     return ('<div class="card jump"><details class="wtb-d"><summary>' + bi("On this page", "ഈ പേജിൽ") + '</summary>'
