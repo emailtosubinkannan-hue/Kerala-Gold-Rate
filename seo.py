@@ -70,6 +70,9 @@ FAQ = [
      'Usually yes. Kerala jewellers mostly follow one daily AKGSMA rate, so the 22 carat rate is the same in Thiruvananthapuram, Kochi (Ernakulam), Kozhikode, Thrissur, Kannur and every other district on a given day. Making charges, discounts and offers differ from shop to shop. Each district also has its own page on this site.'),
 ]
 
+# the 22 carat question and the other carat questions come first (the first five show before 'See more')
+FAQ = [FAQ[i - 1] for i in (13, 1, 14, 15, 2, 3, 4, 5, 6, 16, 7, 8, 9, 10, 11, 12)]
+
 
 def date_short(date):
     y, m, d = date.split("-")
