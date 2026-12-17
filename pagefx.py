@@ -57,8 +57,16 @@ def _header(html, ml):
     return html.replace('</div><div class="zari"', act + '</div><div class="zari"', 1)
 
 
-def _head(html, ml):
-    pre = "../" if ml else ""
+def _nav(html, ml, rel):
+    """Site-wide Blog link in the header menu of every English inner page (the blog itself marks it current)."""
+    if ml or 'href="/blog/"' in html.split("</header>", 1)[0]:
+        return html
+    cur = ' aria-current="page"' if rel.startswith("blog/") else ""
+    return re.sub(r'(<nav aria-label="Pages"><a href="(?:\./|/)">Home</a>)', r'\1<a href="/blog/"%s>Blog</a>' % cur, html, count=1)
+
+
+def _head(html, ml, rel=""):
+    pre = "../" if ml else ("/" if rel.startswith("blog/") else "")
     if 'rel="manifest"' not in html:
         html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
                             '<link rel="manifest" href="/manifest.webmanifest?v=5">\n<meta name="theme-color" content="#0E3B2E">\n'
@@ -77,5 +85,6 @@ def decorate(rel, html):
     ml = rel.startswith("ml/")
     html = _hero(html)
     html = _header(html, ml)
-    html = _head(html, ml)
+    html = _nav(html, ml, rel)
+    html = _head(html, ml, rel)
     return html

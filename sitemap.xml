@@ -559,4 +559,31 @@
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://keralagoldrates.in/blog/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://keralagoldrates.in/blog/hallmark-huid-gold-jewellery-kerala.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://keralagoldrates.in/img/blog/hallmark-huid-gold-jewellery-kerala.jpg</image:loc><image:title>BIS Hallmark and HUID on Gold Jewellery: How to Check Before You Buy in Kerala</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://keralagoldrates.in/blog/why-kerala-gold-rate-fell-november-2026.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://keralagoldrates.in/img/blog/why-kerala-gold-rate-fell-november-2026.jpg</image:loc><image:title>Why the Kerala Gold Rate Fell in November 2026: ₹13,385 to ₹11,300 per Gram in 20 Days</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://keralagoldrates.in/blog/selling-old-gold-kerala-fair-price.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://keralagoldrates.in/img/blog/selling-old-gold-kerala-fair-price.jpg</image:loc><image:title>Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)</image:title></image:image>
+  </url>
 </urlset>

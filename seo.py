@@ -24,6 +24,7 @@ import month_gen
 import month_ml_gen
 import linkboost
 import pagefx
+import blog_gen
 import extra_gen
 import gulf_gen
 import gulf_country_gen
@@ -217,6 +218,7 @@ GUIDE_LINKS = [
     ("kuwait-gold-rate-today.html", "Kuwait gold rate today", "കുവൈറ്റ് സ്വർണവില ഇന്ന്", True),
     ("gold-rate-dubai-vs-kerala.html", "Dubai vs Kerala gold rate", "ദുബായ് vs കേരള സ്വർണവില", False),
     ("gold-rate-history.html", "Gold rate history", "സ്വർണവില ചരിത്രം", False),
+    ("blog/", "Gold blog", "ഗോൾഡ് ബ്ലോഗ് (English)", False),
     ("gold-guides.html", "All gold guides", "എല്ലാ ഗൈഡുകളും", False),
 ]
 
@@ -434,6 +436,8 @@ def llms_txt(base, days):
         L("gold-guides.html", "All gold buying guides"),
     ]
     out += [L(h, A_[0]) for h, A_ in linkboost.A.items() if h.startswith("guide-")]
+    out += ["", "## Blog", L("blog/", "Kerala Gold Rate Blog", "rate analysis and gold buying guides by the Kerala Gold Rates Research Team")]
+    out += [L(path, title) for path, title, _m, _c in blog_gen.LISTING]
     if months:
         out += ["", "## Monthly daily-rate pages", months]
     out += [
@@ -512,6 +516,9 @@ def refresh(data=None):
     extra.update(gulf_country_gen.all_pages(base, rate, date, updated, gdata))
     for rel, content in extra.items():
         changed |= write_if_changed(os.path.join(ROOT, rel), linkboost.block(rel, content))
+    os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
+    for rel, content in blog_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata).items():
+        changed |= write_if_changed(os.path.join(ROOT, rel), content)
     changed |= write_if_changed(os.path.join(ROOT, "sitemap.xml"),
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
@@ -521,6 +528,7 @@ def refresh(data=None):
                   for n in INFO_PAGES if os.path.exists(os.path.join(ROOT, n)))
         + "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{updated}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n{_img_tag(base, u)}  </url>\n"
                   for u in pages_gen.page_urls(base) + [base + history_gen.SLUG] + month_gen.page_urls(base, data.get("days", {})) + [base + s for s in extra])
+        + blog_gen.sitemap_xml(base)
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),

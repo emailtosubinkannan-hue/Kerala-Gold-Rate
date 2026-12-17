@@ -225,6 +225,8 @@ def build(base, ym, days, rate, date, updated):
     arr = ('<svg class="da" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
     other = "".join(f'<a class="dc" href="{slug(m)}"><span class="dp">{cal}</span>{arr}<span class="sr">Kerala gold rate </span><span class="dn">{esc(name(m))}</span><span class="dt">Daily rates</span></a>' for m in reversed(ms) if m != ym)
+    blog_note = ('<p class="small">Analysis: <a href="blog/why-kerala-gold-rate-fell-november-2026.html">why the Kerala gold rate fell in November 2026</a>.</p>'
+                 if ym == "2026-11" else "")
     body = f"""{HEADER}
 <main class="page">
 <p class="crumb"><a href="./">Home</a> › <a href="gold-rate-history.html">Gold rate history</a></p>
@@ -251,7 +253,7 @@ def build(base, ym, days, rate, date, updated):
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">Live 22K, 24K and 18K rates, charts and the jewellery price calculator.</p></div>
 
 <section class="blk b-dist" id="months" aria-labelledby="s-mon"><h2 id="s-mon">Other months</h2><p class="dsub">Kerala gold rate, month by month</p><div class="dg">{other}</div></section>
-<p class="small">All months in one table, with a free CSV download: <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative; your jeweller's final price can differ.</p>
+{blog_note}<p class="small">All months in one table, with a free CSV download: <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative; your jeweller's final price can differ.</p>
 </main>
 {FOOTER}"""
     return '<!doctype html>\n<html lang="en-IN">\n<head>\n' + "\n".join(head) + f"\n</head>\n<body>\n{body}\n</body>\n</html>\n"

@@ -3,6 +3,7 @@ guide-* pages plus the hub gold-guides.html. Plain facts only: nothing here is i
 import html
 import json
 
+import blog_gen as bg
 import extra_gen as eg
 import pages_gen as pg
 
@@ -38,7 +39,9 @@ def _more(cur):
     li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items if h != cur)
     return (f'<h2>More gold guides</h2><ul class="list">{li}</ul>'
             f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="{PAVAN}">1 pavan gold rate</a> · <a href="gold-rate-history.html">rate history</a> · '
-            f'<a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>. Not financial advice; rates are indicative.</p>')
+            f'<a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>. Not financial advice; rates are indicative.</p>'
+            f'<p class="small">From the <a href="blog/">blog</a>: <a href="blog/{bg.SLUG_H}.html">BIS hallmark and HUID check</a> · '
+            f'<a href="blog/{bg.SLUG_N}.html">why the rate fell in November 2026</a> · <a href="blog/{bg.SLUG_S}.html">selling old gold in Kerala</a>.</p>')
 
 
 def g1(base, rate, date, updated):
@@ -519,6 +522,11 @@ def hub(base, rate, date, updated):
 <h2>Which guide to read first</h2>
 <p>If you only want to know why the rate changes each day, start with the board-rate guide. If you are about to visit a jeweller, read the price calculation guide and work out your own bill before you go. If you are choosing between a coin, a bar and jewellery, the purity guide explains 22K, 916, 24K and 18K.</p>
 <p class="small">Malayalam: <a href="ml/{G4}" hreflang="ml-IN" lang="ml">ആരാണ് സ്വർണവില നിർണയിക്കുന്നത്?</a> · <a href="ml/{G5}" hreflang="ml-IN" lang="ml">ലണ്ടനിൽ നിന്ന് കേരളത്തിലേക്ക്</a> · <a href="ml/{G6}" hreflang="ml-IN" lang="ml">ഉത്സവ, വിവാഹ ഡിമാൻഡ്</a></p>
+<h2>From the blog</h2>
+<ul class="list"><li><a href="blog/{bg.SLUG_H}.html"><strong>BIS hallmark and HUID: how to check before you buy</strong></a></li>
+<li><a href="blog/{bg.SLUG_N}.html"><strong>Why the Kerala gold rate fell in November 2026</strong></a></li>
+<li><a href="blog/{bg.SLUG_S}.html"><strong>Selling old gold in Kerala: how to get a fair price</strong></a></li></ul>
+<p class="small">All posts: <a href="blog/">Kerala Gold Rate Blog</a>.</p>
 <p class="small">See also <a href="./">today's Kerala gold rate</a>, <a href="gold-rate-history.html">rate history</a> and <a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>.</p>"""
     node = {"@type": "CollectionPage", "@id": base + HUB + "#collection", "name": title, "description": desc, "url": base + HUB}
     return eg._page(base, HUB, title, desc, updated, [node], "Gold guides", main)

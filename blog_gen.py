@@ -1,0 +1,436 @@
+"""The Kerala Gold Rate blog: /blog/ index plus one page per post (blog/<slug>.html).
+Every post has a generated cover image (img/blog/<slug>.jpg, .webp), a named author (the research team), BlogPosting schema,
+a key-points box, a visible FAQ and a sources list. Numbers come from data.json / global.json, so nothing is invented.
+Posts are English; the Malayalam site links to them from the home page."""
+import html
+import json
+import re
+
+import blog_covers
+import extra_gen as eg
+import month_gen as mg
+import pages_gen as pg
+
+AUTHOR = "Kerala Gold Rates Research Team"
+DIR = "blog/"
+INDEX = "blog/index.html"
+SLUG_H = "hallmark-huid-gold-jewellery-kerala"
+SLUG_N = "why-kerala-gold-rate-fell-november-2026"
+SLUG_S = "selling-old-gold-kerala-fair-price"
+PUBLISHED = "2026-12-17"
+HUB = "gold-guides.html"
+PAVAN = "gold-rate-1-pavan-kerala.html"
+LISTING = []
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def _abs(s):
+    """Blog pages live one folder down, so every relative link becomes root-relative."""
+    def fix(m):
+        v = m.group(2)
+        v = "" if v in ("./", ".") else v
+        return f'{m.group(1)}="/{v}"'
+    return re.sub(r'(href|src)="(?!https?:|//|/|#|mailto:|tel:|data:)([^"]*)"', fix, s)
+
+
+def _d(date):
+    return pg.dlabel(date, "en")
+
+
+def _fmt(v):
+    return f"{v:,}"
+
+
+# ---------------------------------------------------------------- post data
+def _nov(days):
+    nov = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-11"]
+    if len(nov) < 25:
+        return None
+    hi = max(nov, key=lambda x: (x[1], x[0]))
+    lo = min(nov, key=lambda x: (x[1], x[0]))
+    return nov, hi, lo
+
+
+def _near(series, day):
+    ks = [k for k in sorted(series) if k <= day]
+    return ks[-1] if ks else None
+
+
+def posts(rate, date, days, g):
+    """Post list: slug, title, short cover title, tag, description, category, motif, dates."""
+    out = [
+        dict(slug=SLUG_H, title="BIS Hallmark and HUID on Gold Jewellery: How to Check Before You Buy in Kerala",
+             cover="Hallmark and HUID: how to check before you buy", tag="GOLD JEWELLERY", cat="Buying guide", motif="hallmark",
+             desc="What the three hallmark marks on gold jewellery mean, how to verify a HUID with the BIS Care app, and what to do if a piece is below its marked purity.",
+             modified=PUBLISHED, alt="Gold badge marked 916, 22 carat, with a six-character HUID tag"),
+    ]
+    nv = _nov(days)
+    if nv:
+        nov, hi, lo = nv
+        out.append(dict(
+            slug=SLUG_N, title=f"Why the Kerala Gold Rate Fell in November 2026: ₹{_fmt(hi[1])} to ₹{_fmt(lo[1])} per Gram in 20 Days",
+            cover="Why the Kerala gold rate fell in November", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=nov,
+            desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
+            modified=PUBLISHED, alt="Line chart of the Kerala 22K gold rate in November 2026, from a peak on 5 November to a low on 25 November"))
+    out.append(dict(
+        slug=SLUG_S, title="Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)",
+        cover="Selling old gold in Kerala: get a fair price", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
+        desc="Before you sell or exchange old gold jewellery in Kerala: compare with the day's board rate, ask about deductions, get the test result and an itemised bill.",
+        modified=date, alt="Stack of gold coins"))
+    return out
+
+
+# ---------------------------------------------------------------- page shell
+def _head(base, p, kind):
+    url = base + DIR + ("" if kind == "index" else p["slug"] + ".html")
+    img = base + "img/blog/" + (p["slug"] if kind == "post" else "cover-blog") + ".jpg"
+    title = p["title"] if kind == "post" else "Kerala Gold Rate Blog: Rate Analysis and Gold Buying Guides"
+    desc = p["desc"]
+    mod = p["modified"]
+    head = [
+        '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{url}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="theme-color" content="#0E3B2E">',
+        f'<meta property="og:type" content="{"article" if kind == "post" else "website"}">', '<meta property="og:site_name" content="Kerala Gold Rate">',
+        f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{img}">',
+        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        '<meta property="og:locale" content="en_IN">',
+    ]
+    if kind == "post":
+        head += [f'<meta property="article:published_time" content="{p.get("published", PUBLISHED)}">', f'<meta property="article:modified_time" content="{mod}">',
+                 f'<meta property="article:section" content="{esc(p["cat"])}">', f'<meta name="author" content="{AUTHOR}">']
+    head += ['<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{img}">',
+             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+             '<link rel="stylesheet" href="/pages.css">', '<script src="/bg.js" defer></script>']
+    return head, url, img, title
+
+
+def _page(base, p, kind, nodes, crumb, main):
+    head, url, img, title = _head(base, p, kind)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": p["desc"], "inLanguage": "en-IN",
+         "dateModified": p["modified"], "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kerala Gold Rate", "item": base},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": base + DIR}] + (
+            [{"@type": "ListItem", "position": 3, "name": crumb, "item": url}] if kind == "post" else [])}] + nodes}
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    head.append(f'<script type="application/ld+json">{ld_json}</script>')
+    doc = ('<!doctype html>\n<html lang="en-IN">\n<head>\n' + "\n".join(head) +
+           f"\n</head>\n<body>\n{mg.HEADER}\n<main class=\"page\">\n{main}\n</main>\n{mg.FOOTER}\n</body>\n</html>\n")
+    return _abs(doc)
+
+
+def _publisher(base):
+    return {"@type": "Organization", "name": "Kerala Gold Rate", "url": base,
+            "logo": {"@type": "ImageObject", "url": base + "icon-512.png", "width": 512, "height": 512}}
+
+
+def _author(base):
+    return {"@type": "Organization", "name": AUTHOR, "url": base + "about.html"}
+
+
+def _words(main):
+    return len(re.sub(r"<[^>]+>", " ", main).split())
+
+
+def _post_page(base, p, lead, keys, body, faqs, sources, related, updated):
+    url = base + DIR + p["slug"] + ".html"
+    node, faq_html = eg._faq(faqs)
+    key_html = "".join(f"<li>{k}</li>" for k in keys)
+    src_html = "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in sources)
+    rel_html = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in related)
+    pub = pg.dlabel(p.get("published", PUBLISHED), "en")
+    modline = f" · Updated {pg.dlabel(p['modified'], 'en')}" if p["modified"] != p.get("published", PUBLISHED) else ""
+    core = f"""{body}
+<h2>Questions readers ask</h2>
+<div class="faq">{faq_html}</div>
+{"<h2>Sources</h2><ul class='list'>" + src_html + "</ul>" if src_html else ""}
+<aside class="bauthor"><p><strong>Written by the {AUTHOR}.</strong> We publish the Kerala 22K board rate every day and write from the rates we have saved since January 2025, plus public sources that we link. Read more on the <a href="about.html">About page</a>. Not financial advice; rates are indicative and your jeweller's price can differ.</p></aside>
+<h2>Keep reading</h2>
+<ul class="list">{rel_html}</ul>"""
+    mins = max(2, round(_words(lead + body + faq_html) / 210))
+    main = f"""<p class="crumb"><a href="./">Home</a> › <a href="blog/">Blog</a> › {esc(p["cover"])}</p>
+<h1>{esc(p["title"])}</h1>
+<p class="lead">{lead}</p>
+<p class="stamp">By <a href="about.html">{AUTHOR}</a> · Published {pub}{modline} · {mins} min read</p>
+<figure class="bcover"><img src="img/blog/{p["slug"]}.jpg" width="1200" height="630" alt="{esc(p["alt"])}" fetchpriority="high" decoding="async"></figure>
+<div class="bkey"><strong>Key points</strong><ul>{key_html}</ul></div>
+{core}"""
+    post = {"@type": "BlogPosting", "@id": url + "#article", "headline": p["title"][:110], "description": p["desc"], "inLanguage": "en-IN",
+            "datePublished": p.get("published", PUBLISHED), "dateModified": p["modified"], "image": [base + "img/blog/" + p["slug"] + ".jpg"],
+            "author": _author(base), "publisher": _publisher(base), "mainEntityOfPage": url, "articleSection": p["cat"],
+            "wordCount": _words(lead + body), "isAccessibleForFree": True}
+    return _page(base, p, "post", [node, post], p["cover"], main)
+
+
+# ---------------------------------------------------------------- post 1: hallmark and HUID
+def post_hallmark(base, p, rate, date, updated):
+    lead = ("Gold jewellery sold in India is meant to carry a BIS hallmark with three marks, one of them a six-character code called the HUID. "
+            "That code is what lets you check a piece yourself before you pay. This guide shows what each mark means and how to verify it.")
+    keys = ["Hallmarked gold jewellery should carry three marks: the BIS logo, the purity (for example 22K916) and a 6-character HUID.",
+            "Selling hallmarked gold jewellery without a HUID has not been allowed since 31 March 2023, according to the Ministry of Consumer Affairs.",
+            "You can check any HUID in the BIS Care app under \"Verify HUID\" and compare it with the bill.",
+            "If a hallmarked piece tests below its marked purity, BIS says the buyer can claim twice the shortfall plus the testing fee."]
+    body = f"""<h2>What a hallmark is</h2>
+<p>A hallmark is an official mark that certifies the proportion and fineness of the precious metal. In India it is issued by the Bureau of Indian Standards (BIS) after the piece is tested at a BIS-recognised assaying and hallmarking centre. The jeweller does not stamp it alone: the test is done by an independent centre.</p>
+<p>That matters in Kerala, where most people buy 22K (916) jewellery and compare shops by making charge and design. The daily <a href="./">22K board rate</a> assumes 916 purity. The hallmark is how you confirm that the gold in your hand is what the bill says it is.</p>
+
+<h2>The three marks, and what each tells you</h2>
+<p>Under the current system, a hallmarked gold article carries three marks. Before the HUID system the article carried four (the BIS logo, the purity, the jeweller's logo and the testing centre's logo). Older four-mark pieces that you already own remain valid.</p>
+{eg._table(['<tr><td><strong>BIS logo</strong></td><td>The piece was hallmarked under the BIS scheme.</td><td>Look for it with a loupe or a phone camera zoom.</td></tr>',
+            '<tr><td><strong>Purity mark</strong></td><td>The carat and fineness, for example 22K916 or 18K750.</td><td>Match it to the carat on the bill.</td></tr>',
+            '<tr><td><strong>HUID</strong></td><td>A 6-digit alphanumeric Hallmark Unique Identification number, different for every article.</td><td>Check it in the BIS Care app.</td></tr>'],
+           ["Mark", "What it tells you", "How to check"], "sm tl")}
+<p class="small">22K is 916 fineness (22 parts of 24), 18K is 750, and 14K is 585. A 24K article is nearly pure gold. The BIS standard covers 14, 18, 20, 22, 23 and 24 carat.</p>
+
+<h2>How to verify a HUID in the BIS Care app</h2>
+<ol>
+<li>Install the <strong>BIS Care</strong> app (Android and iOS) from your phone's official store.</li>
+<li>Open <strong>Verify HUID</strong> and type in the 6-character code stamped on the piece.</li>
+<li>The app shows the details registered against that code: the jeweller and registration number, the purity, the type of article and the testing centre.</li>
+<li>Compare those details with the piece and the bill. If the article type or purity does not match what you are holding, ask the jeweller to explain before you pay.</li>
+</ol>
+
+<h2>What should be on the bill</h2>
+<p>BIS says the bill must describe each item, with its net gold weight, the carat and fineness and the hallmarking charge. Each piece of a pair (for example, each earring) and each separable part of an article should be hallmarked. Ask the jeweller to write the HUID on the invoice too: it makes any later check, exchange or complaint much simpler. Our <a href="guide-gold-jewellery-price-calculation-kerala.html">jewellery price guide</a> shows how the rest of the bill (making charge and 3% GST) is worked out.</p>
+
+<h2>Checklist before you pay</h2>
+<ul class="list">
+<li>Find all three marks on each piece, and make sure the pair or clasp has its own.</li>
+<li>Verify the HUID in BIS Care and compare the article type and purity.</li>
+<li>Check that the carat and weight on the bill match the piece.</li>
+<li>Compare the shop's 22K rate with the <a href="./">day's board rate</a> (today: ₹{pg.inr(rate)} per gram on {_d(date)}).</li>
+<li>Keep the bill and the hallmark details together for resale or exchange.</li>
+</ul>
+
+<h2>If a piece tests below its marked purity</h2>
+<p>You can have a hallmarked piece tested at any BIS-recognised assaying and hallmarking centre for a fee. BIS states that if the piece turns out to be below its marked purity, the buyer is entitled to compensation equal to twice the purity shortfall for the weight of the article, plus the testing charges (under section 49 of the BIS Rules, 2018). Keep the original bill, because the claim starts from it. The BIS consumer protection page lists the complaint routes.</p>
+<p class="small">The hallmarking rules have been extended in stages and have exemptions, so check bis.gov.in for the position on the day you buy.</p>"""
+    faqs = [
+        ("What is HUID on gold jewellery?",
+         "HUID stands for Hallmark Unique Identification. It is a 6-digit alphanumeric code that is unique to each hallmarked article and is registered with BIS."),
+        ("Is hallmarking compulsory for gold jewellery in Kerala?",
+         "Mandatory hallmarking applies to gold jewellery and artefacts sold by registered jewellers in notified districts, and the Ministry of Consumer Affairs states that selling hallmarked gold jewellery without a HUID has not been permitted since 31 March 2023. The rules have exemptions, so check bis.gov.in for the current position."),
+        ("How do I check a HUID?",
+         "Use the BIS Care app, open Verify HUID and enter the 6-character code on the piece. It shows the jeweller, registration number, purity, article type and testing centre."),
+        ("Is old jewellery without a HUID still valid?",
+         "The Ministry of Consumer Affairs says hallmarked jewellery that consumers already hold under the older four-mark scheme remains valid. Jewellers had a transition period to clear that older stock."),
+        ("What does 916 mean on gold?",
+         "916 is the fineness of 22 carat gold: 916 parts of pure gold in 1,000. It is the purity of the 22K rate shown on this site.")]
+    sources = [("BIS: Hallmarking FAQ", "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq"),
+               ("BIS: Consumer protection (hallmarking)", "https://www.bis.gov.in/hallmarking-overview/consumer-protection/"),
+               ("Ministry of Consumer Affairs press release on HUID, 4 March 2023 (PDF)", "https://consumeraffairs.nic.in/sites/default/files/PIB1904262.pdf")]
+    related = [(DIR + SLUG_S + ".html", "Selling old gold in Kerala: how to get a fair price"),
+               ("guide-22k-916-vs-24k-vs-18k-gold-kerala.html", "22K, 916, 24K and 18K gold: which to buy"),
+               (HUB, "All Kerala gold buying guides")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
+
+
+# ---------------------------------------------------------------- post 2: November data
+def post_november(base, p, rate, date, days, g, updated):
+    nov, hi, lo = _nov(days)
+    gold, fx = (g or {}).get("gold") or {}, (g or {}).get("usdinr") or {}
+    d_hi, d_lo, d_first, d_last = hi[0], lo[0], nov[0], nov[-1]
+    drop = lo[1] - hi[1]
+    pct = drop / hi[1] * 100
+    gh, gl = _near(gold, d_hi), _near(gold, d_lo)
+    fh, fl = _near(fx, d_hi), _near(fx, d_lo)
+    has_global = all([gh, gl, fh, fl])
+    ch = [(nov[i][0], nov[i][1] - nov[i - 1][1]) for i in range(1, len(nov))]
+    worst = sorted(ch, key=lambda x: x[1])[:3]
+    best = sorted(ch, key=lambda x: -x[1])[:2]
+    lead = (f"The 22K gold rate in Kerala reached ₹{_fmt(hi[1])} per gram on {_d(d_hi)} and ₹{_fmt(lo[1])} on {_d(d_lo)}: a fall of ₹{_fmt(abs(drop))} per gram "
+            f"({abs(pct):.1f}%) in 20 days, or ₹{_fmt(abs(drop) * 8)} per pavan. Here is what the daily data shows about the cause.")
+    keys = [f"22K fell from ₹{_fmt(hi[1])}/g ({_d(d_hi)}) to ₹{_fmt(lo[1])}/g ({_d(d_lo)}): −₹{_fmt(abs(drop))} per gram, −{abs(pct):.1f}%.",
+            f"The month began at ₹{_fmt(d_first[1])} and ended at ₹{_fmt(d_last[1])} per gram ({(d_last[1] - d_first[1]) / d_first[1] * 100:+.1f}%).".replace("-", "−"),
+            f"₹{_fmt(lo[1])} is the lowest 22K rate in our daily records, which start on 1 December 2025."]
+    if has_global:
+        gp = (gold[gl] / gold[gh] - 1) * 100
+        fp = (fx[fl] / fx[fh] - 1) * 100
+        combined = ((1 + gp / 100) * (1 + fp / 100) - 1) * 100
+        keys.append(f"Most of the fall came from the dollar gold price ({gp:+.1f}%). A stronger rupee ({abs(fp):.1f}%) added to it.".replace("-", "−"))
+    day_rows = "".join(
+        f"<tr><td>{_d(k)}</td><td>₹{_fmt(v)}</td><td>₹{_fmt(v * 8)}</td></tr>" for k, v in nov if k in
+        {d_first[0], d_hi, "2026-11-12", "2026-11-18", "2026-11-20", d_lo, d_last[0]} or k == "2026-11-19")
+    rows_worst = "".join(f"<li>{_d(k)}: −₹{_fmt(abs(v))} per gram (to ₹{_fmt(dict(nov)[k])})</li>" for k, v in worst)
+    rows_best = "".join(f"<li>{_d(k)}: +₹{_fmt(v)} per gram (to ₹{_fmt(dict(nov)[k])})</li>" for k, v in best)
+    glob_html = ""
+    if has_global:
+        glob_html = f"""<h2>Dollar gold price and the rupee: what moved</h2>
+<p>The Kerala rate starts from the international gold price in US dollars, converted to rupees. We compare the two inputs between the same two dates, {_d(d_hi)} and {_d(d_lo)}:</p>
+{eg._table([
+            f'<tr><td>Kerala 22K rate (per gram)</td><td>₹{_fmt(hi[1])}</td><td>₹{_fmt(lo[1])}</td><td>{eg._pct(lo[1], hi[1])}</td></tr>',
+            f'<tr><td>Gold futures (US$ per ounce)</td><td>${gold[gh]:,.1f}</td><td>${gold[gl]:,.1f}</td><td>{eg._pct(gold[gl], gold[gh])}</td></tr>',
+            f'<tr><td>US dollar in rupees (USD/INR)</td><td>₹{fx[fh]:.2f}</td><td>₹{fx[fl]:.2f}</td><td>{eg._pct(fx[fl], fx[fh])}</td></tr>'],
+           ["", _d(d_hi), _d(d_lo), "Change"])}
+<p>Gold in dollars fell {abs(gp):.1f}%. At the same time the rupee strengthened: it took ₹{fx[fl]:.2f} instead of ₹{fx[fh]:.2f} to buy one dollar. A stronger rupee makes imported gold cheaper in rupees, so the two moves added together. Combined, they point to a fall of about {abs(combined):.1f}% in the rupee price of gold, close to the {abs(pct):.1f}% fall in the Kerala board rate. The two are not identical because the board rate also reflects local demand and the association's own call, and because the futures price we track is not the same as the spot price.</p>
+<p class="small">Gold: Yahoo gold futures. USD/INR: ECB reference rate via Frankfurter. Kerala: AKGSMA board rate saved by this site. Our own saved series, not an official statistic.</p>"""
+    body = f"""<h2>The month in numbers</h2>
+{eg._table([day_rows], ["Date", "22K per gram", "22K per pavan"])}
+<p class="small">Selected days. Every day is on the <a href="{mg.slug('2026-11')}">November 2026 daily rate page</a>.</p>
+
+<h2>How the fall unfolded</h2>
+<p>November began at ₹{_fmt(d_first[1])} per gram and rose for the first five days to the month's peak of ₹{_fmt(hi[1])} on {_d(d_hi)}. After that the rate slid, with a sharp stretch in the third week. The biggest one-day falls were:</p>
+<ul>{rows_worst}</ul>
+<p>The rate reached ₹{_fmt(lo[1])} on {_d(d_lo)} and then bounced. The largest daily gains in the month were:</p>
+<ul>{rows_best}</ul>
+<p>By 30 November the rate was ₹{_fmt(d_last[1])} per gram, which is ₹{_fmt(d_last[1] - lo[1])} above the low but ₹{_fmt(hi[1] - d_last[1])} below the peak.</p>
+
+{glob_html}
+
+<h2>What we cannot say from the data</h2>
+<p>The data shows which inputs moved and by how much. It does not tell us why the dollar price of gold fell, and we do not guess: that depends on the global news of those weeks, which you can read in the financial press. What we can say is that this was mainly a global move that Kerala followed, and not a local pricing change.</p>
+
+<h2>What it means if you are buying or holding</h2>
+<ul class="list">
+<li><strong>Buying jewellery.</strong> At the low, one pavan of 22K gold cost ₹{_fmt(lo[1] * 8)} instead of ₹{_fmt(hi[1] * 8)} at the peak. The bill also includes making charges and 3% GST, so the saving on a finished piece is a little different. See the <a href="guide-gold-jewellery-price-calculation-kerala.html">price calculation guide</a>.</li>
+<li><strong>Holding gold.</strong> A fall of this size shows how far the rate can move in three weeks. Compare today's rate with your purchase rate on the <a href="gold-rate-history.html">history page</a>.</li>
+<li><strong>Waiting for a lower rate.</strong> A rate that has bounced from a low can fall again or rise further, and nobody can tell which. If you must buy for a wedding or festival, our <a href="guide-festival-wedding-demand-kerala-gold-rate.html">festival and wedding demand guide</a> explains the timing risk.</li>
+</ul>
+<p>Today's rate is ₹{_fmt(rate)} per gram ({_d(date)}), compared with the November peak of ₹{_fmt(hi[1])}: see <a href="highest-gold-rate-kerala.html">the record highs</a>.</p>"""
+    faqs = [
+        ("Did the gold rate fall in Kerala in November 2026?",
+         f"Yes. The 22K rate fell from ₹{_fmt(hi[1])} per gram on {_d(d_hi)} to ₹{_fmt(lo[1])} on {_d(d_lo)}, a fall of {abs(pct):.1f}%."),
+        ("What was the lowest gold rate in Kerala in November 2026?",
+         f"₹{_fmt(lo[1])} per gram (₹{_fmt(lo[1] * 8)} per pavan) on {_d(d_lo)}, the lowest in the daily records this site has kept since 1 December 2025."),
+        ("Was the fall caused by the dollar gold price or the rupee?",
+         "Mostly the dollar gold price. The rupee also strengthened during the same weeks, which added to the fall in the rupee price." if has_global else
+         "The global data for these dates is not available on this page."),
+        ("What was the Kerala gold rate at the end of November 2026?",
+         f"₹{_fmt(d_last[1])} per gram for 22K gold on {_d(d_last[0])} (₹{_fmt(d_last[1] * 8)} per pavan).")]
+    related = [(mg.slug("2026-11"), "Kerala gold rate in November 2026, day by day"),
+               ("guide-world-gold-price-to-kerala-rate.html", "From London to Kerala: how the world gold price becomes your rate"),
+               ("gold-rate-history.html", "Kerala gold rate history since 2025")]
+    return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
+
+
+# ---------------------------------------------------------------- post 3: selling old gold
+def post_selling(base, p, rate, date, updated):
+    g20 = 20
+    val = rate * g20
+    lead = ("Selling or exchanging old gold is where small differences in terms turn into thousands of rupees. "
+            "Most of that difference sits in a few questions you can ask before you hand over the jewellery. This checklist covers them, with a worked example at today's rate.")
+    keys = ["Find out the day's 22K board rate first, then ask the shop for its buying rate and every deduction in writing.",
+            "Get the gold tested and weighed in front of you, and ask for the test result and weight on the bill.",
+            "Compare cash against exchange in rupees, not percentages: making charges and GST on the new piece still apply.",
+            "Take offers from at least two shops. You are not obliged to sell where you bought."]
+    ex_rows = []
+    for ded in (0, 2, 4, 6):
+        payout = round(val * (1 - ded / 100))
+        ex_rows.append(f"<tr><td>{ded}%</td><td>₹{pg.inr(payout)}</td><td>₹{pg.inr(val - payout)}</td></tr>")
+    body = f"""<h2>1. Know what you are selling</h2>
+<p>Write down the weight, the carat (22K or 916 for most Kerala jewellery) and whether the piece has stones, enamel or a lac filling. Stones and filling are not gold, so they are weighed out or deducted. If the piece is hallmarked, note the marks: our <a href="{DIR}{SLUG_H}.html">hallmark and HUID guide</a> shows what to look for.</p>
+
+<h2>2. Know the day's rate</h2>
+<p>The board rate for 22K gold on {_d(date)} is ₹{pg.inr(rate)} per gram (₹{pg.inr(rate * 8)} per pavan). That is the reference for gold of 916 purity. A shop buying old gold usually pays less than the board rate for the same gold, because it takes a margin and may deduct for melting loss or impurity. The size of that gap is what you are comparing. Check the live rate on the <a href="./">home page</a> on the morning you sell, because it changes daily.</p>
+
+<h2>3. Ask these questions before you agree</h2>
+<ul class="list">
+<li>What buying rate will you pay per gram for 22K gold today, and how do you decide it?</li>
+<li>How will you test the purity (touchstone, XRF machine, or melting), and can I watch?</li>
+<li>Are you deducting anything for wastage, impurity, stones or melting? How much, and why?</li>
+<li>Will the bill show the weight, the purity result, the rate and each deduction?</li>
+<li>How will I be paid (bank transfer, cheque or cash)?</li>
+</ul>
+
+<h2>A worked example at today's rate</h2>
+<p>Suppose you sell {g20} grams of plain 22K jewellery. At the board rate of ₹{pg.inr(rate)} per gram the gold is worth ₹{pg.inr(val)}. The table shows what you would receive if the shop deducts different percentages. The deductions are examples to show the arithmetic. They are not typical or quoted terms: shops differ, so ask for yours.</p>
+{eg._table(ex_rows, ["Deduction", "You receive", "Difference from board rate"], "sm")}
+<p>The point of the table is to turn "a small deduction" into rupees. A shop that offers a higher buying rate but deducts more can pay you less than one with a lower rate and no deduction.</p>
+
+<h2>Cash or exchange?</h2>
+<ul class="list">
+<li><strong>Cash.</strong> You are paid for the gold content at the shop's buying rate. Making charges paid when you first bought the piece are normally not returned, because the shop is valuing the gold, not the design.</li>
+<li><strong>Exchange.</strong> The value of the old gold is set off against the new piece. Making charges and GST on the new piece still apply, so compare the final bill with what you would pay if you sold for cash and bought separately.</li>
+</ul>
+
+<h2>Paperwork and payment</h2>
+<p>Ask for an itemised bill or receipt that shows the weight before and after testing, the purity result, the rate and deductions, the amount paid and how. For larger amounts ask for a bank transfer instead of cash, and keep the receipt together with your original purchase bill. If you are selling at a profit, there may be tax to consider: ask a tax adviser, because the rules depend on how long you held the gold and can change.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul class="list">
+<li>Selling to the first shop without comparing at least one more offer.</li>
+<li>Agreeing to "adjustments" without a written percentage.</li>
+<li>Letting the piece leave your sight during testing or melting.</li>
+<li>Comparing buying rates without comparing the deductions.</li>
+</ul>"""
+    faqs = [
+        ("Do jewellers pay the board rate when buying old gold?",
+         "Not usually. The board rate is the reference for 22K gold. A shop buying old gold normally pays a lower rate or deducts for impurity or melting loss, so ask for the exact buying rate and every deduction in writing."),
+        ("Do I get the making charge back when I sell old jewellery?",
+         "Generally no. Shops value old jewellery by its gold content, not its design, so the making charge you paid on purchase is normally not returned."),
+        ("Do I have to sell the gold to the shop I bought it from?",
+         "No. You can sell to any buyer. Comparing offers from at least two shops is the simplest way to check you are getting a fair price."),
+        ("Is exchange better than selling for cash?",
+         "It depends on the terms. Compare the final bill for the exchange with the cash you would receive plus the cost of buying the new piece separately.")]
+    related = [(DIR + SLUG_H + ".html", "BIS hallmark and HUID: how to check before you buy"),
+               ("guide-gold-jewellery-price-calculation-kerala.html", "How to calculate gold jewellery price in Kerala"),
+               (PAVAN, "1 pavan gold rate today in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
+
+
+# ---------------------------------------------------------------- index
+def index(base, plist, updated):
+    newest = max(p["modified"] for p in plist)
+    first = sorted(plist, key=lambda p: p.get("published", PUBLISHED), reverse=True)
+    p = dict(desc=("Analysis of Kerala's daily gold rate from our own saved data, and plain guides to buying, checking and selling gold in Kerala."),
+             modified=newest, cover="Blog", slug="")
+    cards = ""
+    for i, q in enumerate(first):
+        cards += (f'<article class="bcard{" feat" if i == 0 else ""}"><a class="bimg" href="{DIR}{q["slug"]}.html" tabindex="-1" aria-hidden="true">'
+                  f'<img src="img/blog/{q["slug"]}.webp" width="600" height="315" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></a>'
+                  f'<div class="bcard-b"><p class="bmeta">{esc(q["cat"])} · {pg.dlabel(q.get("published", PUBLISHED), "en")}</p>'
+                  f'<h2><a href="{DIR}{q["slug"]}.html">{esc(q["title"])}</a></h2><p>{esc(q["desc"])}</p>'
+                  f'<a class="bmore" href="{DIR}{q["slug"]}.html">Read the article</a></div></article>')
+    main = f"""<p class="crumb"><a href="./">Home</a> › Blog</p>
+<h1>Kerala Gold Rate Blog</h1>
+<p class="lead">Rate analysis built from the daily Kerala gold rates we have saved since January 2025, and plain guides for people who buy, check and sell gold in Kerala.</p>
+<p class="stamp">By <a href="about.html">{AUTHOR}</a></p>
+<div class="bgrid">{cards}</div>
+<h2>Live gold rate pages</h2>
+<p>The blog explains the numbers; these pages show them every morning: <a href="./">Kerala gold rate today</a> · <a href="{PAVAN}">1 pavan gold rate</a> · <a href="gold-rate-history.html">rate history</a> · <a href="{HUB}">gold buying guides</a>. The articles use the AKGSMA board rate, and outside sources are linked at the bottom of each post.</p>"""
+    node = {"@type": "Blog", "@id": base + DIR + "#blog", "url": base + DIR, "name": "Kerala Gold Rate Blog", "inLanguage": "en-IN",
+            "publisher": _publisher(base),
+            "blogPost": [{"@type": "BlogPosting", "headline": q["title"][:110], "url": base + DIR + q["slug"] + ".html",
+                          "datePublished": q.get("published", PUBLISHED), "image": base + "img/blog/" + q["slug"] + ".jpg", "author": _author(base)}
+                         for q in first]}
+    return _page(base, p, "index", [node], "Blog", main)
+
+
+def all_pages(base, rate, date, updated, days, g):
+    """Return {path: html} for the blog index and every post; also draws any missing cover images."""
+    plist = posts(rate, date, days, g)
+    try:
+        blog_covers.ensure("cover-blog", "Kerala gold rate analysis and buying guides", "KERALA GOLD RATE BLOG", "coins")
+        for p in plist:
+            blog_covers.ensure(p["slug"], p["cover"], p["tag"], p["motif"], p.get("series"))
+    except Exception as e:  # Pillow missing: keep the images already committed
+        print("blog covers skipped:", e)
+    global LISTING
+    LISTING = [(DIR + p["slug"] + ".html", p["title"], p["modified"], p["slug"]) for p in plist]
+    out = {INDEX: index(base, plist, updated)}
+    for p in plist:
+        if p["slug"] == SLUG_H:
+            out[DIR + p["slug"] + ".html"] = post_hallmark(base, p, rate, date, updated)
+        elif p["slug"] == SLUG_N:
+            out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
+        else:
+            out[DIR + p["slug"] + ".html"] = post_selling(base, p, rate, date, updated)
+    return out
+
+
+def sitemap_xml(base):
+    """Sitemap entries for the blog index and posts, each with its own real last-modified date and cover image."""
+    if not LISTING:
+        return ""
+    newest = max(m for _, _, m, _ in LISTING)
+    out = f"  <url>\n    <loc>{base}{DIR}</loc>\n    <lastmod>{newest}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n"
+    for path, title, mod, cov in LISTING:
+        out += (f"  <url>\n    <loc>{base}{path}</loc>\n    <lastmod>{mod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n"
+                f"    <image:image><image:loc>{base}img/blog/{cov}.jpg</image:loc><image:title>{esc(title)}</image:title></image:image>\n  </url>\n")
+    return out

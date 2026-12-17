@@ -202,3 +202,19 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .phero-gen h1{margin-top:10px}.phero-gen .lead{margin:6px 0 10px}
 .phero-gen .phero-in{padding-bottom:22px}
 .kinst.done{opacity:.8;cursor:default;border-style:dashed}
+/* blog */
+.bcover{margin:0 0 18px}.bcover img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--hero)}
+.bkey{margin:0 0 22px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--zari);border-radius:12px;background:var(--card)}
+.bkey strong{display:block;margin-bottom:6px;font-size:15px}.bkey ul{margin:0;padding-left:20px}.bkey li{margin:5px 0}
+.bauthor{margin:26px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px}.bauthor p{margin:0}
+.phero .stamp a{color:var(--zari2)}
+.bgrid{display:grid;gap:16px;grid-template-columns:1fr;margin:10px 0 8px}
+@media (min-width:640px){.bgrid{grid-template-columns:1fr 1fr}.bcard.feat{grid-column:1/-1}}
+.bcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;min-width:0}
+.bcard .bimg{display:block;background:var(--hero)}.bcard img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.bcard-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bcard .bmeta{margin:0;font-size:12.5px;color:var(--muted)}
+.bcard h2{margin:0;font-size:19px;line-height:1.25}.bcard h2 a{color:var(--text);text-decoration:none}.bcard h2 a:hover{color:var(--gold)}
+.bcard p{margin:0;font-size:14.5px}.bcard .bmore{margin-top:auto;padding-top:6px;font-size:14px}
+.bcard.feat h2{font-size:22px}
+.rt.tl td,.rt.tl th{text-align:left}
