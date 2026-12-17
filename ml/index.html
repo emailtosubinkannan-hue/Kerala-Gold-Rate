@@ -668,7 +668,7 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 
 <section class="blk b-daily">
 <h2 id="s-daily" data-i18n>Daily comparison</h2>
-<div class="card"><div id="chart"></div>
+<div class="card"><div id="chart"></div><div id="dstats" style="margin-top:8px"></div>
 <div class="leg" data-i18n-html="daily_leg">22K price per gram, last 7 days vs today. Dashed line = 7-day average. Bars are scaled to the recent range, not from zero. Hover or tap a bar to see its amount.</div></div>
 </section>
 
@@ -1022,7 +1022,7 @@ var ML={
 "Low {0}":"കുറഞ്ഞത് {0}",
 "Month high":"മാസത്തെ ഉയർന്ന വില",
 "Month low":"മാസത്തെ കുറഞ്ഞ വില",
-"Month average":"മാസത്തെ ശരാശരി",
+"Month average":"മാസത്തെ ശരാശരി","7-day high":"7 ദിവസത്തെ ഉയർന്ന വില","7-day low":"7 ദിവസത്തെ കുറഞ്ഞ വില","7-day average (before today)":"7 ദിവസ ശരാശരി (ഇന്നത്തേത് ഒഴികെ)",
 "Change since {0}":"{0} മുതലുള്ള മാറ്റം",
 "today":"ഇന്ന്",
 "Yearly 22K gold price chart, monthly averages":"വാർഷിക 22K സ്വർണവില ചാർട്ട്, മാസ ശരാശരികൾ",
@@ -1698,7 +1698,12 @@ function chart(){var el=$('chart');if(!ok()){el.innerHTML='';return}
  el.innerHTML=o+'</svg><div class="tip" hidden></div>';
  var hp=[];for(i=0;i<n;i++){var last2=(i==n-1),pv=i>0?v[i]-v[i-1]:null;
   hp.push({x:L+i*bw+7+gw/2,y:y(v[i]),t:tipP(last2?tr('Today · {0}',dlabel(TODAYD)):dlabel(HK[i]),v[i],pv,'{0} vs previous day')})}
- attach(el,W,H,hp)}
+ attach(el,W,H,hp);
+ var ds=$('dstats');if(ds){var im=v.indexOf(s.mx),il=v.indexOf(s.mn),sd=function(k){return dlabel(k).replace(/ \d{4}$/,'')},dk=function(j){return j==n-1?tr('today'):sd(HK[j])},c7=rate-v[0],p7=c7/v[0]*100;
+  ds.innerHTML='<div class="row"><span>'+tr('7-day high')+'</span><span>'+fmt.format(s.mx)+' ('+dk(im)+')</span></div>'+
+  '<div class="row"><span>'+tr('7-day low')+'</span><span>'+fmt.format(s.mn)+' ('+dk(il)+')</span></div>'+
+  '<div class="row"><span>'+tr('7-day average (before today)')+'</span><span>'+fmt.format(s.avg)+'</span></div>'+
+  '<div class="row tot"><span>'+tr('Change since {0}',sd(HK[0]))+'</span><span>'+sgn(c7)+' ('+(p7>=0?'+':'−')+Math.abs(p7).toFixed(1)+'%)</span></div>'}}
 
 /* ===== last 30 days: rolling 22K price per pavan, smooth line, range cards ===== */
 function mono(p){var n=p.length,dx=[],m=[],t=[],i,d;
