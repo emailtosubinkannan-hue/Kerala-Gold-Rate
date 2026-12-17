@@ -160,7 +160,7 @@ def _build(lang, base, rate, date, updated, c):
         ]
         crumb = "ഗൾഫ് സ്വർണവില"
         links = (f'<p class="small"><a href="uae-gold-rate-today.html">യുഎഇ</a> · <a href="saudi-gold-rate-today.html">സൗദി</a> · <a href="qatar-gold-rate-today.html">ഖത്തർ</a> · <a href="kuwait-gold-rate-today.html">കുവൈറ്റ്</a> · '
-                 f'<a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../index.html#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
+                 f'<a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
                  '<a href="gold-rate-kochi.html">ജില്ലകളിലെ വില</a>. വില ഏകദേശമാണ്.</p>')
         cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
         h_intro = "ഗൾഫ് സ്വർണവില ഇന്ന്"
