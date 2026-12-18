@@ -165,7 +165,9 @@ h2+.card{margin-top:0}
 .gh{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}.gh>b{display:block;margin-bottom:3px}
 .gh p{margin:3px 0}.gx{margin:5px 0}
 .badge{display:inline-block;color:#fff;font-weight:700;padding:5px 13px;border-radius:6px;margin-bottom:8px;letter-spacing:.04em}
-.bu{color:#2e9e4f;font-weight:700}.be{color:#d63a3a;font-weight:700}.ne{color:#f08a1c;font-weight:700}
+.bu{color:#1B7A3A;font-weight:700}.be{color:#B12A25;font-weight:700}.ne{color:#8F4F00;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bu{color:#4FD17F}:root:not([data-theme="light"]) .be{color:#FF8A80}:root:not([data-theme="light"]) .ne{color:#F5A64A}}
+:root[data-theme="dark"] .bu{color:#4FD17F}:root[data-theme="dark"] .be{color:#FF8A80}:root[data-theme="dark"] .ne{color:#F5A64A}
 .hz{display:flex;gap:8px;margin:12px 0}.hz div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 4px;text-align:center;font-size:11px;color:var(--muted)}.hz b{display:block;font-size:13px;margin-top:2px}
 
 /* calculator */
@@ -281,7 +283,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .b-daily .row>span:last-child,.b-monthly .row>span:last-child,.b-yearly .row>span:last-child{margin-left:auto}}
 
 /* ===== share + month high/low strip ===== */
-.qa{margin:14px 0 0}.qa[hidden]{display:none}
+.qa{margin:14px 0 0;min-height:108px}.qa[hidden]{display:none}
 .qa-m{margin:6px 2px 0;font-size:12.5px;color:var(--muted);min-height:0}.qa-m:empty{display:none}
 .qa-c{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass,var(--card));color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
 .qa-c b{color:var(--gold)}.qa-i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--hero);color:var(--hero-ink);font:700 18px/1 var(--serif)}
@@ -336,7 +338,8 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .cx-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:6px;padding-top:12px;border-top:2px solid var(--line);font-weight:700}
 .cx-t b{font:700 28px/1.1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
 .gu-cn{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}.gu-cn a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--text);min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center}.gu-cn a:hover{border-color:var(--gold)}
-.gu-go{margin:12px 0 4px}.gu-go .btn{display:inline-block;background:var(--gold);color:#1b1b1b;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:12px;min-height:44px;box-sizing:border-box}.gu-d{border-top:0;padding-top:0}.wtb-d{margin-top:12px}.more-grp:not(.open)>.more-body{max-height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}#dh:not(.open) .dht tr:nth-child(n+7){display:none}.more-grp{grid-column:1/-1;min-width:0}#faq:not(.open) .faq details:nth-child(n+6){display:none}#faq.open .more-btn .chev{transform:rotate(180deg)}@media (min-width:1000px){.more-grp:not(.open)>.more-body{max-height:720px}}.more-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:150px;margin:14px auto 0;padding:10px 24px;font:600 14.5px/1 system-ui,sans-serif;border:1px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold);cursor:pointer;box-shadow:none}.more-btn:hover{filter:none;background:rgba(201,162,75,.12)}.more-btn .chev{display:inline-block;transition:transform .2s}.open>.more-btn .chev,.more-grp.open .more-btn .chev,#dh.open .more-btn .chev{transform:rotate(180deg)}.open .more-btn .t-more,.more-btn .t-less{display:none}.open .more-btn .t-less{display:inline}.jump .list{margin:6px 0 0;padding-left:18px}.jump .list li{margin:4px 0}.mv summary small{margin-left:6px;font-weight:700}.mv summary small.u{color:var(--rd)}.mv summary small.d{color:var(--gn)}.mv summary small.z{color:var(--muted)}.wtb-d summary{cursor:pointer;font:600 15px var(--serif);padding:6px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-ink:#1b1b1b}}:root[data-theme="dark"]{--btn-ink:#1b1b1b}
+.gu-go{margin:12px 0 4px}.gu-go .btn{display:inline-block;background:var(--gold);color:var(--btn-ink,#fff);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:12px;min-height:44px;box-sizing:border-box}.gu-d{border-top:0;padding-top:0}.wtb-d{margin-top:12px}.more-grp:not(.open)>.more-body{max-height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}#dh:not(.open) .dht tr:nth-child(n+7){display:none}.more-grp{grid-column:1/-1;min-width:0}#faq:not(.open) .faq details:nth-child(n+6){display:none}#faq.open .more-btn .chev{transform:rotate(180deg)}@media (min-width:1000px){.more-grp:not(.open)>.more-body{max-height:720px}}.more-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:150px;margin:14px auto 0;padding:10px 24px;font:600 14.5px/1 system-ui,sans-serif;border:1px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold);cursor:pointer;box-shadow:none}.more-btn:hover{filter:none;background:rgba(201,162,75,.12)}.more-btn .chev{display:inline-block;transition:transform .2s}.open>.more-btn .chev,.more-grp.open .more-btn .chev,#dh.open .more-btn .chev{transform:rotate(180deg)}.open .more-btn .t-more,.more-btn .t-less{display:none}.open .more-btn .t-less{display:inline}.jump .list{margin:6px 0 0;padding-left:18px}.jump .list li{margin:4px 0}.mv summary small{margin-left:6px;font-weight:700}.mv summary small.u{color:var(--rd)}.mv summary small.d{color:var(--gn)}.mv summary small.z{color:var(--muted)}.wtb-d summary{cursor:pointer;font:600 15px var(--serif);padding:6px 0}
 .wtb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px}
 .wtb th{font-weight:600;color:var(--muted);font-size:12px;text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
 .wtb td{padding:7px 3px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
@@ -492,7 +495,7 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 .rng b{display:block;font:700 26px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rh{background:rgba(214,58,58,.10);color:var(--rd)}.rl{background:rgba(46,158,79,.12);color:var(--gn)}
 /* interactive gold rate chart (green) */
-.lc{position:relative;--up:#18703A;--dn:#B12A25;--lc:#0e9f6e;--lcb:#0a8a5c;--lci:#fff;--lcbg:#0f2a24}
+.lc{position:relative;--up:#18703A;--dn:#B12A25;--lc:#0e9f6e;--lcb:#087a52;--lci:#fff;--lcbg:#0f2a24}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc{--up:#6EDC98;--dn:#FF9188;--lc:#1fc58e;--lcb:#19b885;--lci:#04201a;--lcbg:#0b1d1a}}
 :root[data-theme="dark"] .lc{--up:#6EDC98;--dn:#FF9188;--lc:#1fc58e;--lcb:#19b885;--lci:#04201a;--lcbg:#0b1d1a}
 .lc-sum{font:600 16px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);padding:0 2px 8px}.lc-sum small{display:block;font:400 13px/1.4 system-ui,sans-serif;color:var(--muted)}.lc-sum.lc-up{color:var(--up)}.lc-sum.lc-dn{color:var(--dn)}
@@ -510,7 +513,7 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 .lc-an.lc-ln{animation:lcd .9s ease-out both}.lc-an.lc-ar{animation:lcf .9s ease-out both}
 @keyframes lcd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes lcf{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.lc-an.lc-ln,.lc-an.lc-ar{animation:none}.lc-tip{transition:none}}
-#tchart{position:relative}
+#tchart{position:relative;min-height:266px}@media (min-width:1000px){#tchart{min-height:634px}}
 .rtd{background:rgba(200,150,46,.14);color:var(--gt)}.rtd small{display:block;font-size:12.5px;margin-top:2px;opacity:.9}
 @media (max-width:640px){.rng{grid-template-columns:1fr 1fr}.rtd{grid-column:1/-1}}
 @media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}.rtd b{font-size:26px}}
@@ -558,8 +561,8 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>തത്സമയ വിപണി</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt=""><b data-i18n>കേരള സ്വർണവില</b><span id="nbp"></span></span>
-<a href="#today" data-i18n>ഇന്ന്</a><a href="#s-guide" data-i18n>ഗൈഡ്</a><a href="#s-day" data-i18n>ചരിത്രം</a><a href="#s-calc" data-i18n>കാൽക്കുലേറ്റർ</a><a href="#s-daily"><span class="m-only" data-i18n>ദിവസം</span><span class="d-only" data-i18n>ചാർട്ടുകൾ</span></a><a class="m-only" href="#s-monthly" data-i18n>മാസം</a><a class="m-only" href="#s-yearly" data-i18n>വർഷം</a><a href="#s-gulf" data-i18n>ഗൾഫ്</a><a href="#s-analysis" data-i18n>വിശകലനം</a><a href="#s-global" data-i18n>ആഗോളം</a><a href="#s-strategy" data-i18n>തന്ത്രം</a>
-<span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" lang="en" aria-label="Change language to English">English</button></span>
+<a href="#today" data-i18n>ഇന്ന്</a><a href="#s-guide" data-i18n>ഗൈഡ്</a><a href="#s-day" data-i18n>ചരിത്രം</a><a href="#s-calc" data-i18n>കാൽക്കുലേറ്റർ</a><a href="#s-daily"><span class="m-only" data-i18n>ദിവസ ചാർട്ട്</span><span class="d-only" data-i18n>ചാർട്ടുകൾ</span></a><a class="m-only" href="#s-monthly" data-i18n>മാസം</a><a class="m-only" href="#s-yearly" data-i18n>വർഷം</a><a href="#s-gulf" data-i18n>ഗൾഫ് നിരക്ക്</a><a href="#s-analysis" data-i18n>വിപണി വിശകലനം</a><a href="#s-global" data-i18n>ആഗോളം</a><a href="#s-strategy" data-i18n>തന്ത്രം</a>
+<span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" lang="ml" aria-label="മലയാളം - ഭാഷ മാറ്റുക">മലയാളം</button></span>
 </div></nav>
 <main>
 <!--LEAD:start-->
@@ -574,14 +577,14 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 <a class="qa-c nt-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller? <b>Work out your bill</b></span></a>
 <div class="nt-sh"><div class="qa-s"><span class="qa-sx" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><b class="qa-ti" data-i18n>Send today's rate to family</b><button type="button" class="qa-sh" id="nt-sh" data-i18n>Share</button></div><p class="qa-m" role="status" aria-live="polite"></p></div>
 </section>
-<section class="qa" id="qa" aria-label="Share and calculate" hidden>
+<section class="qa" id="qa" aria-label="Share and calculate">
 <div class="qa-s"><span class="qa-sx" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><b class="qa-ti" data-i18n>Send today's rate to family</b><button type="button" class="qa-sh" id="qa-sh" data-i18n>Share</button></div>
 <p class="qa-m" role="status" aria-live="polite"></p>
 <a class="qa-c" href="#s-calc"><span class="qa-i" aria-hidden="true">₹</span><span data-i18n-html="qa_calc">Going to the jeweller? <b>Work out your bill</b></span></a>
 </section>
 
 
-<section class="blk b-30" id="b30" hidden>
+<section class="blk b-30" id="b30">
 <h2 id="s-30" data-i18n>Gold rate chart</h2><p class="src" data-i18n>Data: the daily 22K rates saved on this page. A record of past rates, not a forecast.</p>
 <!--SUM_CHART:start-->
 <p class="sum"><span class="s-en">30 days, per gram: high <b>₹12,100</b> (6 Dec) · low <b>₹11,300</b> (25 Nov) · 7-day average <b>₹11,759</b></span><span class="s-ml" lang="ml">30 ദിവസം, ഗ്രാമിന്: ഉയർന്നത് <b>₹12,100</b> (6 ഡിസം) · കുറഞ്ഞത് <b>₹11,300</b> (25 നവം) · 7 ദിവസ ശരാശരി <b>₹11,759</b></span></p>
@@ -1344,7 +1347,7 @@ var ML={
 "Open the Gulf gold rate page":"ഗൾഫ് സ്വർണവില പേജ് തുറക്കുക","🇦🇪 UAE":"🇦🇪 യുഎഇ","🇸🇦 Saudi":"🇸🇦 സൗദി","🇶🇦 Qatar":"🇶🇦 ഖത്തർ","🇰🇼 Kuwait":"🇰🇼 കുവൈറ്റ്",
 "Compare six countries with Kerala, a customs duty calculator and a 10 am alert for your country.":"ആറ് രാജ്യങ്ങളെ കേരളവുമായി താരതമ്യം ചെയ്യാം, കസ്റ്റംസ് ഡ്യൂട്ടി കാൽക്കുലേറ്റർ, നിങ്ങളുടെ രാജ്യത്തിന് രാവിലെ 10 മണിക്ക് അലർട്ട്.",
 "Show rates by country":"രാജ്യം തിരിച്ചുള്ള വില കാണിക്കുക",
-"Gulf":"ഗൾഫ്",
+"Gulf":"ഗൾഫ്","Gulf rates":"ഗൾഫ് നിരക്ക്","Market analysis":"വിപണി വിശകലനം","Daily chart":"ദിവസ ചാർട്ട്",
 "UAE":"യുഎഇ",
 "Saudi Arabia":"സൗദി അറേബ്യ",
 "Qatar":"ഖത്തർ",
@@ -2441,7 +2444,7 @@ function applyStatic(){
  $('hml').textContent=ml?'Kerala Gold Rate':'';
  $('hh1').textContent=ml?'ഇന്നത്തെ സ്വർണവില':'Kerala Gold Rate Today';
  setTitle();
- var b=$('lgt');b.textContent=ml?'English':'മലയാളം';b.setAttribute('lang',ml?'en':'ml');b.setAttribute('aria-label',ml?'Change language to English':'ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക')}
+ var b=$('lgt');b.textContent=ml?'English':'മലയാളം';b.setAttribute('lang',ml?'en':'ml');b.setAttribute('aria-label',ml?'English - change language':'മലയാളം - ഭാഷ മാറ്റുക')}
 function setLang(l,save){
  LANG=l==='ml'?'ml':'en';MON=LANG==='ml'?MON_ML:MON_EN;
  document.documentElement.setAttribute('lang',LANG);
