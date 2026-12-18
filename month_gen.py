@@ -36,7 +36,9 @@ def slug(ym):
 
 
 def _pct(a, b):
-    return f"{(a - b) / b * 100:+.1f}%".replace("-", "−")
+    v = (a - b) / b * 100
+    d = 2 if 0 < abs(v) < 0.1 else 1  # a tiny move shows as +0.04%, not "0.0%"
+    return f"{v:+.{d}f}%".replace("-", "−")
 
 
 def _signed(n):

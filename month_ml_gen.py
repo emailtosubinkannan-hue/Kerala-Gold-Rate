@@ -25,7 +25,8 @@ def _signed(n):
 
 
 def _pct(a, b):
-    return f"{abs((a - b) / b * 100):.1f}%"
+    v = abs((a - b) / b * 100)
+    return f"{v:.{2 if 0 < v < 0.1 else 1}f}%"
 
 
 def _table(rows, head, cls="sm"):
