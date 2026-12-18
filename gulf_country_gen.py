@@ -1,4 +1,4 @@
-"""One page per Gulf country for Gulf Malayalis: UAE, Saudi Arabia, Qatar, Kuwait (English and Malayalam).
+"""One page per Gulf country for Gulf Malayalis: UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain (English and Malayalam).
 Every page is built from that country's own saved shop rates (global.json and gulf_history.json), the world gold price
 converted at the country's fixed currency peg, and facts that were checked at their official or published source.
 Nothing is invented: when the data for a country is missing, its page is simply not written."""
@@ -47,7 +47,22 @@ COUNTRIES = [
          vat_ml="കുവൈറ്റിൽ വാറ്റ് നിലവിലില്ല. ജിസിസി വാറ്റ് കരാർ ഇപ്പോഴും പാർലമെന്റിൽ ചർച്ചയിലാണ്; അതുകൊണ്ട് കുവൈറ്റിലെ കടവിലയിൽ വാറ്റ് ചേർക്കപ്പെടുന്നില്ല.",
          src=("PwC Worldwide Tax Summaries, Kuwait (reviewed 22 July 2026)", "https://taxsummaries.pwc.com/kuwait/corporate/other-taxes"),
          other_en=None, other_slug=None),
+    dict(code="OM", slug="oman-gold-rate-today.html", en="Oman", ml="ഒമാൻ", cur="OMR", dec=3, peg=0.3845,
+         cn_en="rial", cn_ml="റിയാൽ",
+         cities_en="Muscat, Salalah, Sohar and Nizwa", cities_ml="മസ്കറ്റ്, സലാല, സൊഹാർ, നിസ്വ",
+         vat_en="Oman charges 5% VAT on most goods and services. Investment gold, silver and platinum are zero-rated, but jewellery is a different thing, so ask the shop how VAT is shown on your invoice.",
+         vat_ml="ഒമാനിൽ മിക്ക സാധനങ്ങൾക്കും സേവനങ്ങൾക്കും 5% വാറ്റ് ഉണ്ട്. നിക്ഷേപ സ്വർണം, വെള്ളി, പ്ലാറ്റിനം എന്നിവയ്ക്ക് 0% ആണെങ്കിലും ആഭരണം അതിൽ പെടണമെന്നില്ല; ബില്ലിൽ വാറ്റ് എങ്ങനെ കാണിക്കുന്നു എന്ന് കടയിൽ ചോദിക്കുക.",
+         src=("CMS, The introduction of VAT in the Sultanate of Oman", "https://cms.law/en/omn/legal-updates/the-introduction-of-vat-in-the-sultanate-of-oman-a-brief-legal-guide"),
+         other_en=None, other_slug=None),
+    dict(code="BH", slug="bahrain-gold-rate-today.html", en="Bahrain", ml="ബഹ്റൈൻ", cur="BHD", dec=3, peg=0.376,
+         cn_en="dinar", cn_ml="ദിനാർ",
+         cities_en="Manama, Muharraq and Riffa", cities_ml="മനാമ, മുഹറഖ്, റിഫ",
+         vat_en="Bahrain has charged a standard VAT of 10% since 1 January 2022, according to the Government portal. Some goods are zero-rated or exempt, so ask the shop how VAT is shown on a jewellery invoice.",
+         vat_ml="ബഹ്റൈനിൽ 2022 ജനുവരി 1 മുതൽ 10% സ്റ്റാൻഡേർഡ് വാറ്റ് ആണെന്ന് സർക്കാർ പോർട്ടൽ പറയുന്നു. ചില സാധനങ്ങൾക്ക് 0% അല്ലെങ്കിൽ ഇളവ് ഉണ്ട്; ആഭരണ ബില്ലിൽ വാറ്റ് എങ്ങനെ കാണിക്കുന്നു എന്ന് കടയിൽ ചോദിക്കുക.",
+         src=("Bahrain.bh, Value Added Tax (VAT) in the Kingdom of Bahrain", "https://www.bahrain.bh/wps/portal/en/!ut/p/z0/fYw9E8FAEIb_yjY3Q3Urhmh9FKFAyTVm4xYnsRduk_HzRadSPu8872OdPVgn1IUraYhCdc9HNz2N1hMsZkvEYrtf4XRXzPIsX4wxy-3Guv9CXwj359PNrTtHUX6rPZTSnFgMUhlbBb0xVEGuPj4Mlm0KwikBiYcgHSd9sKjBF9ek7EFjE87JYEd1y0Defzd6w6AjHfaP3xzEC5R0e1EQ21Tu-AEgDRvY"),
+         other_en=None, other_slug=None),
 ]
+LOC_ML = {'AE': 'യുഎഇയിൽ', 'SA': 'സൗദി അറേബ്യയിൽ', 'QA': 'ഖത്തറിൽ', 'KW': 'കുവൈറ്റിൽ', 'OM': 'ഒമാനിൽ', 'BH': 'ബഹ്റൈനിൽ'}   # Malayalam "in <country>" forms
 BY_CODE = {c["code"]: c for c in COUNTRIES}
 
 
@@ -112,6 +127,8 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     gd = pg.dlabel(calc["gdate"], lang) if calc["gdate"] else ("ഏറ്റവും പുതിയ അപ്ഡേറ്റ്" if ml else "the latest update")
     kd = pg.dlabel(date, lang)
     nm = c["ml"] if ml else c["en"]
+    loc = LOC_ML[code]
+    locx = loc[:-1] + "ലെ"
     l22, l24 = kt[22][0], kt[24][0]
     inr22 = to_inr(l22)
     diff8 = (rate - inr22) * 8
@@ -188,9 +205,11 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
             "AE": f"യുഎഇ സ്വർണവില ഇന്ന്: 22K, 24K ദിർഹത്തിലും ₹-ലും | അബുദാബി, ദുബായ്",
             "SA": f"സൗദി സ്വർണവില ഇന്ന്: 24K, 22K, 21K റിയാലിലും ₹-ലും | റിയാദ്, ജിദ്ദ",
             "QA": f"ഖത്തർ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ഇന്ത്യൻ രൂപയിലും",
-            "KW": f"കുവൈറ്റ് സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും"}
+            "KW": f"കുവൈറ്റ് സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും",
+            "OM": f"ഒമാൻ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ഇന്ത്യൻ രൂപയിലും | മസ്കറ്റ്",
+            "BH": f"ബഹ്റൈൻ സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും | മനാമ"}
         title = titles[code]
-        desc = (f"{nm}-ൽ ഇന്ന് 22K സ്വർണം ഗ്രാമിന് {t22}, 24K {t24}; ഏകദേശം ₹{pg.inr(inr22 * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
+        desc = (f"{loc} ഇന്ന് 22K സ്വർണം ഗ്രാമിന് {t22}, 24K {t24}; ഏകദേശം ₹{pg.inr(inr22 * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
                 f"21K, 18K, തോല വിലയും 30 ദിവസത്തെ ചലനവും.")
         h1 = f"{nm} സ്വർണവില ഇന്ന്"
         short = (f"{nm} 22K പവന് ഏകദേശം ₹{pg.inr(inr22 * 8)}; കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
@@ -200,20 +219,20 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
         h_rates, n_rates = f"{nm}: കാരറ്റ് അനുസരിച്ച് ഇന്നത്തെ വില", (f"ജ്വല്ലറി നിരക്ക് ({esc(gd)}); ₹ കണക്ക് ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ. "
                                                                   "21K, 18K എന്നിവ 24K നിരക്കിൽ നിന്ന് കണക്കാക്കിയതാണ്. പണിക്കൂലിയും നികുതിയും ഉൾപ്പെടുന്നില്ല.")
         h_kerala = f"{nm} vs കേരളം"
-        kerala_txt = (f"{gd}-ന് {nm}-ലെ 22K ഗ്രാമിന് {t22} ആണ്, ഏകദേശം ₹{pg.inr(inr22)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)}. "
+        kerala_txt = (f"{gd}-ന് {locx} 22K ഗ്രാമിന് {t22} ആണ്, ഏകദേശം ₹{pg.inr(inr22)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)}. "
                       f"പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}. ഇതിൽ ഇറക്കുമതി തീരുവ, ജിഎസ്ടി, പണിക്കൂലി എന്നിവ ഇല്ല; "
                       "കേരള വിലയിൽ ഇന്ത്യയുടെ ഇറക്കുമതി തീരുവ ഉൾപ്പെട്ടിരിക്കുന്നു.")
         h_hist, h_world = f"{nm}: ദിവസേനയുള്ള ജ്വല്ലറി നിരക്ക്", f"ലോക സ്വർണവില {cur}-ൽ: 30 ദിവസം"
-        h_local = f"{nm}-ൽ വാങ്ങും മുമ്പ്"
+        h_local = f"{loc} വാങ്ങും മുമ്പ്"
         local = [("വാറ്റ്:", vat),
-                 ("നഗരങ്ങൾ:", f"ഈ പേജ് {nm}-ലെ ഒരു റഫറൻസ് ജ്വല്ലറി നിരക്കാണ്. {cities} എന്നിവിടങ്ങളിലെ ഓരോ കടയും അവരുടെ സ്വന്തം വിലയും പണിക്കൂലിയും നിശ്ചയിക്കുന്നു."),
+                 ("നഗരങ്ങൾ:", f"ഈ പേജ് {locx} ഒരു റഫറൻസ് ജ്വല്ലറി നിരക്കാണ്. {cities} എന്നിവിടങ്ങളിലെ ഓരോ കടയും അവരുടെ സ്വന്തം വിലയും പണിക്കൂലിയും നിശ്ചയിക്കുന്നു."),
                  ("തോല:", f"ഒരു തോല 11.66 ഗ്രാം ആണ്. ഇന്നത്തെ 22K തോല വില {cur} {_nd(l22 * TOLA, dec)} (≈ ₹{pg.inr(inr22 * TOLA)}).")]
         h_faq = f"{nm} സ്വർണവിലയെക്കുറിച്ച് ചോദ്യങ്ങൾ"
         faqs = [
-            (f"{nm}-ൽ ഇന്ന് സ്വർണവില എത്രയാണ്?", f"{gd}-ന് 24K ഗ്രാമിന് {t24}, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}."),
+            (f"{loc} ഇന്ന് സ്വർണവില എത്രയാണ്?", f"{gd}-ന് 24K ഗ്രാമിന് {t24}, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}."),
             (f"{nm} സ്വർണവില ഇന്ത്യൻ രൂപയിൽ എത്രയാണ്?", f"22K ഗ്രാമിന് ഏകദേശം ₹{pg.inr(inr22)}, പവന് (8 ഗ്രാം) ഏകദേശം ₹{pg.inr(inr22 * 8)} (ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ)."),
-            (f"{nm}-ൽ സ്വർണം കേരളത്തേക്കാൾ വിലകുറവാണോ?", f"{gd}-ന് 22K പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; നികുതി, പണിക്കൂലി, കസ്റ്റംസ് എന്നിവ കൂടി നോക്കണം."),
-            (f"{nm}-ൽ ഒരു തോല സ്വർണത്തിന് എത്ര?", f"22K ഒരു തോല (11.66 ഗ്രാം) {cur} {_nd(l22 * TOLA, dec)}, 24K {cur} {_nd(l24 * TOLA, dec)}."),
+            (f"{loc} സ്വർണം കേരളത്തേക്കാൾ വിലകുറവാണോ?", f"{gd}-ന് 22K പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; നികുതി, പണിക്കൂലി, കസ്റ്റംസ് എന്നിവ കൂടി നോക്കണം."),
+            (f"{loc} ഒരു തോല സ്വർണത്തിന് എത്ര?", f"22K ഒരു തോല (11.66 ഗ്രാം) {cur} {_nd(l22 * TOLA, dec)}, 24K {cur} {_nd(l24 * TOLA, dec)}."),
         ]
         crumb = f"{nm} സ്വർണവില"
         back = f'<a href="gulf-gold-rate-today.html">ഗൾഫ് സ്വർണവില</a>'
@@ -227,7 +246,9 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
             "AE": "UAE Gold Rate Today: 22K, 24K in AED and ₹ | Abu Dhabi, Dubai",
             "SA": "Saudi Gold Rate Today: 24K, 22K, 21K in SAR and ₹ | Riyadh, Jeddah",
             "QA": "Qatar Gold Rate Today: 22K, 24K per Gram in QAR and Indian Rupees",
-            "KW": "Kuwait Gold Rate Today: 22K, 24K per Gram in KWD and Indian Rupees"}
+            "KW": "Kuwait Gold Rate Today: 22K, 24K per Gram in KWD and Indian Rupees",
+            "OM": "Oman Gold Rate Today: 22K, 24K per Gram in OMR and Indian Rupees | Muscat",
+            "BH": "Bahrain Gold Rate Today: 22K, 24K per Gram in BHD and Indian Rupees | Manama"}
         title = titles[code]
         desc = (f"{nm} gold rate today: 22K {t22} per gram, 24K {t24}; about ₹{pg.inr(inr22 * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala. "
                 "21K, 18K and tola prices, the daily record and the 30-day world price.")

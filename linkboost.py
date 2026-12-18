@@ -18,6 +18,8 @@ A = {
     "saudi-gold-rate-today.html": ("Saudi gold rate today", "സൗദി സ്വർണവില ഇന്ന്"),
     "qatar-gold-rate-today.html": ("Qatar gold rate today", "ഖത്തർ സ്വർണവില ഇന്ന്"),
     "kuwait-gold-rate-today.html": ("Kuwait gold rate today", "കുവൈറ്റ് സ്വർണവില ഇന്ന്"),
+    "oman-gold-rate-today.html": ("Oman gold rate today", "ഒമാൻ സ്വർണവില ഇന്ന്"),
+    "bahrain-gold-rate-today.html": ("Bahrain gold rate today", "ബഹ്റൈൻ സ്വർണവില ഇന്ന്"),
     "guide-how-kerala-gold-rate-is-decided.html": ("How the Kerala gold rate is decided", "കേരളത്തിലെ സ്വർണവില എങ്ങനെ നിശ്ചയിക്കുന്നു"),
     "guide-22k-916-vs-24k-vs-18k-gold-kerala.html": ("22K (916) vs 24K vs 18K gold", "22K, 24K, 18K വ്യത്യാസം"),
     "guide-gold-jewellery-price-calculation-kerala.html": ("How jewellery price is calculated", "ആഭരണ വില കണക്കാക്കുന്ന വിധം"),
@@ -27,7 +29,7 @@ A = {
     "gold-guides.html": ("All gold buying guides", "എല്ലാ ഗൈഡുകളും"),
 }
 GUIDES = [s for s in A if s.startswith("guide-")]
-COUNTRIES = ["uae-gold-rate-today.html", "saudi-gold-rate-today.html", "qatar-gold-rate-today.html", "kuwait-gold-rate-today.html"]
+COUNTRIES = ["uae-gold-rate-today.html", "saudi-gold-rate-today.html", "qatar-gold-rate-today.html", "kuwait-gold-rate-today.html", "oman-gold-rate-today.html", "bahrain-gold-rate-today.html"]
 SLUGS = [c[0] for c in pg.CITIES]
 CITY = {c[0]: c for c in pg.CITIES}
 MONTH = re.compile(r"^gold-rate-kerala-[a-z]+-\d{4}\.html$")

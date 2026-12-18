@@ -216,6 +216,8 @@ GUIDE_LINKS = [
     ("saudi-gold-rate-today.html", "Saudi gold rate today", "സൗദി സ്വർണവില ഇന്ന്", True),
     ("qatar-gold-rate-today.html", "Qatar gold rate today", "ഖത്തർ സ്വർണവില ഇന്ന്", True),
     ("kuwait-gold-rate-today.html", "Kuwait gold rate today", "കുവൈറ്റ് സ്വർണവില ഇന്ന്", True),
+    ("oman-gold-rate-today.html", "Oman gold rate today", "ഒമാൻ സ്വർണവില ഇന്ന്", True),
+    ("bahrain-gold-rate-today.html", "Bahrain gold rate today", "ബഹ്റൈൻ സ്വർണവില ഇന്ന്", True),
     ("gold-rate-dubai-vs-kerala.html", "Dubai vs Kerala gold rate", "ദുബായ് vs കേരള സ്വർണവില", False),
     ("gold-rate-history.html", "Gold rate history", "സ്വർണവില ചരിത്രം", False),
     ("blog/", "Gold blog", "ഗോൾഡ് ബ്ലോഗ് (English)", False),
@@ -308,7 +310,7 @@ def ml_copy(text, base, rate, date, updated):
         return f'{m.group(1)}="../{v}"'
     out = re.sub(r'\b(href|src)="([^"]*)"', up, text)
     out = out.replace('href="../gulf-gold-rate-today.html"', 'href="gulf-gold-rate-today.html"')   # the Malayalam Gulf page
-    for _s in ("uae", "saudi", "qatar", "kuwait"):   # the Malayalam country pages
+    for _s in ("uae", "saudi", "qatar", "kuwait", "oman", "bahrain"):   # the Malayalam country pages
         out = out.replace(f'href="../{_s}-gold-rate-today.html"', f'href="{_s}-gold-rate-today.html"')
     out = out.replace("register('sw.js')", "register('../sw.js',{scope:'../'})")
     out = out.replace("fetch('market.json?'", "fetch('../market.json?'")
@@ -430,7 +432,7 @@ def llms_txt(base, days):
         cities,
         "",
         "## Gulf gold rates",
-        ", ".join(f"[{n}]({base}{s})" for n, s in [("Gulf hub", "gulf-gold-rate-today.html"), ("UAE", "uae-gold-rate-today.html"), ("Saudi Arabia", "saudi-gold-rate-today.html"), ("Qatar", "qatar-gold-rate-today.html"), ("Kuwait", "kuwait-gold-rate-today.html"), ("Dubai vs Kerala", "gold-rate-dubai-vs-kerala.html")]),
+        ", ".join(f"[{n}]({base}{s})" for n, s in [("Gulf hub", "gulf-gold-rate-today.html"), ("UAE", "uae-gold-rate-today.html"), ("Saudi Arabia", "saudi-gold-rate-today.html"), ("Qatar", "qatar-gold-rate-today.html"), ("Kuwait", "kuwait-gold-rate-today.html"), ("Oman", "oman-gold-rate-today.html"), ("Bahrain", "bahrain-gold-rate-today.html"), ("Dubai vs Kerala", "gold-rate-dubai-vs-kerala.html")]),
         "",
         "## Guides",
         L("gold-guides.html", "All gold buying guides"),

@@ -183,7 +183,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .gp-ic{border-radius:10px}
 .foot-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;padding-top:20px;margin-bottom:10px}.foot-nav a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}.foot-nav a:hover{color:var(--text)}
 .cn4s h2{margin-bottom:8px}.cn4g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cn4{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--text);min-height:44px}.cn4 span{font-weight:600;font-size:14px}.cn4 b{font:700 18px var(--serif);color:var(--text)}.cn4 small{color:var(--muted);font-size:12px}.cn4:hover{border-color:var(--gold)}
-@media (min-width:640px){.cn4g{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:640px){.cn4g{grid-template-columns:repeat(3,1fr)}}
 .daylist{padding-left:20px;margin:8px 0 14px}.daylist li{margin:0 0 9px;line-height:1.55}
 
 /* header actions on every inner page: notification bell and Install app */

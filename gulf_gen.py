@@ -132,7 +132,7 @@ def _build(lang, base, rate, date, updated, c):
     tb = lambda rr, hh, cls="sm m": eg._table(rr, hh, cls)
 
     if ml:
-        title = "ഗൾഫ് സ്വർണവില ഇന്ന്: യുഎഇ, സൗദി, ഖത്തർ, കുവൈറ്റ് | കേരളവുമായി താരതമ്യം"
+        title = "ഗൾഫ് സ്വർണവില ഇന്ന്: യുഎഇ, സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ | കേരളവുമായി താരതമ്യം"
         desc = (f"യുഎഇയിൽ ഇന്ന് 22K സ്വർണം ഗ്രാമിന് AED {ae['l22']:,.2f}, ഏകദേശം ₹{pg.inr(ae['inr'] * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
                 "സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ വിലകളും കേരള വില ദിർഹത്തിലും റിയാലിലും.")
         h_main = "ഗൾഫിലെ ഇന്നത്തെ സ്വർണവില (പ്രവാസികൾക്ക്)"
@@ -159,13 +159,13 @@ def _build(lang, base, rate, date, updated, c):
             ("നാട്ടിലെ കുടുംബത്തിന് ഏത് നിരക്കാണ് ബാധകം?", "കേരളത്തിലെ എല്ലാ ജില്ലകളിലും ഒരേ ദിവസ AKGSMA നിരക്കാണ്. കട തിരഞ്ഞെടുക്കുമ്പോൾ പണിക്കൂലി ശതമാനം എഴുതി വാങ്ങി താരതമ്യം ചെയ്യുക; ഹാൾമാർക്കും HUID-യും പരിശോധിക്കുക."),
         ]
         crumb = "ഗൾഫ് സ്വർണവില"
-        links = (f'<p class="small"><a href="uae-gold-rate-today.html">യുഎഇ</a> · <a href="saudi-gold-rate-today.html">സൗദി</a> · <a href="qatar-gold-rate-today.html">ഖത്തർ</a> · <a href="kuwait-gold-rate-today.html">കുവൈറ്റ്</a> · '
+        links = (f'<p class="small"><a href="uae-gold-rate-today.html">യുഎഇ</a> · <a href="saudi-gold-rate-today.html">സൗദി</a> · <a href="qatar-gold-rate-today.html">ഖത്തർ</a> · <a href="kuwait-gold-rate-today.html">കുവൈറ്റ്</a> · <a href="oman-gold-rate-today.html">ഒമാൻ</a> · <a href="bahrain-gold-rate-today.html">ബഹ്റൈൻ</a> · '
                  f'<a href="../{eg.DUBAI_SLUG}">ദുബായ് vs കേരളം (English)</a> · <a href="../#s-gulf">ഏത് കാരറ്റും തൂക്കവും താരതമ്യം ചെയ്യുക</a> · '
                  '<a href="gold-rate-kochi.html">ജില്ലകളിലെ വില</a>. വില ഏകദേശമാണ്.</p>')
         cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
         h_intro = "ഗൾഫ് സ്വർണവില ഇന്ന്"
     else:
-        title = "Gulf Gold Rate Today: UAE, Saudi, Qatar, Kuwait in ₹ | Kerala Comparison"
+        title = "Gulf Gold Rate Today: UAE, Saudi, Qatar, Kuwait, Oman, Bahrain in ₹ | Kerala Comparison"
         desc = (f"UAE 22K gold today: AED {ae['l22']:,.2f} per gram, about ₹{pg.inr(ae['inr'] * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala. "
                 "Saudi, Qatar, Kuwait, Oman and Bahrain too, plus the Kerala rate in dirhams and riyals.")
         h_intro = "Gulf Gold Rate Today for Malayalis"
@@ -194,7 +194,7 @@ def _build(lang, base, rate, date, updated, c):
             ("Which rate applies to my family in Kerala?", "The same daily AKGSMA rate applies in every Kerala district. When your family chooses a shop, compare the making charge percentage in writing and check the BIS hallmark and HUID."),
         ]
         crumb = "Gulf gold rate today"
-        links = (f'<p class="small"><a href="uae-gold-rate-today.html">UAE gold rate</a> · <a href="saudi-gold-rate-today.html">Saudi gold rate</a> · <a href="qatar-gold-rate-today.html">Qatar gold rate</a> · <a href="kuwait-gold-rate-today.html">Kuwait gold rate</a> · '
+        links = (f'<p class="small"><a href="uae-gold-rate-today.html">UAE gold rate</a> · <a href="saudi-gold-rate-today.html">Saudi gold rate</a> · <a href="qatar-gold-rate-today.html">Qatar gold rate</a> · <a href="kuwait-gold-rate-today.html">Kuwait gold rate</a> · <a href="oman-gold-rate-today.html">Oman gold rate</a> · <a href="bahrain-gold-rate-today.html">Bahrain gold rate</a> · '
                  f'<a href="{eg.DUBAI_SLUG}">Gold rate Dubai vs Kerala</a> · <a href="./#s-gulf">Compare any karat and weight</a> · '
                  '<a href="gold-rate-kochi.html">District rates in Kerala</a> · <a href="gold-rate-history.html">Kerala gold rate history</a>. Rates are indicative.</p>')
         cta = '<div class="box"><a class="btn" href="./">Kerala gold rate today</a><p class="small">22K, 24K and 18K rates, charts and the bill calculator.</p></div>'
