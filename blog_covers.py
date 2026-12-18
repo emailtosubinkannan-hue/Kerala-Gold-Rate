@@ -103,7 +103,10 @@ def _chart(d, series, hi, lo):
     area = [(x0 * S, y1 * S)] + [(x * S, y * S) for x, y in pts] + [(x1 * S, y1 * S)]
     d.polygon(area, fill=(40, 70, 40))
     d.line([(x * S, y * S) for x, y in pts], fill=GOLD2, width=5 * S, joint="curve")
-    for tag, idx, up in (("5 Nov", vals.index(hi), True), ("25 Nov", vals.index(lo), False)):
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    full = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    lab = lambda i: f"{int(series[i][0][8:10])} {mon[int(series[i][0][5:7]) - 1]}"
+    for tag, idx, up in ((lab(len(vals) - 1 - vals[::-1].index(hi)), len(vals) - 1 - vals[::-1].index(hi), True), (lab(vals.index(lo)), vals.index(lo), False)):
         x, y = pts[idx]
         d.ellipse([((x - 9) * S, (y - 9) * S), ((x + 9) * S, (y + 9) * S)], fill=INK, outline=GOLD, width=3 * S)
         val = f"₹{(hi if up else lo):,}"
@@ -112,7 +115,7 @@ def _chart(d, series, hi, lo):
         d.rounded_rectangle([(bx * S, by * S), ((bx + 150) * S, (by + 40) * S)], radius=10 * S, fill=INK)
         d.text(((bx + 75) * S, (by + 20) * S), val, font=_f("Inter-Bold.otf", 24), fill=(26, 66, 50), anchor="mm")
         d.text(((bx + 75) * S, (by + (58 if not up else -16)) * S), tag, font=_f("Inter-Medium.otf", 19), fill=MUTE, anchor="mm")
-    d.text((x0 * S, (y1 + 44) * S), "22K per gram, November 2026", font=_f("Inter-Medium.otf", 21), fill=MUTE, anchor="lm")
+    d.text((x0 * S, (y1 + 44) * S), f"22K per gram, {full[int(series[0][0][5:7]) - 1]} {series[0][0][:4]}", font=_f("Inter-Medium.otf", 21), fill=MUTE, anchor="lm")
 
 
 def _coins(d):

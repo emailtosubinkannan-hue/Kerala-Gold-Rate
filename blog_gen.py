@@ -17,6 +17,8 @@ INDEX = "blog/index.html"
 SLUG_H = "hallmark-huid-gold-jewellery-kerala"
 SLUG_N = "why-kerala-gold-rate-fell-november-2026"
 SLUG_S = "selling-old-gold-kerala-fair-price"
+SLUG_J = "japan-rate-hike-gold-rate-kerala-december-2026"
+PUB_J = "2026-12-18"
 PUBLISHED = "2026-12-17"
 HUB = "gold-guides.html"
 PAVAN = "gold-rate-1-pavan-kerala.html"
@@ -75,6 +77,12 @@ def posts(rate, date, days, g):
             cover="Why the Kerala gold rate fell in November", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=nov,
             desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
             modified=PUBLISHED, alt="Line chart of the Kerala 22K gold rate in November 2026, from a peak on 5 November to a low on 25 November"))
+    dec = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-12"]
+    out.append(dict(
+        slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
+        cover="Japan rate hike and the Kerala gold rate", tag="GOLD MARKET NEWS", cat="Market news", motif="chart" if len(dec) >= 5 else "coins", series=dec or None,
+        desc="The Bank of Japan raised its rate to 1.5% on 18 December 2026. How a Japanese hike can reach the Kerala 22K rate, what UBS forecasts, and what buyers should check.",
+        published=PUB_J, modified=date, alt="Line chart of the Kerala 22K gold rate in December 2026"))
     out.append(dict(
         slug=SLUG_S, title="Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)",
         cover="Selling old gold in Kerala: get a fair price", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
@@ -309,6 +317,102 @@ def post_november(base, p, rate, date, days, g, updated):
     return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
 
 
+# ---------------------------------------------------------------- post 4: Bank of Japan rate hike
+def post_japan(base, p, rate, date, days, g, updated):
+    gold, fx = (g or {}).get("gold") or {}, (g or {}).get("usdinr") or {}
+    ks = [k for k in sorted(days) if k <= date]
+    dec = [k for k in ks if k[:7] == "2026-12"]
+    d0 = dec[0] if dec else None
+    last10 = ks[-10:]
+    gl = _near(gold, date)
+    gnow = gold.get(gl) if gl else None
+    fnow = fx.get(_near(fx, date)) if fx else None
+    rows = []
+    for k in reversed(last10):
+        gk = _near(gold, k)
+        rows.append(f"<tr><td>{_d(k)}</td><td>₹{_fmt(days[k])}</td><td>₹{_fmt(days[k] * 8)}</td><td>{('$' + format(gold[gk], ',.0f')) if gk else 'n/a'}</td></tr>")
+    month_line = ""
+    if d0 and d0 != date:
+        ch = (days[date] - days[d0]) / days[d0] * 100
+        hi = max(dec, key=lambda k: (days[k], k))
+        lo = min(dec, key=lambda k: (days[k], k))
+        month_line = (f"This month the 22K rate has ranged from ₹{_fmt(days[lo])} on {_d(lo)} to ₹{_fmt(days[hi])} on {_d(hi)}. "
+                      f"It was ₹{_fmt(days[d0])} on {_d(d0)} and ₹{_fmt(days[date])} on {_d(date)} ({mg._pct(days[date], days[d0])}).")
+    def sc(label, f):
+        v = round(rate * f)
+        return f"<tr><td>{label}</td><td>₹{_fmt(v)}</td><td>{'+' if v >= rate else '−'}₹{_fmt(abs(v - rate))}</td></tr>"
+    scen = "".join([
+        sc("Gold in dollars 2% lower, rupee unchanged", 0.98), sc("Gold in dollars 2% higher, rupee unchanged", 1.02),
+        sc("Rupee 1% weaker, dollar gold unchanged", 1.01), sc("Rupee 1% stronger, dollar gold unchanged", 0.99),
+        sc("Gold 2% lower and rupee 1% weaker together", 0.98 * 1.01)])
+    gap = ""
+    if gnow:
+        gap = f" Our latest saved gold futures price is ${gnow:,.0f} per ounce, so that year-end target would need a rise of about {(4250 / gnow - 1) * 100:.0f}% in under two weeks."
+    lead = (f"The Bank of Japan raised its key interest rate to 1.5% from 1.25% on 18 December 2026, its third increase of the year. "
+            f"Markets had expected it. For Kerala buyers the 22K rate is ₹{_fmt(rate)} per gram today (₹{_fmt(rate * 8)} per pavan): here is how a Japanese rate decision can and cannot reach that number.")
+    keys = ["The Bank of Japan voted 7–2 to raise its rate to 1.5%, a level last seen in 1995. The hike was widely expected before the decision.",
+            "A Japanese hike affects Kerala gold only indirectly: through bond yields, the dollar and the yen, and investor mood. It does not set the Kerala rate.",
+            "The Kerala rate follows two things: gold in US dollars and the dollar–rupee rate. Watch those, not one central bank.",
+            "UBS cut its end-2026 gold target to $4,250 but kept $5,000 for end-2027. A forecast is not a guarantee."]
+    body = f"""<h2>What the Bank of Japan decided</h2>
+<p>On 18 December 2026 the Bank of Japan raised its policy rate by a quarter point to 1.5%. The vote was 7–2: two board members wanted to wait and study the effect of earlier increases. It was the third hike of 2026. The bank signalled more increases and warned that underlying inflation could climb above its 2% target. Economists polled by Reuters expect 1.75% by March, according to one report. Ahead of the meeting the yen traded near 161.6 per dollar.</p>
+<p>The hike was priced in before it happened. When a decision is this widely expected, the market reaction on the day is often smaller than the headline suggests, and the bigger moves come from the governor's comments about the next step.</p>
+
+<h2>How a Japanese rate hike can reach gold</h2>
+<p>Gold pays no interest, so it competes with bonds and deposits for investors' money. A Japanese hike can touch gold through three routes:</p>
+<ul class="list">
+<li><strong>Bond yields.</strong> Higher Japanese yields can pull money towards interest-paying assets, which is a mild negative for gold.</li>
+<li><strong>The yen and the dollar.</strong> Gold is priced in US dollars. A stronger yen tends to weaken the dollar, which usually helps gold. If the dollar firms up against other currencies instead, gold can come under pressure. What happens depends on what other central banks do at the same time.</li>
+<li><strong>Investor mood.</strong> Rate changes shift positions in bonds, shares and currencies. If a hike raises worries about growth or markets, gold can gain as a safe haven instead.</li>
+</ul>
+<p>The effects can offset each other, so one rate decision rarely decides the gold price on its own.</p>
+
+<h2>How the Kerala 22K rate is built</h2>
+<p>The Kerala board rate follows the international gold price in dollars, converted into rupees. So two inputs matter most: <a href="guide-world-gold-price-to-kerala-rate.html">the dollar gold price and the USD/INR rate</a>. Local demand, duty and the association's own judgement add to that. A quick feel for the sizes involved, at today's rate of ₹{_fmt(rate)} per gram:</p>
+{eg._table([scen], ["If this happens", "Approximate 22K per gram", "Change"])}
+<p class="small">Illustration only: it multiplies today's rate by the percentage change and ignores local premiums and the association's rounding. It is not a forecast.</p>
+{f'<p>On our saved series, gold futures were ${gnow:,.0f} per ounce and USD/INR about ₹{fnow:.2f} on {_d(gl)}.</p>' if gnow and fnow else ''}
+
+<h2>The Kerala rate over the last ten days</h2>
+{eg._table(rows, ["Date", "22K per gram", "22K per pavan", "Gold futures (US$/oz)"])}
+<p class="small">Kerala: AKGSMA board rate saved by this site. Gold: Yahoo gold futures, saved once a day, so it can differ from the spot price. Every day is on the <a href="{mg.slug('2026-12')}">December 2026 daily rate page</a>.</p>
+<p>{month_line}</p>
+
+<h2>What forecasters say</h2>
+<p>In its December revision UBS lowered its end-2026 gold target from $4,500 to $4,250 per ounce and its 2027 average from $4,800 to $4,600, but kept $5,000 for the end of 2027, citing central-bank buying, debt worries and geopolitics against the drag of higher real rates and a firm dollar.{gap} Different banks publish different numbers, and forecasts have been revised several times this year. Treat them as scenarios.</p>
+
+<h2>Will a Japanese rate hike crash gold?</h2>
+<p>Nothing in one hike makes a crash certain. Things that can weigh on gold are higher US real interest rates, a stronger dollar, falling demand for gold funds and money moving into interest-bearing assets. Things that can support it are central-bank buying, geopolitical risk, government-debt worries and strong physical demand in big markets. Kerala prices also move with the rupee: if the rupee weakens while dollar gold falls, part of the fall disappears in Kerala.</p>
+
+<h2>What to check before you buy</h2>
+<ul class="list">
+<li><strong>Use the board rate, not the headline.</strong> Compare the jeweller's quote with today's <a href="./">Kerala 22K rate</a>.</li>
+<li><strong>Remember the bill.</strong> The final price adds making charges and 3% GST on top of the gold value. Our <a href="guide-gold-jewellery-price-calculation-kerala.html">price calculation guide</a> shows the working.</li>
+<li><strong>Do not time a purchase on one event.</strong> If you need gold for a wedding or festival, fix your date and budget first. See the <a href="will-gold-rate-increase-in-kerala.html">view on whether the rate will rise</a>, built from our own indicators.</li>
+</ul>"""
+    faqs = [
+        ("What did the Bank of Japan decide on 18 December 2026?",
+         "It raised its policy rate by 0.25 percentage points to 1.5% from 1.25%, by a 7–2 vote. It was its third increase of 2026."),
+        ("Does the Bank of Japan decide the Kerala gold rate?",
+         "No. The Kerala rate follows the dollar gold price and the dollar–rupee rate, plus local factors. A Japanese hike can move gold only through bond yields, currencies and investor sentiment."),
+        ("Will gold become cheaper in Kerala after the Japan rate hike?",
+         "It is not certain. The hike was widely expected, and the effect on dollar gold can go either way. The rupee also matters: a weaker rupee keeps Kerala prices higher."),
+        ("What is UBS's gold forecast?",
+         "In December 2026 UBS set a year-end 2026 target of $4,250 per ounce, a 2027 average of $4,600 and kept $5,000 for the end of 2027. Forecasts are estimates, not promises."),
+        ("What is the Kerala 22K gold rate today?",
+         f"₹{_fmt(rate)} per gram and ₹{_fmt(rate * 8)} per pavan on {_d(date)}, the AKGSMA board rate.")]
+    sources = [("Bank of Japan signals more rate hikes after 7–2 vote (investingLive, 18 Dec 2026)", "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines"),
+               ("Bank of Japan raises benchmark rate to 1.5%, third hike of 2026 (PiQ Markets)", "https://piqmarkets.com/story/bank-of-japan-raises-benchmark-rate-to-1-5-third-hike-of-2026"),
+               ("Economic calendar in Asia, 18 December 2026: BoJ hike expected (investingLive)", "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected"),
+               ("BOJ set to hike rates to 31-year high of 1.5% (Archyde, citing a Reuters poll)", "https://www.archyde.com/boj-set-to-hike-rates-to-31-year-high-of-1-5-markets-focus-on-uedas-tightening-signals/"),
+               ("Gold's 'disappointing year' prompts UBS to cut year-end price forecast to $4,250/oz (Kitco, 1 Dec 2026)", "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz")]
+    related = [("guide-world-gold-price-to-kerala-rate.html", "From London to Kerala: how the world gold price becomes your rate"),
+               (DIR + SLUG_N + ".html", "Why the Kerala gold rate fell in November 2026"),
+               ("will-gold-rate-increase-in-kerala.html", "Will the Kerala gold rate increase?"),
+               ("gold-rate-history.html", "Kerala gold rate history since 2025")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
+
+
 # ---------------------------------------------------------------- post 3: selling old gold
 def post_selling(base, p, rate, date, updated):
     g20 = 20
@@ -417,6 +521,8 @@ def all_pages(base, rate, date, updated, days, g):
     for p in plist:
         if p["slug"] == SLUG_H:
             out[DIR + p["slug"] + ".html"] = post_hallmark(base, p, rate, date, updated)
+        elif p["slug"] == SLUG_J:
+            out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_N:
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
         else:
