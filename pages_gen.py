@@ -23,6 +23,7 @@ MONTHS = {
 
 # slug, English, Malayalam, district English, district Malayalam, Malayalam "of/in X" (genitive), "in X" (locative)
 from district_content import LOCAL, LOCAL_FACTS
+import district_kms
 CITIES = [
     ("kochi", "Kochi", "കൊച്ചി", "Ernakulam", "എറണാകുളം", "കൊച്ചിയിലെ", "കൊച്ചിയിൽ"),
     ("thiruvananthapuram", "Thiruvananthapuram", "തിരുവനന്തപുരം", "Thiruvananthapuram", "തിരുവനന്തപുരം", "തിരുവനന്തപുരത്തെ", "തിരുവനന്തപുരത്ത്"),
@@ -293,7 +294,7 @@ TX = {
         "wt_note": "*Example only: gold value plus a 10% making charge, then 3% GST on both. Real making charges depend on the design and the shop, and a small hallmarking fee is extra.",
         "h_hist": "Last 10 days", "hist_cols": ["Date", "22K per gram", "Change"],
         "h_note": "About this rate",
-        "city_note": "{c} is in {dist} district. Most jewellers in Kerala follow the one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the 22K rate in {c} is the same as in the rest of the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
+        "city_note": "{c} is in {dist} district and follows the single daily rate announced by AKGSMA for all of Kerala. Compare the making charge and the final bill, not only the rate.",
         "home_note": "Most jewellers in Kerala follow the one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the rate is usually the same across the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
         "src": "The 22K rate is the official AKGSMA board rate; 24K and 18K are calculated from it. Rates are indicative. See <a href=\"{p}about.html#sources\">data sources</a>.",
         "cta": "Open the full Kerala gold rate page",
@@ -345,7 +346,7 @@ TX = {
         "wt_note": "*ഉദാഹരണം മാത്രം: സ്വർണത്തിന്റെ വിലയും 10% പണിക്കൂലിയും കൂട്ടി, രണ്ടിനും 3% ജിഎസ്ടി ചേർത്തത്. യഥാർത്ഥ പണിക്കൂലി ഡിസൈനും കടയും അനുസരിച്ച് മാറും; ഹാൾമാർക്കിങ് ഫീസ് വേറെ.",
         "h_hist": "കഴിഞ്ഞ 10 ദിവസം", "hist_cols": ["തീയതി", "22K ഗ്രാമിന്", "മാറ്റം"],
         "h_note": "ഈ വിലയെക്കുറിച്ച്",
-        "city_note": "{c} {dist} ജില്ലയിലാണ്. കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ {cl} 22K വില സംസ്ഥാനത്തെ മറ്റിടങ്ങളിലേതിന് തുല്യമാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
+        "city_note": "{c} {dist} ജില്ലയിലാണ്, കേരളത്തിനാകെ AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് ഇവിടെയും. വില മാത്രമല്ല, പണിക്കൂലിയും അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "src": "22K നിരക്ക് AKGSMA ബോർഡിന്റെ ഔദ്യോഗിക നിരക്കാണ്; 24K, 18K എന്നിവ അതിൽ നിന്ന് കണക്കാക്കുന്നു. ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
         "cta": "പൂർണ്ണ കേരള സ്വർണവില പേജ് തുറക്കുക",
@@ -447,6 +448,8 @@ def build_page(base, lang, city, rate, date, updated, days):
         pass   # the four generic buyer questions are not repeated on every district page
         if slug in LOCAL:
             faqs += LOCAL[slug][lang][2]
+        if slug in district_kms.KMS:
+            faqs.append(district_kms.build(slug, lang, city[3], city[4], inr)[3])
     change = ""
     if prev:
         pd, pv = prev[-1]
@@ -505,6 +508,12 @@ def build_page(base, lang, city, rate, date, updated, days):
             _ft, _fs = LOCAL_FACTS[slug][lang]
             _sl = " · ".join(f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>' for n, u in _fs)
             local_html += f'<p>{esc(_ft)}</p><p class="small">{"ഉറവിടം" if lang == "ml" else "Sources"}: {_sl}</p>'
+        if slug in district_kms.KMS:
+            _kh, _kp, _ks, _kf = district_kms.build(slug, lang, city[3], city[4], inr)
+            _kp = [esc(x_) for x_ in _kp]
+            _kp[1] = _kp[1].replace("ഗൾഫ് സ്വർണവില പേജ്", '<a href="gulf-gold-rate-today.html">ഗൾഫ് സ്വർണവില പേജ്</a>').replace("the Gulf gold rates page", '<a href="gulf-gold-rate-today.html">the Gulf gold rates page</a>')
+            _ksl = " · ".join(f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>' for n, u in _ks)
+            local_html += f'<h2>{esc(_kh)}</h2><p>{_kp[0]}</p><p>{_kp[1]}</p><p class="small">{"ഉറവിടം" if lang == "ml" else "Sources"}: {_ksl}</p>'
     range_html = ""
     near_html = ""
     more_html = ""
