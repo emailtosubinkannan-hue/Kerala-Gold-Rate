@@ -47,7 +47,7 @@ def _more(cur):
 def g1(base, rate, date, updated):
     title = "How Kerala's Gold Rate Is Decided Every Day"
     desc = ("Why Kerala has one morning gold rate, who announces it, what moves it, and why your jeweller's bill can differ "
-            "from the rate you see online. Plain guide for buyers.")
+            "from the rate you see online. A plain guide.")
     faqs = [
         ("Who announces the gold rate in Kerala?",
          "Most Kerala jewellers follow the board rate announced each morning by the state's gold merchants' association (AKGSMA). "
@@ -104,7 +104,7 @@ def g1(base, rate, date, updated):
 def g2(base, rate, date, updated):
     title = "Gold Jewellery Price in Kerala: Formula and Example"
     desc = ("Step-by-step formula for the price of gold jewellery in Kerala: gold value, making charge and GST, with a worked example "
-            "at today's rate and a short list of weights.")
+            "at today's rate and a table of weights.")
     rows = []
     for pav in (1, 2, 4, 5, 8, 10):
         gold, total = pg.bill(rate, pav * 8)

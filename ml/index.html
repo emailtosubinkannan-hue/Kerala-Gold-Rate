@@ -2334,7 +2334,7 @@ function globalSec(){
   if(ch.length)nh+='<div class="chips">'+ch.map(function(c){return'<span class="chip">'+esc(tr(c))+' · '+(Number(th.counts[c])||0)+'</span>'}).join('')+'</div>';
   nh+='<div class="gd">'+tr('Of {0} recent headlines, {1} use rising words, {2} use falling words and {3} use neither. This is a simple word count, not a forecast.',Number(th.n)||nw.length,Number(th.up)||0,Number(th.down)||0,Number(th.flat)||0)+'</div>';
   nh+='<ul class="nw">'+nw.slice(0,8).map(function(it){var u=/^https?:\/\//.test(it.u||'')?it.u:'',dd=/^\d{4}-\d\d-\d\d/.test(it.d||'')?dshort(it.d.slice(0,10)):'';
-   return'<li>'+(u?'<a href="../'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(it.t||'')+'</a>':esc(it.t||''))+'<small>'+esc(it.s||'')+(it.s&&dd?' · ':'')+dd+'</small></li>'}).join('')+'</ul>'}
+   return'<li>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(it.t||'')+'</a>':esc(it.t||''))+'<small>'+esc(it.s||'')+(it.s&&dd?' · ':'')+dd+'</small></li>'}).join('')+'</ul>'}
  else nh='<div class="gd">'+tr('No recent headlines are available.')+'</div>';
  $('gnews').innerHTML=nh;
  var sr=GDATA.sources||{};

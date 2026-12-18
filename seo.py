@@ -305,8 +305,8 @@ def ml_copy(text, base, rate, date, updated):
     # 1) point every relative address one folder up (the data files, icons, info pages)
     def up(m):
         v = m.group(2)
-        if v.startswith(("#", "/", "../", "http:", "https:", "data:", "mailto:", "tel:", "javascript:")):
-            return m.group(0)
+        if v.startswith(("#", "/", "../", "http:", "https:", "data:", "mailto:", "tel:", "javascript:", "'", "+")):
+            return m.group(0)   # also leave script-built links alone, e.g. href="'+esc(u)+'" (news headlines)
         return f'{m.group(1)}="../{v}"'
     out = re.sub(r'\b(href|src)="([^"]*)"', up, text)
     out = out.replace('href="../gulf-gold-rate-today.html"', 'href="gulf-gold-rate-today.html"')   # the Malayalam Gulf page
