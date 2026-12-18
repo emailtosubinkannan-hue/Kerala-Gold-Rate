@@ -275,7 +275,7 @@
 "2026-12-15": 3738.1,
 "2026-12-16": 3638.8,
 "2026-12-17": 3734.6,
-"2026-12-18": 3675.1
+"2026-12-18": 3653.0
 },
 "usdinr": {
 "2025-11-13": 88.69,
@@ -557,14 +557,45 @@
 "2026-12-14": 92.19,
 "2026-12-15": 92.0,
 "2026-12-16": 92.1,
-"2026-12-17": 92.3
+"2026-12-17": 92.3,
+"2026-12-18": 92.31
 },
 "news": [
+{
+"t": "Gold price today: Will precious metal prices fall further as US dollar strengthens and Fed rate hike fears",
+"s": "The Economic Times",
+"u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOeWMwMXFRWldWSWROc1N1WVY1a2lCQ1BNX0plVEtSMTd4TVpYSEJCSkdtaTNzR0hKdFBRN042WlVPcDhBMkFxalQ2ay1EUjNPZDd5MzROR2N1YjR4Y2gtNG04dXpVbmVvbXdMOFRCenhNc0ktWnVQT0tkWmNjb1BqelRQUVVPdlhwUFNOaFdEME9Ncm1tYU96YTVBcm9hb2xLRlFHMEhJNXpMWWRacllVWGR0OXIwV1lWWVR2WnVKbFZqOHFJYXhiZkZfamxPZU0yZ1phYjMtblZ0MlEwMmlRWl93ZktvX2dfeUp6UUkwZU1URHV2OWdRendnWXN4M2xHLXdyYy0zYjFPdUhK0gGSAkFVX3lxTE1Ud3Q1OTNIR3NtY0JRYnlBdldXLU9DOXpMc2k2SThiT0xxMGREeUlrLW54Y3E0Q0dwcWZrTm5ubm1kZ202UUFXeVc2OVBqNVNRejlnQzFOOGlVT2JhZHcyVzBlZFlDQUNNRF9oUkFNQkVzYno0RFFySmd1ZUFjU19SVDdzTEU2aDdBNGxoMkh6bTdpalIwTld5bC1RR01fcTVndGRFd0xDWlZONjJaaE1uTzNKNlphQTYxT210OGF4Y194NEhnN2RYaDBiZnJ6dG5tX28xUUo3NVo1NEY4ZF9kNnFqZndqMi1NYXl2c3RLdHFOT2ZrSmliTUd5Q2x3Z2QxSEZPck9xMXpZVXY3UHhpUVE?oc=5",
+"d": "2026-12-18T14:52Z"
+},
+{
+"t": "Gold heads for second straight weekly loss amid hawkish Fed outlook",
+"s": "FXStreet",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRERMdFZQb3ZGU21MaS1yUW9MVlhjT2dsLVU3dEY0MXBfSV9OdzRlc3VnV3gtTHhScVYxSjk2UDhaQ2hsNE9CekJNTnM4SUduTXVsR3pYV1c2a0VEaWZabTBPdHZENlN4Wnh5R3VVV2I3cV9SaTNMS0RUZFMwZ1A3bkJoR3lMVHZmNlRKemxhZ1o0UWxUMUhOTWxzX2xQekFZVzVfaFFHMTQwTk9oeWhV?oc=5",
+"d": "2026-12-18T14:29Z"
+},
+{
+"t": "Gold News: Fed Rate Hike Outlook and Strong Dollar Pressure Gold Prices",
+"s": "FXEmpire",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWXNxelViS002T0FRczg2NWV4cXFQVF9qcjl0cVVFUTcwVFZreWJuc1lad0M1UzRWOURwYkRBM1dzQTJOdW96c1IwbVdQVmtuS0hIRllwZnFiZ20talpBNExnbTVzSVkxajZkY0o3MTJGVGYwMGZycDNKYTZhM1B3MWFvSjZMdERUYmQ2MHJUdE1Tb2QySEhPMWxHUGZOZE82X3dsYnhNd1EzaUFhOGlDNkJLeEZuMXJwMGVqcDV3?oc=5",
+"d": "2026-12-18T13:39Z"
+},
 {
 "t": "Gold, silver prices today: MCX gold falls ₹1,944, silver ₹3,125; is a strong dollar, Fed rate hike fears weighing?",
 "s": "Livemint",
 "u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOb0hXYldkU0c3N3RPMVI4aXJ5OGo3ZnNqbVJ4Y0Z0STc1ckR2Q0dhZzBVb2d0ZG41cmlqb0JwUEdqTGxnOG1wZVl2YUl5NEcxT2JoZHNJLUJCQ0xoQVJrNjBsNDlVUnRXQlFPVmI3bm9XYlhWbXNDeTEtdW9MOTU0M0ptdXROMXZha2E0UW5FbHAtekN1NmZ2X0ltY1VyZk1YNFZsQXN2TUNkMXRhZHVWN0ZoS2FuVWRIY3RnTmNTd2FqM0doSXQ2Mk9ZdmE3OTZDWHRMX2xNbzhfN2xGU2IyRHhTdHBjYm9xeXZMNWM3WlJpZ2h2QjJ0NS1Ia0diOFlZRE9MMlFEN1FJalFP0gGSAkFVX3lxTE9wdEFOT2lFUUdqaVpEdUYxUHNPREVzdzVPckpXc3lkMUpYTE9rd1NyQkxpM05ZLVRwNWFLNDdSb0VMd3Jiand5WE55d2N5RGt2cHFsSnltV0NhUzlxLVhnOGVOMVVJQWxfX1hFTDBiVHZLek5VYlpPZ2kwWGcwWU9UeXo5WkhvMjl2NlItOEttR2hhbWdVd1gyZk95d3ozWlEzZlVMLVZWd3dnclNYSWp4NE1Cc0RyOUZNU0hTUWxKa1g1Y1J1S3p5Q3NlRmV2NERLdTFtLURVdlhtVElLWnFJQXNNcmFsNmk4NlUwVHdlUmQ3RGhyM1o3aVdWY3MxX2hUbmF5bkRuZmVYTWNzS0p6bUE?oc=5",
 "d": "2026-12-18T12:46Z"
+},
+{
+"t": "Gold heads for second straight weekly fall on hawkish Fed signals, dollar strength",
+"s": "Reuters",
+"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+"d": "2026-12-18T12:45Z"
+},
+{
+"t": "Gold Rate Today in India, 18 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+"s": "Kotak Neo",
+"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
+"d": "2026-12-18T12:13Z"
 },
 {
 "t": "Gold Rate Today in Bangalore (18 Dec 2026)",
@@ -573,28 +604,16 @@
 "d": "2026-12-18T11:24Z"
 },
 {
-"t": "Gold heads for second straight weekly fall on hawkish Fed signals, dollar strength",
-"s": "Reuters",
-"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
-"d": "2026-12-18T11:20Z"
-},
-{
 "t": "Gold slips as Japan's rate hike fuels global tightening",
 "s": "Gulf News",
 "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEVrVmc3b21SQVVENjNjWjdvOVR4SFBmTGlMbnFuMWNCemdhUnoyYzl0NmRYY1U0YmhqOXZBd3dWN2p4ZFNfZU1ScUwzTkNjWThkZUU1S2Y2eXdBZHdUQ05xVTFVNlNFZDY1d1ZkdlplSE10WXFQN2N0SS1fYWxsbDV3dnhXaUpqVzVKS3UtXzg4MVp3ZGlPOEFSQWlfZE5ORTlPVC1R0gG4AUFVX3lxTFB0Wld2MVBmSG42cVl5NDlxNTcwQ1U1VE1FMk9MdmVNT19FUnpDTlFLRWNqN3JWSWstSHBwSUo3NEd2UENxSHZLa1JQc3Z6TmNsXzVfeVFoSDNNYTFoZEFlSmlIbkg4aEZFcC1qYkxYZTI5RURfWWhCaG1QSDlwR1F3MmtQdmxtODNrVUsxOGYwMWhTLWVpWWluSHJ3Q1hPOTVBTElkTlg0WFBGaFBDYVFvTUpQYjBmUVY?oc=5",
 "d": "2026-12-18T11:12Z"
 },
 {
-"t": "Gold heads for second straight weekly loss amid hawkish Fed outlook",
-"s": "FXStreet",
-"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRERMdFZQb3ZGU21MaS1yUW9MVlhjT2dsLVU3dEY0MXBfSV9OdzRlc3VnV3gtTHhScVYxSjk2UDhaQ2hsNE9CekJNTnM4SUduTXVsR3pYV1c2a0VEaWZabTBPdHZENlN4Wnh5R3VVV2I3cV9SaTNMS0RUZFMwZ1A3bkJoR3lMVHZmNlRKemxhZ1o0UWxUMUhOTWxzX2xQekFZVzVfaFFHMTQwTk9oeWhV?oc=5",
-"d": "2026-12-18T11:07Z"
-},
-{
-"t": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion",
-"s": "Investing.com",
-"u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeWllNXBYcUZsbmJmMFJmaGFCd3hQaEVOY1ZlcF9pei1DTEprUjV1Z2Fld1J2bmhFVUxmMlU5U21Rb3R3ZTFyVjlsLTB6UUc3VkNqQU43QTEtMUZsQUNSZXJMbW1DRkVJb3hjYXJLXzFTN2huMzg2VnpIQU9IbHFTTkIwZFctQngtNTJwdXdrMlVBcFYzSF93eUlpYXBNLTlZLVlldUpQNzVOTFZnb2dndjViNmd6RXhESVZ1OWJqX0g2TUxvZkhUNXllMW9xakE?oc=5",
-"d": "2026-12-18T10:36Z"
+"t": "Gold Set For Second Weekly Fall On Hawkish Fed Expectations",
+"s": "Nasdaq",
+"u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWWZ4c3dhcUZOMGRCQ1JZVGdqVURkZEVnTzhrYzlaeUx1QjFUUndSQmMtbjRTZFVNenBVWk1WMTV3VjVEeV95eVpRY3BqX1h6aW95UW5abXFjNUpXTG1BQlZJMjIxQno1MXNHQXJxNGc5MVpLNU5adDBfMTBCeUZtLW00Vl9JVGJJR2tsWg?oc=5",
+"d": "2026-12-18T10:00Z"
 },
 {
 "t": "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
@@ -603,45 +622,27 @@
 "d": "2026-12-18T09:45Z"
 },
 {
-"t": "Did you buy gold at January peak? It's 29% down now; here's what you should do at year-end",
-"s": "The Economic Times",
-"u": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPTWJsUTJ0cFNyRE5xeE1obmo3ZldoOHN1djlSbkcwQkt1ZDAzNVV5RlF3dE9hcmVWZ052UmFwbFZyQnRkMVFMYTNpaHFQYkVuUzRKUW1DbVgxanpnSXFiQWNraThKaEQ0QTg1QVUzZnlIdnVlN1lWMmgxbUNCTWtrU3JXYTR5ZUVvNUpPU2V1U3pTUmUxOXZndFhVZ1FuR3NNSWJTUm1KSExTUjBpZ19xMnczUjQ2SnYySk10U0ZacFhZZHpVblFQXzRaRllSeGNGa2FzV2FRWUltaUdQcUdtSmVoMklaa0FUbENpa09sOTRrbkhMV1NOaS01dk1kNGZOcV9ELUlNR2FYRTJIVkHSAZMCQVVfeXFMUF9QenFhbmJabnB0djJTM3psM2FESGZDYnFGVS1IMU1EWGJxOXNDb1kwRUZpNFRKRnpYMXhydFZweXR2bms0V2p6ejhCWTYwcTk0ZDNLRnczb0RlRTAzNWNSdjFhRlNYTzZnS2NMU29oQ0pFb2RPeFBTRTlyN0J1MmV4cTh1WS1XSThlMktyZzN1M3VnTVRydmpTTXZFc2EyanNWeE90b211VmdfbTZ0TWxSbFp3Q0Jha0t3SG5mZWhHcFNzTUl0X0o0V1hpa005dXptdzJnekE3TFVWZlpHdHlsbjFqUHd6YW9oa1B0bjJXd0diczljd1g2djNwYWVFc2VYY3FlQUVORDF2WEktdU1JUGM?oc=5",
-"d": "2026-12-18T09:29Z"
-},
-{
-"t": "Gold Rate Today in India, 18 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
-"s": "Kotak Neo",
-"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
-"d": "2026-12-18T09:12Z"
-},
-{
 "t": "Gold, silver face second weekly fall as dollar gains and rate hike bets rise",
 "s": "The Financial Express",
 "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOVGRURUtQUjFueDQ1R3hoQXRMLUJTQktiR3BzanRUbS1VNE03cHludHBuSC1YQVQ0Zm90SC1JNkgyX1NPWHZHMm9IclVzTGc0bHRjYk1WZlBlN056VHhUYkdxUlIwUV9mdHFqZGFCNWhUTno0V241VkxjcXlEUmY5ZzJJZHl0VWVGdVFzOHJZYm90NjNnWGFOXzVzZ2N5bS1tWFdMQTUyVHpwb2cwRTY1cVBBTDRkd0hadWx3MURpQ2VDTHhod1dTalFvcFpOX0HSAdYBQVVfeXFMTWtqVTlYT1BHS2J2ZlhNYXpCeEJZeUYyOEljcHpxVXY3ZWMzdktzUUI2OHVZSzQyem5CYlVUamgyMUQyM2RITno5NExZenk5RS1oYjRIUjBQZm5VTzhqcmNpNXhVM25sa2lGOFdRNXliQnFrOU1fN3pPR3hRaTE3NV9vZlNHVGtiQXZsMUpwMjJseTZONG13Y1k2eVBxZ21fYUFHcmQ2NXpuZDZtZW5TMXphMGlBcjBaaXpnbXRrQTNlQy1UdFBPT0dQbzNXVUZCVWFBcU04UQ?oc=5",
 "d": "2026-12-18T08:15Z"
 },
 {
-"t": "Gold, silver prices fall again amid fears of further Fed rate hikes",
-"s": "Business Standard",
-"u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNNFB4clhkSnM3c0dRZjZiMW01X3FjRzUta3hqRDZkdmFqZXZaOUZ0ckZOdlZCZjNCbkhLYlFpMnc1RmZuWUtvdS1Sbnc2YkFWbWZZaV8tbWlZazZ2RS1HcmtJZkM4X29ybmhSTnJXTFdDQVB4VnNXRVRKa3U0RTAtT09jNkszS2p1SzJDakFoMzVHaFVaYVZxc2xvY3hNWDNVMHBZNGYzVTdMMW1YUlFDT1dTU1RXSXhHdmY1MjFpSUlLVkxvdTIteDBNMjlKVzdHTnJKRG1EONIB3AFBVV95cUxNbko2S05IN1NxM0VYMk1NT295LUFVSW5xZ2xtcTJ4QnpKUGlyYmpMRHpLdXdURGNQZzFKY2hudU1ObUxWX2tVdV9rcEVnOG9BbXczQWdyazNEZExZZ1dmZFppRnVaN09Xb1E1NFBOcmoxdi14VU1kcjJmc21DWU9rNS14TklJWDRVNXoxb3FwTmJaUlE1SWRmdnFleEd2U2FkUldFRmNlOWVLSUpHSGxuVFljWkhDQktUbnVRb0VvdVl6aFlVeVJjNG93Rll1VzRua1VQQVhpWklEUWRF?oc=5",
-"d": "2026-12-18T07:37Z"
-},
-{
-"t": "Gold rate in Bengaluru today: 24K, 22K and 18K prices fall; check latest rates per 10 grams on Friday, 18 December 2026",
-"s": "Livemint",
-"u": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQeUdlcWRkOVQtcnFFZXUwODJMMjNjaWh3NlZnSTRhdnFBQTVMNjBIMnIyemVvMkxxQ0N0RWFBSWNxbkcydHdlRUlqOXNWaVlIUThwQVIteGhSV0FsNlo2c2h0T1o4UGVOQXh2Y29nQnBQdEtFUVdrRFJ2ZzRpVmFpMW5MUFhmWEtOSHFBdUVHZENpa203WF82UWxWU2VGQVB3eWlMaGhIa2ZYamx4dXRBNlNfczduMVBqdl94aUd0bW5iZXltT2FZUjQwd1U2Ui1xUV9JaUxuLUh4RlZiamRzd2NjNHlCdWtQakxRV09oYUZSUWRQdE9TRG5MVmRYU1plWENva25hMlZKUElWQUdtTNIBlgJBVV95cUxOay1PWU4ybGhzaXo4a2NScVJmc3puX3FYTElwdHFDbjk1NldfVTlfSy1qVWFmQ3RiX056cklQcW41MUwtZlk1Y18ybG8wVGZsSmx2ZHRiNGJXcGdKVS1UR2ViZHFLeTNoZGZickJ5MkM4c2E1aC1ZRmJiT0pUZXB5V0VEMFpiRlZpY2Y4bnE0N0RhYUR3YXNPUl8wWlZhbFRuX3NtTTZzeW5sUkpXS3h3V2MwQUdWVjEyQ1Uzc25JREhHTkZGcHI3aFVvaDE5QmJwLTNYMC1xTnZwLWtUNWhJc0dmZUd5ZEZhdXhwaDMwQkZQQ1lzOENpM0dHeGRiLTB0VWtnN3RaYkVvb3BJX0E1eUhORGRJUQ?oc=5",
-"d": "2026-12-18T05:18Z"
+"t": "Gold Rate Today December 18: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
+"s": "BusinessLine",
+"u": "https://news.google.com/rss/articles/CBMiowJBVV95cUxObkczRFhfWUhLd2NDVW9wNjM5bTVrdk82RFlBdExoVDRnQjA5WF91cmh6Qk1tYXR0eGtyb2tXc2MwdlVWdkFDNXRBb0VlVmRaazlQbjMtRzVmS2hHbDVWQWR4bmkwaks5bTBMb2l0OWxFcDZQWTJTTXZYSFBvM0RGS3h2V0lWeUdPR0lCclZhSTQxQTdmVHpvUEpreXpSZURsYXJwTEwzYzU2NVZXNjJQTjREUzRNbkhhQ2FZc0hxOXc1d3AwczVOaDZPNU1CM3RZNVZZYUdjdEdKSm9waXNvN1BDb0M0Y09IeVN3RGZORjRpZXlIQ3JHdlFKbE5nTzdFT3AtNThvcGhraWFJRkl4NkhMb2N3dndJNVBXZnJJT0JsazTSAaoCQVVfeXFMTXh1X2dKUGdudU9ycGJGd2ZnVFZNTmVOb1FIVjFaOGpQQzN3OTZMM2FaZFpNY0pwMWdMV2V0QmtYeG5Jeml4d1QzaWNSSHQ5em1aNXZyaGlydWN0aGplUHVSQ01JSHRKeTAyd0FiaVVKcEFfUUpxWWdmVy0xYmhadXFpa2FaaVhIc2oxWXJNT2JMR2NHU3N0dHRzbGNOV3o0eUk0ZXQwWS1RanQ0SHhGOUVkSi1fQnhTLUNsRlpYZ0c4Y053UjZUd3JEQjZZQUd0dnZvVWhWa1hLYUozMjlnaXhuT3lXRHdMOEphTi1DZlZKaUFZRkg0MlQwQnVnVWhUWFBwMlZJNm9fcGhQQm1WYmMySjkyRTc0WEVwN0xYY2hqb0J5UWtrOGVVUQ?oc=5",
+"d": "2026-12-18T08:01Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
-"Fed and interest rates": 7,
-"US dollar": 3
+"Fed and interest rates": 8,
+"US dollar": 5
 },
 "up": 0,
-"down": 6,
-"flat": 6
+"down": 5,
+"flat": 7
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -652,34 +653,34 @@
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
 "gold: Yahoo gold futures ok (504 days, latest 2026-12-18)",
-"usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-17)",
+"usdinr: ECB via Frankfurter ok (281 days, latest 2026-12-18)",
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-18T12:59+00:00",
-"updated": "2026-12-18T12:59+00:00",
+"checked": "2026-12-18T15:44+00:00",
+"updated": "2026-12-18T15:44+00:00",
 "gulf": {
 "date": "2026-12-18",
 "src": "GoodReturns",
 "r": {
 "AE": {
 "24": 446.25,
-"22": 413.25
+"22": 406.5
 },
 "SA": {
 "24": 458.0,
-"22": 420.0
+"22": 414.0
 },
 "QA": {
-"24": 445.5,
+"24": 413.0,
 "22": 400.0
 },
 "KW": {
 "24": 37.3,
-"22": 34.56
+"22": 33.67
 },
 "OM": {
-"24": 47.1
+"24": 44.2
 },
 "BH": {
 "24": 45.6,
