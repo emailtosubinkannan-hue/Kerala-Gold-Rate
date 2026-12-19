@@ -21,9 +21,14 @@ SLUG_J = "japan-rate-hike-gold-rate-kerala-december-2026"
 PUB_J = "2026-12-18"
 SLUG_M = "making-charge-gold-jewellery-kerala"
 PUB_M = "2026-12-19"
+SLUG_F = "gold-rate-onam-akshaya-tritiya-2026-kerala"
+PUB_F = "2026-12-19"
+AT26 = "2026-04-19"
+ONAM26 = "2026-08-26"
 PUBLISHED = "2026-12-17"
 HUB = "gold-guides.html"
 PAVAN = "gold-rate-1-pavan-kerala.html"
+G6 = "guide-festival-wedding-demand-kerala-gold-rate.html"
 LISTING = []
 
 
@@ -95,6 +100,13 @@ def posts(rate, date, days, g):
         cover="Making charge in Kerala: what is normal", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
         desc="Making charges are quoted as a percentage or per gram and range widely. How GST applies, how to convert per-gram quotes to a percentage, and a worked comparison at today's Kerala rate.",
         published=PUB_M, modified=date, alt="Stack of gold coins"))
+    if AT26 in days and ONAM26 in days:
+        win = [(k, v) for k, v in sorted(days.items()) if "2026-08-14" <= k <= "2026-09-10"]
+        out.append(dict(
+            slug=SLUG_F, title="Kerala Gold Rate on Onam and Akshaya Tritiya 2026: What Our Daily Data Shows",
+            cover="Gold rate on Onam and Akshaya Tritiya 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart" if len(win) >= 5 else "coins", series=win or None,
+            desc=f"Kerala 22K was ₹{_fmt(days[AT26])} per gram on Akshaya Tritiya (19 April 2026) and ₹{_fmt(days[ONAM26])} on Thiruvonam (26 August 2026). The rate in the weeks around both days, from our saved data.",
+            published=PUB_F, modified=PUB_F, alt="Line chart of the Kerala 22K gold rate from late July to September 2026, around Onam"))
     return out
 
 
@@ -581,6 +593,92 @@ def post_making(base, p, rate, date, updated):
     return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
 
 
+def _around(days, day, offsets):
+    import datetime as _dt
+    t = _dt.date.fromisoformat(day)
+    ref = days[day]
+    rows = []
+    for off in offsets:
+        k = (t + _dt.timedelta(days=off)).isoformat()
+        v = days.get(k)
+        if v is None:
+            continue
+        label = "Festival day" if off == 0 else (f"{abs(off)} days before" if off < 0 else f"{off} days after")
+        chg = "" if off == 0 else f"{(v - ref) / ref * 100:+.1f}%".replace("-", "−")
+        b1, b2 = ("<strong>", "</strong>") if off == 0 else ("", "")
+        rows.append(f"<tr><td>{b1}{label}{b2}</td><td>{b1}{_d(k)}{b2}</td><td>{b1}₹{pg.inr(v)}{b2}</td><td>{b1}₹{pg.inr(v * 8)}{b2}</td><td>{chg or '–'}</td></tr>")
+    return rows
+
+
+def post_festivals(base, p, rate, date, days, g, updated):
+    at, on = days[AT26], days[ONAM26]
+    offs = (-14, -7, -3, 0, 3, 7, 14)
+    def stats(day):
+        import datetime as _dt
+        t = _dt.date.fromisoformat(day)
+        win = [(k, v) for k, v in sorted(days.items()) if abs((_dt.date.fromisoformat(k) - t).days) <= 14]
+        hi = min(win, key=lambda x: (-x[1], x[0]))
+        lo = min(win, key=lambda x: (x[1], x[0]))
+        return hi, lo
+    at_hi, at_lo = stats(AT26)
+    on_hi, on_lo = stats(ONAM26)
+    y26 = [v for k, v in days.items() if k[:4] == "2026"]
+    lead = (f"Many families in Kerala plan gold purchases around Akshaya Tritiya and Onam. We have saved the daily 22K board rate since 1 December 2025, "
+            f"so we can show what the rate actually did around both days in 2026. On Akshaya Tritiya (19 April) it was ₹{pg.inr(at)} per gram. On Thiruvonam (26 August) it was ₹{pg.inr(on)}.")
+    keys = [f"Akshaya Tritiya, 19 April 2026: ₹{pg.inr(at)} per gram (₹{pg.inr(at * 8)} per pavan). The highest rate in the 14 days either side was ₹{pg.inr(at_hi[1])} on {_d(at_hi[0])}; the lowest was ₹{pg.inr(at_lo[1])} on {_d(at_lo[0])}.",
+            f"Thiruvonam, 26 August 2026: ₹{pg.inr(on)} per gram (₹{pg.inr(on * 8)} per pavan). In the 14 days either side the high was ₹{pg.inr(on_hi[1])} on {_d(on_hi[0])} and the low ₹{pg.inr(on_lo[1])} on {_d(on_lo[0])}.",
+            "In both cases the rate on the festival day was at or close to the local high. We have only one year of daily records, so this is what happened in 2026, not a rule.",
+            "Our records before December 2025 are not daily, so we do not compare with the 2025 festivals."]
+    body = f"""<h2>The dates</h2>
+<p>Akshaya Tritiya fell on Sunday, 19 April 2026. Thiruvonam, the main day of Onam, fell on Wednesday, 26 August 2026. The dates follow the lunar and Malayalam calendars, so they move each year in the English calendar. Our daily records start on 1 December 2025, and 2026 is the only year with a full set of days for both festivals.</p>
+
+<h2>Akshaya Tritiya 2026: the rate in the weeks around it</h2>
+<p>The table shows the 22K board rate on the festival day and on the days around it. The percentage is the change from the festival-day rate.</p>
+{eg._table(_around(days, AT26, offs), ["When", "Date", "22K per gram", "22K per pavan", "Change vs festival day"], "sm")}
+<p>The rate rose through the first half of April, reached ₹{pg.inr(at_hi[1])} on {_d(at_hi[0])}, was ₹{pg.inr(at)} on the festival day, and was lower two weeks later.</p>
+
+<h2>Onam 2026: the rate in the weeks around Thiruvonam</h2>
+{eg._table(_around(days, ONAM26, offs), ["When", "Date", "22K per gram", "22K per pavan", "Change vs festival day"], "sm")}
+<p>The rate jumped between 19 and 24 August, held near ₹{pg.inr(on)} for the festival days, and then fell by ₹{pg.inr(on - on_lo[1])} per gram to ₹{pg.inr(on_lo[1])} on {_d(on_lo[0])}.</p>
+
+<h2>What this does and does not show</h2>
+<ul class="list">
+<li><strong>It is one year.</strong> Two festival days in one year cannot show a pattern. The rate was near a local high on both days in 2026; in another year it could be near a low.</li>
+<li><strong>The rate follows the world market.</strong> As our <a href="{G6}">festival and wedding demand guide</a> explains, the Kerala rate starts from the international gold price and the rupee. Festival buying is one possible influence on shop prices, but we cannot separate it from the rest in this data.</li>
+<li><strong>The rate is not the bill.</strong> On any day, the bill adds a making charge and 3% GST. See our <a href="{DIR}{SLUG_M}.html">making charge guide</a> to compare shops.</li>
+</ul>
+
+<h2>If you plan to buy for a festival</h2>
+<ul class="list">
+<li>Decide the weight and budget first, then check the day's rate on the <a href="./">home page</a>.</li>
+<li>Remember that the rate is the same in every shop on a given day. Compare the making charge and the final bill.</li>
+<li>Look at the recent trend on the <a href="gold-rate-history.html">rate history page</a> before the festival week, not only on the day.</li>
+<li>If you are tempted by a buying-hour or festival offer, ask for the offer in rupees on your piece and check the hallmark: see the <a href="{DIR}{SLUG_H}.html">BIS hallmark and HUID guide</a>.</li>
+</ul>
+
+<h2>How we made the tables</h2>
+<p>Every figure is the 22K board rate that we saved for that date. The pavan column multiplies the gram rate by 8. The festival dates come from the panchang sources listed below, and we checked them against a second source for each festival.</p>"""
+    faqs = [
+        ("What was the gold rate on Akshaya Tritiya 2026 in Kerala?",
+         f"The Kerala 22K board rate on 19 April 2026 was ₹{pg.inr(at)} per gram, or ₹{pg.inr(at * 8)} per pavan."),
+        ("What was the gold rate on Onam (Thiruvonam) 2026 in Kerala?",
+         f"The Kerala 22K board rate on 26 August 2026 was ₹{pg.inr(on)} per gram, or ₹{pg.inr(on * 8)} per pavan."),
+        ("Does the gold rate always rise before Onam or Akshaya Tritiya?",
+         "No. We have one year of daily records. In 2026 the rate was near a local high on both days, but that is two observations, not a rule. The rate mainly follows the international gold price and the rupee."),
+        ("Is it cheaper to buy gold on a festival day?",
+         "The board rate is the same in every shop on a given day and does not depend on whether it is a festival. Any saving would come from the shop's making-charge terms or offers, so compare the final bill in rupees.")]
+    sources = [
+        ("Drik Panchang: Akshaya Tritiya dates", "https://www.drikpanchang.com/hindu-festivals/akshaya-tritiya/akshaya-tritiya.html"),
+        ("BankBazaar: Akshaya Tritiya 2026", "https://www.bankbazaar.com/indian-holiday/akshaya-tritiya.html"),
+        ("Drik Panchang: Onam calendar 2026", "https://www.drikpanchang.com/festivals/onam/onam-calendar.html?year=2026"),
+        ("OfficeHolidays: Thiruvonam in Kerala", "https://www.officeholidays.com/holidays/india/kerala/thiruvonam")]
+    related = [(G6, "Festival and wedding demand: does it move Kerala gold rates?"),
+               (DIR + SLUG_M + ".html", "Making charge on gold jewellery in Kerala"),
+               ("gold-rate-history.html", "Kerala gold rate history"),
+               (PAVAN, "1 pavan gold rate today in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
+
+
 # ---------------------------------------------------------------- index
 def index(base, plist, updated):
     newest = max(p["modified"] for p in plist)
@@ -628,6 +726,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_N:
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
+        elif p["slug"] == SLUG_F:
+            out[DIR + p["slug"] + ".html"] = post_festivals(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_M:
             out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:
