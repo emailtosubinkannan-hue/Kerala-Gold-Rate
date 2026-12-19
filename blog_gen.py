@@ -177,7 +177,7 @@ def _post_page(base, p, lead, keys, body, faqs, sources, related, updated):
 <h2>Questions readers ask</h2>
 <div class="faq">{faq_html}</div>
 {"<h2>Sources</h2><ul class='list'>" + src_html + "</ul>" if src_html else ""}
-<aside class="bauthor"><p><strong>Written by the {AUTHOR}.</strong> We publish the Kerala 22K board rate every day and write from the rates we have saved since January 2025, plus public sources that we link. Read more on the <a href="about.html">About page</a>. Not financial advice; rates are indicative and your jeweller's price can differ.</p></aside>
+<aside class="bauthor"><p><strong>Written by the {AUTHOR}.</strong> We publish the Kerala 22K board rate every day and write from the rates we have saved (every day since 1 December 2025, and one mid-month rate for each earlier month back to January 2025), plus public sources that we link. Read more on the <a href="about.html">About page</a>. Not financial advice; rates are indicative and your jeweller's price can differ.</p></aside>
 <h2>Keep reading</h2>
 <ul class="list">{rel_html}</ul>"""
     mins = max(2, round(_words(lead + body + faq_html) / 210))
@@ -694,7 +694,7 @@ def index(base, plist, updated):
                   f'<a class="bmore" href="{DIR}{q["slug"]}.html">Read the article</a></div></article>')
     main = f"""<p class="crumb"><a href="./">Home</a> › Blog</p>
 <h1>Kerala Gold Rate Blog</h1>
-<p class="lead">Rate analysis built from the daily Kerala gold rates we have saved since January 2025, and plain guides for people who buy, check and sell gold in Kerala.</p>
+<p class="lead">Rate analysis built from the Kerala gold rates we have saved (every day since 1 December 2025, mid-month rates before that), and plain guides for people who buy, check and sell gold in Kerala.</p>
 <p class="stamp">By <a href="about.html">{AUTHOR}</a></p>
 <div class="bgrid">{cards}</div>
 <h2>Live gold rate pages</h2>
