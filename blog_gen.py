@@ -19,6 +19,8 @@ SLUG_N = "why-kerala-gold-rate-fell-november-2026"
 SLUG_S = "selling-old-gold-kerala-fair-price"
 SLUG_J = "japan-rate-hike-gold-rate-kerala-december-2026"
 PUB_J = "2026-12-18"
+SLUG_M = "making-charge-gold-jewellery-kerala"
+PUB_M = "2026-12-19"
 PUBLISHED = "2026-12-17"
 HUB = "gold-guides.html"
 PAVAN = "gold-rate-1-pavan-kerala.html"
@@ -88,6 +90,11 @@ def posts(rate, date, days, g):
         cover="Selling old gold in Kerala: get a fair price", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
         desc="Before you sell or exchange old gold jewellery in Kerala: compare with the day's board rate, ask about deductions, get the test result and an itemised bill.",
         modified=date, alt="Stack of gold coins"))
+    out.append(dict(
+        slug=SLUG_M, title="Making Charge on Gold Jewellery in Kerala: What Is Normal and How to Compare Shops",
+        cover="Making charge in Kerala: what is normal", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
+        desc="Making charges are quoted as a percentage or per gram and range widely. How GST applies, how to convert per-gram quotes to a percentage, and a worked comparison at today's Kerala rate.",
+        published=PUB_M, modified=date, alt="Stack of gold coins"))
     return out
 
 
@@ -478,6 +485,102 @@ def post_selling(base, p, rate, date, updated):
     return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
 
 
+def post_making(base, p, rate, date, updated):
+    g = 8
+    gold = rate * g
+    def total(mk_pct, wast_pct=0.0):
+        mk = gold * mk_pct / 100
+        wa = gold * wast_pct / 100
+        sub = gold + mk + wa
+        return mk, wa, sub, sub * 0.03, sub * 1.03
+    lead = (f"The gold rate is the same in every Kerala shop on a given day, so the making charge is where bills for the same weight start to differ. "
+            f"This guide explains how making charges are quoted, what range is reported across India, how GST applies, and how to compare two quotes in rupees. "
+            f"The worked examples use today's 22K board rate of ₹{pg.inr(rate)} per gram.")
+    keys = ["There is no fixed or regulated making charge. Published guides report a very wide range, roughly 3% to 25% of the gold value, depending on whether the piece is machine-made or hand-finished.",
+            "Shops quote it as a percentage of the gold value or as a flat amount per gram. Convert both to rupees for your weight before you compare.",
+            "On GST, the official CBIC (GST Council) FAQ says 3% applies to the total transaction value of jewellery, whether or not the making charge is shown separately.",
+            "Ask whether wastage is billed separately, and whether the making charge is on the gold value before or after wastage."]
+    pct_rows = []
+    for pc in (5, 8, 10, 12, 15, 20):
+        mk, wa, sub, gs, tot = total(pc)
+        pct_rows.append(f"<tr><td>{pc}%</td><td>₹{pg.inr(round(mk))}</td><td>₹{pg.inr(round(gs))}</td><td>₹{pg.inr(round(tot))}</td></tr>")
+    flat_rows = []
+    for fl in (400, 600, 800, 1000, 1200):
+        flat_rows.append(f"<tr><td>₹{pg.inr(fl)} per gram</td><td>{fl / rate * 100:.1f}%</td><td>₹{pg.inr(fl * g)}</td></tr>")
+    # comparison: three quotes for the same 8 g piece
+    qa = total(10)
+    qb = total(8, 3)
+    mk_c = 900 * g
+    sub_c = gold + mk_c
+    qc = (mk_c, 0, sub_c, sub_c * 0.03, sub_c * 1.03)
+    cmp_rows = ""
+    for name, q, note in (("Shop A: 10% making charge", qa, "no wastage"),
+                          ("Shop B: 8% making charge + 3% wastage", qb, "wastage billed separately"),
+                          ("Shop C: ₹900 per gram flat", qc, "flat rate")):
+        cmp_rows += f"<tr><td>{name}</td><td>₹{pg.inr(round(q[0] + q[1]))}</td><td>₹{pg.inr(round(q[3]))}</td><td>₹{pg.inr(round(q[4]))}</td></tr>"
+    body = f"""<h2>What a making charge is</h2>
+<p>The board rate is the price of the gold alone. A finished piece also carries the cost of turning that gold into jewellery: design, labour, finishing and the jeweller's margin. That is the making charge. Our <a href="guide-gold-jewellery-price-calculation-kerala.html">price calculation guide</a> shows where it sits in the bill.</p>
+
+<h2>Two ways shops quote it</h2>
+<ul class="list">
+<li><strong>A percentage of the gold value.</strong> Common for jewellery. A 10% making charge on ₹{pg.inr(gold)} of gold is ₹{pg.inr(round(gold * 0.10))}. It rises and falls with the gold rate.</li>
+<li><strong>A flat amount per gram.</strong> Common for coins, bars and some chains. It does not move with the daily rate.</li>
+</ul>
+<p>Some jewellers also bill wastage, meaning gold lost in making, as a separate percentage. One retailer's buying guide advises asking for that percentage and says that for standard jewellery anything significantly above 5% deserves a closer look. Treat that as one seller's rule of thumb, not an industry standard.</p>
+
+<h2>What is "normal"?</h2>
+<p>Nobody sets one. Consumer-finance guides report that India-wide making charges range from about 3% to 25% of the gold value, and that intricate hand-finished work sits at the top of that range. We do not publish Kerala shop-level making charges, so we will not claim one number as the Kerala norm. What you can do is compare like with like: the same weight, the same purity and a similar design from at least two shops.</p>
+
+<h2>The same 8 g piece at different making charges</h2>
+<p>One pavan is 8 grams. At the board rate of ₹{pg.inr(rate)} per gram on {_d(date)}, the gold alone is ₹{pg.inr(gold)}. The table adds a making charge and then 3% GST on the total. The percentages are examples for the arithmetic, not quoted shop terms.</p>
+{eg._table(pct_rows, ["Making charge", "Making charge in rupees", "GST at 3%", "Bill for 8 g"], "sm")}
+
+<h2>Convert a per-gram quote into a percentage</h2>
+<p>If a shop quotes a flat amount per gram, divide it by the day's rate. At ₹{pg.inr(rate)} per gram:</p>
+{eg._table(flat_rows, ["Flat quote", "Same as this percentage", "Making charge for 8 g"], "sm")}
+<p>Because the percentage version moves with the gold rate and the flat version does not, a flat quote gets relatively cheaper on days when the rate rises and dearer when it falls.</p>
+
+<h2>How GST is applied</h2>
+<p>You will see two versions online: 3% on the gold plus 5% on the making charge, or 3% on the whole bill. The GST Council's published FAQ for gems and jewellery answers this directly. Asked whether to charge 3% on the total value or 3% on gold and 5% on making charges, it says GST is payable at 3% of the total transaction value of jewellery, whether the making charge is shown separately or not. The 5% rate in the same FAQ is for a registered job worker's charges to the jeweller, not for the customer's bill. Rules can change, so check the GST line on your own invoice. Our calculators use 3% on the gold and making charge together.</p>
+
+<h2>Compare three quotes in rupees</h2>
+<p>Same 8 g piece, same day, three ways of quoting. The terms are made up to show the method.</p>
+{eg._table(cmp_rows, ["Quote", "Making + wastage", "GST at 3%", "Bill for 8 g"], "sm")}
+<p>Shop B has the lowest headline percentage, but its separate wastage makes its bill higher than Shop A's. Shop C's flat quote works out cheapest here, equal to {900 / rate * 100:.1f}% of the gold value at today's rate. Comparing only the first percentage you hear can mislead you. The bill total for the same weight is the figure that counts.</p>
+
+<h2>Checklist before you pay</h2>
+<ul class="list">
+<li>Ask for the making charge as a percentage and in rupees for your piece.</li>
+<li>Ask whether wastage is separate, and what it is charged on.</li>
+<li>Check the weight, the rate used and that it matches the board rate for that day on our <a href="./">home page</a>.</li>
+<li>Look for the hallmark: see our <a href="{DIR}{SLUG_H}.html">BIS hallmark and HUID guide</a>.</li>
+<li>Ask for an itemised bill with gold value, making charge, any stone cost, GST and hallmarking fee shown separately.</li>
+<li>Remember that making charges are generally not returned when you sell. Read <a href="{DIR}{SLUG_S}.html">selling old gold in Kerala</a>.</li>
+</ul>"""
+    faqs = [
+        ("What is a normal making charge for gold jewellery in Kerala?",
+         "There is no regulated figure. Guides report India-wide making charges from about 3% to 25% of the gold value, with plain machine-made pieces at the lower end and intricate hand-finished work at the higher end. Compare two or three shops for the same weight and design."),
+        ("Is GST charged on making charges?",
+         "Yes, as part of the jewellery's value. The GST Council's FAQ says 3% GST applies to the total transaction value of jewellery, whether the making charge is shown separately or not. The separate 5% rate is for job work between a registered job worker and the jeweller."),
+        ("Is the making charge the same as wastage?",
+         "Not always. Some shops include wastage in the making charge, and some bill it as a separate percentage. Ask which it is and what it is charged on."),
+        ("Can I negotiate the making charge?",
+         "Many buyers do, because the gold rate is the same in every shop and the making charge is where shops differ. Ask for it in rupees for your piece and compare with another shop's quote."),
+        ("Do I get the making charge back when I sell the gold?",
+         "Generally no. Shops buying old jewellery value it by gold content, so the making charge you paid is normally not returned.")]
+    sources = [
+        ("GST Council: FAQ on Gems and Jewellery (sectoral series)", "https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf"),
+        ("BlueStone: GST on gold jewellery 2026 (cites the CBIC FAQ)", "https://blog.bluestone.com/gst-on-gold-jewellery-2026/"),
+        ("BankBazaar: wastage and making charges of gold jewellery", "https://www.bankbazaar.com/gold-rate/making-and-wastage-charges-gold-jewellery.html"),
+        ("BlueStone: gold making charges explained", "https://blog.bluestone.com/gold-making-charges-explained-what-youre-actually-paying-for/"),
+        ("ClearTax: gold making charges", "https://cleartax.in/s/gold-making-charges")]
+    related = [("guide-gold-jewellery-price-calculation-kerala.html", "How to calculate gold jewellery price in Kerala"),
+               (DIR + SLUG_S + ".html", "Selling old gold in Kerala: how to get a fair price"),
+               (DIR + SLUG_H + ".html", "BIS hallmark and HUID: how to check before you buy"),
+               (PAVAN, "1 pavan gold rate today in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
+
+
 # ---------------------------------------------------------------- index
 def index(base, plist, updated):
     newest = max(p["modified"] for p in plist)
@@ -525,6 +628,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_N:
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
+        elif p["slug"] == SLUG_M:
+            out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:
             out[DIR + p["slug"] + ".html"] = post_selling(base, p, rate, date, updated)
     return out
