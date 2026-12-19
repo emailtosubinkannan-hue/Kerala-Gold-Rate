@@ -218,3 +218,4 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .bcard p{margin:0;font-size:14.5px}.bcard .bmore{margin-top:auto;padding-top:6px;font-size:14px}
 .bcard.feat h2{font-size:22px}
 .rt.tl td,.rt.tl th{text-align:left}
+.lc-m{fill:var(--text);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}

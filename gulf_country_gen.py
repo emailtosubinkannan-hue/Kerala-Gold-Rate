@@ -100,18 +100,61 @@ def _world(g, c):
     return [(k, float(gold[k]) / OZ * c["peg"]) for k in ks]
 
 
-def _spark(pts, dec):
-    w, h, p = 320, 84, 6
+def _spark(pts, dec, lang="en", cur=""):
+    """World gold price chart: grid, price scale, date labels, marked high / low / latest, and a tap-or-hover readout."""
+    ml = lang == "ml"
+    W, H, PL, PR, PT, PB = 640, 300, 10, 84, 34, 34
     vs = [v for _, v in pts]
     lo, hi = min(vs), max(vs)
-    span = (hi - lo) or 1
-    xy = [(p + i * (w - 2 * p) / (len(vs) - 1), p + (h - 2 * p) * (1 - (v - lo) / span)) for i, v in enumerate(vs)]
+    pad = (hi - lo) * 0.08 or 1
+    ymin, ymax = lo - pad, hi + pad
+    n = len(vs)
+    X = lambda i: PL + i * (W - PL - PR) / (n - 1)
+    Y = lambda v: PT + (ymax - v) / (ymax - ymin) * (H - PT - PB)
+    xy = [(X(i), Y(v)) for i, v in enumerate(vs)]
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
-    area = f"{xy[0][0]:.1f},{h - p} " + line + f" {xy[-1][0]:.1f},{h - p}"
-    return (f'<svg class="wsp" viewBox="0 0 {w} {h}" role="img" aria-label="30-day line"><defs><linearGradient id="wsg" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0" style="stop-color:#1fc58e;stop-opacity:.45"/><stop offset="1" style="stop-color:#1fc58e;stop-opacity:.03"/></linearGradient></defs>'
-            f'<polygon points="{area}" fill="url(#wsg)"/><polyline points="{line}" fill="none" stroke="#1fc58e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
-            f'<circle cx="{xy[-1][0]:.1f}" cy="{xy[-1][1]:.1f}" r="4" fill="#1fc58e" stroke="#fff" stroke-width="1.5"/></svg>')
+    area = f"{xy[0][0]:.1f},{H - PB} " + line + f" {xy[-1][0]:.1f},{H - PB}"
+    out = [f'<svg id="wcs" viewBox="0 0 {W} {H}" role="img" tabindex="0" aria-label="{"ലോക സ്വർണവില" if ml else "World gold price"} {cur}: '
+           f'{"ഉയർന്നത്" if ml else "high"} {_nd(hi, dec)}, {"താഴ്ന്നത്" if ml else "low"} {_nd(lo, dec)}, {"ഇപ്പോൾ" if ml else "latest"} {_nd(vs[-1], dec)}">',
+           '<defs><linearGradient id="wcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--lc)" stop-opacity=".42"/>'
+           '<stop offset="100%" stop-color="var(--lc)" stop-opacity="0"/></linearGradient></defs>']
+    for k in range(5):
+        v = ymin + (ymax - ymin) * k / 4
+        y = Y(v)
+        out.append(f'<line x1="{PL}" x2="{W - PR + 6}" y1="{y:.1f}" y2="{y:.1f}" class="lc-g"/>'
+                   f'<text x="{W - 2}" y="{y + 5:.1f}" text-anchor="end" class="lc-t">{_nd(v, 0 if hi > 200 else dec)}</text>')
+    for i, anc in ((0, "start"), (n // 2, "middle"), (n - 1, "end")):
+        out.append(f'<text x="{X(i) if i != n - 1 else W - PR:.1f}" y="{H - 8}" text-anchor="{anc}" class="lc-t">{pg.dlabel(pts[i][0], lang)}</text>')
+    out.append(f'<polygon points="{area}" fill="url(#wcg)"/><polyline points="{line}" class="lc-ln" pathLength="1" style="stroke-dasharray:none"/>')
+    ih, il = vs.index(hi), vs.index(lo)
+    def mark(i, text, above):
+        x, y = xy[i]
+        anc = "start" if x < 150 else ("end" if x > W - PR - 150 else "middle")
+        ty = y - 12 if above else y + 24
+        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="lc-dot"/>'
+                f'<text x="{x:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="lc-m">{text}</text>')
+    out.append(mark(ih, f'{"ഉയർന്നത്" if ml else "High"} {_nd(hi, dec)}', True))
+    if il != ih:
+        out.append(mark(il, f'{"താഴ്ന്നത്" if ml else "Low"} {_nd(lo, dec)}', False))
+    lx, ly = xy[-1]
+    if n - 1 not in (ih, il):
+        out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5" class="lc-dot"/>'
+                   f'<text x="{lx:.1f}" y="{ly - 12:.1f}" text-anchor="end" class="lc-m">{"ഇപ്പോൾ" if ml else "Latest"} {_nd(vs[-1], dec)}</text>')
+    out.append(f'<line id="wcv" y1="{PT}" y2="{H - PB}" class="lc-cv" style="opacity:0"/><circle id="wcc" r="6" class="lc-dot" style="display:none"/></svg>')
+    rd = [[pg.dlabel(d, lang), _nd(v, dec), f"{(v - vs[0]) / vs[0] * 100:+.1f}%".replace("-", "−")] for d, v in pts]
+    first = pg.dlabel(pts[0][0], lang)
+    meta = json.dumps({"p": rd, "x": [round(x, 1) for x, _ in xy], "y": [round(y, 1) for _, y in xy], "W": W, "H": H, "cur": cur,
+                       "vs": ("ആദ്യ ദിവസത്തേക്കാൾ" if ml else "vs first day")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    js = ('(function(){var D=' + meta + ',s=document.getElementById("wcs"),t=document.getElementById("wcb"),c=document.getElementById("wcc"),v=document.getElementById("wcv"),w=s.parentNode,n=D.p.length,sel=n-1;'
+          'function show(i,on){sel=i;var x=D.x[i],y=D.y[i],p=D.p[i];c.style.display="";c.setAttribute("cx",x);c.setAttribute("cy",y);v.setAttribute("x1",x);v.setAttribute("x2",x);v.style.opacity=on?1:0;'
+          't.hidden=!on;if(!on)return;t.innerHTML="<b></b><span></span><span></span>";t.firstChild.textContent=p[0];t.children[1].innerHTML="<i></i>";t.children[1].firstChild.textContent=p[1]+" "+D.cur;t.lastChild.textContent=p[2]+" "+D.vs;'
+          'var sx=w.clientWidth/D.W,sy=w.clientHeight/D.H,px=x*sx,py=y*sy,h=t.offsetHeight;if(px<w.clientWidth/2){t.style.left=(px+14)+"px";t.style.transform="none"}else{t.style.left=(px-14)+"px";t.style.transform="translateX(-100%)"}'
+          't.style.top=Math.min(Math.max(py-h/2,0),Math.max(0,w.clientHeight-h))+"px"}'
+          'function at(e){var r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*D.W,b=0,d=1e9,i;for(i=0;i<n;i++){var q=Math.abs(D.x[i]-x);if(q<d){d=q;b=i}}show(b,true)}'
+          's.addEventListener("pointermove",at);s.addEventListener("pointerdown",at);s.addEventListener("pointerleave",function(){show(n-1,false)});'
+          's.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){show(Math.max(0,sel-1),true);e.preventDefault()}else if(e.key==="ArrowRight"){show(Math.min(n-1,sel+1),true);e.preventDefault()}});'
+          'show(n-1,false)})();')
+    return f'<div class="lc"><div class="lc-wrap">{"".join(out)}<div class="lc-tip" id="wcb" hidden></div></div></div><script>{js}</script>'
 
 
 def _build(c, lang, base, rate, date, updated, calc, g, hist):
@@ -183,7 +226,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
         wchg = (b - a) / a * 100
         hi = max(wp, key=lambda x: x[1])
         lo = min(wp, key=lambda x: x[1])
-        spark = _spark(wp, dec)
+        spark = _spark(wp, dec, lang, cur)
         if ml:
             wtxt = (f"ലോക സ്വർണവില {cur}-ൽ (24K, ഗ്രാമിന്): {pg.dlabel(wp[0][0], 'ml')}-ന് {_nd(a, dec)} → {pg.dlabel(wp[-1][0], 'ml')}-ന് {_nd(b, dec)} "
                     f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). ഉയർന്നത് {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'ml')}), താഴ്ന്നത് {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'ml')}).")
