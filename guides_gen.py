@@ -293,7 +293,7 @@ def g4(base, rate, date, updated):
 
 
 def g5(base, rate, date, updated):
-    title = "From London to Kerala: How the World Gold Price Becomes Your Rate"
+    title = "From London to Kerala: World Gold Price to Your Rate"
     desc = ("How the world gold price becomes your Kerala rate: the dollar, the rupee, purity, 15% import duty, the board rate and your bill.")
     faqs = [
         ("Why is the Kerala gold rate higher than the world price in rupees?",
@@ -495,7 +495,7 @@ def pavan(base, rate, date, updated, days):
 
 
 def hub(base, rate, date, updated):
-    title = "Kerala Gold Buying Guides: Rate, Price Calculation and Purity"
+    title = "Kerala Gold Buying Guides: Rate, Price and Purity"
     desc = "Plain guides for Kerala gold buyers: how the daily rate is decided, how to work out a jewellery bill, and 22K versus 24K versus 18K."
     cards = [(G1, "How Kerala's gold rate is decided every day", "Who announces the rate, what moves it and why your bill differs."),
              (G2, "How to calculate gold jewellery price in Kerala", "Formula, a worked example at today's rate and a table of weights."),

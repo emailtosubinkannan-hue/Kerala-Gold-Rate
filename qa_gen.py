@@ -157,7 +157,7 @@ def will(base, rate, date, updated, days):
         tr30 = f"{eg._pct(rate, r30[1])} in 30 days"
     title = f"Will the Gold Rate Increase in Kerala? Data ({month_year})"
     desc = (f"Will the Kerala gold rate increase? 22K gold is ₹{pg.inr(rate)} per gram today ({dl})" + (f", {tr30}" if tr30 else "") +
-            f". Last 7, 30 and 90 days, ups and downs, and what moves the rate.")
+            f". Last 7, 30, 90 days and what moves it.")
 
     def trow(n, label):
         r = ref[n]

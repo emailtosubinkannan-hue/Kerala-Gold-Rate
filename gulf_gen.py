@@ -132,9 +132,9 @@ def _build(lang, base, rate, date, updated, c):
     tb = lambda rr, hh, cls="sm m": eg._table(rr, hh, cls)
 
     if ml:
-        title = "ഗൾഫ് സ്വർണവില ഇന്ന്: യുഎഇ, സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ | കേരളവുമായി താരതമ്യം"
+        title = "ഗൾഫ് സ്വർണവില ഇന്ന്: യുഎഇ, സൗദി, ഖത്തർ, ഒമാൻ, കുവൈറ്റ്"
         desc = (f"യുഎഇയിൽ ഇന്ന് 22K സ്വർണം ഗ്രാമിന് AED {ae['l22']:,.2f}, ഏകദേശം ₹{pg.inr(ae['inr'] * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
-                "സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ വിലകളും കേരള വില ദിർഹത്തിലും റിയാലിലും.")
+                "സൗദി, ഖത്തർ, കുവൈറ്റ്, ഒമാൻ, ബഹ്റൈൻ വിലകളും.")
         h_main = "ഗൾഫിലെ ഇന്നത്തെ സ്വർണവില (പ്രവാസികൾക്ക്)"
         lead = (f"{gd}-ന് യുഎഇയിൽ 22K സ്വർണത്തിന് ഗ്രാമിന് AED {ae['l22']:,.2f} ആണ്; ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ ഇത് ഏകദേശം ഗ്രാമിന് ₹{pg.inr(ae['inr'])}, "
                 f"പവന് ₹{pg.inr(ae['inr'] * 8)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)} (പവന് ₹{pg.inr(rate * 8)}). "
@@ -165,9 +165,9 @@ def _build(lang, base, rate, date, updated, c):
         cta = '<div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>'
         h_intro = "ഗൾഫ് സ്വർണവില ഇന്ന്"
     else:
-        title = "Gulf Gold Rate Today: UAE, Saudi, Qatar, Kuwait, Oman, Bahrain in ₹ | Kerala Comparison"
+        title = "Gulf Gold Rate Today: UAE, Saudi, Qatar, Oman, Kuwait & More"
         desc = (f"UAE 22K gold today: AED {ae['l22']:,.2f} per gram, about ₹{pg.inr(ae['inr'] * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala. "
-                "Saudi, Qatar, Kuwait, Oman and Bahrain too, plus the Kerala rate in dirhams and riyals.")
+                "Saudi, Qatar, Kuwait, Oman, Bahrain too.")
         h_intro = "Gulf Gold Rate Today for Malayalis"
         h_main = ""
         lead = (f"On {gd}, 22K gold in the UAE costs AED {ae['l22']:,.2f} per gram, about ₹{pg.inr(ae['inr'])} per gram or ₹{pg.inr(ae['inr'] * 8)} per pavan "

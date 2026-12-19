@@ -245,15 +245,15 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     t22 = f"{cur} {_nd(l22, dec)}"
     if ml:
         titles = {
-            "AE": f"യുഎഇ സ്വർണവില ഇന്ന്: 22K, 24K ദിർഹത്തിലും ₹-ലും | അബുദാബി, ദുബായ്",
-            "SA": f"സൗദി സ്വർണവില ഇന്ന്: 24K, 22K, 21K റിയാലിലും ₹-ലും | റിയാദ്, ജിദ്ദ",
-            "QA": f"ഖത്തർ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ഇന്ത്യൻ രൂപയിലും",
-            "KW": f"കുവൈറ്റ് സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും",
-            "OM": f"ഒമാൻ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ഇന്ത്യൻ രൂപയിലും | മസ്കറ്റ്",
-            "BH": f"ബഹ്റൈൻ സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ഇന്ത്യൻ രൂപയിലും | മനാമ"}
+            "AE": f"യുഎഇ സ്വർണവില ഇന്ന്: 22K, 24K ദിർഹത്തിലും ₹-ലും | ദുബായ്",
+            "SA": f"സൗദി സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ₹-ലും | റിയാദ്",
+            "QA": f"ഖത്തർ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ₹-ലും | ദോഹ",
+            "KW": f"കുവൈറ്റ് സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ₹-ലും",
+            "OM": f"ഒമാൻ സ്വർണവില ഇന്ന്: 22K, 24K റിയാലിലും ₹-ലും | മസ്കറ്റ്",
+            "BH": f"ബഹ്റൈൻ സ്വർണവില ഇന്ന്: 22K, 24K ദിനാറിലും ₹-ലും | മനാമ"}
         title = titles[code]
         desc = (f"{loc} ഇന്ന് 22K സ്വർണം ഗ്രാമിന് {t22}, 24K {t24}; ഏകദേശം ₹{pg.inr(inr22 * 8)} (പവൻ). കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
-                f"21K, 18K, തോല വിലയും 30 ദിവസത്തെ ചലനവും.")
+                f"30 ദിവസത്തെ ചലനവും.")
         h1 = f"{nm} സ്വർണവില ഇന്ന്"
         short = (f"{nm} 22K പവന് ഏകദേശം ₹{pg.inr(inr22 * 8)}; കേരളത്തിൽ ₹{pg.inr(rate * 8)}. "
                  f"സ്വർണവില മാത്രം നോക്കിയാൽ ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}.")
@@ -286,15 +286,15 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
         h_cust = "നാട്ടിലേക്ക് സ്വർണം കൊണ്ടുവരുമ്പോൾ"
     else:
         titles = {
-            "AE": "UAE Gold Rate Today: 22K, 24K in AED and ₹ | Abu Dhabi, Dubai",
-            "SA": "Saudi Gold Rate Today: 24K, 22K, 21K in SAR and ₹ | Riyadh, Jeddah",
-            "QA": "Qatar Gold Rate Today: 22K, 24K per Gram in QAR and Indian Rupees",
-            "KW": "Kuwait Gold Rate Today: 22K, 24K per Gram in KWD and Indian Rupees",
-            "OM": "Oman Gold Rate Today: 22K, 24K per Gram in OMR and Indian Rupees | Muscat",
-            "BH": "Bahrain Gold Rate Today: 22K, 24K per Gram in BHD and Indian Rupees | Manama"}
+            "AE": "UAE Gold Rate Today: 22K, 24K in AED and ₹ | Dubai",
+            "SA": "Saudi Gold Rate Today: 22K, 24K in SAR and ₹ | Riyadh",
+            "QA": "Qatar Gold Rate Today: 22K, 24K in QAR and ₹ | Doha",
+            "KW": "Kuwait Gold Rate Today: 22K, 24K in KWD and ₹",
+            "OM": "Oman Gold Rate Today: 22K, 24K in OMR and ₹ | Muscat",
+            "BH": "Bahrain Gold Rate Today: 22K, 24K in BHD and ₹ | Manama"}
         title = titles[code]
-        desc = (f"{nm} gold rate today: 22K {t22} per gram, 24K {t24}; about ₹{pg.inr(inr22 * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala. "
-                "21K, 18K and tola prices, the daily record and the 30-day world price.")
+        desc = (f"{nm} gold rate today: 22K {t22} per gram, 24K {t24}; about ₹{pg.inr(inr22 * 8)} per pavan vs ₹{pg.inr(rate * 8)} in Kerala. "
+                "Daily record and 30-day world price.")
         h1 = f"{nm} Gold Rate Today"
         short = (f"{nm} 22K is about ₹{pg.inr(inr22 * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala: "
                  f"about ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'}.")

@@ -71,7 +71,7 @@ def _near(series, day):
 def posts(rate, date, days, g):
     """Post list: slug, title, short cover title, tag, description, category, motif, dates."""
     out = [
-        dict(slug=SLUG_H, title="BIS Hallmark and HUID on Gold Jewellery: How to Check Before You Buy in Kerala",
+        dict(seo_title="BIS Hallmark and HUID: How to Check Gold in Kerala", slug=SLUG_H, title="BIS Hallmark and HUID on Gold Jewellery: How to Check Before You Buy in Kerala",
              cover="Hallmark and HUID: how to check before you buy", tag="GOLD JEWELLERY", cat="Buying guide", motif="hallmark",
              desc="What the three hallmark marks on gold jewellery mean, how to verify a HUID with the BIS Care app, and what to do if a piece is below its marked purity.",
              modified=PUBLISHED, alt="Gold badge marked 916, 22 carat, with a six-character HUID tag"),
@@ -80,32 +80,32 @@ def posts(rate, date, days, g):
     if nv:
         nov, hi, lo = nv
         out.append(dict(
-            slug=SLUG_N, title=f"Why the Kerala Gold Rate Fell in November 2026: ₹{_fmt(hi[1])} to ₹{_fmt(lo[1])} per Gram in 20 Days",
+            seo_title="Why the Kerala Gold Rate Fell in November 2026", slug=SLUG_N, title=f"Why the Kerala Gold Rate Fell in November 2026: ₹{_fmt(hi[1])} to ₹{_fmt(lo[1])} per Gram in 20 Days",
             cover="Why the Kerala gold rate fell in November", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=nov,
             desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
             modified=PUBLISHED, alt="Line chart of the Kerala 22K gold rate in November 2026, from a peak on 5 November to a low on 25 November"))
     dec = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-12"]
     out.append(dict(
-        slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
+        seo_title="Bank of Japan Rate Hike: Effect on Kerala Gold Rate", slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
         cover="Japan rate hike and the Kerala gold rate", tag="GOLD MARKET NEWS", cat="Market news", motif="chart" if len(dec) >= 5 else "coins", series=dec or None,
-        desc="The Bank of Japan raised its rate to 1.5% on 18 December 2026. How a Japanese hike can reach the Kerala 22K rate, what UBS forecasts, and what buyers should check.",
+        desc="The Bank of Japan raised its rate to 1.5% on 18 December 2026. How it can reach the Kerala 22K rate, what UBS forecasts, and what buyers should check.",
         published=PUB_J, modified=date, alt="Line chart of the Kerala 22K gold rate in December 2026"))
     out.append(dict(
-        slug=SLUG_S, title="Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)",
+        seo_title="Selling Old Gold in Kerala: How to Get a Fair Price", slug=SLUG_S, title="Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)",
         cover="Selling old gold in Kerala: get a fair price", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
         desc="Before you sell or exchange old gold jewellery in Kerala: compare with the day's board rate, ask about deductions, get the test result and an itemised bill.",
         modified=date, alt="Stack of gold coins"))
     out.append(dict(
-        slug=SLUG_M, title="Making Charge on Gold Jewellery in Kerala: What Is Normal and How to Compare Shops",
+        seo_title="Making Charge on Gold Jewellery in Kerala: What Is Normal", slug=SLUG_M, title="Making Charge on Gold Jewellery in Kerala: What Is Normal and How to Compare Shops",
         cover="Making charge in Kerala: what is normal", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
-        desc="Making charges are quoted as a percentage or per gram and range widely. How GST applies, how to convert per-gram quotes to a percentage, and a worked comparison at today's Kerala rate.",
+        desc="Making charges are quoted as a percentage or per gram. How GST applies, how to convert quotes and compare shops, with worked examples.",
         published=PUB_M, modified=date, alt="Stack of gold coins"))
     if AT26 in days and ONAM26 in days:
         win = [(k, v) for k, v in sorted(days.items()) if "2026-08-14" <= k <= "2026-09-10"]
         out.append(dict(
-            slug=SLUG_F, title="Kerala Gold Rate on Onam and Akshaya Tritiya 2026: What Our Daily Data Shows",
+            seo_title="Gold Rate on Onam and Akshaya Tritiya 2026 in Kerala", slug=SLUG_F, title="Kerala Gold Rate on Onam and Akshaya Tritiya 2026: What Our Daily Data Shows",
             cover="Gold rate on Onam and Akshaya Tritiya 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart" if len(win) >= 5 else "coins", series=win or None,
-            desc=f"Kerala 22K was ₹{_fmt(days[AT26])} per gram on Akshaya Tritiya (19 April 2026) and ₹{_fmt(days[ONAM26])} on Thiruvonam (26 August 2026). The rate in the weeks around both days, from our saved data.",
+            desc=f"22K was ₹{pg.inr(days[AT26])} per gram on Akshaya Tritiya (19 Apr 2026) and ₹{pg.inr(days[ONAM26])} on Thiruvonam (26 Aug). The weeks around both, from our saved data.",
             published=PUB_F, modified=PUB_F, alt="Line chart of the Kerala 22K gold rate from late July to September 2026, around Onam"))
     return out
 
@@ -114,7 +114,7 @@ def posts(rate, date, days, g):
 def _head(base, p, kind):
     url = base + DIR + ("" if kind == "index" else p["slug"] + ".html")
     img = base + "img/blog/" + (p["slug"] if kind == "post" else "cover-blog") + ".jpg"
-    title = p["title"] if kind == "post" else "Kerala Gold Rate Blog: Rate Analysis and Gold Buying Guides"
+    title = (p.get("seo_title") or p["title"]) if kind == "post" else "Kerala Gold Rate Blog: Rate Analysis and Gold Buying Guides"
     desc = p["desc"]
     mod = p["modified"]
     head = [
