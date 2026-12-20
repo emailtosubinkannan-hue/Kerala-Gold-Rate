@@ -429,14 +429,24 @@ def build_page(base, lang, city, rate, date, updated, days):
     ft = dict(f)
     if city and lang == "en" and dist != cname:   # Kochi is searched as Ernakulam too
         ft["c"] = f"{cname} ({dist})"
+    # Common older / alternative spellings people actually search (Trivandrum, Calicut, Cochin) go into the English title, heading and description.
+    alias = {"thiruvananthapuram": "Trivandrum", "kozhikode": "Calicut", "kochi": "Cochin"}.get(slug) if (city and lang == "en") else None
+    fd = dict(f)
+    if alias:
+        ft["c"] = f"{alias} ({cname})" if slug == "thiruvananthapuram" else (f"{cname} (Cochin, {dist})" if slug == "kochi" else f"{cname} ({alias})")
+        fd["c"] = f"{alias} ({cname})" if slug == "thiruvananthapuram" else f"{cname} ({alias})"
     title = (t["city_title"] if city else t["home_title"]).format(**ft)
     if city and lang == "en" and slug in TITLE_TEST:
         title = f"Gold Rate in {cname} Today: 22 Carat ₹{g}/g | 24K, 18K"
         if len(title) > 62:   # a long district name: keep the prices inside what Google shows
             title = f"Gold Rate in {cname}: 22 Carat ₹{g}/g | 24K, 18K"
-    if len(title) > 60:   # keep the whole title inside what Google shows
+    if alias:
+        title = {"thiruvananthapuram": f"Gold Rate in Trivandrum (Thiruvananthapuram) Today ₹{g}/g",
+                 "kozhikode": f"Gold Rate in Kozhikode (Calicut) Today: 22 Carat ₹{g}/g",
+                 "kochi": f"Gold Rate in Kochi (Cochin) Today: 22 Carat ₹{g}/g"}[slug]
+    elif len(title) > 60:   # keep the whole title inside what Google shows
         title = title.replace(" | 24K, 18K", "").replace(" | 22K ₹" + g, "")
-    desc = (t["city_desc"] if city else t["home_desc"]).format(**f).replace("Price by weight, 10-day history and a jewellery price calculator.", "Weights, 10-day history and a price calculator.")
+    desc = (t["city_desc"] if city else t["home_desc"]).format(**fd).replace("Price by weight, 10-day history and a jewellery price calculator.", "Weights, 10-day history and a price calculator.")
     h1 = (t["city_h1"] if city else t["home_h1"]).format(**ft)
     where = (t["where_city"] if city else t["where_home"]).format(**f)
     lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
