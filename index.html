@@ -360,7 +360,7 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary
 .gk button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .gcs{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
 .gc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.gc h3{margin:0 0 6px;font:600 17px var(--serif)}
+.gc h3{margin:0 0 6px;font:600 17px var(--serif);display:flex;align-items:center;gap:10px}.gfl{flex:none;object-fit:contain;border-radius:3px}
 .gc .row{padding:5px 0;font-size:14px}.gc .row b{font-variant-numeric:tabular-nums}
 .gc .sv{margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(46,158,79,.12);font-weight:600;font-size:14px;color:var(--gn)}
 .gc .sv.no{background:rgba(214,58,58,.10);color:var(--rd)}
@@ -2235,7 +2235,7 @@ function gulfSec(){
   var pr=pub&&pub[c[0]];if(pr){var v=pr[String(K)]||(pr['24']?pr['24']*K/24:pr['22']?pr['22']*K/22:0);if(v>0){loc=Number(v);src='pub';used++}}
   var inr=loc*fl/peg,inr8=inr*8,k8=kerala*8,sv=kerala-inr,pc=sv/kerala*100;
   if(!first)first={sv:sv,pc:pc,sv8:sv*8,c:c};
-  h+='<div class="gc"><h3>'+tr(c[1])+'</h3>'+
+  h+='<div class="gc"><h3><img class="gfl" src="/flags/'+c[0].toLowerCase()+'.webp" width="28" height="21" alt="">'+tr(c[1])+'</h3>'+
    '<div class="row"><span>'+tr('1 gram')+'</span><span><b>'+c[2]+' '+nd(loc,d)+'</b> · '+f0.format(inr)+'</span></div>'+
    '<div class="row"><span>'+tr('1 pavan (8 g)')+'</span><span><b>'+c[2]+' '+nd(loc*8,d)+'</b> · '+f0.format(inr8)+'</span></div>'+
    '<div class="row"><span>'+tr('Kerala, 1 pavan')+'</span><span>'+f0.format(k8)+'</span></div>'+
