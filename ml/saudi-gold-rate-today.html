@@ -74,24 +74,26 @@ Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function
 <h2>സൗദി അറേബ്യയിൽ വാങ്ങും മുമ്പ്</h2><ul class="list"><li><strong>വാറ്റ്:</strong> സൗദി അറേബ്യയിൽ മിക്ക വിൽപ്പനകൾക്കും 15% സ്റ്റാൻഡേർഡ് വാറ്റ് ബാധകമാണെന്ന് സകാത്ത്, ടാക്സ് ആൻഡ് കസ്റ്റംസ് അതോറിറ്റി (ZATCA) പറയുന്നു. ഇൻവോയ്സിൽ വാറ്റ് പ്രത്യേകം കാണിക്കാൻ കടയോട് ആവശ്യപ്പെടുക.</li><li><strong>നഗരങ്ങൾ:</strong> ഈ പേജ് സൗദി അറേബ്യയിലെ ഒരു റഫറൻസ് ജ്വല്ലറി നിരക്കാണ്. റിയാദ്, ജിദ്ദ, ദമാം, മദീന, മക്ക എന്നിവിടങ്ങളിലെ ഓരോ കടയും അവരുടെ സ്വന്തം വിലയും പണിക്കൂലിയും നിശ്ചയിക്കുന്നു.</li><li><strong>തോല:</strong> ഒരു തോല 11.66 ഗ്രാം ആണ്. ഇന്നത്തെ 22K തോല വില SAR 4,852.14 (≈ ₹1,19,440).</li></ul><p class="small">ഉറവിടം: <a href="https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-Retail-Sector-under-VAT-Provisions.pdf" rel="noopener" target="_blank">ZATCA, Guideline for the Retail Sector under VAT</a></p>
 <h2>നാട്ടിലേക്ക് സ്വർണം കൊണ്ടുവരുമ്പോൾ</h2><p>ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ചവർക്ക് സ്ത്രീകൾക്ക് 40 ഗ്രാം, പുരുഷന്മാർക്ക് 20 ഗ്രാം വരെ ആഭരണങ്ങൾ തീരുവയില്ലാതെ കൊണ്ടുവരാം. അധികമുള്ളത് വെളിപ്പെടുത്തി തീരുവ അടയ്ക്കണം. താഴെ കണക്കാക്കി നോക്കൂ.</p>
 <section class="cc" id="customs-calc" aria-labelledby="cc-h">
-<h2 id="cc-h">കസ്റ്റംസ് ഡ്യൂട്ടി കാൽക്കുലേറ്റർ: ഗൾഫിൽ നിന്നുള്ള സ്വർണാഭരണം</h2><p class="small">സൗജന്യ പരിധിക്ക് മുകളിലുള്ള ആഭരണത്തിന്റെ ഡ്യൂട്ടി കണക്കാക്കാം. ഡ്യൂട്ടി നിരക്ക് കസ്റ്റംസ് അറിയിപ്പിൽ വ്യത്യസ്ത നിരക്കാണെങ്കിൽ ഡ്യൂട്ടി നിരക്ക് മാറ്റുക.</p>
+<h2 id="cc-h">കസ്റ്റംസ് ഡ്യൂട്ടി കാൽക്കുലേറ്റർ: ഗൾഫിൽ നിന്നുള്ള സ്വർണാഭരണം</h2><p class="small">സൗജന്യ പരിധിക്ക് മുകളിലുള്ള ആഭരണത്തിന്റെ ഡ്യൂട്ടി കണക്കാക്കാം. താഴെ ഒരു നിരക്ക് തിരഞ്ഞെടുക്കുകയോ കസ്റ്റംസ് പറയുന്ന നിരക്ക് നൽകുകയോ ചെയ്യുക.</p>
 <div class="cc-f">
 <label>യാത്രക്കാരൻ<select id="cc-who"><option value="40">സ്ത്രീ</option><option value="20" selected>പുരുഷൻ / മറ്റുള്ളവർ</option></select></label>
 <label>വിദേശത്ത് താമസിച്ച കാലം<select id="cc-stay"><option value="1" selected>1 വർഷത്തിൽ കൂടുതൽ</option><option value="0">1 വർഷമോ അതിൽ കുറവോ</option></select></label>
 <label>ആഭരണത്തിന്റെ തൂക്കം (ഗ്രാം)<input id="cc-g" type="number" inputmode="decimal" min="0" step="0.1" value="50"></label>
 <label>ഗ്രാമിന് വില (₹)<input id="cc-v" type="number" inputmode="decimal" min="0" step="1" value="11685"></label>
-<label>അധിക തൂക്കത്തിലെ ഡ്യൂട്ടി നിരക്ക് (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="15"></label>
+<label>അധിക തൂക്കത്തിലെ ഡ്യൂട്ടി നിരക്ക് (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="%"></label>
 </div>
+<p class="cc-pr small"><button type="button" class="cc-p" data-r="6">6% <small>(CBIC ഗൈഡ്)</small></button> <button type="button" class="cc-p" data-r="15">15% <small>(റിപ്പോർട്ട്, 2026 മേയ് 13 മുതൽ)</small></button></p>
 <div class="cc-o" aria-live="polite">
 <div><span>സൗജന്യ പരിധി</span><b id="cc-fa">–</b></div><div><span>നികുതി ബാധകമായ തൂക്കം</span><b id="cc-tw">–</b></div>
 <div><span>നികുതി ബാധകമായ മൂല്യം</span><b id="cc-tv">–</b></div><div class="cc-t"><span>കണക്കാക്കിയ ഡ്യൂട്ടി</span><b id="cc-d">–</b></div>
 </div>
-<p class="small">ഏകദേശ കണക്ക് മാത്രം. സ്ത്രീകൾക്ക് 40 ഗ്രാം, പുരുഷന്മാർക്ക് 20 ഗ്രാം പരിധി ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ചവർക്കാണ്; കുറഞ്ഞ കാലത്തേക്ക് ഇവിടെ പരിധി കണക്കാക്കിയിട്ടില്ല, കസ്റ്റംസിൽ ചോദിക്കുക. നിലവിലെ നിരക്കും ആഭരണത്തിന്റെ മൂല്യനിർണയ രീതിയും CBIC വെബ്സൈറ്റിൽ പരിശോധിക്കുക. സ്വർണക്കട്ടിയും നാണയവും ആദ്യ ഗ്രാം മുതൽ ഡ്യൂട്ടി ബാധകമാണ്.</p><p class="small">ഡിഫോൾട്ട് 15% എന്നത് 2026 മേയ് 13 മുതലുള്ള ഇന്ത്യയുടെ സ്വർണ ഇറക്കുമതി തീരുവയാണ് (10% അടിസ്ഥാന തീരുവ + 5% കാർഷിക സെസ്; കസ്റ്റംസ് വിജ്ഞാപനങ്ങൾ 15 മുതൽ 18/2026 വരെ എന്ന് റിപ്പോർട്ടുകൾ). ബാഗേജിലെ ആഭരണങ്ങൾക്കും കസ്റ്റംസ് ഇതേ നിരക്കാണ് ഈടാക്കുന്നതെന്ന് ഔദ്യോഗിക പേജിൽ നിന്ന് സ്ഥിരീകരിക്കാനായില്ല; കസ്റ്റംസ് അറിയിപ്പിൽ മറ്റൊരു നിരക്കുണ്ടെങ്കിൽ മാറ്റുക.</p>
+<p class="small">ഏകദേശ കണക്ക് മാത്രം. സ്ത്രീകൾക്ക് 40 ഗ്രാം, പുരുഷന്മാർക്ക് 20 ഗ്രാം പരിധി ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ചവർക്കാണ്; കുറഞ്ഞ കാലത്തേക്ക് ഇവിടെ പരിധി കണക്കാക്കിയിട്ടില്ല, കസ്റ്റംസിൽ ചോദിക്കുക. നിലവിലെ നിരക്കും ആഭരണത്തിന്റെ മൂല്യനിർണയ രീതിയും CBIC വെബ്സൈറ്റിൽ പരിശോധിക്കുക. സ്വർണക്കട്ടിയും നാണയവും ആദ്യ ഗ്രാം മുതൽ ഡ്യൂട്ടി ബാധകമാണ്.</p><p class="small">ഇന്നത്തെ ബാഗേജ് ഡ്യൂട്ടി നിരക്ക് ഔദ്യോഗിക പേജിൽ നിന്ന് സ്ഥിരീകരിക്കാൻ കഴിയാത്തതിനാൽ നിരക്ക് നിങ്ങൾ തിരഞ്ഞെടുക്കാൻ വിട്ടിരിക്കുന്നു. CBIC യാത്രക്കാർക്കുള്ള ഗൈഡിൽ (Customs Clearance of Passengers at a Glance) 45/2025-കസ്റ്റംസ് വിജ്ഞാപനപ്രകാരം 6% (5% അടിസ്ഥാന തീരുവ + 1% AIDC) ആണ് ഇപ്പോഴും കാണിക്കുന്നത്; എന്നാൽ 2026 മേയ് 13 മുതൽ സ്വർണ തീരുവ 15% ആയെന്ന് വാർത്തകൾ പറയുന്നു. യാത്രയ്ക്ക് മുമ്പ് കസ്റ്റംസിൽ ചോദിക്കുകയോ cbic.gov.in പരിശോധിക്കുകയോ ചെയ്ത് ലഭിച്ച നിരക്ക് നൽകുക.</p>
 <script>(function(){var $=function(i){return document.getElementById(i)},U="ഗ്രാം",N="സൗജന്യ പരിധി ഇല്ല",E="നിരക്ക് നൽകുക";
 function f(n){return Math.round(n).toString().replace(/\B(?=(\d{2})*\d{3}(?!\d))/g,",")}
 function c(){var w=+$("cc-g").value||0,v=+$("cc-v").value||0,r=+$("cc-r").value||0,a=$("cc-stay").value==="1"?+$("cc-who").value:0,tw=Math.max(0,w-a),tv=tw*v;
 $("cc-fa").textContent=a?a+" "+U:N;$("cc-tw").textContent=(Math.round(tw*100)/100)+" "+U;$("cc-tv").textContent="₹"+f(tv);$("cc-d").textContent=$("cc-r").value===""?E:"₹"+f(tv*r/100)}
-["cc-who","cc-stay","cc-g","cc-v","cc-r"].forEach(function(i){$(i).addEventListener("input",c)});c()})();</script>
+["cc-who","cc-stay","cc-g","cc-v","cc-r"].forEach(function(i){$(i).addEventListener("input",c)});
+Array.prototype.forEach.call(document.querySelectorAll(".cc-p"),function(b){b.addEventListener("click",function(){$("cc-r").value=b.getAttribute("data-r");c()})});c()})();</script>
 </section>
 <div class="box"><a class="btn" href="./">ഇന്നത്തെ കേരള സ്വർണവില</a><p class="small">കേരളത്തിലെ 22K, 24K, 18K വിലയും കാൽക്കുലേറ്ററും.</p></div>
 <h2>സൗദി അറേബ്യ സ്വർണവിലയെക്കുറിച്ച് ചോദ്യങ്ങൾ</h2>

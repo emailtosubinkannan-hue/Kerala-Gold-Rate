@@ -113,7 +113,7 @@ def highest(base, rate, date, updated, days):
     return _page(base, HIGH_SLUG, title, desc, updated, [node], "Highest gold rate in Kerala", main)
 
 
-def dubai(base, rate, date, updated, g):
+def dubai(base, rate, date, updated, g, days=None):
     gulf = (g or {}).get("gulf") or {}
     r = gulf.get("r") or {}
     fx = ((g or {}).get("usdinr") or {})
@@ -143,13 +143,60 @@ def dubai(base, rate, date, updated, g):
     cheaper = diff >= 0
     pct = abs(diff) / rate * 100
     gd = pg.dlabel(gdate, "en") if gdate else "the latest update"
-    title = "Gold Rate Dubai vs Kerala Today: UAE Price in Rupees"
-    desc = (f"Dubai 22K gold today: AED {loc:,.2f} per gram = ₹{pg.inr(inr_g * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala. "
-            f"Saudi, Qatar, Kuwait, Oman and Bahrain compared.")
+    title = "Dubai vs Kerala Gold Rate Today: Cheaper After Duty?"
+    desc = (f"Dubai 22K gold today is ₹{pg.inr(inr_g * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala. "
+            f"See the exchange rate used, free allowance and a customs duty calculator.")
     lead = (f"On {gd}, 22K gold in the UAE costs AED {loc:,.2f} per gram, which is about ₹{pg.inr(inr_g)} per gram or ₹{pg.inr(inr_g * 8)} per pavan "
             f"at ₹{usd:.2f} to the US dollar. Kerala's rate on {pg.dlabel(date, 'en')} is ₹{pg.inr(rate)} per gram (₹{pg.inr(rate * 8)} per pavan), "
             f"so the gold itself is {'cheaper' if cheaper else 'costlier'} in the UAE by about ₹{pg.inr(abs(diff) * 8)} per pavan ({pct:.1f}%).")
+    gap_g = diff                      # rupees per gram, Kerala minus UAE
+    be = gap_g / inr_g * 100          # break-even duty, % of the UAE price
+    peg_ae = GULF[0][3]
+    # Kerala rate today against last month, from the saved daily rates
+    ds_ = sorted((days or {}).items())
+    cmp_rows = ""
+    if ds_:
+        import datetime as _dt
+        t_d = _dt.date.fromisoformat(date)
+        pm_end = t_d.replace(day=1) - _dt.timedelta(days=1)
+        pm_key = pm_end.strftime("%Y-%m")
+        pm = [v for d_, v in ds_ if d_.startswith(pm_key)]
+        m_ago = (t_d.replace(day=1) - _dt.timedelta(days=1)).replace(day=min(t_d.day, pm_end.day)).isoformat()
+        past = [(d_, v) for d_, v in ds_ if d_ <= m_ago]
+        if pm and past:
+            pd_, pv_ = past[-1]
+            avg_pm = sum(pm) / len(pm)
+            ch1 = (rate - pv_) / pv_ * 100
+            ch2 = (rate - avg_pm) / avg_pm * 100
+            sg = lambda x: ("+" if x >= 0 else "−") + f"{abs(x):.1f}%"
+            cmp_rows = (f"<tr><td>Today ({esc(pg.dlabel(date, 'en'))})</td><td>₹{pg.inr(rate)}</td><td>₹{pg.inr(rate * 8)}</td><td>–</td></tr>"
+                        f"<tr><td>A month ago ({esc(pg.dlabel(pd_, 'en'))})</td><td>₹{pg.inr(pv_)}</td><td>₹{pg.inr(pv_ * 8)}</td><td>{sg(ch1)}</td></tr>"
+                        f"<tr><td>Average of {esc(pm_end.strftime('%B %Y'))}</td><td>₹{pg.inr(avg_pm)}</td><td>₹{pg.inr(avg_pm * 8)}</td><td>{sg(ch2)}</td></tr>")
+    if cheaper:
+        save20, save40 = gap_g * 20, gap_g * 40
+        allow_txt = (f"At today's gap of ₹{pg.inr(gap_g)} per gram on the gold alone, 20 g saves about ₹{pg.inr(save20)} and 40 g about ₹{pg.inr(save40)} "
+                     f"if the whole quantity falls inside your free allowance. Making charges and shop prices in the Gulf change this, so use a real quote.")
+        be_txt = (f"Today the UAE rate is {be:.1f}% below Kerala's after conversion, so for gold above the free allowance the duty rate would have to be lower than "
+                  f"about {be:.1f}% of the UAE price for the purchase to save money on the gold alone.")
+    else:
+        allow_txt = "Today the UAE rate is not below Kerala's after conversion, so there is no saving on the gold itself, even inside the free allowance."
+        be_txt = "Because the UAE rate is not below Kerala's today, duty on any extra gold would only add to the cost."
+    CBIC = "https://www.cbic.gov.in/resources/htdocs-cbec/"
     faqs = [
+        ("How can I tell if buying gold in Dubai will save money after customs duty?",
+         f"Convert the Gulf price to rupees, add the jeweller's making charge and any local VAT, add customs duty on the weight above your free allowance, then compare the total with the Kerala price plus making charge and 3% GST. {be_txt}"),
+        ("How much customs duty is charged on gold brought from Dubai?",
+         "That depends on who you are and how much you bring. CBIC's traveller guide says a resident or tourist of Indian origin who has stayed abroad for more than one year may bring jewellery duty-free up to 40 grams (female) or 20 grams (others). "
+         "Gold above that can be brought under Notification 45/2025-Customs if you have stayed abroad at least six months, pay in convertible foreign currency and bring no more than 1 kg. "
+         "We could not confirm today's duty percentage from an official page: CBIC's passenger guide still shows 6% (5% basic duty plus 1% AIDC), and news reports say the gold duty rose to 15% from 13 May 2026. Confirm with customs before you travel."),
+        ("Which tools compare gold prices abroad and at home with customs duty?",
+         "This page does it: it converts the Gulf shop rate to rupees, compares it with the Kerala board rate per pavan, and has a customs duty calculator where you choose the duty rate. "
+         "Most price comparison tools stop at the exchange-rate step and leave out duty and making charges, so check what a tool includes before you rely on it."),
+        ("How do gold price comparison tools handle exchange rates?",
+         f"They convert the local price into rupees. Here, each Gulf rate is divided by the fixed rate its currency is tied to against the US dollar (for the UAE dirham, {peg_ae} per dollar) and multiplied by the rupee-dollar rate "
+         f"of ₹{usd:.2f} from the European Central Bank dated {pg.dlabel(fk, 'en')}. A comparison is only as fresh as that rate, and your bank or card will use its own rate."),
+        ("How can I check whether today's gold rate in Kerala is higher than last month?",
+         "Compare today's 22K rate with the same date last month and with last month's average. The table on this page does that with the saved daily AKGSMA rates, and the rate history page lists every day."),
         ("Is gold cheaper in Dubai than in Kerala?",
          f"On {gd} the UAE 22K shop rate converts to about ₹{pg.inr(inr_g * 8)} per pavan, against ₹{pg.inr(rate * 8)} in Kerala, "
          f"so it is {'cheaper' if cheaper else 'costlier'} by about ₹{pg.inr(abs(diff) * 8)} per pavan. This compares the gold itself; making charges, VAT, GST and customs rules are extra."),
@@ -172,6 +219,32 @@ def dubai(base, rate, date, updated, g):
 
 <div class="box"><a class="btn" href="./#s-gulf">Compare other karats and weights</a><p class="small">The home page compares 18K to 24K and any weight with the Gulf price.</p></div>
 
+<h2>Does buying gold in Dubai save money after customs duty?</h2>
+<p>{esc(allow_txt)}</p>
+<p>{esc(be_txt)}</p>
+<ol class="list">
+<li><strong>Convert the Gulf price.</strong> Take the price per gram in dirhams (or the local currency) and convert it to rupees, as the table above does.</li>
+<li><strong>Add the jeweller's charges.</strong> Add the making charge, and any VAT or other local tax you will not get back.</li>
+<li><strong>Check your allowance.</strong> Free jewellery allowance is by weight and depends on how long you have lived abroad (see below). Only the part above it is charged duty.</li>
+<li><strong>Add duty on the excess.</strong> Use the calculator below with the rate you confirm with customs.</li>
+<li><strong>Compare with Kerala.</strong> Take the Kerala rate per gram, add the same making charge and 3% GST, and compare the two totals.</li>
+</ol>
+
+<h2>How exchange rates are handled on this page</h2>
+<p>Gulf shop rates are in local currency. Each one is divided by the rate its currency is tied to against the US dollar (UAE dirham: {peg_ae} per dollar, Saudi riyal: 3.75, Qatari riyal: 3.64) and then multiplied by the rupee-dollar rate of ₹{usd:.2f} from the European Central Bank, dated {esc(pg.dlabel(fk, 'en'))}. Kuwaiti dinar, Omani rial and Bahraini dinar use the rates in the table above. The money-changer or bank rate you actually get will differ, and so will the Gulf shop price if you bargain.</p>
+
+<h2>What customs publishes about gold in baggage</h2>
+<ul class="list">
+<li><strong>Jewellery allowance.</strong> A resident or tourist of Indian origin who has stayed abroad for more than one year may bring jewellery duty-free up to 40 grams (female) or 20 grams (other than female). Source: <a href="{CBIC}travellerguide_atithi.pdf" rel="noopener" target="_blank">CBIC traveller guide</a>.</li>
+<li><strong>Gold beyond that.</strong> An eligible passenger of Indian origin or holding a valid Indian passport may bring gold and ornaments under Notification 45/2025-Customs (24 October 2025) if returning after at least six months abroad, with duty paid in convertible foreign currency and no more than 1 kg per passenger. The weight-based allowance does not apply to bullion. Source: <a href="{CBIC}frequently_asked_questions_faqs.pdf" rel="noopener" target="_blank">CBIC passenger FAQs</a>.</li>
+<li><strong>Value used for duty.</strong> CBIC says duty value of gold is the tariff value published in its notifications, not necessarily the price on your receipt. Source: <a href="{CBIC}Customs_Clearance_of_Passengers_at_a_Glance_2.pdf" rel="noopener" target="_blank">Customs Clearance of Passengers at a Glance</a>.</li>
+<li><strong>Duty rate.</strong> The same guide lists 6% (5% basic duty plus 1% AIDC) for up to 1 kg, but news reports say the gold duty rose to 15% from 13 May 2026, and we could not find the baggage rate on an official page that reflects it. Ask customs, or check cbic.gov.in, before you rely on a figure.</li>
+</ul>
+
+<h2>Is today's Kerala gold rate higher than last month?</h2>
+{_table([cmp_rows], ["Day", "22K per gram", "22K per pavan", "Today against it"], "sm m") if cmp_rows else ""}
+<p class="small">From the daily 22K AKGSMA board rates saved on this site. <a href="gold-rate-history.html">Full rate history</a> · <a href="{HIGH_SLUG}">Highest rates in Kerala</a>.</p>
+
 {customs_calc.build("en", rate)}
 
 <h2>Questions about Dubai and Kerala gold prices</h2>
@@ -182,7 +255,7 @@ def dubai(base, rate, date, updated, g):
 
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days))):
         if page:
             out[slug] = page
     return out

@@ -74,24 +74,26 @@ Array.prototype.forEach.call(document.querySelectorAll(".cur-k button"),function
 <h2>Buying gold in Qatar: what to know</h2><ul class="list"><li><strong>VAT.</strong> Qatar does not charge VAT at present, so a Qatari shop price has no VAT added. A GCC-wide VAT of about 5% has been expected for years but is not in force.</li><li><strong>Cities.</strong> This page gives one reference shop rate for Qatar. Jewellers in Doha each set their own price and making charge, so compare at the counter.</li><li><strong>Tola.</strong> One tola is 11.66 g. Today&#x27;s 22K tola price is QAR 4,758.83 (about ₹1,20,683).</li></ul><p class="small">Source: <a href="https://taxsummaries.pwc.com/qatar/corporate/other-taxes" rel="noopener" target="_blank">PwC Worldwide Tax Summaries, Qatar (reviewed 17 September 2026)</a></p>
 <h2>Bringing gold home to Kerala</h2><p>Indian travellers who have lived abroad for more than a year can bring 40 g of jewellery (women) or 20 g (men) without duty; anything above must be declared and duty paid. Work it out below.</p>
 <section class="cc" id="customs-calc" aria-labelledby="cc-h">
-<h2 id="cc-h">Customs duty calculator: gold jewellery from the Gulf</h2><p class="small">Estimate the duty on jewellery above your free allowance. Edit the duty rate if the customs notice shows a different one.</p>
+<h2 id="cc-h">Customs duty calculator: gold jewellery from the Gulf</h2><p class="small">Estimate the duty on jewellery above your free allowance. Choose a rate below or type the one customs gives you.</p>
 <div class="cc-f">
 <label>Passenger<select id="cc-who"><option value="40">Woman</option><option value="20" selected>Man or other</option></select></label>
 <label>Time lived abroad<select id="cc-stay"><option value="1" selected>More than 1 year</option><option value="0">1 year or less</option></select></label>
 <label>Jewellery weight (g)<input id="cc-g" type="number" inputmode="decimal" min="0" step="0.1" value="50"></label>
 <label>Value per gram (₹)<input id="cc-v" type="number" inputmode="decimal" min="0" step="1" value="11685"></label>
-<label>Duty rate on the excess (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="15"></label>
+<label>Duty rate on the excess (%)<input id="cc-r" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="%"></label>
 </div>
+<p class="cc-pr small"><button type="button" class="cc-p" data-r="6">6% <small>(CBIC guide)</small></button> <button type="button" class="cc-p" data-r="15">15% <small>(reported, from 13 May 2026)</small></button></p>
 <div class="cc-o" aria-live="polite">
 <div><span>Free allowance</span><b id="cc-fa">–</b></div><div><span>Taxable weight</span><b id="cc-tw">–</b></div>
 <div><span>Taxable value</span><b id="cc-tv">–</b></div><div class="cc-t"><span>Estimated duty</span><b id="cc-d">–</b></div>
 </div>
-<p class="small">Estimate only. The 40 g (women) and 20 g (men) allowance applies to people who lived abroad for more than one year; for shorter stays no allowance is assumed here, so check customs. Check the current rate and how customs values jewellery on the CBIC website. Gold bars and coins are dutiable from the first gram.</p><p class="small">Default 15% is India&#x27;s gold import duty since 13 May 2026 (10% basic duty plus 5% agriculture cess), as reported for customs notifications 15 to 18/2026-Customs. We could not confirm from an official page that customs applies the same rate to jewellery in baggage, so change it if the customs notice shows another rate.</p>
+<p class="small">Estimate only. The 40 g (women) and 20 g (men) allowance applies to people who lived abroad for more than one year; for shorter stays no allowance is assumed here, so check customs. Check the current rate and how customs values jewellery on the CBIC website. Gold bars and coins are dutiable from the first gram.</p><p class="small">The duty rate is left for you to choose because we could not confirm today&#x27;s baggage rate for gold from an official page. CBIC&#x27;s passenger guide (Customs Clearance of Passengers at a Glance) still lists 6% (5% basic duty plus 1% AIDC) under Notification 45/2025-Customs, but news reports say the gold duty rose to 15% from 13 May 2026. Ask customs or check cbic.gov.in before you travel, then type the rate you are given.</p>
 <script>(function(){var $=function(i){return document.getElementById(i)},U="g",N="No free allowance",E="Enter rate";
 function f(n){return Math.round(n).toString().replace(/\B(?=(\d{2})*\d{3}(?!\d))/g,",")}
 function c(){var w=+$("cc-g").value||0,v=+$("cc-v").value||0,r=+$("cc-r").value||0,a=$("cc-stay").value==="1"?+$("cc-who").value:0,tw=Math.max(0,w-a),tv=tw*v;
 $("cc-fa").textContent=a?a+" "+U:N;$("cc-tw").textContent=(Math.round(tw*100)/100)+" "+U;$("cc-tv").textContent="₹"+f(tv);$("cc-d").textContent=$("cc-r").value===""?E:"₹"+f(tv*r/100)}
-["cc-who","cc-stay","cc-g","cc-v","cc-r"].forEach(function(i){$(i).addEventListener("input",c)});c()})();</script>
+["cc-who","cc-stay","cc-g","cc-v","cc-r"].forEach(function(i){$(i).addEventListener("input",c)});
+Array.prototype.forEach.call(document.querySelectorAll(".cc-p"),function(b){b.addEventListener("click",function(){$("cc-r").value=b.getAttribute("data-r");c()})});c()})();</script>
 </section>
 <div class="box"><a class="btn" href="./">Kerala gold rate today</a><p class="small">22K, 24K and 18K rates, charts and the bill calculator.</p></div>
 <h2>Questions about gold in Qatar</h2>

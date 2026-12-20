@@ -219,3 +219,6 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .bcard.feat h2{font-size:22px}
 .rt.tl td,.rt.tl th{text-align:left}
 .lc-m{fill:var(--text);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cc-pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.cc-p{font:inherit;font-size:.85rem;padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid var(--line,#c9c2ad);background:var(--card,#fff);color:inherit;cursor:pointer}
+.cc-p small{opacity:.75}.cc-p:hover,.cc-p:focus-visible{border-color:var(--zari2,#b8860b)}
