@@ -342,12 +342,13 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     main = (f"{crumb_home}\n"
             f"<h2>{h_rates}</h2>{t_rates}<p class=\"small\">{n_rates}</p>\n"
             f"{gg._compare_card(lang, calc['rows'], rate, usd, fk, gd, pre=cur)}\n"
+            f"{cta}\n"
             f"<h2>{h_kerala}</h2><p>{esc(kerala_txt)}</p>\n"
             f"{gg._notify_card(lang, calc['rows'], pre=code)}\n"
             f"<h2>{h_hist}</h2>{t_hist}<p class=\"small\">{hist_note}</p>\n"
             + (f"<h2>{h_world}</h2>{w_html}\n" if w_html else "")
             + f"<h2>{h_local}</h2><ul class=\"list\">{local_html}</ul>{src_html}\n"
-            + f"<h2>{h_cust}</h2><p>{cust_intro}</p>\n{customs_calc.build(lang, rate)}\n{cta}\n"
+            + f"<h2>{h_cust}</h2><p>{cust_intro}</p>\n{customs_calc.build(lang, rate)}\n"
             + f'<h2>{h_faq}</h2>\n<div class="faq">{faq_html}</div>\n{links}')
     page = (gm._page(base, c["slug"], title, desc, updated, [node], crumb, main) if ml
             else eg._page(base, c["slug"], title, desc, updated, [node], crumb, main, alt=base + "ml/" + c["slug"]))
