@@ -1,6 +1,7 @@
 """Two search-landing pages built from real saved data:
 highest-gold-rate-kerala.html (record highs from data.json) and gold-rate-dubai-vs-kerala.html (Gulf shop rates and USD/INR from global.json)."""
 import html
+import ratecalc as rc
 import customs_calc
 import json
 
@@ -9,6 +10,7 @@ import pages_gen as pg
 
 HIGH_SLUG = "highest-gold-rate-kerala.html"
 DUBAI_SLUG = "gold-rate-dubai-vs-kerala.html"
+METHOD_SLUG = "gold-rate-methodology.html"
 GULF = [("AE", "UAE (Dubai)", "AED", 3.6725, 2), ("SA", "Saudi Arabia", "SAR", 3.75, 2), ("QA", "Qatar", "QAR", 3.64, 2),
         ("KW", "Kuwait", "KWD", 0.307, 3), ("OM", "Oman", "OMR", 0.3845, 3), ("BH", "Bahrain", "BHD", 0.376, 3)]
 
@@ -253,9 +255,59 @@ def dubai(base, rate, date, updated, g, days=None):
     return _page(base, DUBAI_SLUG, title, desc, updated, [node], "Gold rate Dubai vs Kerala", main)
 
 
+def methodology(base, rate, date, updated):
+    title = "How We Calculate Kerala Gold Rates: Method and Terms"
+    desc = "Where each rate comes from, how 22K, 24K, 18K and pavan values are worked out, what the dates mean, how to report a mistake, and terms of use."
+    g22, g24, g18 = rate, rc.gram(rate, 24), rc.gram(rate, 18)
+    main = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Kerala Gold Rate</a> › How we calculate</nav>
+<h1>How we calculate Kerala gold rates</h1>
+<p class="lead">This page explains, in plain steps, where each number on the site comes from, how the 24K, 18K and pavan figures are worked out, what the dates on a page mean, and what to do if you find a mistake. For the full list of sources see <a href="about.html#sources">About</a>.</p>
+
+<h2>1. One source rate: the 22K board rate</h2>
+<p>The Kerala 22K rate per gram is the daily board rate announced by the All Kerala Gold &amp; Silver Merchants Association (AKGSMA). When the AKGSMA page shows today's date, we use it and mark the rate as verified. Until then we show the latest rate reported by public Kerala gold-rate websites, and replace it when AKGSMA posts. Every other karat and weight is worked out from this one number, so all pages use the same rate.</p>
+
+<h2>2. Karats, grams and pavan</h2>
+<ol class="list">
+<li><strong>Per-gram rate for any karat</strong> = 22K rate × karat ÷ 22, rounded once to the nearest whole rupee (halves round up).</li>
+<li><strong>1 pavan</strong> (also called a sovereign) is 8 grams. The pavan rate is the displayed per-gram rate × 8.</li>
+<li><strong>Any other weight</strong> is the displayed per-gram rate × the grams.</li>
+</ol>
+<p>Rounding happens only in step 1, so a per-pavan figure always equals its per-gram figure × 8, on every page. Today's example (22K board rate ₹{pg.inr(g22)} per gram on {esc(pg.dlabel(date, 'en'))}):</p>
+{_table([f"<tr><td>22K</td><td>₹{pg.inr(g22)}</td><td>₹{pg.inr(g22 * 8)}</td></tr>", f"<tr><td>24K</td><td>₹{pg.inr(g24)}</td><td>₹{pg.inr(g24 * 8)}</td></tr>", f"<tr><td>18K</td><td>₹{pg.inr(g18)}</td><td>₹{pg.inr(g18 * 8)}</td></tr>"], ["Karat", "Per gram", "1 pavan (8 g)"])}
+
+<h2>3. Jewellery price estimates</h2>
+<p>Calculators and bill examples add a making charge you choose and 3% GST on the total of gold value and making charge. The making charge is set by each jeweller, so the result is an estimate. Hallmarking and other shop charges are extra.</p>
+
+<h2>4. Averages, highs and lows</h2>
+<p>History pages use one saved 22K board rate for each day. A month's average is the mean of those daily rates; the per-pavan average is the per-gram average, rounded to whole rupees, times 8. The current month is labelled "so far" and a partly finished week shows the days saved, not the full week. High and low are the highest and lowest saved daily rates; on a tie the later date is shown for the high and the earlier date for the low.</p>
+
+<h2>5. What the dates mean</h2>
+<p>A page that combines sources shows each source's own date: the Kerala rate with its time (India time), the Gulf shop rate with its date, and the exchange rate with the date of the European Central Bank reference rate, which is published once per working day. These are not the same moment, so a comparison is only as current as its oldest input. The "updated" time on a page is the time of the rate it shows, not the time the page was rebuilt.</p>
+
+<h2>6. Corrections policy</h2>
+<ul class="list">
+<li>If a rate or figure looks wrong, tell us through the <a href="contact.html">Contact</a> page. Please give the page address, the figure you saw and what you expected.</li>
+<li>We check the figure against the source and the saved history. A wrong figure is corrected on the page, and the history is fixed if the saved value was wrong.</li>
+<li>Rates are collected by a program, not typed by hand. The code is public in the <a href="https://github.com/emailtosubinkannan-hue/Kerala-Gold-Rate">project repository</a>, so changes can be checked.</li>
+<li>Articles are written by the Kerala Gold Rates Research Team. Outside facts are checked against the source named in the article before they are published.</li>
+</ul>
+
+<h2>7. Terms of use</h2>
+<ul class="list">
+<li>The information is for general reference. It is not investment, tax or legal advice, and gold prices can fall as well as rise.</li>
+<li>Rates are indicative. Your jeweller's final price, making charges, GST and hallmarking can differ. Confirm the rate with your jeweller before you pay.</li>
+<li>Rates come from third-party sources that can be late or wrong. We do not promise that the site is always available or error-free, and we are not responsible for decisions made using it.</li>
+<li>Customs rules and duty rates change. Check with Indian customs (cbic.gov.in) before you buy gold abroad.</li>
+<li>We do not sell gold or jewellery, and we do not take payments on this site. Headlines and links to other sites belong to their publishers.</li>
+<li>You may link to any page of this site. Please do not copy whole pages. For how information about visitors is handled, see <a href="privacy.html">Privacy</a>.</li>
+</ul>"""
+    node = {"@type": "WebPage", "@id": base + METHOD_SLUG + "#about", "name": title, "url": base + METHOD_SLUG}
+    return _page(base, METHOD_SLUG, title, desc, updated, [], "How we calculate", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated))):
         if page:
             out[slug] = page
     return out

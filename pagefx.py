@@ -71,11 +71,36 @@ def _head(html, ml, rel=""):
         html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
                             '<link rel="manifest" href="/manifest.webmanifest?v=5">\n<meta name="theme-color" content="#0E3B2E">\n'
                             '<link rel="stylesheet" href="%spages.css">' % pre, 1)
+    if "hero-pattern.webp" not in html:
+        html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
+                            '<link rel="preload" href="/hero-pattern.webp" as="image" type="image/webp">\n'
+                            '<link rel="stylesheet" href="%spages.css">' % pre, 1)
     html = re.sub(r'site-ui\.js\?v=\d+', 'site-ui.js?v=2', html)
     if "site-ui.js" not in html:
         html = html.replace('<script src="%sbg.js" defer></script>' % pre,
                             '<script src="%sbg.js" defer></script>\n<script src="/site-ui.js?v=2" defer></script>' % pre, 1)
     return html
+
+
+def _foot(html, ml, rel=""):
+    """Footer link to the method / corrections / terms page, on every page that has the Privacy link."""
+    if "gold-rate-methodology.html" in html.split("<footer", 1)[-1] or "<footer" not in html:
+        return html
+    pre = "../" if ml else ""
+    pat = re.compile(r'(<a href="%sprivacy\.html">[^<]*</a>)' % re.escape(pre))
+    if not pat.search(html.split("<footer", 1)[-1]):
+        ig = '<a href="https://www.instagram.com/keralagoldrates.in/"'
+        head, foot = html.rsplit("<footer", 1)
+        if ig not in foot:
+            return html
+        link = ('<a href="../gold-rate-methodology.html" hreflang="en-IN" lang="en-IN">How we calculate (English)</a>' if ml
+                else '<a href="%sgold-rate-methodology.html">How we calculate</a>' % ("/" if rel.startswith("blog/") else ""))
+        return head + "<footer" + foot.replace(ig, link + " · " + ig, 1)
+    link = ('<a href="%sgold-rate-methodology.html" hreflang="en-IN" lang="en-IN">How we calculate (English)</a>' if ml else
+            '<a href="gold-rate-methodology.html">How we calculate</a>') % pre if ml else '<a href="%sgold-rate-methodology.html">How we calculate</a>' % ("/" if rel.startswith("blog/") else "")
+    head, foot = html.rsplit("<footer", 1)
+    foot = pat.sub(lambda m: m.group(1) + " · " + link, foot, count=1)
+    return head + "<footer" + foot
 
 
 def decorate(rel, html):
@@ -87,4 +112,5 @@ def decorate(rel, html):
     html = _header(html, ml)
     html = _nav(html, ml, rel)
     html = _head(html, ml, rel)
+    html = _foot(html, ml, rel)
     return html
