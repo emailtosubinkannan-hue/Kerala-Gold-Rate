@@ -991,8 +991,8 @@ def home_daily_update(rate, date, days, gdata=None):
         ch_en = f"{'up' if up else 'down'} {R(abs(dd))} per gram ({R(abs(dd) * 8)} per pavan) from {dm(pd_, 'en')}"
         ch_ml = f"{dm(pd_, 'ml')}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് {R(abs(dd))} ({R(abs(dd) * 8)} പവന്) {'കൂടി' if up else 'കുറഞ്ഞു'}"
     p1 = both(
-        f"{B('Kerala gold rate today, ' + full(date))}: 22K gold is {B(R(rate))} per gram ({B(R(rate * 8))} per pavan), 24K {R(r24)} and 18K {R(r18)} per gram. The 22K rate is {ch_en}.",
-        f"{B('ഇന്നത്തെ കേരള സ്വർണവില, ' + dm(date, 'ml') + ' ' + date[:4])}: 22K ഗ്രാമിന് {B(R(rate))} (പവന് {B(R(rate * 8))}), 24K {R(r24)}, 18K {R(r18)}. 22K നിരക്ക് {ch_ml}.")
+        f"{B('Kerala gold rate today, ' + full(date))}: 22K gold is {R(rate)} per gram ({R(rate * 8)} per pavan), 24K {R(r24)} and 18K {R(r18)} per gram. The 22K rate is {ch_en}.",
+        f"{B('ഇന്നത്തെ കേരള സ്വർണവില, ' + dm(date, 'ml') + ' ' + date[:4])}: 22K ഗ്രാമിന് {R(rate)} (പവന് {R(rate * 8)}), 24K {R(r24)}, 18K {R(r18)}. 22K നിരക്ക് {ch_ml}.")
     p2 = both(
         f"Over the last {len(last7)} saved days the 22K rate averaged {R(avg7)} per gram, so today is {R(abs(rate - avg7))} {'above' if rate >= avg7 else 'below'} that average. "
         f"In the last {len(last30)} days it has been as high as {R(hi[1])} ({dm(hi[0], 'en')}) and as low as {R(lo[1])} ({dm(lo[0], 'en')}); today sits {pos:.0f}% of the way up that range.",
@@ -1063,8 +1063,8 @@ def home_summary_lines(rate, date, days):
             f"30 days, per gram: high {B(R(hi[1]))} ({dm(hi[0], 'en')}) \u00b7 low {B(R(lo[1]))} ({dm(lo[0], 'en')}) \u00b7 7-day average {B(R(avg7))}",
             f"30 ദിവസം, ഗ്രാമിന്: ഉയർന്നത് {B(R(hi[1]))} ({dm(hi[0], 'ml')}) \u00b7 കുറഞ്ഞത് {B(R(lo[1]))} ({dm(lo[0], 'ml')}) \u00b7 7 ദിവസ ശരാശരി {B(R(avg7))}"),
         "day": both(
-            f"Today {B(R(rate))} per gram, {day_en} {R(pv)} on {dm(pd_, 'en')} \u00b7 {ups} rises and {downs} falls in 30 days",
-            f"ഇന്ന് ഗ്രാമിന് {B(R(rate))}; {dm(pd_, 'ml')}-ലെ {R(pv)}-നേക്കാൾ {day_ml.rstrip(',')} \u00b7 30 ദിവസത്തിൽ {ups} തവണ കൂടി, {downs} തവണ കുറഞ്ഞു"),
+            f"Today {R(rate)} per gram, {day_en} {R(pv)} on {dm(pd_, 'en')} \u00b7 {ups} rises and {downs} falls in 30 days",
+            f"ഇന്ന് ഗ്രാമിന് {R(rate)}; {dm(pd_, 'ml')}-ലെ {R(pv)}-നേക്കാൾ {day_ml.rstrip(',')} \u00b7 30 ദിവസത്തിൽ {ups} തവണ കൂടി, {downs} തവണ കുറഞ്ഞു"),
         "calc": both(
             f"Example: 10 g with 10% making charge and 3% GST \u2248 {B(R(total))} (gold alone {R(gold)})",
             f"ഉദാഹരണം: 10 ഗ്രാം, 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും \u2248 {B(R(total))} (സ്വർണം മാത്രം {R(gold)})"),

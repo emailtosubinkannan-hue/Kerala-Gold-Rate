@@ -138,7 +138,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
     else:
         title = f"Kerala Gold Rate Today {date_short(date)}: 22 Carat ₹{g}/g | AKGSMA"
         desc = (f"AKGSMA-based Kerala gold rate today ({' '.join(label(date).split()[:2])}): 22 carat ₹{g}/g, pavan ₹{p}. "
-                f"24 carat ₹{inr(round(rc.gram(rate, 24)))}, 18 carat ₹{inr(round(rc.gram(rate, 18)))} per gram. Updated daily. Charts, calculator.")
+                f"24 carat ₹{inr(round(rc.gram(rate, 24)))}, 18 carat ₹{inr(round(rc.gram(rate, 18)))} per gram. Updated daily.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
         img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rc.gram(rate, 24))}/g, 18K ₹{inr(rc.gram(rate, 18))}/g"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
