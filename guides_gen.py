@@ -445,6 +445,24 @@ def pavan(base, rate, date, updated, days):
         ch = "–" if not df else ("+" if df > 0 else "−") + "₹" + pg.inr(abs(df))
         hist += f"<tr><td>{pg.dlabel(d_, 'en')}</td><td>₹{pg.inr(v * 8)}</td><td>{ch}</td></tr>"
     b8 = pg.bill(rate, 8)[1]
+    bym = {}
+    for d_, v in ds:
+        bym.setdefault(d_[:7], []).append((d_, v))
+    mrows = ""
+    for ym in sorted(bym, reverse=True)[:12]:
+        pts = bym[ym]
+        if len(pts) < 7:
+            continue
+        lo = min(pts, key=lambda x: (x[1], x[0])); hi = max(pts, key=lambda x: (x[1], x[0]))
+        mname = pg.MONTHS_LONG_EN[int(ym[5:7]) - 1] + " " + ym[:4]
+        mrows += (f"<tr><td>{mname}</td><td>₹{pg.inr(lo[1] * 8)}<br><small>{pg.dlabel(lo[0], 'en')[:-5]}</small></td>"
+                  f"<td>₹{pg.inr(hi[1] * 8)}<br><small>{pg.dlabel(hi[0], 'en')[:-5]}</small></td></tr>")
+    mkrows = ""
+    for m_ in (5, 8, 10, 12, 15, 20):
+        gold8 = rate * 8
+        mk_ = gold8 * m_ / 100
+        gst_ = (gold8 + mk_) * 0.03
+        mkrows += f"<tr><td>{m_}%</td><td>₹{pg.inr(mk_)}</td><td>₹{pg.inr(gst_)}</td><td>₹{pg.inr(gold8 + mk_ + gst_)}</td></tr>"
     faqs = [
         ("What is the price of 1 pavan gold today in Kerala?",
          f"On {pg.dlabel(date, 'en')}, 1 pavan (8 grams) of 22K gold is ₹{pv} for the gold alone. With a 10% making charge and 3% GST an example bill is about ₹{pg.inr(b8)}."),
@@ -482,6 +500,18 @@ def pavan(base, rate, date, updated, days):
 <h2>1 pavan gold rate in Kerala, last 10 days</h2>
 <table class="rt"><tr><th>Date</th><th>1 pavan (22K)</th><th>Change</th></tr>{hist}</table>
 <p class="small"><a href="gold-rate-history.html">Full Kerala gold rate history since 2025</a></p>
+
+<h2>1 pavan gold rate by month: low and high</h2>
+<table class="rt"><tr><th>Month</th><th>Lowest 1 pavan</th><th>Highest 1 pavan</th></tr>{mrows}</table>
+<p class="small">Built from the daily 22K board rates saved on this site (every day since 1 December 2025). The current month is shown up to today.</p>
+
+<h2>1 pavan jewellery price at different making charges</h2>
+<table class="rt"><tr><th>Making</th><th>Amount</th><th>3% GST</th><th>Total</th></tr>{mkrows}</table>
+<p class="small">Gold value ₹{pv} at today's rate. Making charges are set by each jeweller, so ask for the percentage or the rupee-per-gram figure in writing. <a href="{G2}">How the jewellery price is worked out</a>.</p>
+
+<h2>Pavan, sovereign, gram and tola</h2>
+<table class="rt"><tr><th>Unit</th><th>Equal to</th></tr><tr><td>1 pavan</td><td>8 grams = 1 sovereign</td></tr><tr><td>1 pavan</td><td>0.8 of 10 grams, or about 0.69 tola</td></tr><tr><td>10 grams</td><td>1.25 pavan</td></tr><tr><td>100 grams</td><td>12.5 pavan</td></tr><tr><td>1 kg</td><td>125 pavan</td></tr></table>
+<p class="small">A tola is about 11.66 g. Kerala shops quote in pavan and gram, not tola.</p>
 
 <h2>What is a pavan?</h2>
 <p>A pavan is the unit Kerala uses for gold weight. One pavan is 8 grams. To get the pavan price, multiply the gram rate by 8: ₹{g} × 8 = ₹{pv}. The rate is the morning board rate for 22K (916) gold announced by the gold merchants' association, which most Kerala shops follow. For how that rate is decided, read <a href="{G1}">how Kerala's gold rate is decided every day</a>.</p>
