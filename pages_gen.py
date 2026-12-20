@@ -13,6 +13,7 @@ page earns its place by giving what a searcher in that city needs: the rate for 
 Malayalam text was written with automated help and is still being checked by a native reader.
 """
 import html
+import ratecalc as rc
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -165,6 +166,28 @@ def stamp_html(updated, lang="en", short=False):
     text = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
     return (f'<p class="stamp" id="stamp">{STAMP_LABEL[lang]}: '
             f'<time datetime="{dt.isoformat(timespec="minutes")}">{text}</time></p>')
+
+
+SRC_STAMP = {
+    "en": dict(k="Kerala rate (AKGSMA board rate)", g="Gulf shop rate", f="Exchange rate", u="per US dollar, European Central Bank", fresh="Prices are not from the same moment: each source has its own date."),
+    "ml": dict(k="കേരള നിരക്ക് (AKGSMA ബോർഡ് നിരക്ക്)", g="ഗൾഫ് ഷോപ്പ് നിരക്ക്", f="വിനിമയ നിരക്ക്", u="ഒരു യുഎസ് ഡോളറിന്, യൂറോപ്യൻ സെൻട്രൽ ബാങ്ക്", fresh="ഓരോ സ്രോതസ്സിനും വ്യത്യസ്ത തീയതിയാണ്, എല്ലാം ഒരേ നിമിഷത്തെ വിലയല്ല."),
+}
+
+
+def stamp_gulf_html(updated, lang, gdate, gsrc, fk, usd):
+    """Three separate dates for pages that combine sources: Kerala rate time, Gulf quote date, FX date.
+    The Kerala line is the rate's own time (not the page build time)."""
+    try:
+        dt = datetime.fromisoformat(updated).astimezone(IST_TZ)
+    except Exception:
+        return ""
+    t = SRC_STAMP[lang]
+    h = dt.hour % 12 or 12
+    ktext = f"{dlabel(dt.strftime('%Y-%m-%d'), lang)}, {h}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'} IST"
+    gtext = dlabel(gdate, lang) if gdate else ("തീയതി ലഭ്യമല്ല" if lang == "ml" else "date not available")
+    gs = f" ({gsrc})" if gsrc else ""
+    return (f'<p class="stamp" id="stamp">{t["k"]}: <time datetime="{dt.isoformat(timespec="minutes")}">{ktext}</time></p>'
+            f'<p class="stamp small">{t["g"]}: {gtext}{gs} · {t["f"]}: ₹{usd:.2f} {t["u"]}, {dlabel(fk, lang)}</p>')
 
 
 def bill(rate, grams):
@@ -397,7 +420,7 @@ def build_page(base, lang, city, rate, date, updated, days):
     slug = city[0] if city else None
     cname = (city[1] if lang == "en" else city[2]) if city else None
     dist = (city[3] if lang == "en" else city[4]) if city else None
-    r24, r18 = rate * 24 / 22, rate * 18 / 22
+    r24, r18 = rc.gram(rate, 24), rc.gram(rate, 18)
     g, p = inr(rate), inr(rate * 8)
     f = {"c": cname or "", "cl": (city[5] if city else ""), "cn": (city[6] if city else ""), "d": dlabel(date, lang), "g": g, "p": p, "g24": inr(r24), "g18": inr(r18),
          "pb": inr(bill(rate, 8)[1]), "dist": dist or ""}
@@ -468,7 +491,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         img_alt = f"{cname or 'കേരള'} സ്വർണവില ഇന്ന് ({dlabel(date, lang)}): 22K ഒരു പവൻ ₹{inr(rate * 8)}, ഗ്രാമിന് ₹{inr(rate)}"
     else:
         img_alt = (f"{cname or 'Kerala'} gold rate today ({dlabel(date, lang)}): 1 pavan 22K ₹{inr(rate * 8)}, "
-                   f"22K ₹{inr(rate)}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g")
+                   f"22K ₹{inr(rate)}/g, 24K ₹{inr(rc.gram(rate, 24))}/g, 18K ₹{inr(rc.gram(rate, 18))}/g")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
          "inLanguage": t["lang"], "dateModified": updated, "isBasedOn": BASED_ON, "isPartOf": {"@type": "WebSite", "url": base, "name": "Kerala Gold Rate"},
@@ -480,7 +503,7 @@ def build_page(base, lang, city, rate, date, updated, days):
 
     # tables
     pur = "".join(
-        f"<tr><td>{k}K</td><td>₹{inr(rate * k / 22)}</td><td>₹{inr(rate * k / 22 * 8)}</td></tr>" for k in KARATS)
+        f"<tr><td>{k}K</td><td>₹{inr(rc.gram(rate, k))}</td><td>₹{inr(rc.pavan(rate, k))}</td></tr>" for k in KARATS)
     wt = ""
     for n, tag in WEIGHTS:
         gold, b = bill(rate, n)
@@ -562,7 +585,7 @@ def build_page(base, lang, city, rate, date, updated, days):
         for n, tag in (((1, ""), (2, ""), (4, ""), (5, ""), (10, ""), (20, ""), (50, ""), (100, "")) if lang == "en" else
                        ((1, ""), (2, ""), (4, ""), (8, "p1"), (10, ""), (16, "p2"), (40, "p5"), (100, ""))):
             lbl = t["wt_lbl"][tag].format(n=n)
-            rows += f"<tr><td>{lbl}</td>" + "".join(f"<td>₹{inr(rate * n * k / 22)}</td>" for k in (22, 24, 18)) + "</tr>"
+            rows += f"<tr><td>{lbl}</td>" + "".join(f"<td>₹{inr(rc.weight(rate, k, n))}</td>" for k in (22, 24, 18)) + "</tr>"
         purwt_html = (f'<h2>{L["h_pw"]}</h2><div style="overflow-x:auto"><table class="rt"><tr>' + "".join(f"<th>{c_}</th>" for c_ in L["pw_cols"]) +
                       f'</tr>{rows}</table></div><p class="small">{L["pw_note"]}</p>')
         # C) a year ago
@@ -639,7 +662,7 @@ def build_page(base, lang, city, rate, date, updated, days):
                      'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c){if([18,21,22,24].indexOf(c.k)>-1)CX.k=c.k;if(U[c.u])CX.u=c.u;if(c.m>=0&&c.m<=100)CX.m=c.m;CX.g=c.g!==false}}catch(e){}'
                      'function $(i){return document.getElementById(i)}function fm(v){return"₹"+Math.round(v).toLocaleString("en-IN")}function T(s,a){return s.replace("{0}",a)}'
                      'function quick(){var q=$("cx-qp"),a=Q[CX.u],w=parseFloat($("cx-w").value),h="",i;for(i=0;i<a.length;i++)h+=\'<button type="button" data-qw="\'+a[i]+\'" aria-pressed="\'+(w===a[i])+\'">\'+a[i]+"</button>";q.innerHTML=h}'
-                     'function calc(){var pg=R*CX.k/22,w=parseFloat($("cx-w").value),u=U[CX.u],m=parseFloat($("cx-m").value),gold=pg*(w>0?w:0)*u[0],mk=gold*(m>0?m:0)/100,gs=CX.g?(gold+mk)*.03:0,K=CX.k+"K",b=document.querySelectorAll("#gcx .sg button"),i,d;'
+                     'function calc(){var pg=Math.round(R*CX.k/22),w=parseFloat($("cx-w").value),u=U[CX.u],m=parseFloat($("cx-m").value),gold=pg*(w>0?w:0)*u[0],mk=gold*(m>0?m:0)/100,gs=CX.g?(gold+mk)*.03:0,K=CX.k+"K",b=document.querySelectorAll("#gcx .sg button"),i,d;'
                      'for(i=0;i<b.length;i++){d=b[i].getAttribute("data-cx");b[i].setAttribute("aria-pressed",String(d==="k"+CX.k||d==="u"+CX.u||(d==="gy"&&CX.g)||(d==="gn"&&!CX.g)))}'
                      '$("cx-uu").textContent=u[1];quick();$("cx-t0").textContent=T(L.rate,K);$("cx-v0").textContent=fm(pg);$("cx-t1").textContent=T(L.gold,K);$("cx-v1").textContent=fm(gold);'
                      '$("cx-t2").textContent=T(L.making,m>0?m:0);$("cx-v2").textContent=fm(mk);$("cx-t3").textContent=L.gst;$("cx-v3").textContent=CX.g?fm(gs):"–";$("cx-v4").textContent=fm(gold+mk+gs)}'
@@ -663,7 +686,7 @@ def build_page(base, lang, city, rate, date, updated, days):
                     f'<p>{t["pur_note"]}</p>'
                     '<script>(function(){var R=' + str(int(round(rate))) + ',b=document.querySelectorAll("#kp .sg button"),n=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});'
                     'function s(k){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(+b[i].getAttribute("data-k")===k));'
-                    'var g=R*k/22;document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
+                    'var g=Math.round(R*k/22);document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
                     'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c&&(c.k===24||c.k===18))s(c.k)}catch(e){}'
                     'document.getElementById("kp").addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("button");if(!x)return;var k=+x.getAttribute("data-k");s(k);'
                     'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"{}")||{};c.k=k;localStorage.setItem("kgr_cx",JSON.stringify(c))}catch(e){}})})();</script>')
@@ -852,8 +875,8 @@ def home_rates_html(rate, r18, date, days):
     """Static (no JavaScript) tables for the home page: all karats today and the last 10 days of the 22K rate."""
     # one source value (the 22K rate): 24K and 18K are worked out from it and rounded to a whole-rupee gram rate,
     # and pavan / 10 g are multiples of that rounded gram rate, so the table agrees with the meta description and JS
-    r24 = round(rate * 24 / 22)
-    r18 = round(rate * 18 / 22)
+    r24 = round(rc.gram(rate, 24))
+    r18 = round(rc.gram(rate, 18))
     rows = ""
     ds = sorted(days.items())
     prev = [v for d_, v in ds if d_ < date]
@@ -863,7 +886,7 @@ def home_rates_html(rate, r18, date, days):
         """small up/down note against the previous saved day (same rounding as today's rate)"""
         if pv22 is None:
             return ""
-        df = r - round(pv22 * k / 22)
+        df = r - rc.gram(pv22, k)
         if df == 0:
             return ""
         return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
@@ -945,7 +968,7 @@ def home_daily_update(rate, date, days, gdata=None):
     ds = sorted((d_, v) for d_, v in days.items() if d_ <= date)
     if len(ds) < 3:
         return ""
-    r24, r18 = round(rate * 24 / 22), round(rate * 18 / 22)
+    r24, r18 = round(rc.gram(rate, 24)), round(rc.gram(rate, 18))
     pd_, pv = ds[-2]
     dd = rate - pv
     last7, last30 = ds[-7:], ds[-30:]

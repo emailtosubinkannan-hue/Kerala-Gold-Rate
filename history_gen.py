@@ -1,5 +1,6 @@
 """Builds gold-rate-history.html: Kerala 22K price history from the saved daily rates in data.json."""
 import html
+import ratecalc as rc
 import json
 from datetime import date as _date, timedelta
 
@@ -28,7 +29,7 @@ def csv(days):
     """Every saved day as a CSV file that anyone can download and use."""
     lines = ["date,22k_per_gram_inr,22k_per_pavan_inr,24k_per_gram_inr,18k_per_gram_inr"]
     for d, v in sorted(days.items()):
-        lines.append(f"{d},{v},{v * 8},{round(v / 22 * 24)},{round(v / 22 * 18)}")
+        lines.append(f"{d},{v},{v * 8},{rc.gram(v, 24)},{rc.gram(v, 18)}")
     return "\n".join(lines) + "\n"
 
 

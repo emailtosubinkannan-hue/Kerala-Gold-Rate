@@ -334,7 +334,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     local_html = "".join(f"<li><strong>{a}</strong> {esc(b)}</li>" for a, b in local)
     src_html = f'<p class="small">{src_lbl}: <a href="{src_u}" rel="noopener" target="_blank">{esc(src_t)}</a></p>'
     hero = (f'<section class="phero"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="phero-in">\n'
-            f'<h1>{h1}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_html(updated, lang)}\n'
+            f'<h1>{h1}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_gulf_html(updated, lang, calc["gdate"], calc["src"], fk, usd)}\n'
             f'<div class="rate-card"><div><span class="rk">{rk1}</span><span class="rv">{cur} {_nd(l22, dec)}</span></div>'
             f'<div><span class="rk">{rk2}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n<p class="small">{hero_note}</p>\n</div></section>\n')
     cust_intro = ("ഒരു വർഷത്തിലധികം വിദേശത്ത് താമസിച്ചവർക്ക് സ്ത്രീകൾക്ക് 40 ഗ്രാം, പുരുഷന്മാർക്ക് 20 ഗ്രാം വരെ ആഭരണങ്ങൾ തീരുവയില്ലാതെ കൊണ്ടുവരാം. അധികമുള്ളത് വെളിപ്പെടുത്തി തീരുവ അടയ്ക്കണം. താഴെ കണക്കാക്കി നോക്കൂ."

@@ -3,6 +3,7 @@
   will-gold-rate-increase-in-kerala.html    "will the gold rate increase in Kerala" - what the recent data shows, no forecast
 Every number comes from the rate history; nothing is invented."""
 import html
+import ratecalc as rc
 from datetime import date as _date, timedelta
 
 import extra_gen as eg
@@ -41,7 +42,7 @@ def _article(base, slug, title, desc, updated):
 # ------------------------------------------------------------------ 1 gram 22K
 def gram(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
-    g24, g18 = pg.inr(rate * 24 / 22), pg.inr(rate * 18 / 22)
+    g24, g18 = pg.inr(rc.gram(rate, 24)), pg.inr(rc.gram(rate, 18))
     dl = pg.dlabel(date, "en")
     title = f"1 Gram Gold Rate in Kerala Today: 22K ₹{g} | 24K ₹{g24}"
     desc = (f"1 gram gold rate in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g prices and the bill with GST.")
@@ -58,7 +59,7 @@ def gram(base, rate, date, updated, days):
         gold, b = pg.bill(rate, n)
         lab = f"{n:g} gram" + ("" if n == 1 else "s") + (" (1 pavan)" if n == 8 else "")
         rows += f"<tr><td>{lab}</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
-    pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rate * k / 22)}</td><td>₹{pg.inr(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rc.gram(rate, k))}</td><td>₹{pg.inr(rc.pavan(rate, k))}</td></tr>" for k in (22, 24, 18))
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -68,7 +69,7 @@ def gram(base, rate, date, updated, days):
         ch = "–" if not df else ("+" if df > 0 else "−") + "₹" + pg.inr(abs(df))
         hist += f"<tr><td>{pg.dlabel(d_, 'en')}</td><td>₹{pg.inr(v)}</td><td>{ch}</td></tr>"
     b1 = pg.bill(rate, 1)[1]
-    b24 = pg.bill(rate * 24 / 22, 1)[1]
+    b24 = pg.bill(rc.gram(rate, 24), 1)[1]
     faqs = [
         ("What is the price of 1 gm gold in Kerala today?",
          f"On {dl}, 1 gm (1 gram) of gold in Kerala is ₹{g} for 22K, ₹{g24} for 24K and ₹{g18} for 18K. These rates are for the gold alone, before making charges and GST."),

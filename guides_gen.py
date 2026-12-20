@@ -1,6 +1,7 @@
 """Original buying guides for Kerala gold shoppers, built with today's real rate so the worked examples stay current.
 guide-* pages plus the hub gold-guides.html. Plain facts only: nothing here is invented data."""
 import html
+import ratecalc as rc
 import json
 
 import blog_gen as bg
@@ -170,7 +171,7 @@ def g3(base, rate, date, updated):
           (18, "75% (750)", "Diamond and studded jewellery"), (14, "58.5% (585)", "Light everyday pieces")]
     rows = []
     for k, pur, use in ks:
-        r = rate * k / 22
+        r = rc.gram(rate, k)
         rows.append(f"<tr><td>{k}K</td><td>{pur}</td><td>₹{pg.inr(r)}</td><td>₹{pg.inr(r * 8)}</td><td>{use}</td></tr>")
     table = eg._table(rows, ["Karat", "Purity", "Per gram", "Per pavan", "Usually used for"], "sm m")
     faqs = [
@@ -183,7 +184,7 @@ def g3(base, rate, date, updated):
         ("How can I check purity?",
          "Look for the BIS hallmark with the purity (for example 22K916) and the 6-character HUID, and keep the invoice. Any jeweller can verify a hallmarked piece."),
         ("How is the 24K and 18K rate worked out from the 22K rate?",
-         f"Multiply by the purity ratio. 24K = 22K rate × 24 ÷ 22 and 18K = 22K rate × 18 ÷ 22. At ₹{pg.inr(rate)} for 22K, that gives about ₹{pg.inr(rate * 24 / 22)} for 24K and ₹{pg.inr(rate * 18 / 22)} for 18K."),
+         f"Multiply by the purity ratio. 24K = 22K rate × 24 ÷ 22 and 18K = 22K rate × 18 ÷ 22. At ₹{pg.inr(rate)} for 22K, that gives about ₹{pg.inr(rc.gram(rate, 24))} for 24K and ₹{pg.inr(rc.gram(rate, 18))} for 18K."),
     ]
     node, faq_html = eg._faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › <a href="{HUB}">Gold guides</a> › 22K, 916, 24K and 18K</p>
@@ -435,7 +436,7 @@ def pavan(base, rate, date, updated, days):
     for lbl, n in (("¼ pavan", 2), ("½ pavan", 4), ("1 pavan", 8), ("1½ pavan", 12), ("2 pavan", 16), ("2½ pavan", 20), ("3 pavan", 24), ("4 pavan", 32), ("5 pavan", 40), ("10 pavan", 80), ("15 pavan", 120), ("20 pavan", 160), ("25 pavan", 200), ("50 pavan", 400)):
         gold, b = pg.bill(rate, n)
         rows += f"<tr><td>{lbl} ({n} g)</td><td>₹{pg.inr(gold)}</td><td>₹{pg.inr(b)}</td></tr>"
-    pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rate * k / 22)}</td><td>₹{pg.inr(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    pur = "".join(f"<tr><td>{k}K</td><td>₹{pg.inr(rc.gram(rate, k))}</td><td>₹{pg.inr(rc.pavan(rate, k))}</td></tr>" for k in (22, 24, 18))
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -475,7 +476,7 @@ def pavan(base, rate, date, updated, days):
         ("How many grams is 1 pavan?", "One pavan is 8 grams. It is also spelled pavan, pawan or pawn, and in English it is called a sovereign (8 g in this sense), so 1 sovereign of gold in Kerala means the same 8 grams."),
         ("What is the price of half a pavan?", f"Half a pavan is 4 grams. On {pg.dlabel(date, 'en')} that is ₹{pg.inr(rate * 4)} for the gold alone in 22K."),
         ("What is the price of 1 pavan in 24K and 18K?",
-         f"On {pg.dlabel(date, 'en')}, 1 pavan of 24K gold is ₹{pg.inr(rate * 24 / 22 * 8)} and 1 pavan of 18K gold is ₹{pg.inr(rate * 18 / 22 * 8)}."),
+         f"On {pg.dlabel(date, 'en')}, 1 pavan of 24K gold is ₹{pg.inr(rc.pavan(rate, 24))} and 1 pavan of 18K gold is ₹{pg.inr(rc.pavan(rate, 18))}."),
         ("Why is my jeweller's price for a pavan higher than this?",
          "The rate here is for the gold alone. A jewellery bill also has the making charge, 3% GST and sometimes a deduction for stones or wastage."),
         ("Is the pavan rate the same in Kochi, Thrissur and Kozhikode?",

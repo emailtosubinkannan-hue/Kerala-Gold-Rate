@@ -13,6 +13,7 @@ otherwise it is the GitHub Pages address. Run `python3 seo.py` after adding or
 changing CNAME. update_rates.py calls refresh() after every new rate.
 """
 import html
+import ratecalc as rc
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -129,7 +130,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
     g, p = inr(rate), inr(rate * 8)
     if ml:
         t = pages_gen.TX["ml"]
-        f = {"d": pages_gen.dlabel(date, "ml"), "g": g, "p": p, "g24": inr(rate * 24 / 22), "g18": inr(rate * 18 / 22)}
+        f = {"d": pages_gen.dlabel(date, "ml"), "g": g, "p": p, "g24": inr(rc.gram(rate, 24)), "g18": inr(rc.gram(rate, 18))}
         title, desc = t["home_title"].format(**f), t["home_desc"].format(**f)
         url, pre, loc, alt_loc, inlang = base + "ml/", "../", "ml_IN", "en_IN", "ml-IN"
         img_alt = f"ഇന്നത്തെ കേരള സ്വർണവില ({pages_gen.dlabel(date, 'ml')}): 22K ഒരു പവൻ ₹{p}, ഗ്രാമിന് ₹{g}"
@@ -137,9 +138,9 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
     else:
         title = f"Kerala Gold Rate Today {date_short(date)}: 22 Carat ₹{g}/g | AKGSMA"
         desc = (f"AKGSMA-based Kerala gold rate today ({' '.join(label(date).split()[:2])}): 22 carat ₹{g}/g, pavan ₹{p}. "
-                f"24 carat ₹{inr(round(rate * 24 / 22))}, 18 carat ₹{inr(round(rate * 18 / 22))} per gram. Updated daily. Charts, calculator.")
+                f"24 carat ₹{inr(round(rc.gram(rate, 24)))}, 18 carat ₹{inr(round(rc.gram(rate, 18)))} per gram. Updated daily. Charts, calculator.")
         url, pre, loc, alt_loc, inlang = base, "", "en_IN", "ml_IN", "en-IN"
-        img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rate * 24 / 22)}/g, 18K ₹{inr(rate * 18 / 22)}/g"
+        img_alt = f"Kerala gold rate today ({pages_gen.dlabel(date, 'en')}): 1 pavan 22K ₹{p}, 22K ₹{g}/g, 24K ₹{inr(rc.gram(rate, 24))}/g, 18K ₹{inr(rc.gram(rate, 18))}/g"
         site_desc = "Today's 22K gold rate in Kerala per gram and per pavan, with charts and a buying guide."
     faq_ld = [{"@type": "Question", "name": q,
                "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in (faqs or FAQ)]

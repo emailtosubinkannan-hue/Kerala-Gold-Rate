@@ -11,6 +11,7 @@ Secrets (GitHub): IG_ACCESS_TOKEN, IG_USER_ID.  Optional: IG_API_HOST (default g
 IG_API_VERSION (default v23.0), REEL_VARIANT (female or male, default female).
 """
 import base64, datetime as dt, io, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import ratecalc as rc
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -223,12 +224,12 @@ def build_story(day):
         chip, col = f"\u25bc \u20b9{inr(-diff)} down from yesterday", "#ff9a8a"
     else:
         chip, col = "No change from yesterday", "#e9d7a8"
-    g18 = t.get("r18") or round(g * 18 / 22)
+    g18 = t.get("r18") or rc.gram(g, 18)
     b64 = lambda p: base64.b64encode(open(p, "rb").read()).decode()
     html = (STORY_HTML.replace("__BG__", b64("hero-pattern.jpg")).replace("__COIN__", b64("icon-192.png"))
             .replace("__PAVAN__", "\u20b9" + inr(g * 8)).replace("__CHIP__", chip).replace("__CHIPC__", col)
             .replace("__DATE__", f"{date.day} {date.strftime('%b %Y')}")
-            .replace("__G22__", "\u20b9" + inr(g)).replace("__G24__", "\u20b9" + inr(g * 24 / 22)).replace("__G18__", "\u20b9" + inr(g18)))
+            .replace("__G22__", "\u20b9" + inr(g)).replace("__G24__", "\u20b9" + inr(rc.gram(g, 24))).replace("__G18__", "\u20b9" + inr(g18)))
     fn = f"social/kerala-gold-rate-story-{day}.jpg"
     with sync_playwright() as p:
         b = p.chromium.launch()

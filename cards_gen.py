@@ -2,6 +2,7 @@
 Used as og:image / twitter:image, as a visible image on district pages (Google Images) and in the image sitemap.
 Needs Pillow. Output is deterministic, so git only sees a change when the rate or date changes."""
 import os
+import ratecalc as rc
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +64,7 @@ def card(name, rate, r18, date, prev):
         diff = (rate - prev) * 8
         txt = ("Up" if diff > 0 else "Down") + f" ₹{_inr(abs(diff))} per pavan vs yesterday" if diff else "Same as yesterday"
         d.text((72, 474), txt, font=_font("SemiBold", 28), fill=(143, 221, 164) if diff >= 0 else (244, 156, 140))
-    chips = [("22K per gram", rate), ("24K per gram", rate * 24 / 22), ("18K per gram", r18 or rate * 18 / 22)]
+    chips = [("22K per gram", rate), ("24K per gram", rc.gram(rate, 24)), ("18K per gram", r18 or rc.gram(rate, 18))]
     x = 720
     for i, (lab, val) in enumerate(chips):
         top = 262 + i * 100

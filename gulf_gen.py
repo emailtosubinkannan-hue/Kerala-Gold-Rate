@@ -2,6 +2,7 @@
 Built from the saved Gulf shop rates and USD/INR in global.json plus today's Kerala rate. Nothing is invented:
 if the Gulf data is missing the pages are simply not written."""
 import re
+import ratecalc as rc
 import html
 import json
 
@@ -55,7 +56,7 @@ CUR_NAME = {"AED": ("🇦🇪", "UAE Dirham", "യുഎഇ ദിർഹം"), "
 def _compare_card(lang, rows, rate, usd, fk, gd, pre=None):
     """One compact tool: pick country, karat and weight; see the Gulf shop price, the Kerala price in the same currency and the gap."""
     ml = lang == "ml"
-    r24 = round(rate * 24 / 22)
+    r24 = rc.gram(rate, 24)
     data = {x["cur"]: {"n": CUR_NAME[x["cur"]][0] + " " + CUR_NAME[x["cur"]][2 if ml else 1], "d": x["dec"],
                        "g": [round(x["l22"], 4), round(x["l24"], 4)], "k": [round(rate / usd * x["peg"], 6), round(r24 / usd * x["peg"], 6)],
                        "i": [round(x["l22"] * usd / x["peg"], 4), round(x["l24"] * usd / x["peg"], 4)]} for x in rows}
@@ -212,7 +213,7 @@ def _build(lang, base, rate, date, updated, c):
         short = (f"UAE 22K is about ₹{pg.inr(ae['inr'] * 8)} per pavan against ₹{pg.inr(rate * 8)} in Kerala: "
                  f"about ₹{pg.inr(diff_p)} ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'}.")
     hero = (f'<section class="phero"><span class="gems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="phero-in">\n'
-            f'<h1>{h_intro}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_html(updated, lang)}\n'
+            f'<h1>{h_intro}</h1>\n<p class="lead">{esc(short)}</p>\n{pg.stamp_gulf_html(updated, lang, c["gdate"], c["src"], fk, usd)}\n'
             f'<div class="rate-card"><div><span class="rk">{"യുഎഇ 22K ഗ്രാമിന്" if ml else "UAE 22K per gram"}</span><span class="rv">AED {ae["l22"]:,.2f}</span></div>'
             f'<div><span class="rk">{"കേരളം 22K ഗ്രാമിന്" if ml else "Kerala 22K per gram"}</span><span class="rv">₹{pg.inr(rate)}</span></div></div>\n'
             f'<p class="small">{"സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്." if ml else "Gold value only. Making charges, VAT, GST and duties are extra."}</p>\n</div></section>\n')

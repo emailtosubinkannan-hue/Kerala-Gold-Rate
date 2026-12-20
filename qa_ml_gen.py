@@ -1,5 +1,6 @@
 """Malayalam versions of the two question pages in qa_gen (written for ml/). Same numbers and facts as the English pages."""
 import html
+import ratecalc as rc
 from datetime import date as _date
 
 import extra_gen as eg
@@ -32,7 +33,7 @@ def _art(base, slug, title, desc, updated):
 
 def gram(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
-    g24, g18 = pg.inr(rate * 24 / 22), pg.inr(rate * 18 / 22)
+    g24, g18 = pg.inr(rc.gram(rate, 24)), pg.inr(rc.gram(rate, 18))
     dl = D(date)
     title = f"1 ഗ്രാം 22K സ്വർണവില ഇന്ന് കേരളത്തിൽ: ₹{g} (22 കാരറ്റ്)"
     desc = f"{dl}: കേരളത്തിൽ 1 ഗ്രാം 22 കാരറ്റ് (22K) സ്വർണത്തിന് ₹{g}. 24K ₹{g24}, 18K ₹{g18}, 1 പവൻ ₹{pv}."
@@ -48,7 +49,7 @@ def gram(base, rate, date, updated, days):
         gold, b = pg.bill(rate, n)
         lab = f"{n} ഗ്രാം" + (" (1 പവൻ)" if n == 8 else "")
         rows += f"<tr><td>{lab}</td><td>{R(gold)}</td><td>{R(b)}</td></tr>"
-    pur = "".join(f"<tr><td>{k}K</td><td>{R(rate * k / 22)}</td><td>{R(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    pur = "".join(f"<tr><td>{k}K</td><td>{R(rc.gram(rate, k))}</td><td>{R(rc.pavan(rate, k))}</td></tr>" for k in (22, 24, 18))
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -122,7 +123,7 @@ def pavan(base, rate, date, updated, days):
                    ("5 പവൻ", 40), ("10 പവൻ", 80), ("15 പവൻ", 120), ("20 പവൻ", 160), ("25 പവൻ", 200), ("50 പവൻ", 400)):
         gold, b = pg.bill(rate, n)
         rows += f"<tr><td>{lbl} ({n} ഗ്രാം)</td><td>{R(gold)}</td><td>{R(b)}</td></tr>"
-    pur = "".join(f"<tr><td>{k}K</td><td>{R(rate * k / 22)}</td><td>{R(rate * k / 22 * 8)}</td></tr>" for k in (22, 24, 18))
+    pur = "".join(f"<tr><td>{k}K</td><td>{R(rc.gram(rate, k))}</td><td>{R(rc.pavan(rate, k))}</td></tr>" for k in (22, 24, 18))
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
@@ -139,7 +140,7 @@ def pavan(base, rate, date, updated, days):
          "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഇംഗ്ലീഷിൽ ഇതിനെ സോവറിൻ (sovereign) എന്നും പവൻ, പവൺ, pawan, pawn എന്നും എഴുതാറുണ്ട്; 1 സോവറിൻ സ്വർണം എന്നാൽ കേരളത്തിൽ അതേ 8 ഗ്രാം തന്നെ."),
         ("ഒരു പവൻ സ്വർണം എങ്ങനെ കണക്കാക്കാം?", f"ഗ്രാം നിരക്കിനെ 8 കൊണ്ട് ഗുണിക്കുക: ₹{g} × 8 = ₹{pv} ({dl})."),
         ("അര പവന് ഇന്ന് എത്രയാണ് വില?", f"അര പവൻ എന്നാൽ 4 ഗ്രാം. {dl}-ന് 22K സ്വർണത്തിന് ₹{pg.inr(rate * 4)} (സ്വർണത്തിന്റെ വില മാത്രം)."),
-        ("24K, 18K സ്വർണത്തിൽ 1 പവന് എത്രയാണ്?", f"{dl}-ന് 1 പവൻ 24K സ്വർണത്തിന് ₹{pg.inr(rate * 24 / 22 * 8)}, 18K സ്വർണത്തിന് ₹{pg.inr(rate * 18 / 22 * 8)}."),
+        ("24K, 18K സ്വർണത്തിൽ 1 പവന് എത്രയാണ്?", f"{dl}-ന് 1 പവൻ 24K സ്വർണത്തിന് ₹{pg.inr(rc.pavan(rate, 24))}, 18K സ്വർണത്തിന് ₹{pg.inr(rc.pavan(rate, 18))}."),
         ("ജ്വല്ലറി പറയുന്ന പവൻ വില ഇവിടത്തെക്കാൾ കൂടുതലാകുന്നത് എന്തുകൊണ്ട്?",
          "ഇവിടെ കാണിക്കുന്നത് സ്വർണത്തിന്റെ വില മാത്രമാണ്. ആഭരണ ബില്ലിൽ പണിക്കൂലി, 3% ജിഎസ്ടി, ചിലപ്പോൾ കല്ലുകൾക്കോ വേസ്റ്റേജിനോ ഉള്ള കിഴിവും ഉണ്ടാകും."),
         ("കൊച്ചി, തൃശൂർ, കോഴിക്കോട് എന്നിവിടങ്ങളിൽ പവൻ വില ഒന്നുതന്നെയാണോ?",

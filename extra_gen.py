@@ -211,7 +211,7 @@ def dubai(base, rate, date, updated, g, days=None):
     main = f"""<p class="crumb"><a href="./">Home</a> › Gold rate Dubai vs Kerala</p>
 <h1>Gold Rate Dubai vs Kerala Today</h1>
 <p class="lead">{esc(lead)}</p>
-{pg.stamp_html(updated, "en")}
+{pg.stamp_gulf_html(updated, "en", gdate, gulf.get("src", ""), fk, usd)}
 
 <h2>22K gold in the Gulf, in rupees</h2>
 {_table(rows, ["Country", "Per gram (local)", "Per gram (₹)", "Per pavan (₹)", "Against Kerala (per pavan)"], "sm m")}
