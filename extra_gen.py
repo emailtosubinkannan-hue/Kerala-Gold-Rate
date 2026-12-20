@@ -264,7 +264,7 @@ def methodology(base, rate, date, updated):
 <p class="lead">This page explains, in plain steps, where each number on the site comes from, how the 24K, 18K and pavan figures are worked out, what the dates on a page mean, and what to do if you find a mistake. For the full list of sources see <a href="about.html#sources">About</a>.</p>
 
 <h2>1. One source rate: the 22K board rate</h2>
-<p>The Kerala 22K rate per gram is the daily board rate announced by the All Kerala Gold &amp; Silver Merchants Association (AKGSMA). When the AKGSMA page shows today's date, we use it and mark the rate as verified. Until then we show the latest rate reported by public Kerala gold-rate websites, and replace it when AKGSMA posts. Every other karat and weight is worked out from this one number, so all pages use the same rate.</p>
+<p>The Kerala 22K rate per gram is the daily board rate announced by the All Kerala Gold &amp; Silver Merchants Association (AKGSMA; see <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>). When the AKGSMA page shows today's date, we use it and mark the rate as verified. Until then we show the latest rate reported by public Kerala gold-rate websites, and replace it when AKGSMA posts. Every other karat and weight is worked out from this one number, so all pages use the same rate.</p>
 
 <h2>2. Karats, grams and pavan</h2>
 <ol class="list">
@@ -305,9 +305,77 @@ def methodology(base, rate, date, updated):
     return _page(base, METHOD_SLUG, title, desc, updated, [], "How we calculate", main)
 
 
+AKGSMA_SLUG = "akgsma-gold-rate-today.html"
+DATA = {}
+
+
+def akgsma(base, rate, date, updated, days):
+    """Dedicated page for the 'AKGSMA gold rate today' search: today's board rate, how it is checked, and the day-by-day record."""
+    slots = DATA.get("slots", {}) or {}
+    today = DATA.get("today", {}) or {}
+    verified = bool(today.get("v")) and today.get("date") == date
+    ds = sorted(slots)[-10:][::-1]
+    if len(ds) < 5:
+        return None
+    all30 = sorted(slots)[-30:]
+    moved = sum(1 for d in all30 if len({v for k, v in slots[d].items() if k in ("m", "a", "e")}) > 1)
+    g8, g10 = rate * 8, rate * 10
+    title = f"AKGSMA Gold Rate Today: Kerala 22K ₹{pg.inr(rate)}/g, Pavan ₹{pg.inr(g8)}"
+    desc = (f"AKGSMA gold rate today ({pg.dlabel(date, 'en')}): 22K ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} per pavan. "
+            "How the board rate is checked and the last 10 days, check by check.")
+    status = ("This is today's AKGSMA board rate, read from the AKGSMA rate page." if verified else
+              "AKGSMA had not posted a board rate for today when we last checked, so the rate shown is the latest from public Kerala gold-rate websites. It switches to the AKGSMA board rate once AKGSMA posts it.")
+    lead = (f"The AKGSMA 22K gold rate in Kerala for {pg.dlabel(date, 'en')} is ₹{pg.inr(rate)} per gram, which is ₹{pg.inr(g8)} for one pavan (8 g) "
+            f"and ₹{pg.inr(g10)} for 10 g. {status}")
+    rows = []
+    for d in ds:
+        sl = slots[d]
+        cell = lambda k: f"₹{pg.inr(sl[k])}" if sl.get(k) else "–"
+        last = sl.get("e") or sl.get("a") or sl.get("m")
+        rows.append(f"<tr><td>{pg.dlabel(d, 'en')}</td><td>{cell('m')}</td><td>{cell('a')}</td><td>{cell('e')}</td><td>₹{pg.inr(last * 8)}</td></tr>")
+    faqs = [
+        ("What is the AKGSMA gold rate?",
+         "AKGSMA is the All Kerala Gold & Silver Merchants Association. It publishes a daily board rate for 22 carat gold per gram and per pavan, "
+         "which many Kerala jewellers use as their reference. This site is independent and not connected to AKGSMA."),
+        ("What is the AKGSMA gold rate today?",
+         f"On {pg.dlabel(date, 'en')} the 22K rate is ₹{pg.inr(rate)} per gram and ₹{pg.inr(g8)} per pavan. " + status),
+        ("Is the AKGSMA rate the same in Kochi, Kozhikode and Thiruvananthapuram?",
+         "AKGSMA announces one rate for the state, so the district pages on this site show the same board rate. Your jeweller's own counter rate, making charge and GST can still differ."),
+        ("Can the AKGSMA rate change during the day?",
+         f"Yes. In the last {len(all30)} days we saved, the rate changed within the day on {moved}. The table above shows each check, so you can see the moves."),
+        ("What if AKGSMA has not posted today's rate yet?",
+         "Until AKGSMA posts its board rate for the day, this site shows the latest rate from public Kerala gold-rate websites and says so. When the AKGSMA rate appears it replaces that figure, and the day's history is updated."),
+        ("Does AKGSMA publish a 24K rate?",
+         "The board rate we track is the 22K (916) rate. The 24K and 18K values on this site are worked out from it with the formula on the method page, so they are estimates, not AKGSMA quotes."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › AKGSMA gold rate today</p>
+<h1>AKGSMA Gold Rate Today (Kerala)</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>Today's AKGSMA board rate (22K)</h2>
+{_table([f"<tr><td>1 gram</td><td>₹{pg.inr(rate)}</td></tr>", f"<tr><td>1 pavan (8 g)</td><td>₹{pg.inr(g8)}</td></tr>", f"<tr><td>10 grams</td><td>₹{pg.inr(g10)}</td></tr>"], ["Weight", "22K rate"])}
+<p class="small">Per-gram rate rounded to the whole rupee; pavan and 10 g are the per-gram rate times 8 and 10. 24K and 18K are worked out from 22K, see <a href="{METHOD_SLUG}">how we calculate</a>.</p>
+
+<h2>AKGSMA gold rate, last 10 days</h2>
+{_table(rows, ["Date", "Before noon", "12 to 5 pm", "After 5 pm", "Pavan at last check"], "sm m")}
+<p class="small">22K per gram at each of our checks (India time). A dash means no check was saved in that period. These are our check times, not AKGSMA announcement times.</p>
+
+<h2>How to use the AKGSMA rate for a jewellery bill</h2>
+<p>Gold value is the rate times the weight. Add the making charge your jeweller quotes, then 3% GST on the total. For one pavan today at a 10% making charge: gold ₹{pg.inr(g8)}, making ₹{pg.inr(round(g8 * 0.10))}, GST ₹{pg.inr(round((g8 + round(g8 * 0.10)) * 0.03))}, total about ₹{pg.inr(g8 + round(g8 * 0.10) + round((g8 + round(g8 * 0.10)) * 0.03))}. Use the <a href="./#s-calc">jewellery price calculator</a> for other weights and charges.</p>
+
+<div class="box"><a class="btn" href="./">See today's full gold rate</a><p class="small">22K, 24K and 18K rates, charts and the calculator.</p></div>
+
+<h2>Questions about the AKGSMA gold rate</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-history.html">Kerala gold rate history</a> · <a href="highest-gold-rate-kerala.html">Highest gold rate in Kerala</a> · <a href="{METHOD_SLUG}">How we calculate</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
+    return _page(base, AKGSMA_SLUG, title, desc, updated, [node], "AKGSMA gold rate today", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days))):
         if page:
             out[slug] = page
     return out

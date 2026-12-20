@@ -509,6 +509,7 @@ def refresh(data=None):
             gdata = json.load(f)
     except (OSError, ValueError):
         gdata = {}
+    extra_gen.DATA = data
     extra = extra_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata)
     extra.update(guides_gen.all_pages(base, rate, date, updated, data.get("days", {})))
     extra.update(guides_ml_gen.all_pages(base, rate, date, updated))
