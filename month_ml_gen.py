@@ -59,18 +59,18 @@ def build(base, ym, days, rate, date, updated):
     url = base + "ml/" + slug
 
     title = f"{label} കേരള സ്വർണവില: ദിവസേനയുള്ള 22K പവൻ നിരക്ക്"
-    desc = (f"{label} മാസത്തെ കേരള 22K സ്വർണവില{sofar}: പവന് {R(lo_v * 8)} മുതൽ {R(hi_v * 8)} വരെ, ശരാശരി {R(avg * 8)}. "
+    desc = (f"{label} മാസത്തെ കേരള 22K സ്വർണവില{sofar}: പവന് {R(lo_v * 8)} മുതൽ {R(hi_v * 8)} വരെ, ശരാശരി {R(mg._ap(avg))}. "
             f"ഓരോ ദിവസത്തെയും ഗ്രാം, പവൻ വില പട്ടിക.")
     h1 = f"{label} മാസത്തെ കേരള സ്വർണവില"
     trend = "കൂടി" if last_v > first_v else "കുറഞ്ഞു" if last_v < first_v else "മാറ്റമില്ലാതെ തുടർന്നു"
     lead = (f"{label} മാസത്തിൽ{sofar} കേരളത്തിലെ 22K സ്വർണവില ഏറ്റവും കുറഞ്ഞത് {D(lo_d)}-ന് പവന് {R(lo_v * 8)}, ഏറ്റവും കൂടിയത് {D(hi_d)}-ന് "
-            f"പവന് {R(hi_v * 8)}. ശരാശരി പവന് {R(avg * 8)}. "
+            f"പവന് {R(hi_v * 8)}. ശരാശരി പവന് {R(mg._ap(avg))}. "
             + (f"{D(first_d)}-ലെ {R(first_v * 8)}-ൽ നിന്ന് {D(last_d)}-ന് {R(last_v * 8)} ആയി; വില {_pct(last_v, first_v) + ' ' if last_v != first_v else ''}{trend}." if len(pts) > 1 else ""))
 
     rows = [("തുടക്കം", D(first_d), first_v), ("ഇപ്പോഴത്തെ" if partial else "അവസാനം", D(last_d), last_v),
             ("ഏറ്റവും കൂടിയത്", D(hi_d), hi_v), ("ഏറ്റവും കുറഞ്ഞത്", D(lo_d), lo_v)]
     sum_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{R(v)}</td><td>{R(v * 8)}</td></tr>" for a, b, v in rows)
-    sum_rows += f"<tr><td>ശരാശരി</td><td>{len(pts)} ദിവസം</td><td>{R(avg)}</td><td>{R(avg * 8)}</td></tr>"
+    sum_rows += f"<tr><td>ശരാശരി</td><td>{len(pts)} ദിവസം</td><td>{R(avg)}</td><td>{R(mg._ap(avg))}</td></tr>"
     if up and down:
         sum_rows += (f"<tr><td>ഒറ്റദിവസത്തെ വലിയ വർധന</td><td>{D(up[1])}</td><td>{_signed(up[0])}</td><td>{_signed(up[0] * 8)}</td></tr>"
                      f"<tr><td>ഒറ്റദിവസത്തെ വലിയ കുറവ്</td><td>{D(down[1])}</td><td>{_signed(down[0])}</td><td>{_signed(down[0] * 8)}</td></tr>")
@@ -118,8 +118,10 @@ def build(base, ym, days, rate, date, updated):
         if seg:
             last_day = int(seg[-1][0][8:10])
             f0, l0 = seg[0][1], seg[-1][1]
-            wrows.append(f"<tr><td>{a}–{last_day if b == 31 else b}</td><td>{R(f0 * 8)}</td><td>{R(l0 * 8)}</td><td>{_signed((l0 - f0) * 8)}</td>"
-                         f"<td>{R(sum(v for _, v in seg) / len(seg) * 8)}</td></tr>")
+            nominal = min(b, mg.pg_month_days(ym))
+            cur = ym == date[:7] and last_day < nominal
+            wrows.append(f"<tr><td>{a}–{last_day if (b == 31 or cur) else nominal}{' (ഇതുവരെ)' if cur else ''}</td><td>{R(f0 * 8)}</td><td>{R(l0 * 8)}</td><td>{_signed((l0 - f0) * 8)}</td>"
+                         f"<td>{R(mg._ap(sum(v for _, v in seg) / len(seg)))}</td></tr>")
     month_avg = {m_: sum(v for d, v in allds if d[:7] == m_) / sum(1 for d, v in allds if d[:7] == m_) for m_ in ms}
     rank = sorted(month_avg, key=lambda m_: -month_avg[m_]).index(ym) + 1
     prev_ym = ms[ms.index(ym) - 1] if ms.index(ym) > 0 else None
@@ -136,7 +138,7 @@ def build(base, ym, days, rate, date, updated):
         paras.append(p1)
     if prev_ym:
         pa = month_avg[prev_ym]
-        paras.append(f"{label} മാസത്തെ ശരാശരി പവൻ വില {R(avg * 8)} ആണ്; {name(prev_ym)} മാസത്തെ ശരാശരിയായ {R(pa * 8)}-നേക്കാൾ "
+        paras.append(f"{label} മാസത്തെ ശരാശരി പവൻ വില {R(mg._ap(avg))} ആണ്; {name(prev_ym)} മാസത്തെ ശരാശരിയായ {R(mg._ap(pa))}-നേക്കാൾ "
                      f"{_pct(avg, pa)} {'കൂടുതൽ' if avg > pa else 'കുറവ്' if avg < pa else 'ഒപ്പം'}.")
     if len(ms) > 2:
         paras.append(f"ഈ സൈറ്റിൽ സൂക്ഷിച്ചിരിക്കുന്ന {len(ms)} മാസങ്ങളിൽ ശരാശരി വിലയിൽ {label} {rank}-ാം സ്ഥാനത്താണ് (1 ഏറ്റവും ഉയർന്നത്).")
@@ -144,11 +146,11 @@ def build(base, ym, days, rate, date, updated):
     if len(pts) > 1:
         story = (f"<h2>{esc(label)}: വില എങ്ങനെ മാറി</h2>" + "".join(f"<p>{esc(x)}</p>" for x in paras)
                  + _table(wrows, ["തീയതികൾ", "തുടക്കം (പവന്)", "അവസാനം (പവന്)", "മാറ്റം", "ശരാശരി (പവന്)"])
-                 + '<p class="small">ഓരോ ഭാഗത്തെയും ആദ്യത്തെയും അവസാനത്തെയും രേഖപ്പെടുത്തിയ 22K വിലകളാണ് (പവൻ = 8 ഗ്രാം).</p>')
+                 + '<p class="small">ഓരോ ഭാഗത്തെയും ആദ്യത്തെയും അവസാനത്തെയും രേഖപ്പെടുത്തിയ 22K വിലകളാണ് (പവൻ = 8 ഗ്രാം). ശരാശരി ഓരോ ദിവസത്തെയും ഒരു ബോർഡ് നിരക്ക് ഉപയോഗിച്ചാണ്; പവൻ ശരാശരി = ഗ്രാം ശരാശരി (പൂർണ രൂപയിൽ) × 8.</p>')
     faqs = [
         (f"{label} മാസത്തെ ഏറ്റവും കൂടിയ കേരള സ്വർണവില എത്ര?", f"{label} മാസത്തിൽ{sofar} 22K സ്വർണത്തിന്റെ ഏറ്റവും കൂടിയ വില {D(hi_d)}-ന് പവന് {R(hi_v * 8)} (ഗ്രാമിന് {R(hi_v)}) ആയിരുന്നു."),
         (f"{label} മാസത്തെ ഏറ്റവും കുറഞ്ഞ കേരള സ്വർണവില എത്ര?", f"{label} മാസത്തിൽ{sofar} 22K സ്വർണത്തിന്റെ ഏറ്റവും കുറഞ്ഞ വില {D(lo_d)}-ന് പവന് {R(lo_v * 8)} (ഗ്രാമിന് {R(lo_v)}) ആയിരുന്നു."),
-        (f"{label} മാസത്തെ ശരാശരി സ്വർണവില എത്ര?", f"രേഖപ്പെടുത്തിയ {len(pts)} ദിവസത്തെ ശരാശരി 22K വില പവന് {R(avg * 8)} (ഗ്രാമിന് {R(avg)}) ആണ്."),
+        (f"{label} മാസത്തെ ശരാശരി സ്വർണവില എത്ര?", f"രേഖപ്പെടുത്തിയ {len(pts)} ദിവസത്തെ ശരാശരി 22K വില പവന് {R(mg._ap(avg))} (ഗ്രാമിന് {R(avg)}) ആണ്."),
     ]
     node = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)

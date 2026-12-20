@@ -1,5 +1,6 @@
 """Builds one page per month, e.g. gold-rate-kerala-november-2026.html, from the daily 22K rates saved in data.json."""
 import html
+import ratecalc as rc
 import json
 from datetime import date as _date, timedelta
 
@@ -39,6 +40,11 @@ def _pct(a, b):
     v = (a - b) / b * 100
     d = 2 if 0 < abs(v) < 0.1 else 1  # a tiny move shows as +0.04%, not "0.0%"
     return f"{v:+.{d}f}%".replace("-", "−")
+
+
+def _ap(avg_gram):
+    """Per-pavan figure for an average: round the per-gram average once, then x 8 (same policy as ratecalc)."""
+    return rc._half_up(avg_gram) * 8
 
 
 def _signed(n):
@@ -88,11 +94,11 @@ def build(base, ym, days, rate, date, updated):
     url = base + slug(ym)
     title = f"Kerala Gold Rate {label}: Daily 22K Rate per Pavan"
     desc = (f"Kerala 22K gold rate for each day of {label}{so_far}: ₹{pg.inr(lo_v * 8)} to ₹{pg.inr(hi_v * 8)} per pavan, "
-            f"average ₹{pg.inr(avg * 8)}. Daily table per gram and pavan.")
+            f"average ₹{pg.inr(_ap(avg))}. Daily table per gram and pavan.")
     h1 = f"Kerala Gold Rate in {label}"
     trend = "rose" if last_v > first_v else "fell" if last_v < first_v else "ended where it started"
     lead = (f"In {label} the Kerala 22K gold rate{so_far} ranged from ₹{pg.inr(lo_v * 8)} per pavan on {pg.dlabel(lo_d, 'en')} "
-            f"to ₹{pg.inr(hi_v * 8)} per pavan on {pg.dlabel(hi_d, 'en')}, averaging ₹{pg.inr(avg * 8)}. "
+            f"to ₹{pg.inr(hi_v * 8)} per pavan on {pg.dlabel(hi_d, 'en')}, averaging ₹{pg.inr(_ap(avg))}. "
             + (f"The rate {trend}" + (f" by {_pct(last_v, first_v).lstrip('+−')}" if last_v != first_v else "")
                + f", from ₹{pg.inr(first_v * 8)} on {pg.dlabel(first_d, 'en')} to ₹{pg.inr(last_v * 8)} on {pg.dlabel(last_d, 'en')}." if len(pts) > 1 else ""))
     rows = [
@@ -102,7 +108,7 @@ def build(base, ym, days, rate, date, updated):
         ("Lowest", pg.dlabel(lo_d, "en"), lo_v),
     ]
     sum_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>₹{pg.inr(v)}</td><td>₹{pg.inr(v * 8)}</td></tr>" for a, b, v in rows)
-    sum_rows += f"<tr><td>Average</td><td>{len(pts)} days</td><td>₹{pg.inr(avg)}</td><td>₹{pg.inr(avg * 8)}</td></tr>"
+    sum_rows += f"<tr><td>Average</td><td>{len(pts)} days</td><td>₹{pg.inr(avg)}</td><td>₹{pg.inr(_ap(avg))}</td></tr>"
     if up and down:
         sum_rows += (f"<tr><td>Biggest one-day rise</td><td>{pg.dlabel(up[1], 'en')}</td><td>{_signed(up[0])}</td><td>{_signed(up[0] * 8)}</td></tr>"
                      f"<tr><td>Biggest one-day fall</td><td>{pg.dlabel(down[1], 'en')}</td><td>{_signed(down[0])}</td><td>{_signed(down[0] * 8)}</td></tr>")
@@ -156,9 +162,11 @@ def build(base, ym, days, rate, date, updated):
     wrows = []
     for a, b, seg in wk:
         lastday = int(seg[-1][0][8:10])
-        rng = f"{a}–{lastday if b == 31 else b} {MONTHS_LONG[int(ym[5:7]) - 1][:3]}"
+        nominal = min(b, pg_month_days(ym))
+        cur = ym == date[:7] and lastday < nominal      # current month, week not finished: say so, do not imply future days
+        rng = f"{a}–{lastday if (b == 31 or cur) else nominal} {MONTHS_LONG[int(ym[5:7]) - 1][:3]}" + (" (so far)" if cur else "")
         f0, l0 = seg[0][1], seg[-1][1]
-        wrows.append(f"<tr><td>{rng}</td><td>₹{pg.inr(f0 * 8)}</td><td>₹{pg.inr(l0 * 8)}</td><td>{_signed((l0 - f0) * 8) if l0 != f0 else '–'}</td><td>₹{pg.inr(sum(v for _, v in seg) / len(seg) * 8)}</td></tr>")
+        wrows.append(f"<tr><td>{rng}</td><td>₹{pg.inr(f0 * 8)}</td><td>₹{pg.inr(l0 * 8)}</td><td>{_signed((l0 - f0) * 8) if l0 != f0 else '–'}</td><td>₹{pg.inr(_ap(sum(v for _, v in seg) / len(seg)))}</td></tr>")
     month_avg = {m_: sum(v for d, v in allds if d[:7] == m_) / sum(1 for d, v in allds if d[:7] == m_) for m_ in ms}
     rank_hi = sorted(month_avg, key=lambda m_: -month_avg[m_]).index(ym) + 1
     prev_ym = ms[ms.index(ym) - 1] if ms.index(ym) > 0 else None
@@ -171,22 +179,22 @@ def build(base, ym, days, rate, date, updated):
         story_p.append(sp)
     if prev_ym:
         pa = month_avg[prev_ym]
-        story_p.append(f"The {label} average of ₹{pg.inr(avg * 8)} per pavan is {_pct(avg, pa).lstrip('+−').replace('%', '%')} "
-                       f"{'above' if avg > pa else 'below' if avg < pa else 'level with'} the {name(prev_ym)} average of ₹{pg.inr(pa * 8)}.")
+        story_p.append(f"The {label} average of ₹{pg.inr(_ap(avg))} per pavan is {_pct(avg, pa).lstrip('+−').replace('%', '%')} "
+                       f"{'above' if avg > pa else 'below' if avg < pa else 'level with'} the {name(prev_ym)} average of ₹{pg.inr(_ap(pa))}.")
     if len(ms) > 2:
         story_p.append(f"Of the {len(ms)} months saved on this site, {label} ranks number {rank_hi} by average rate (1 is the highest).")
     story_html = ""
     if len(pts) > 1:
         story_html = (f"<h2>How the rate moved in {esc(label)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in story_p)
                       + table(wrows, ["Days", "Start (per pavan)", "End (per pavan)", "Change", "Average (per pavan)"])
-                      + '<p class="small">Start and end are the first and last saved 22K rates in each part of the month, per pavan (8 g).</p>')
+                      + '<p class="small">Start and end are the first and last saved 22K rates in each part of the month, per pavan (8 g). Averages use one saved 22K board rate per day, not intraday readings; the per-pavan average is the per-gram average, rounded to whole rupees, times 8.</p>')
     faqs = [
         (f"What was the highest Kerala gold rate in {label}?",
          f"The highest 22K rate{so_far} was ₹{pg.inr(hi_v * 8)} per pavan (₹{pg.inr(hi_v)} per gram) on {pg.dlabel(hi_d, 'en')}."),
         (f"What was the lowest Kerala gold rate in {label}?",
          f"The lowest 22K rate{so_far} was ₹{pg.inr(lo_v * 8)} per pavan (₹{pg.inr(lo_v)} per gram) on {pg.dlabel(lo_d, 'en')}."),
         (f"What was the average Kerala gold rate in {label}?",
-         f"Across {len(pts)} saved days{so_far}, the average 22K rate was ₹{pg.inr(avg * 8)} per pavan (₹{pg.inr(avg)} per gram)."),
+         f"Across {len(pts)} saved days{so_far}, the average 22K rate was ₹{pg.inr(_ap(avg))} per pavan (₹{pg.inr(avg)} per gram)."),
     ]
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
 
