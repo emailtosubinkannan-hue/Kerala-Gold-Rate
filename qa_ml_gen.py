@@ -109,8 +109,8 @@ def gram(base, rate, date, updated, days):
 def pavan(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
     dl = D(date)
-    title = f"1 പവൻ സ്വർണവില ഇന്ന് കേരളത്തിൽ: ₹{pv} (22K, 8 ഗ്രാം)"
-    desc = f"{dl}: കേരളത്തിൽ 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. അര പവൻ മുതൽ 50 പവൻ വരെ, 24K, 18K, പണിക്കൂലിയും ജിഎസ്ടിയും ചേർന്ന ബിൽ."
+    title = f"1 പവന് വില ഇന്ന്: ₹{pv} | 1 പവൻ സ്വർണവില കേരളം"
+    desc = f"{dl}: 1 പവന് വില (കേരളം, 22K, 8 ഗ്രാം) ₹{pv}. അര പവൻ മുതൽ 50 പവൻ വരെ, 24K, 18K, പണിക്കൂലിയും ജിഎസ്ടിയും ചേർന്ന ബിൽ."
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
     chg = ""
@@ -134,7 +134,7 @@ def pavan(base, rate, date, updated, days):
         hist += f"<tr><td>{D(d_)}</td><td>{R(v * 8)}</td><td>{ch}</td></tr>"
     b8 = pg.bill(rate, 8)[1]
     faqs = [
-        ("ഇന്ന് 1 പവൻ സ്വർണത്തിന് കേരളത്തിൽ എത്രയാണ് വില?",
+        ("ഇന്ന് 1 പവന് വില എത്രയാണ്? (1 പവൻ സ്വർണത്തിന് കേരളത്തിൽ)",
          f"{dl}-ന് 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv} ആണ് (സ്വർണത്തിന്റെ വില മാത്രം). 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ ഏകദേശ ബിൽ ₹{pg.inr(b8)}."),
         ("1 പവൻ എന്നാൽ എത്ര ഗ്രാം?",
          "ഒരു പവൻ 8 ഗ്രാം ആണ്. ഇംഗ്ലീഷിൽ ഇതിനെ സോവറിൻ (sovereign) എന്നും പവൻ, പവൺ, pawan, pawn എന്നും എഴുതാറുണ്ട്; 1 സോവറിൻ സ്വർണം എന്നാൽ കേരളത്തിൽ അതേ 8 ഗ്രാം തന്നെ."),
@@ -148,8 +148,8 @@ def pavan(base, rate, date, updated, days):
     ]
     node, faq_html = _faq(faqs)
     main = f"""<p class="crumb"><a href="./">ഹോം</a> › 1 പവൻ സ്വർണവില</p>
-<h1>ഇന്നത്തെ 1 പവൻ സ്വർണവില (കേരളം)</h1>
-<p class="lead">{esc(dl)}: കേരളത്തിൽ 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}. ഗ്രാമിന് ₹{g}. {esc(chg)}</p>
+<h1>ഇന്നത്തെ 1 പവന് വില (കേരളം)</h1>
+<p class="lead">{esc(dl)}: ഇന്നത്തെ 1 പവന് വില ₹{pv}. കേരളത്തിൽ 1 പവൻ (8 ഗ്രാം) 22K സ്വർണത്തിന് ₹{pv}, ഗ്രാമിന് ₹{g}. {esc(chg)}</p>
 {pg.stamp_html(updated, "ml")}
 <p class="small"><a href="../{gg.PAVAN}" hreflang="en-IN" lang="en-IN">Read this page in English</a></p>
 <div class="rate-card"><div><span class="rk">22K 1 പവൻ (8 ഗ്രാം)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K ഗ്രാമിന്</span><span class="rv">₹{g}</span></div></div>
