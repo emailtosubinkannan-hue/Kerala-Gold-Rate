@@ -535,7 +535,7 @@ def refresh(data=None):
         + "</urlset>\n")
     changed |= info_pages(base)
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),
-        f"User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nSitemap: {base}sitemap.xml\n")
+        f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
     changed |= write_if_changed(os.path.join(ROOT, "llms.txt"), llms_txt(base, data.get("days", {})))
     return changed
 
