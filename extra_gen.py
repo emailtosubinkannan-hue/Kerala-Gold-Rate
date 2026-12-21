@@ -525,9 +525,105 @@ def gold916(base, rate, date, updated, days):
     return _page(base, G916_SLUG, title, desc, updated, [node], "916 gold rate today", main)
 
 
+MAKING_SLUG = "making-charge-calculator-kerala.html"
+
+
+def _quote(rate, w, kind, val, wast):
+    """One jeweller's bill: gold + wastage (extra weight) + making + 3% GST on the total. Whole-rupee rounding, halves up (same as the page script)."""
+    r = lambda x: int(x + 0.5)
+    gold = r(rate * w)
+    wv = r(rate * w * wast / 100)
+    mk = r(gold * val / 100) if kind == "pct" else r(val * w)
+    gst = r((gold + wv + mk) * 0.03)
+    return dict(gold=gold, wast=wv, making=mk, gst=gst, total=gold + wv + mk + gst)
+
+
+def making(base, rate, date, updated):
+    """Making-charge calculator that compares two jewellers' quotes (percentage or per-gram, plus wastage), with a worked example and a checklist."""
+    w = 8
+    a = _quote(rate, w, "pct", 10, 0)
+    b = _quote(rate, w, "gram", 800, 2)
+    diff = abs(a["total"] - b["total"])
+    cheaper = "Shop A" if a["total"] < b["total"] else ("Shop B" if b["total"] < a["total"] else "Neither")
+    title = "Gold Making Charge Calculator Kerala: Compare Two Jewellers"
+    desc = (f"Compare two jewellery quotes in rupees: making charge as a percentage or per gram, wastage and 3% GST, at today's 22K rate of ₹{pg.inr(rate)} per gram.")
+    lead = (f"Two jewellers can quote the same piece in different ways, one as a percentage and one as rupees per gram, with or without wastage. "
+            f"Enter both quotes below to see the final bill for each in rupees at today's 22K rate of ₹{pg.inr(rate)} per gram ({pg.dlabel(date, 'en')}).")
+    def fld(i, label, val, kind="number", extra='min="0" step="0.1" inputmode="decimal"'):
+        return f'<label>{label}<input id="{i}" type="{kind}" value="{val}" {extra}></label>'
+    def shop(k, nm, t, v, wv):
+        sel = f'<label>How the making charge is quoted<select id="mc-{k}t"><option value="pct"{" selected" if t == "pct" else ""}>Percentage of gold value (%)</option><option value="gram"{" selected" if t == "gram" else ""}>Rupees per gram (₹/g)</option></select></label>'
+        return (f'<div class="mc-s"><h3>{nm}</h3><div class="cc-f">{sel}{fld(f"mc-{k}v", "Making charge", v)}{fld(f"mc-{k}w", "Wastage (% of weight, 0 if none)", wv)}</div>'
+                f'<div class="cc-o" aria-live="polite"><div><span>Gold value</span><b id="mc-{k}g">–</b></div><div><span>Wastage</span><b id="mc-{k}x">–</b></div>'
+                f'<div><span>Making charge</span><b id="mc-{k}m">–</b></div><div><span>GST at 3%</span><b id="mc-{k}s">–</b></div>'
+                f'<div class="cc-t"><span>Final bill</span><b id="mc-{k}T">–</b></div></div></div>')
+    calc = f"""<section class="cc" id="mc-calc" aria-labelledby="mc-h">
+<h2 id="mc-h">Compare two making-charge quotes</h2>
+<p class="small">The values filled in are an example. Replace them with the quotes you were given.</p>
+<div class="cc-f">{fld("mc-w", "Weight of the piece (g)", w)}{fld("mc-r", "22K rate per gram (₹)", rate, extra='min="0" step="1" inputmode="decimal"')}</div>
+<div class="mc-grid">{shop("a", "Shop A", "pct", 10, 0)}{shop("b", "Shop B", "gram", 800, 2)}</div>
+<p class="mc-d" id="mc-diff" aria-live="polite">–</p>
+<p class="small">How it is worked out: gold value = weight × rate. Wastage is added as extra weight at the same rate. A percentage making charge is taken on the gold value of the piece's weight; a per-gram charge is rupees × weight. GST is 3% of gold, wastage and making together. Ask each jeweller whether their wastage and making charge are calculated the same way, because the order changes the total slightly. Stone weight and stone charges, hallmarking fees and discounts are not included.</p>
+<script>(function(){{var $=function(i){{return document.getElementById(i)}};
+function f(n){{return "₹"+Math.round(n).toString().replace(/\\B(?=(\\d{{2}})*\\d{{3}}(?!\\d))/g,",")}}
+function q(k){{var w=+$("mc-w").value||0,r=+$("mc-r").value||0,t=$("mc-"+k+"t").value,v=+$("mc-"+k+"v").value||0,x=+$("mc-"+k+"w").value||0,R=function(n){{return Math.floor(n+0.5)}};
+var g=R(r*w),wv=R(r*w*x/100),mk=t==="pct"?R(g*v/100):R(v*w),s=R((g+wv+mk)*0.03),T=g+wv+mk+s;
+$("mc-"+k+"g").textContent=f(g);$("mc-"+k+"x").textContent=f(wv);$("mc-"+k+"m").textContent=f(mk);$("mc-"+k+"s").textContent=f(s);$("mc-"+k+"T").textContent=f(T);return T}}
+function c(){{var a=q("a"),b=q("b"),d=Math.abs(a-b),e=$("mc-diff");
+e.textContent=d===0?"Both quotes give the same final bill.":(a<b?"Shop A":"Shop B")+" is "+f(d)+" cheaper for this piece."}}
+["mc-w","mc-r","mc-at","mc-av","mc-aw","mc-bt","mc-bv","mc-bw"].forEach(function(i){{$(i).addEventListener("input",c)}});c()}})();</script>
+</section>"""
+    rows = [f"<tr><td>{k}</td><td>₹{pg.inr(v)}</td><td>₹{pg.inr(vb)}</td></tr>" for k, v, vb in
+            [("Gold value (8 g)", a["gold"], b["gold"]), ("Wastage", a["wast"], b["wast"]), ("Making charge", a["making"], b["making"]),
+             ("GST at 3%", a["gst"], b["gst"]), ("Final bill", a["total"], b["total"])]]
+    faqs = [
+        ("What is a normal making charge in Kerala?",
+         "Nobody sets one. Published India-wide guides report making charges of roughly 3% to 25% of the gold value, with plain machine-made pieces at the low end and hand-finished bridal work at the high end. We do not publish Kerala shop-level charges, so compare quotes for the same weight and design from two or three shops."),
+        ("Is 3% GST charged on the whole jewellery bill?",
+         "Yes. The CBIC (GST Council) FAQ for the gems and jewellery sector says GST is 3% of the total transaction value of jewellery, whether or not the making charge is shown separately. The 5% rate you may read about applies to job-work charges between a jeweller and a workshop, not to your bill."),
+        ("What is wastage in a jewellery bill?",
+         "Wastage is gold lost while making the piece, billed as extra weight. Some jewellers include it in the making charge and some add it separately. One guide says wastage is generally 5% to 10% of the weight; ask your jeweller whether it is billed and at what percentage."),
+        ("Should I compare percentage quotes with per-gram quotes?",
+         f"Convert both to rupees for your weight. At today's ₹{pg.inr(rate)} per gram, a ₹800 per gram making charge is about {800 / rate * 100:.1f}% of the gold value, and ₹1,000 per gram is about {1000 / rate * 100:.1f}%. The calculator above does the conversion for you."),
+        ("Does the making charge change when the gold rate changes?",
+         "A percentage making charge moves with the daily rate because it is a share of the gold value. A per-gram charge stays the same in rupees."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › Making charge calculator</p>
+<h1>Gold Making Charge Calculator for Kerala</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+{calc}
+
+<h2>Worked example: one pavan, two quotes</h2>
+<p>One pavan is 8 g. At ₹{pg.inr(rate)} per gram the gold alone is ₹{pg.inr(a["gold"])}. Shop A quotes a 10% making charge and no wastage. Shop B quotes ₹800 per gram and 2% wastage. The percentage looks bigger and the per-gram figure looks smaller, so only the rupee totals show the difference. These quotes are an example, not any shop's terms.</p>
+{_table(rows, ["For 8 g", "Shop A: 10%", "Shop B: ₹800/g + 2% wastage"])}
+<p>{esc(cheaper + (" is cheaper by ₹" + pg.inr(diff) + " in this example." if diff else " is cheaper; the bills are equal."))} Change the numbers above to test your own quotes.</p>
+
+<h2>Questions to ask your jeweller</h2>
+<ul class="list">
+<li>Is the making charge a percentage or rupees per gram, and on which weight and value?</li>
+<li>Is wastage billed separately? If yes, at what percentage?</li>
+<li>Does the piece carry the BIS hallmark and HUID, and what is the hallmarking fee on the bill? See <a href="blog/hallmark-huid-gold-jewellery-kerala.html">the BIS hallmark and HUID check</a>.</li>
+<li>For studded pieces, are the stone weight and stone charge listed separately from the gold weight?</li>
+<li>Is GST shown as 3% on the total, with gold rate, weight, making charge and discount written on the invoice?</li>
+<li>What are the terms for exchanging old gold or selling the piece back? See <a href="blog/selling-old-gold-kerala-fair-price.html">selling old gold in Kerala</a>.</li>
+</ul>
+
+<h2>What published guides say</h2>
+<p>These are India-wide figures from consumer-finance guides and the official GST FAQ, not Kerala shop prices. Making charges are reported at roughly 3% to 25% of the gold value (<a href="https://cleartax.in/s/gold-making-charges" rel="noopener" target="_blank">ClearTax</a>, <a href="https://www.bankbazaar.com/gold-rate/making-and-wastage-charges-gold-jewellery.html" rel="noopener" target="_blank">BankBazaar</a>), or about ₹300 to ₹1,000 per gram when quoted per gram (ClearTax). Studded and wedding jewellery is reported to cost more than plain pieces. GST on jewellery is 3% of the total transaction value, whether or not the making charge is shown separately, according to the <a href="https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf" rel="noopener" target="_blank">CBIC (GST Council) FAQ for gems and jewellery</a>. For a longer guide see <a href="blog/making-charge-gold-jewellery-kerala.html">Making charge in Kerala: what is normal</a>.</p>
+
+<div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">22K, 24K and 18K rates, charts and the price calculator.</p></div>
+
+<h2>Questions about making charges</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="guide-gold-jewellery-price-calculation-kerala.html">How jewellery price is calculated</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-916-kerala.html">916 gold rate</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
+    return _page(base, MAKING_SLUG, title, desc, updated, [node], "Making charge calculator", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated))):
         if page:
             out[slug] = page
     return out

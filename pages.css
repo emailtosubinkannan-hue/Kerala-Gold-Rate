@@ -229,3 +229,9 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .card label{min-height:24px}
 nav a,p>a,li>a{padding-block:5px}
 h1 .gfl{display:inline-block;vertical-align:-3px;margin-right:12px;border-radius:3px;object-fit:contain;height:auto}
+.mc-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+.mc-s{padding:12px;border:1px solid var(--line,#d9d2bd);border-radius:12px}
+.mc-s h3{margin:0 0 4px}
+.mc-s .cc-f{grid-template-columns:1fr}
+.mc-d{font-weight:600;font-size:1.05rem;margin:8px 0}
+@media(min-width:760px){.mc-grid{grid-template-columns:1fr 1fr}}
