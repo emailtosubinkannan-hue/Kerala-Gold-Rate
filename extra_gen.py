@@ -1,6 +1,7 @@
 """Two search-landing pages built from real saved data:
 highest-gold-rate-kerala.html (record highs from data.json) and gold-rate-dubai-vs-kerala.html (Gulf shop rates and USD/INR from global.json)."""
 import html
+import os
 import ratecalc as rc
 import customs_calc
 import json
@@ -373,9 +374,84 @@ def akgsma(base, rate, date, updated, days):
     return _page(base, AKGSMA_SLUG, title, desc, updated, [node], "AKGSMA gold rate today", main)
 
 
+YESTERDAY_SLUG = "gold-rate-yesterday-kerala.html"
+
+
+def yesterday(base, rate, date, updated, days):
+    """'Gold rate yesterday' page: yesterday's saved 22K rate, change against the day before and against today, last 10 days, 30-day range."""
+    import datetime as _dt
+    keys = sorted(k for k in days if k < date)
+    if len(keys) < 5:
+        return None
+    prev = keys[-1]
+    prev2 = keys[-2]
+    cal_yday = (_dt.date.fromisoformat(date) - _dt.timedelta(days=1)).isoformat()
+    exact = prev == cal_yday
+    y, y2 = days[prev], days[prev2]
+    y8, t8 = y * 8, rate * 8
+    dl = lambda d: pg.dlabel(d, "en")
+    word = "yesterday" if exact else "the last saved day before today"
+    chg = y - y2
+    mv = "rose" if chg > 0 else ("fell" if chg < 0 else "did not change")
+    title = f"Gold Rate Yesterday in Kerala: 22K ₹{pg.inr(y)}/g, Pavan ₹{pg.inr(y8)}"
+    desc = (f"Gold rate in Kerala yesterday ({dl(prev)}): 22 carat ₹{pg.inr(y)} per gram, ₹{pg.inr(y8)} per pavan. "
+            f"Change against the day before, against today, and the last 10 days.")
+    mvtxt = (f"The rate {mv}" + ("" if chg == 0 else f" by ₹{pg.inr(abs(chg))} per gram (₹{pg.inr(abs(chg) * 8)} per pavan)") + f" from {dl(prev2)}.")
+    tdiff = rate - y
+    tcmp = ("Today's rate is the same as " + word + "." if tdiff == 0 else
+            f"Today's rate is ₹{pg.inr(abs(tdiff))} per gram {'higher' if tdiff > 0 else 'lower'} than {word}, so one pavan costs ₹{pg.inr(abs(tdiff) * 8)} {'more' if tdiff > 0 else 'less'} today.")
+    lead = (f"The Kerala 22K gold rate {('yesterday, ' if exact else 'on ')}{dl(prev)}, was ₹{pg.inr(y)} per gram, which is ₹{pg.inr(y8)} for one pavan (8 g). {mvtxt} {tcmp}")
+    last = keys[-10:][::-1]
+    rows = []
+    allk = sorted(days)
+    for d in last:
+        i = allk.index(d)
+        c = days[d] - days[allk[i - 1]] if i else 0
+        cs = "–" if c == 0 else (f"▲ ₹{pg.inr(c)}" if c > 0 else f"▼ ₹{pg.inr(-c)}")
+        rows.append(f"<tr><td>{dl(d)}{' (yesterday)' if d == prev and exact else ''}</td><td>₹{pg.inr(days[d])}</td><td>₹{pg.inr(days[d] * 8)}</td><td>{cs}</td></tr>")
+    win = keys[-30:]
+    hi_d = max(win, key=lambda d: (days[d], d)); lo_d = min(win, key=lambda d: (days[d], d))
+    rng = (f"In the last {len(win)} days we saved before today, the highest 22K rate was ₹{pg.inr(days[hi_d])} per gram on {dl(hi_d)} and the lowest was ₹{pg.inr(days[lo_d])} on {dl(lo_d)}. "
+           f"{dl(prev)} was ₹{pg.inr(days[hi_d] - y)} below that high and ₹{pg.inr(y - days[lo_d])} above that low.")
+    faqs = [
+        ("What was the gold rate in Kerala yesterday?",
+         f"On {dl(prev)} the 22K rate was ₹{pg.inr(y)} per gram and ₹{pg.inr(y8)} per pavan (8 g). 24K and 18K are worked out from the 22K rate on the method page."),
+        ("Did the gold rate go up or down yesterday?", mvtxt + " Rates can also move inside a day; the table shows the last rate we saved for each day."),
+        ("Why is yesterday's rate different from today's?", tcmp + " Kerala jewellers follow a daily board rate that follows world gold and the dollar-rupee rate, so it can change from one day to the next, and sometimes within the day."),
+        ("Is yesterday's rate the final rate of the day?",
+         "It is the last rate we saved for that day. If the rate changed during the day, an earlier check may differ. The AKGSMA page shows each check of the day."),
+        ("Where can I see older gold rates?",
+         "The history page lists every day we have saved, and each month has its own page with a day-by-day table."),
+    ]
+    node, faq_html = _faq(faqs)
+    mslug = f"gold-rate-kerala-{_dt.date.fromisoformat(prev).strftime('%B').lower()}-{prev[:4]}.html"
+    mlink = f' · <a href="{mslug}">Gold rate in Kerala, {_dt.date.fromisoformat(prev).strftime("%B %Y")}</a>' if os.path.exists(mslug) else ""
+    main = f"""<p class="crumb"><a href="./">Home</a> › Gold rate yesterday</p>
+<h1>Gold Rate Yesterday in Kerala</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>Yesterday and today (22K)</h2>
+{_table([f"<tr><td>{dl(prev)}</td><td>₹{pg.inr(y)}</td><td>₹{pg.inr(y8)}</td></tr>", f"<tr><td>{dl(date)} (today)</td><td>₹{pg.inr(rate)}</td><td>₹{pg.inr(t8)}</td></tr>"], ["Date", "Per gram", "Per pavan (8 g)"])}
+<p class="small">Per-gram rate rounded to the whole rupee; pavan is the per-gram rate times 8. The figure for a day is the last rate we saved for that day.</p>
+
+<h2>Gold rate in Kerala, last 10 days</h2>
+{_table(rows, ["Date", "22K per gram", "Per pavan", "Change from day before"], "sm m")}
+
+<h2>Yesterday against the last 30 days</h2>
+<p>{esc(rng)}</p>
+
+<div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">22K, 24K and 18K rates, charts and the calculator.</p></div>
+
+<h2>Questions about yesterday's gold rate</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="gold-rate-history.html">Kerala gold rate history</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="highest-gold-rate-kerala.html">Highest gold rate in Kerala</a>{mlink}. Rates are indicative; your jeweller's final price can differ.</p>"""
+    return _page(base, YESTERDAY_SLUG, title, desc, updated, [node], "Gold rate yesterday", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days))):
         if page:
             out[slug] = page
     return out
