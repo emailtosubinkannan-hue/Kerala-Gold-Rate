@@ -558,7 +558,7 @@ def post_making(base, p, rate, date, updated):
 <h2>Compare three quotes in rupees</h2>
 <p>Same 8 g piece, same day, three ways of quoting. The terms are made up to show the method.</p>
 {eg._table(cmp_rows, ["Quote", "Making + wastage", "GST at 3%", "Bill for 8 g"], "sm")}
-<p>Shop B has the lowest headline percentage, but its separate wastage makes its bill higher than Shop A's. Shop C's flat quote works out cheapest here, equal to {900 / rate * 100:.1f}% of the gold value at today's rate. Comparing only the first percentage you hear can mislead you. The bill total for the same weight is the figure that counts. To test your own quotes, use the <a href="../making-charge-calculator-kerala.html">making charge calculator</a>.</p>
+<p>Shop B has the lowest headline percentage, but its separate wastage makes its bill higher than Shop A's. Shop C's flat quote works out cheapest here, equal to {900 / rate * 100:.1f}% of the gold value at today's rate. Comparing only the first percentage you hear can mislead you. The bill total for the same weight is the figure that counts. To test your own quotes, use the <a href="making-charge-calculator-kerala.html">making charge calculator</a>.</p>
 
 <h2>Checklist before you pay</h2>
 <ul class="list">
