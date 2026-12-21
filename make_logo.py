@@ -108,7 +108,7 @@ def og():
 
 if __name__ == "__main__":
     write("logo-coin.svg", coin_svg(384, spin=True))      # animated: turns + glint sweep
-    write("logo-mark.svg", coin_svg(112, spin=False))     # header/brand: glint sweep (page CSS adds the turn)
+    write("logo-mark.svg", coin_svg(64, spin=False).replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"', 1))     # header/brand: glint sweep (page CSS adds the turn)
     write("favicon.svg", still_svg(96))
     write("logo.svg", lockup())
     coin(192).save(os.path.join(ROOT, "icon-192.png"), optimize=True)
