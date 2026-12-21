@@ -449,9 +449,85 @@ def yesterday(base, rate, date, updated, days):
     return _page(base, YESTERDAY_SLUG, title, desc, updated, [node], "Gold rate yesterday", main)
 
 
+G916_SLUG = "gold-rate-916-kerala.html"
+
+
+def gold916(base, rate, date, updated, days):
+    """'916 gold rate today' page: the 22K board rate under its 916 name, what 916 means, 916 vs KDM vs hallmark, 30-day position, bill example."""
+    keys = sorted(k for k in days if k <= date)
+    if len(keys) < 7:
+        return None
+    r24 = rc.gram(rate, 24)
+    g8, g10 = rate * 8, rate * 10
+    dl = lambda d: pg.dlabel(d, "en")
+    win = keys[-30:]
+    avg = round(sum(days[d] for d in win) / len(win))
+    hi_d = max(win, key=lambda d: (days[d], d)); lo_d = min(win, key=lambda d: (days[d], d))
+    vs = rate - avg
+    vs_txt = "the same as" if vs == 0 else f"₹{pg.inr(abs(vs))} per gram {'above' if vs > 0 else 'below'}"
+    title = f"916 Gold Rate Today in Kerala: ₹{pg.inr(rate)}/g, Pavan ₹{pg.inr(g8)}"
+    desc = (f"916 gold rate in Kerala today ({dl(date)}): ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} per pavan. "
+            "What 916 means, 916 vs 24K, KDM and hallmark gold, and how to check a piece.")
+    lead = (f"The 916 gold rate in Kerala on {dl(date)} is ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} for one pavan (8 g) and ₹{pg.inr(g10)} for 10 g. "
+            "916 is the purity mark for 22 carat gold, so this is the same rate as the 22K board rate.")
+    wts = [("1 gram", 1), ("4 grams (half pavan)", 4), ("8 grams (1 pavan)", 8), ("10 grams", 10), ("16 grams (2 pavan)", 16)]
+    rows_w = [f"<tr><td>{n}</td><td>₹{pg.inr(rate * k)}</td></tr>" for n, k in wts]
+    last7 = keys[-7:][::-1]
+    rows7 = [f"<tr><td>{dl(d)}{' (today)' if d == date else ''}</td><td>₹{pg.inr(days[d])}</td><td>₹{pg.inr(days[d] * 8)}</td></tr>" for d in last7]
+    mk = round(g8 * 0.10); gst = round((g8 + mk) * 0.03); tot = g8 + mk + gst
+    faqs = [
+        ("What is 916 gold?",
+         "916 is the fineness mark for 22 carat gold: 916 parts of pure gold in 1,000, or 91.6%. The rest is other metal, mostly copper or silver, which makes the gold hard enough for daily jewellery."),
+        ("Is 916 gold the same as 22K gold?",
+         f"Yes. 22 carat means 22 parts gold in 24, which is 91.67%, and its mark is 916. That is why the 916 rate and the 22K rate are the same number: ₹{pg.inr(rate)} per gram today."),
+        ("Is 916 gold the same as KDM gold?",
+         "No. KDM is a trade name for jewellery soldered with cadmium, which is not an official BIS category. Jewellery with cadmium solder cannot get a BIS hallmark under current norms. 916 only describes purity. Buy BIS hallmarked pieces, and ask the jeweller if you are offered anything described as KDM."),
+        ("Is a piece stamped 916 certified?",
+         "Not by itself. A 916 stamp says what the jeweller claims about purity. Look for the full BIS hallmark: the BIS logo, the purity mark (22K916), the assay centre mark, the jeweller's mark and the 6-character HUID."),
+        ("Is the 916 gold rate the same in every Kerala district?",
+         "Kerala jewellers mostly follow one daily board rate, so the 916 rate is the same in Kochi, Kozhikode, Thiruvananthapuram and every other district. Making charges, offers and GST make the bills differ."),
+        ("How much cheaper is 916 gold than 24K?",
+         f"Today 24K works out to about ₹{pg.inr(r24)} per gram, which is ₹{pg.inr(r24 - rate)} more than 916 gold at ₹{pg.inr(rate)}. The 24K figure is worked out from the 22K rate, not quoted by the board."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › 916 gold rate today</p>
+<h1>916 Gold Rate Today in Kerala</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>916 gold price by weight today</h2>
+{_table(rows_w, ["Weight", "916 (22K) rate"])}
+<p class="small">Gold value only. Per-gram rate rounded to the whole rupee; other weights are that rate times the grams. Making charge, 3% GST and hallmarking fee are extra.</p>
+
+<h2>What 916 means</h2>
+<p>Gold purity is counted in parts of 24 (carat) or parts per thousand (fineness). 22 carat is 22 parts gold in 24, which is 91.67%, and the fineness mark for 22 carat is 916. Pure 24 carat gold is marked 999. The 916 rate is therefore the price of jewellery-grade gold, and it is 22 ÷ 24, about 91.7%, of the 24K price per gram.</p>
+
+<h2>916 vs KDM vs hallmark gold</h2>
+<ul class="list">
+<li><strong>916</strong> is a purity: 91.6% gold, the same as 22K.</li>
+<li><strong>Hallmark</strong> is certification: the BIS mark that shows the purity was tested and registered. A piece can be 916 and still lack a hallmark, so look for the mark.</li>
+<li><strong>KDM</strong> is an old trade name for jewellery soldered with cadmium. It is not an official BIS category, and such jewellery cannot be hallmarked under current norms. If a shop offers it, ask how it is certified before you pay.</li>
+</ul>
+<p>For how to read a hallmark and the 6-character HUID, see <a href="blog/hallmark-huid-gold-jewellery-kerala.html">the BIS hallmark and HUID check</a>.</p>
+
+<h2>916 gold rate against the last 30 days</h2>
+<p>Today's 916 rate is {vs_txt} the {len(win)}-day average of ₹{pg.inr(avg)} per gram. The highest in that period was ₹{pg.inr(days[hi_d])} on {dl(hi_d)} and the lowest was ₹{pg.inr(days[lo_d])} on {dl(lo_d)}.</p>
+{_table(rows7, ["Date", "916 per gram", "Per pavan"], "sm m")}
+
+<h2>A 916 jewellery bill: one pavan</h2>
+<p>At today's rate, one pavan (8 g) of 916 gold is ₹{pg.inr(g8)}. With a 10% making charge (₹{pg.inr(mk)}) and 3% GST on the total (₹{pg.inr(gst)}), the bill comes to about ₹{pg.inr(tot)}. Making charges differ from shop to shop; use the <a href="./#s-calc">jewellery price calculator</a> for your own weight and charge.</p>
+
+<div class="box"><a class="btn" href="./">See today's full gold rate</a><p class="small">22K, 24K and 18K rates, charts and the calculator.</p></div>
+
+<h2>Questions about 916 gold</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="guide-22k-916-vs-24k-vs-18k-gold-kerala.html">22K, 916, 24K and 18K compared</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-1-gram-22k-today.html">1 gram gold rate</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
+    return _page(base, G916_SLUG, title, desc, updated, [node], "916 gold rate today", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days))):
         if page:
             out[slug] = page
     return out
