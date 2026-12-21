@@ -226,13 +226,27 @@ GUIDE_LINKS = [
 ]
 
 
+HOME_GUIDES = ["gold-rate-1-pavan-kerala.html", "gold-rate-1-gram-22k-today.html", "will-gold-rate-increase-in-kerala.html",
+               "guide-how-kerala-gold-rate-is-decided.html", "guide-gold-jewellery-price-calculation-kerala.html", "gold-guides.html"]
+GULF_SHORT = [("uae-gold-rate-today.html", "UAE", "യുഎഇ"), ("saudi-gold-rate-today.html", "Saudi", "സൗദി"),
+              ("qatar-gold-rate-today.html", "Qatar", "ഖത്തർ"), ("kuwait-gold-rate-today.html", "Kuwait", "കുവൈറ്റ്"),
+              ("oman-gold-rate-today.html", "Oman", "ഒമാൻ"), ("bahrain-gold-rate-today.html", "Bahrain", "ബഹ്റൈൻ")]
+
+
 def guides_nav(lang="en"):
-    """Plain links to the guides from the home page (static HTML so crawlers and visitors find them)."""
-    if lang == "ml":
-        a = [f'<a href="{"" if loc else "../"}{h}">{m}</a>' for h, e, m, loc in GUIDE_LINKS]
-        return "<b>വായിക്കാം:</b> " + " · ".join(a)
-    a = [f'<a href="{h}">{e}</a>' for h, e, m, loc in GUIDE_LINKS]
-    return "<b>Read more:</b> " + " · ".join(a)
+    """Short link lines on the home page (static HTML so crawlers and visitors find them): a few guides, then the Gulf country pages."""
+    ml = lang == "ml"
+    by = {h: (e, m, loc) for h, e, m, loc in GUIDE_LINKS}
+    def href(h, loc):
+        return h if (not ml or loc) else "../" + h
+    a = []
+    for h in HOME_GUIDES:
+        e, m, loc = by[h]
+        a.append(f'<a href="{href(h, loc)}">{m if ml else e}</a>')
+    g = [f'<a href="{href(h, True)}">{m if ml else e}</a>' for h, e, m in GULF_SHORT]
+    lead = "<b>വായിക്കാം:</b> " if ml else "<b>Read more:</b> "
+    gl = ("<b>ഗൾഫ് സ്വർണവില:</b> " if ml else "<b>Gulf gold rates:</b> ")
+    return lead + " · ".join(a) + "<br>" + gl + " · ".join(g)
 
 
 def faq_block(faqs=None, ml=False):
