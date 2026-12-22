@@ -621,9 +621,90 @@ e.textContent=d===0?"Both quotes give the same final bill.":(a<b?"Shop A":"Shop 
     return _page(base, MAKING_SLUG, title, desc, updated, [node], "Making charge calculator", main)
 
 
+SILVER_SLUG = "silver-rate-kerala-today.html"
+
+
+def silver(base, updated):
+    """Silver rate page: the AKGSMA board's own silver price per gram (read from akgsma.com by the rate bot), weights, history, bill example."""
+    sd = {k: v for k, v in (DATA.get("silver_days") or {}).items() if v}
+    if not sd:
+        return None
+    keys = sorted(sd)
+    date = keys[-1]
+    r = sd[date]
+    dl = lambda d: pg.dlabel(d, "en")
+    prev = sd[keys[-2]] if len(keys) > 1 else None
+    title = f"Silver Rate Today in Kerala: ₹{pg.inr(r)}/g, 1 Kg ₹{pg.inr(r * 1000)} (AKGSMA)"
+    desc = (f"Silver rate in Kerala today ({dl(date)}): ₹{pg.inr(r)} per gram, ₹{pg.inr(r * 10)} per 10 g and ₹{pg.inr(r * 1000)} per kg, "
+            "the All Kerala Gold and Silver Merchants Association (AKGSMA) board rate. Weights, history and how to work out a bill.")
+    chg = ""
+    if prev is not None and prev != r:
+        chg = f" That is ₹{pg.inr(abs(r - prev))} {'higher' if r > prev else 'lower'} per gram than the previous rate on record ({dl(keys[-2])})."
+    elif prev is not None:
+        chg = f" It is unchanged from the previous rate on record ({dl(keys[-2])})."
+    lead = (f"The silver rate in Kerala on {dl(date)} is ₹{pg.inr(r)} per gram, which is ₹{pg.inr(r * 10)} for 10 g, ₹{pg.inr(r * 100)} for 100 g and "
+            f"₹{pg.inr(r * 1000)} for 1 kg. This is the figure the All Kerala Gold and Silver Merchants Association (AKGSMA) lists as its silver rate.{chg}")
+    wts = [("1 gram", 1), ("8 grams", 8), ("10 grams", 10), ("100 grams", 100), ("500 grams", 500), ("1 kilogram", 1000)]
+    rows_w = [f"<tr><td>{n}</td><td>₹{pg.inr(r * k)}</td></tr>" for n, k in wts]
+    hist = keys[-14:][::-1]
+    rows_h = []
+    for d in hist:
+        i = keys.index(d)
+        p = sd[keys[i - 1]] if i else None
+        ch = "-" if p is None else ("no change" if p == sd[d] else f"{'+' if sd[d] > p else '-'}₹{pg.inr(abs(sd[d] - p))}")
+        rows_h.append(f"<tr><td>{dl(d)}{' (latest)' if d == date else ''}</td><td>₹{pg.inr(sd[d])}</td><td>{ch}</td></tr>")
+    amt = r * 100
+    mk = round(amt * 0.10); gst = round((amt + mk) * 0.03); tot = amt + mk + gst
+    faqs = [
+        ("What is the silver rate in Kerala today?",
+         f"The AKGSMA board lists silver at ₹{pg.inr(r)} per gram on {dl(date)}. That is ₹{pg.inr(r * 10)} for 10 grams and ₹{pg.inr(r * 1000)} for a kilogram, before GST and making charge."),
+        ("Who sets the silver rate in Kerala?",
+         "The All Kerala Gold and Silver Merchants Association (AKGSMA) publishes a daily gold rate and a silver rate per gram on its website, and Kerala jewellers mostly follow the board's figures. We read the silver figure from that page and show it here."),
+        ("Is the silver rate the same in every district?",
+         "Shops usually follow the board rate, so the base rate is the same in Kochi, Kozhikode, Thrissur, Thiruvananthapuram and the other districts. What differs from shop to shop is the making charge, the offers and the buy-back terms."),
+        ("Does the silver rate include GST?",
+         "No. The board rate is the metal rate only. Silver jewellery and articles carry 3% GST, charged on the value including the making charge, so the bill comes to more than weight times rate."),
+        ("What is the difference between 999 silver and 925 sterling silver?",
+         "999 is fine silver, 99.9% pure and soft, used for coins and bars. 925 is sterling silver, 92.5% silver mixed with copper or another metal for strength, which is why most jewellery and anklets use it. The AKGSMA page lists a plain silver rate and has a separate line for 925 hallmarked silver, which may show NA. Ask the shop which purity it is quoting."),
+        ("How do I work out the price of a silver anklet or utensil?",
+         f"Multiply the weight by the rate, add the making charge, then add 3% GST on the total. For example, 100 g at today's rate is ₹{pg.inr(amt)}; with a 10% making charge (₹{pg.inr(mk)}) and 3% GST (₹{pg.inr(gst)}) the bill is about ₹{pg.inr(tot)}. The 10% is only an example: making charges for silver vary by design."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › Silver rate today</p>
+<h1>Silver Rate Today in Kerala</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>Silver price by weight today</h2>
+{_table(rows_w, ["Weight", "Silver rate"])}
+<p class="small">Metal value at the AKGSMA silver rate of ₹{pg.inr(r)} per gram, dated {dl(date)}. Making charge and 3% GST are extra.</p>
+
+<h2>Silver rate history</h2>
+<p>These are the silver rates the AKGSMA board listed, recorded by this site each day it was checked. The table grows daily.</p>
+{_table(rows_h, ["Date", "Silver per gram", "Change"], "sm m")}
+
+<h2>A silver bill: 100 grams</h2>
+<p>At ₹{pg.inr(r)} per gram, 100 g of silver is ₹{pg.inr(amt)}. With an example 10% making charge (₹{pg.inr(mk)}) and 3% GST on the total (₹{pg.inr(gst)}), the bill comes to about ₹{pg.inr(tot)}. Shops differ on making charge, so compare quotes before you buy; the <a href="making-charge-calculator-kerala.html">making charge calculator</a> shows how two quotes compare.</p>
+
+<h2>Buying silver in Kerala</h2>
+<ul class="list">
+<li><strong>Ask for the purity.</strong> 999 fine silver and 925 sterling are priced differently, so the shop should say which one it is quoting.</li>
+<li><strong>Get a proper bill</strong> that lists weight, purity, rate, making charge and GST.</li>
+<li><strong>Weigh the piece.</strong> Stones, locks and fittings can be counted in the weight, so ask whether the quoted weight is net silver.</li>
+<li><strong>Ask about exchange and buy-back,</strong> and how much is deducted when you sell silver back.</li>
+</ul>
+
+<div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">22K, 24K and 18K gold from the same AKGSMA board, with charts and the calculator.</p></div>
+
+<h2>Questions about the silver rate</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-yesterday-kerala.html">Gold rate yesterday</a> · <a href="gold-guides.html">All gold guides</a></p>"""
+    return _page(base, SILVER_SLUG, title, desc, updated, [node], "Silver rate today", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated))):
         if page:
             out[slug] = page
     return out
