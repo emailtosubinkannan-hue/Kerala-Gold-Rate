@@ -42,6 +42,7 @@
 window.onfx=function(f){if(/\bfx\b/.test(h.className))f();else window.addEventListener("kgrfx",f,{once:true})};
 window.addEventListener("load",function(){setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(go,{timeout:1200});else go()},400)});setTimeout(go,4500)})()</script>
 <script>document.documentElement.lang="ml"</script>
+<script>try{if(location.hash==="#silver"||localStorage.getItem("kgr_metal")==="silver")document.documentElement.setAttribute("data-metal","silver")}catch(e){}</script>
 <style>
 :root{--rd:#B12A25;--gn:#18703A;--gt:#76520A;--bg:#F0F3EA;--card:#FBFCF8;--glass:rgba(251,252,248,.90);--glow1:rgba(200,150,46,.16);--glow2:rgba(30,120,90,.12);--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--inp:#fff;
 --hero:#0E3B2E;--hero-ink:#F6EBCB;--hero-mute:#A9C4B5;--zari:#C8962E;--zari2:#EBCB78;
@@ -520,6 +521,49 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 .rtd{background:rgba(200,150,46,.14);color:var(--gt)}.rtd small{display:block;font-size:12.5px;margin-top:2px;opacity:.9}
 @media (max-width:640px){.rng{grid-template-columns:1fr 1fr}.rtd{grid-column:1/-1}}
 @media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}.rtd b{font-size:26px}}
+
+/* ---- Gold / Silver switch and silver theme ---- */
+.mtog{display:flex;gap:8px;margin:0 0 14px;max-width:236px}
+@media (min-width:900px){.mtog{max-width:300px}}
+.mtog button{flex:1 1 0;min-width:0;height:42px;padding:0 14px;border-radius:6px;border:1px solid rgba(255,255,255,.28);cursor:pointer;font:800 15.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.4px;position:relative;opacity:.62;transition:opacity .15s,transform .15s,box-shadow .15s}
+.mtog button b{font:inherit}
+.mtog .mt-g{color:#3A2A04;text-shadow:0 1px 0 rgba(255,244,200,.6),0 -1px 0 rgba(90,60,0,.25);background:linear-gradient(180deg,#F6DC86 0%,#DDAE42 46%,#B8862A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(90,60,0,.25),0 1px 3px rgba(0,0,0,.35)}
+.mtog .mt-s{color:#1E272F;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(30,40,50,.2);background:linear-gradient(180deg,#F8FAFB 0%,#CBD2D9 46%,#98A3AE 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(40,50,60,.22),0 1px 3px rgba(0,0,0,.35)}
+.mtog button[aria-selected=true]{opacity:1;border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.4);transform:translateY(-1px)}
+.mtog button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#svhero,#sv,.sva,.sv-vf,.sv-p,.h1l{display:none}
+html[data-metal=silver] #svhero,html[data-metal=silver] #sv{display:block}
+html[data-metal=silver] .sv-vf{display:inline-flex}
+html[data-metal=silver] .sv-p{display:block}
+html[data-metal=silver] .h1l{display:block}
+html[data-metal=silver] #hh1,html[data-metal=silver] #hml,html[data-metal=silver] #upd,html[data-metal=silver] #vf,html[data-metal=silver] .h-price:not(.sv-p),html[data-metal=silver] #mk,html[data-metal=silver] main>*:not(#sv):not(#lead):not(noscript){display:none!important}
+html[data-metal=silver] .tabs-in>a:not(.sva){display:none}
+html[data-metal=silver] .tabs-in>a.sva{display:block}
+.hero .h1l{font:600 26px/1.15 var(--serif);margin:2px 0 4px;color:var(--hero-ink)}
+@media (min-width:900px){.hero .h1l{font-size:44px;margin:6px 0 8px}}
+html[lang=ml] .hero .h1l{font-weight:700}
+.sv-vf{background:rgba(220,228,236,.14);border-color:rgba(220,228,236,.55);color:#EEF2F6}
+html[data-metal=silver]{--gold:#566270;--gt:#46515C;--bg:#EDF0F3;--card:#FAFBFC;--glass:rgba(250,251,252,.9);--glow1:rgba(150,162,176,.2);--glow2:rgba(90,112,140,.12);--text:#1A2128;--muted:#5A6672;--line:#D3D9E0;--hero:#25313B;--hero-ink:#F1F4F7;--hero-mute:#B6C1CB;--zari:#AEB8C2;--zari2:#E4E9ED}
+@media (prefers-color-scheme:dark){html[data-metal=silver]:not([data-theme="light"]){--gold:#C9D3DD;--gt:#D7DEE5;--bg:#0C1116;--card:#151C23;--glass:rgba(21,28,35,.88);--glow1:rgba(200,210,222,.08);--glow2:rgba(100,130,170,.13);--text:#E8EDF2;--muted:#9AA7B3;--line:#27323C;--inp:#10171D;--hero:#1A242D}}
+html[data-metal=silver][data-theme="dark"]{--gold:#C9D3DD;--gt:#D7DEE5;--bg:#0C1116;--card:#151C23;--glass:rgba(21,28,35,.88);--glow1:rgba(200,210,222,.08);--glow2:rgba(100,130,170,.13);--text:#E8EDF2;--muted:#9AA7B3;--line:#27323C;--inp:#10171D;--hero:#1A242D}
+html[data-metal=silver] .hero{background-image:linear-gradient(90deg,rgba(12,20,28,.66) 0%,rgba(12,20,28,.2) 62%,rgba(12,20,28,0) 100%),linear-gradient(180deg,rgba(12,20,28,.1) 0%,rgba(12,20,28,.28) 60%,rgba(12,20,28,.58) 100%),url(/hero-pattern.webp);background-blend-mode:normal,normal,luminosity}
+html[data-metal=silver] .coin img,html[data-metal=silver] .tabs .brand img{filter:grayscale(1) contrast(1.08) brightness(1.12)}
+@media (min-width:900px){html[data-metal=silver] #sv{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}html[data-metal=silver] #sv .blk{grid-column:auto}}
+html[data-metal=silver] .tib{background:linear-gradient(180deg,#F8FAFB,#B8C1CA);color:#1E272F}
+html[data-metal=silver] .zari{background:linear-gradient(90deg,#8C97A2,#E4E9ED,#AEB8C2,#E4E9ED,#8C97A2) 0 0/420px 100%}
+html[data-metal=silver] .sg button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink)}
+.svt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.svt th{text-align:left;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
+.svt td{padding:11px 6px;border-bottom:1px solid var(--line);font-size:16px}
+.svt th:last-child,.svt td:last-child{text-align:right}.svt td:last-child{font-weight:700}
+.svt .up{color:var(--rd)}.svt .dn{color:var(--gn)}.svt .nc{color:var(--muted);font-weight:500}
+.svc{display:block;width:100%;height:auto;margin:6px 0 2px}
+.svc .ln{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.svc .ar{fill:var(--gold);opacity:.13}.svc .dt{fill:var(--gold)}.svc text{fill:var(--muted);font:11px system-ui,sans-serif}
+.svr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.svr b{font-variant-numeric:tabular-nums}.svr.tot{border-bottom:0;font-size:18px;font-weight:700}
+.svin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}.svin label{display:block;font:600 13px/1.2 system-ui,sans-serif;color:var(--muted);margin:0 0 6px}.svin input{width:100%}
+.svf .gd{margin:8px 0 0}
+.svl{display:block;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -540,13 +584,15 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 <div class="coin" aria-hidden="true"><div class="cw"><i class="cf"><img src="../icon-128.webp" alt="Kerala Gold Rate coin" width="62" height="62" decoding="sync" fetchpriority="high"></i><i class="cb"><img src="../icon-128.webp" alt="Kerala Gold Rate coin" width="62" height="62"></i></div></div>
 <div class="hero-in">
 <div class="h-title">
+<div class="mtog" role="tablist" aria-label="Metal"><button type="button" role="tab" class="mt-g" id="mt-g" aria-selected="true"><b data-i18n>Gold</b></button><button type="button" role="tab" class="mt-s" id="mt-s" aria-selected="false"><b data-i18n>Silver</b></button></div>
 <!--STAMP:start-->
 <p class="stamp" id="stamp">അവസാനം പുതുക്കിയത്: <time datetime="2026-12-22T11:49+05:30">22 ഡിസം 2026, 11:49 AM IST</time></p>
 <!--STAMP:end-->
 <div class="ml" id="hml" lang="en">Kerala Gold Rate</div>
 <h1 id="hh1">ഇന്നത്തെ സ്വർണവില</h1>
+<div class="h1l" id="svh1" role="heading" aria-level="1">Kerala Silver Rate Today</div>
 <div class="sub" id="upd"></div>
-<div class="vrow"><div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്</span></div><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></a></div>
+<div class="vrow"><div class="vf" id="vf" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#2E9E4F"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="vft">സ്ഥിരീകരിച്ച AKGSMA ബോർഡ് നിരക്ക്</span></div><div class="vf sv-vf on" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="ck" cx="10" cy="10" r="9" fill="#9FB0C0"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="svvft">AKGSMA Board Silver Rate</span></div><a href="#" id="inst-top" class="tib"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></a></div>
 </div>
 <div class="h-price">
 <div class="pv-l" id="pvl">22 കാരറ്റ് സ്വർണം (1 പവൻ / സോവറിൻ, 8 ഗ്രാം)</div>
@@ -558,12 +604,21 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 <div class="kt" data-gst="1"></div>
 <p class="vn" id="vn"></p>
 </div>
+<div class="h-price sv-p">
+<div class="pv-l" id="svpl">Silver (1 gram)</div>
+<div class="pv" id="svp">—</div>
+<div class="gm"><b id="svkg"></b></div>
+<div class="chg" id="svchg"></div>
+<div class="sub" id="svd"></div>
+<p class="vn" id="svn"></p>
+</div>
 </div>
 <div class="zari" aria-hidden="true"></div>
 </header>
 <div class="mk" id="mk" role="region" aria-label="Live market" hidden><div class="mk-l"><i class="mkd" aria-hidden="true"></i><span data-i18n>തത്സമയ വിപണി</span></div><div class="mk-v"><div class="mk-t" id="mkt"></div></div></div>
 <nav class="tabs" id="tabs" aria-label="Sections"><div class="tabs-in">
 <span class="brand"><img src="../logo-mark.svg" width="28" height="28" alt="Kerala Gold Rate logo"><b data-i18n>കേരള സ്വർണവില</b><span id="nbp"></span></span>
+<a class="sva" href="#svr"><span class="bi"><span class="s-en">Rates</span><span class="s-ml" lang="ml">നിരക്ക്</span></span></a><a class="sva" href="#svh"><span class="bi"><span class="s-en">History</span><span class="s-ml" lang="ml">ചരിത്രം</span></span></a><a class="sva" href="#svc"><span class="bi"><span class="s-en">Calculator</span><span class="s-ml" lang="ml">കാൽക്കുലേറ്റർ</span></span></a><a class="sva" href="#svq"><span class="bi"><span class="s-en">FAQ</span><span class="s-ml" lang="ml">സംശയങ്ങൾ</span></span></a>
 <a href="#today" data-i18n>ഇന്ന്</a><a href="#s-guide" data-i18n>ഗൈഡ്</a><a href="#s-day" data-i18n>ചരിത്രം</a><a href="#s-calc" data-i18n>കാൽക്കുലേറ്റർ</a><a href="#s-daily"><span class="m-only" data-i18n>ദിവസ ചാർട്ട്</span><span class="d-only" data-i18n>ചാർട്ടുകൾ</span></a><a class="m-only" href="#s-monthly" data-i18n>മാസം</a><a class="m-only" href="#s-yearly" data-i18n>വർഷം</a><a href="#s-gulf" data-i18n>ഗൾഫ് നിരക്ക്</a><a href="#s-analysis" data-i18n>വിപണി വിശകലനം</a><a href="#s-global" data-i18n>ആഗോളം</a><a href="#s-strategy" data-i18n>തന്ത്രം</a>
 <span class="tr"><button type="button" class="bell" id="bell" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i></button><button type="button" class="lgt" id="lgt" lang="ml" aria-label="മലയാളം - ഭാഷ മാറ്റുക">മലയാളം</button></span>
 </div></nav>
@@ -834,6 +889,27 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 
 
 
+<div id="sv">
+<section class="blk" id="svr"><h2><span class="bi"><span class="s-en">Silver rate by weight</span><span class="s-ml" lang="ml">ഭാരം അനുസരിച്ച് വെള്ളി വില</span></span></h2><p class="src"><span class="bi"><span class="s-en">The AKGSMA silver rate per gram times the weight. Making charge and 3% GST are extra.</span><span class="s-ml" lang="ml">AKGSMA വെള്ളി നിരക്ക് ഭാരം കൊണ്ട് ഗുണിച്ചത്. പണിക്കൂലിയും 3% ജിഎസ്ടിയും അധികം.</span></span></p>
+<div class="card"><table class="svt"><thead><tr><th><span class="bi"><span class="s-en">Weight</span><span class="s-ml" lang="ml">ഭാരം</span></span></th><th><span class="bi"><span class="s-en">Silver rate</span><span class="s-ml" lang="ml">വെള്ളി നിരക്ക്</span></span></th></tr></thead><tbody id="svw"></tbody></table></div></section>
+<section class="blk" id="svh"><h2><span class="bi"><span class="s-en">Silver rate history</span><span class="s-ml" lang="ml">വെള്ളി നിരക്ക് ചരിത്രം</span></span></h2><p class="src"><span class="bi"><span class="s-en">The rates AKGSMA listed, saved by this site each day. The record grows daily.</span><span class="s-ml" lang="ml">AKGSMA പ്രസിദ്ധീകരിച്ച നിരക്കുകൾ, ഈ സൈറ്റ് ദിവസവും സൂക്ഷിക്കുന്നത്. ഓരോ ദിവസവും ചേർക്കപ്പെടുന്നു.</span></span></p>
+<div class="card"><div id="svch"></div><table class="svt"><thead><tr><th><span class="bi"><span class="s-en">Date</span><span class="s-ml" lang="ml">തീയതി</span></span></th><th><span class="bi"><span class="s-en">Per gram</span><span class="s-ml" lang="ml">ഗ്രാമിന്</span></span></th><th><span class="bi"><span class="s-en">Change</span><span class="s-ml" lang="ml">മാറ്റം</span></span></th></tr></thead><tbody id="svhb"></tbody></table></div></section>
+<section class="blk" id="svc"><h2><span class="bi"><span class="s-en">Silver price calculator</span><span class="s-ml" lang="ml">വെള്ളി വില കാൽക്കുലേറ്റർ</span></span></h2><p class="src"><span class="bi"><span class="s-en">Estimate only. Your jeweller’s bill may differ with the design, making charge and offers.</span><span class="s-ml" lang="ml">ഏകദേശ കണക്ക് മാത്രം. ഡിസൈൻ, പണിക്കൂലി, ഓഫറുകൾ എന്നിവ അനുസരിച്ച് ജ്വല്ലറി ബിൽ വ്യത്യാസപ്പെടാം.</span></span></p>
+<div class="card"><div class="svin"><div><label for="svwi"><span class="bi"><span class="s-en">Weight (grams)</span><span class="s-ml" lang="ml">ഭാരം (ഗ്രാം)</span></span></label><input id="svwi" type="number" inputmode="decimal" step="any" min="0" value="100"></div><div><label for="svmi"><span class="bi"><span class="s-en">Making charge (%)</span><span class="s-ml" lang="ml">പണിക്കൂലി (%)</span></span></label><input id="svmi" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"></div></div>
+<div class="svr"><span><span class="bi"><span class="s-en">Silver value</span><span class="s-ml" lang="ml">വെള്ളിയുടെ വില</span></span></span><b id="svo1">—</b></div>
+<div class="svr"><span><span class="bi"><span class="s-en">Making charge</span><span class="s-ml" lang="ml">പണിക്കൂലി</span></span></span><b id="svo2">—</b></div>
+<div class="svr"><span><span class="bi"><span class="s-en">GST (3%)</span><span class="s-ml" lang="ml">ജിഎസ്ടി (3%)</span></span></span><b id="svo3">—</b></div>
+<div class="svr tot"><span><span class="bi"><span class="s-en">Total</span><span class="s-ml" lang="ml">ആകെ</span></span></span><b id="svo4">—</b></div></div></section>
+<section class="blk b-faq svf" id="svq"><h2><span class="bi"><span class="s-en">Questions about the silver rate</span><span class="s-ml" lang="ml">വെള്ളി നിരക്കിനെക്കുറിച്ചുള്ള സംശയങ്ങൾ</span></span></h2>
+<div class="card faq">
+<details><summary><span class="bi"><span class="s-en">Who sets the silver rate in Kerala?</span><span class="s-ml" lang="ml">കേരളത്തിൽ വെള്ളി വില ആരാണ് നിശ്ചയിക്കുന്നത്?</span></span></summary><div class="gd"><span class="bi"><span class="s-en">The All Kerala Gold and Silver Merchants Association (AKGSMA) lists a daily silver rate per gram on its website, and jewellers mostly follow it. This page shows that figure.</span><span class="s-ml" lang="ml">ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) ദിവസവും ഗ്രാമിന് ഒരു വെള്ളി നിരക്ക് വെബ്സൈറ്റിൽ പ്രസിദ്ധീകരിക്കുന്നു; ജ്വല്ലറികൾ മിക്കവാറും അതാണ് പിന്തുടരുന്നത്. ഈ പേജ് ആ നിരക്കാണ് കാണിക്കുന്നത്.</span></span></div></details>
+<details><summary><span class="bi"><span class="s-en">Does the silver rate include GST and making charge?</span><span class="s-ml" lang="ml">വെള്ളി നിരക്കിൽ ജിഎസ്ടിയും പണിക്കൂലിയും ഉൾപ്പെടുമോ?</span></span></summary><div class="gd"><span class="bi"><span class="s-en">No. It is the metal rate only. Silver carries 3% GST, charged on the value plus the making charge, and making charges differ from shop to shop.</span><span class="s-ml" lang="ml">ഇല്ല. ഇത് ലോഹത്തിന്റെ വില മാത്രമാണ്. വെള്ളിക്ക് 3% ജിഎസ്ടി ബാധകമാണ്, അത് വിലയും പണിക്കൂലിയും ചേർത്ത തുകയ്ക്കാണ്; പണിക്കൂലി കടകൾ തോറും വ്യത്യാസപ്പെടും.</span></span></div></details>
+<details><summary><span class="bi"><span class="s-en">What is the difference between 999 and 925 silver?</span><span class="s-ml" lang="ml">999 വെള്ളിയും 925 വെള്ളിയും തമ്മിലുള്ള വ്യത്യാസം എന്താണ്?</span></span></summary><div class="gd"><span class="bi"><span class="s-en">999 is fine silver (99.9% pure), used for coins and bars. 925 is sterling silver (92.5% silver), used for most jewellery. Ask the shop which purity it is quoting.</span><span class="s-ml" lang="ml">999 ശുദ്ധ വെള്ളിയാണ് (99.9%), നാണയങ്ങൾക്കും ബാറുകൾക്കും ഉപയോഗിക്കുന്നു. 925 സ്റ്റെർലിങ് വെള്ളിയാണ് (92.5%), മിക്ക ആഭരണങ്ങളിലും ഇതാണ്. ഏത് പരിശുദ്ധിയുടെ വിലയാണ് പറയുന്നതെന്ന് കടയിൽ ചോദിക്കുക.</span></span></div></details>
+<details><summary><span class="bi"><span class="s-en">Is the silver rate the same in every district?</span><span class="s-ml" lang="ml">എല്ലാ ജില്ലകളിലും വെള്ളി വില ഒന്നാണോ?</span></span></summary><div class="gd"><span class="bi"><span class="s-en">Shops usually follow the board rate, so the base rate is the same across Kerala. Making charge and offers differ.</span><span class="s-ml" lang="ml">കടകൾ സാധാരണയായി ബോർഡ് നിരക്കാണ് പിന്തുടരുന്നത്, അതിനാൽ അടിസ്ഥാന നിരക്ക് കേരളത്തിലുടനീളം ഒന്നുതന്നെ. പണിക്കൂലിയും ഓഫറുകളും വ്യത്യാസപ്പെടും.</span></span></div></details>
+</div>
+<a class="svl" href="../silver-rate-kerala-today.html"><span class="bi"><span class="s-en">Full silver rate page: weights, history and FAQ</span><span class="s-ml" lang="ml">വെള്ളി വില പേജ് (English)</span></span></a>
+</section>
+</div>
 </main>
 <footer class="foot"><div class="foot-in"><p data-i18n-html="foot">The 22K rate is the official AKGSMA board rate. 24K and 18K are calculated from it, so they can differ by a few rupees from the figures AKGSMA lists. Your jeweller’s final price can differ, and making charges, GST and hallmarking are extra.</p>
 <!--CITIES:start-->
@@ -2399,7 +2475,7 @@ function strategy(){
 
 (function(){var tabs=document.querySelectorAll('#tabs a'),bar=$('tabs'),hs=[];
  tabs.forEach(function(a){hs.push(document.querySelector(a.getAttribute('href')))});
- var cur=-1;function on(){var y=window.scrollY+90,c=0,i;var bt=-1e9;for(i=0;i<hs.length;i++){if(!hs[i])continue;var tp=hs[i].getBoundingClientRect().top+window.scrollY;if(tp<=y&&tp>bt){bt=tp;c=i}}
+ var cur=-1;function on(){var y=window.scrollY+90,c=0,i;var bt=-1e9;for(i=0;i<hs.length;i++){if(!hs[i]||!hs[i].offsetParent)continue;var tp=hs[i].getBoundingClientRect().top+window.scrollY;if(tp<=y&&tp>bt){bt=tp;c=i}}
   if(c===cur)return;cur=c;tabs.forEach(function(a,j){a.classList.toggle('on',j==c);if(j==c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   var a=tabs[c];bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.clientWidth/2}
  window.addEventListener('scroll',on,{passive:true});window.addEventListener('load',on);window.addEventListener('kgrsec',on)})();
@@ -2611,5 +2687,84 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 })();
 load();
 </script>
+<script>
+/* Gold / Silver switch. Silver data = AKGSMA "Silver (1gm)" rate, saved by the rate bot in data.json (silver_days). */
+(function(){
+var root=document.documentElement,METAL=root.getAttribute('data-metal')==='silver'?'silver':'gold',TC=null;
+function g(id){return document.getElementById(id)}
+Object.assign(ML,{
+"Gold":"സ്വർണം","Silver":"വെള്ളി",
+"Kerala Silver Rate Today":"ഇന്നത്തെ വെള്ളി വില കേരളം",
+"AKGSMA Board Silver Rate":"AKGSMA ബോർഡ് വെള്ളി നിരക്ക്",
+"Silver (1 gram)":"വെള്ളി (1 ഗ്രാം)",
+"{0} per 10 g · {1} per kg":"10 ഗ്രാമിന് {0} · കിലോയ്ക്ക് {1}",
+"No change since the previous rate":"മുൻ നിരക്കിൽ നിന്ന് മാറ്റമില്ല",
+"{0} {1} per gram ({2}%) higher than the previous rate":"{0} മുൻ നിരക്കിനേക്കാൾ ഗ്രാമിന് {1} ({2}%) കൂടുതൽ",
+"{0} {1} per gram ({2}%) lower than the previous rate":"{0} മുൻ നിരക്കിനേക്കാൾ ഗ്രാമിന് {1} ({2}%) കുറവ്",
+"Silver rate listed by AKGSMA on {0}. Before 3% GST and making charge.":"{0}-ന് AKGSMA പ്രസിദ്ധീകരിച്ച വെള്ളി നിരക്ക്. 3% ജിഎസ്ടിയും പണിക്കൂലിയും ഒഴികെ.",
+"Showing the AKGSMA silver rate from {0}. It updates when AKGSMA posts today\u2019s rate.":"{0}-ലെ AKGSMA വെള്ളി നിരക്കാണ് കാണിക്കുന്നത്. ഇന്നത്തെ നിരക്ക് AKGSMA പ്രസിദ്ധീകരിക്കുമ്പോൾ പുതുക്കും.",
+"Silver rate not available yet":"വെള്ളി നിരക്ക് ഇതുവരെ ലഭ്യമല്ല",
+"Kerala Silver Rate Today: {0} per gram | AKGSMA":"ഇന്നത്തെ വെള്ളി വില കേരളം: ഗ്രാമിന് {0} | AKGSMA",
+"1 gram":"1 ഗ്രാം","8 grams":"8 ഗ്രാം","10 grams":"10 ഗ്രാം","100 grams":"100 ഗ്രാം","500 grams":"500 ഗ്രാം","1 kilogram":"1 കിലോഗ്രാം","no change":"മാറ്റമില്ല","{0} /g · Silver":"{0} /ഗ്രാം · വെള്ളി"});
+function sd(){var o=(window.DATA&&DATA.silver_days)||{},k=Object.keys(o).filter(function(x){return Number(o[x])>0}).sort();return{o:o,k:k}}
+function hero(){
+ var s=sd(),k=s.k,iso=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ g('svh1').textContent=tr('Kerala Silver Rate Today');g('svvft').textContent=tr('AKGSMA Board Silver Rate');g('svpl').textContent=tr('Silver (1 gram)');
+ if(!k.length){g('svp').textContent='\u2014';g('sv10').textContent='';g('svchg').textContent='';g('svd').textContent=tr('Silver rate not available yet');g('svn').textContent='';return}
+ var d=k[k.length-1],r=Number(s.o[d]);
+ count(g('svp'),r);g('nbp').textContent=tr('{0} /g · Silver',f0.format(r));
+ g('svkg').textContent=tr('{0} per 10 g · {1} per kg',f0.format(r*10),f0.format(r*1000));
+ var c=g('svchg');
+ if(k.length>1){var p=Number(s.o[k[k.length-2]]),dv=r-p,pp=dv/p*100;
+  c.className='chg '+(dv>0?'up':dv<0?'dn':'');
+  c.textContent=dv==0?tr('No change since the previous rate'):tr(dv>0?'{0} {1} per gram ({2}%) higher than the previous rate':'{0} {1} per gram ({2}%) lower than the previous rate',dv>0?'▲':'▼',f0.format(Math.abs(dv)),Math.abs(pp).toFixed(1))}
+ else{c.className='chg';c.textContent=''}
+ g('svd').textContent=d<iso?tr('Showing the AKGSMA silver rate from {0}. It updates when AKGSMA posts today\u2019s rate.',dlabel(d)):tr('Silver rate listed by AKGSMA on {0}. Before 3% GST and making charge.',dlabel(d));
+ g('svn').textContent='';
+ document.title=tr('Kerala Silver Rate Today: {0} per gram | AKGSMA',f0.format(r))}
+function weights(){
+ var s=sd(),k=s.k,b=g('svw'),w=[['1 gram',1],['8 grams',8],['10 grams',10],['100 grams',100],['500 grams',500],['1 kilogram',1000]],h='';
+ if(!k.length){b.innerHTML='';return}
+ var r=Number(s.o[k[k.length-1]]);
+ w.forEach(function(x){h+='<tr><td>'+tr(x[0])+'</td><td>'+f0.format(r*x[1])+'</td></tr>'});b.innerHTML=h}
+function history(){
+ var s=sd(),k=s.k,b=g('svhb'),h='',i,r,p,c,t;
+ var sh=k.slice(-14).reverse();
+ sh.forEach(function(d){i=k.indexOf(d);r=Number(s.o[d]);p=i?Number(s.o[k[i-1]]):null;
+  if(p===null){c='<span class="nc">\u2014</span>'}else if(p===r){c='<span class="nc">'+tr('no change')+'</span>'}else{c='<span class="'+(r>p?'up':'dn')+'">'+(r>p?'▲ ':'▼ ')+f0.format(Math.abs(r-p))+'</span>'}
+  h+='<tr><td>'+dlabel(d)+'</td><td>'+f0.format(r)+'</td><td>'+c+'</td></tr>'});
+ b.innerHTML=h;
+ var cv=g('svch'),pts=k.slice(-30);
+ if(pts.length<2){cv.innerHTML='';return}
+ var v=pts.map(function(d){return Number(s.o[d])}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),sp=(mx-mn)||1,W=320,H=120,L=8,R=8,T=16,B=22,n=v.length;
+ var xy=v.map(function(y,j){return[L+(W-L-R)*j/(n-1),T+(H-T-B)*(1-(y-mn)/sp)]});
+ var line=xy.map(function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)}).join(' ');
+ cv.innerHTML='<svg class="svc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+tr('Silver per gram')+'"><polygon class="ar" points="'+L+','+(H-B)+' '+line+' '+(W-R)+','+(H-B)+'"/><polyline class="ln" points="'+line+'"/>'+
+  xy.map(function(a,j){return j==n-1||n<8?'<circle class="dt" cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="3"/>':''}).join('')+
+  '<text x="'+L+'" y="'+(H-6)+'">'+dlabel(pts[0])+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+dlabel(pts[n-1])+'</text><text x="'+L+'" y="11">'+f0.format(mx)+'</text></svg>'}
+function calc(){
+ var s=sd(),k=s.k;if(!k.length)return;
+ var r=Number(s.o[k[k.length-1]]),w=parseFloat(g('svwi').value),m=parseFloat(g('svmi').value);
+ if(!(w>=0))w=0;if(!(m>=0))m=0;
+ var val=Math.round(r*w),mk=Math.round(val*m/100),gs=Math.round((val+mk)*0.03);
+ g('svo1').textContent=f0.format(val);g('svo2').textContent=f0.format(mk);g('svo3').textContent=f0.format(gs);g('svo4').textContent=f0.format(val+mk+gs)}
+function renderSilver(){try{hero();weights();history();calc()}catch(e){}}
+function apply(m,save){
+ METAL=m==='silver'?'silver':'gold';
+ if(METAL==='silver')root.setAttribute('data-metal','silver');else root.removeAttribute('data-metal');
+ g('mt-g').setAttribute('aria-selected',METAL==='gold');g('mt-s').setAttribute('aria-selected',METAL==='silver');
+ var tc=document.querySelector('meta[name="theme-color"]');if(tc){if(TC===null)TC=tc.getAttribute('content');tc.setAttribute('content',METAL==='silver'?'#25313B':TC)}
+ if(save){try{localStorage.setItem('kgr_metal',METAL)}catch(e){}}
+ if(window.DATA){if(METAL==='silver')renderSilver();else render(DATA)}
+ window.dispatchEvent(new Event('kgrsec'))}
+var _r=window.render;window.render=function(d){_r(d);if(METAL==='silver')renderSilver()};
+g('mt-g').onclick=function(){if(METAL!=='gold')apply('gold',true)};
+g('mt-s').onclick=function(){if(METAL!=='silver')apply('silver',true)};
+['svwi','svmi'].forEach(function(id){g(id).addEventListener('input',calc)});
+window.addEventListener('hashchange',function(){if(location.hash==='#silver')apply('silver',true)});
+apply(METAL,false);
+})();
+</script>
+
 </body>
 </html>
