@@ -523,14 +523,24 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 @media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}.rtd b{font-size:26px}}
 
 /* ---- Gold / Silver switch and silver theme ---- */
-.mtog{display:flex;gap:8px;margin:0 0 14px;max-width:236px}
-@media (min-width:900px){.mtog{max-width:300px}}
-.mtog button{flex:1 1 0;min-width:0;height:42px;padding:0 14px;border-radius:6px;border:1px solid rgba(255,255,255,.28);cursor:pointer;font:800 15.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.4px;position:relative;opacity:.62;transition:opacity .15s,transform .15s,box-shadow .15s}
-.mtog button b{font:inherit}
-.mtog .mt-g{color:#3A2A04;text-shadow:0 1px 0 rgba(255,244,200,.6),0 -1px 0 rgba(90,60,0,.25);background:linear-gradient(180deg,#F6DC86 0%,#DDAE42 46%,#B8862A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(90,60,0,.25),0 1px 3px rgba(0,0,0,.35)}
-.mtog .mt-s{color:#1E272F;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(30,40,50,.2);background:linear-gradient(180deg,#F8FAFB 0%,#CBD2D9 46%,#98A3AE 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(40,50,60,.22),0 1px 3px rgba(0,0,0,.35)}
-.mtog button[aria-selected=true]{opacity:1;border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.4);transform:translateY(-1px)}
-.mtog button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mtog{position:relative;z-index:2;display:flex;gap:0;width:100%;max-width:430px;margin:0 0 16px;padding:3px;border-radius:999px;background:linear-gradient(180deg,#0E4A36,#06251A);box-shadow:0 0 0 1px rgba(214,170,70,.65),0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.mtog button{position:relative;flex:1 1 0;min-width:0;height:58px;margin:0;padding:0 14px 0 12px;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;cursor:pointer;color:#0B2E1F;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation;filter:saturate(.8) brightness(.9);transform:translateZ(0);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.mtog .mt-g{background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 48%),linear-gradient(180deg,#FFE680 0%,#F4C534 36%,#D9A114 72%,#B97F0C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(110,70,0,.3)}
+.mtog .mt-s{margin-left:-14px;padding-left:24px;background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 48%),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(180deg,#FBFCFD 0%,#D7DCE2 46%,#A9B2BC 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(40,50,60,.25)}
+.mtog .mt-i{flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mtog .mt-d{flex:0 0 1px;height:58%;background:rgba(11,46,31,.4)}
+.mtog .mt-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mtog b{font:800 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.mtog small{font:700 10.5px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;letter-spacing:.6px;text-transform:uppercase;opacity:.82;white-space:nowrap}
+.mtog .mt-c{position:absolute;top:-9px;right:12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#2FAE5F,#127038);border:2px solid #E7BE55;box-shadow:0 2px 6px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:opacity .25s ease,transform .25s ease}
+.mtog button[aria-selected=true]{z-index:1;filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(0,0,0,.2),0 0 14px 2px rgba(255,214,102,.55)}
+.mtog .mt-s[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.18),0 0 14px 2px rgba(225,235,245,.6)}
+.mtog button[aria-selected=true] .mt-c{opacity:1;transform:scale(1)}
+.mtog button:active{transform:scale(.97)}
+@media (hover:hover){.mtog button:hover{transform:translateY(-2px);filter:none}.mtog button:active{transform:translateY(0) scale(.98)}}
+.mtog button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:380px){.mtog button{height:54px;padding:0 10px 0 9px;gap:7px}.mtog b{font-size:17px}.mtog small{font-size:9.5px;letter-spacing:.3px}.mtog .mt-i{width:30px;height:24px}.mtog .mt-s{margin-left:-12px;padding-left:20px}}
+@media (prefers-reduced-motion:reduce){.mtog button,.mtog .mt-c{transition:none}}
 #svhero,#sv,.sva,.sv-vf,.sv-p,.h1l{display:none}
 html[data-metal=silver] #svhero,html[data-metal=silver] #sv{display:block}
 html[data-metal=silver] .sv-vf{display:inline-flex}
@@ -584,7 +594,7 @@ html[data-metal=silver] .sg button[aria-pressed=true]{background:var(--hero);col
 <div class="coin" aria-hidden="true"><div class="cw"><i class="cf"><img src="icon-128.webp" alt="Kerala Gold Rate coin" width="62" height="62" decoding="sync" fetchpriority="high"></i><i class="cb"><img src="icon-128.webp" alt="Kerala Gold Rate coin" width="62" height="62"></i></div></div>
 <div class="hero-in">
 <div class="h-title">
-<div class="mtog" role="tablist" aria-label="Metal"><button type="button" role="tab" class="mt-g" id="mt-g" aria-selected="true"><b data-i18n>Gold</b></button><button type="button" role="tab" class="mt-s" id="mt-s" aria-selected="false"><b data-i18n>Silver</b></button></div>
+<div class="mtog" role="tablist" aria-label="Metal"><button type="button" role="tab" class="mt-g" id="mt-g" aria-selected="true"><svg class="mt-i" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke="#7A5606" stroke-width=".6" stroke-linejoin="round"><path d="M14 4h11l-4 4h-11z" fill="#FFF2AE"/><path d="M10 8h11v5h-11z" fill="#E9B825"/><path d="M21 8l4-4v5l-4 4z" fill="#B8860B"/><path d="M5 13h11l-4 4h-11z" fill="#FFF2AE"/><path d="M1 17h11v5h-11z" fill="#E9B825"/><path d="M12 17l4-4v5l-4 4z" fill="#B8860B"/><path d="M20 13h11l-4 4h-11z" fill="#FFF2AE"/><path d="M16 17h11v5h-11z" fill="#E9B825"/><path d="M27 17l4-4v5l-4 4z" fill="#B8860B"/></g></svg><span class="mt-d" aria-hidden="true"></span><span class="mt-t"><b data-i18n>Gold</b><small data-i18n>916 Hallmark</small></span><i class="mt-c" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M4.6 10.4l3.5 3.5 7.3-7.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button><button type="button" role="tab" class="mt-s" id="mt-s" aria-selected="false"><svg class="mt-i" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true" focusable="false"><g stroke="#69737E" stroke-width=".6" stroke-linejoin="round"><path d="M14 4h11l-4 4h-11z" fill="#FFFFFF"/><path d="M10 8h11v5h-11z" fill="#CFD5DC"/><path d="M21 8l4-4v5l-4 4z" fill="#98A2AD"/><path d="M5 13h11l-4 4h-11z" fill="#FFFFFF"/><path d="M1 17h11v5h-11z" fill="#CFD5DC"/><path d="M12 17l4-4v5l-4 4z" fill="#98A2AD"/><path d="M20 13h11l-4 4h-11z" fill="#FFFFFF"/><path d="M16 17h11v5h-11z" fill="#CFD5DC"/><path d="M27 17l4-4v5l-4 4z" fill="#98A2AD"/></g></svg><span class="mt-d" aria-hidden="true"></span><span class="mt-t"><b data-i18n>Silver</b><small data-i18n>AKGSMA rate</small></span><i class="mt-c" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M4.6 10.4l3.5 3.5 7.3-7.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div>
 <!--STAMP:start-->
 <p class="stamp" id="stamp">Last updated: <time datetime="2026-12-22T13:05+05:30">22 Dec 2026, 1:05 PM IST</time></p>
 <!--STAMP:end-->
@@ -990,7 +1000,7 @@ var ML={
 "Allow notifications for this site in your browser settings, then tap the bell again.":"ബ്രൗസർ ക്രമീകരണത്തിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിച്ച ശേഷം വീണ്ടും മണിയിൽ ടാപ്പ് ചെയ്യുക.",
 "You will get the new Kerala gold rate every morning around 10 am.":"എല്ലാ ദിവസവും രാവിലെ ഏകദേശം 10 മണിക്ക് പുതിയ കേരള സ്വർണവില നിങ്ങൾക്ക് ലഭിക്കും.",
 "We will alert you when the rate changes. For alerts while the site is closed, add the app to your home screen.":"വില മാറുമ്പോൾ അറിയിക്കും. സൈറ്റ് അടച്ചിരിക്കുമ്പോഴും അറിയിപ്പ് ലഭിക്കാൻ ആപ്പ് ഹോം സ്ക്രീനിൽ ചേർക്കുക.",
-"916 Hallmark":"916 ഹാൾമാർക്ക്",
+"916 Hallmark":"916 ഹാൾമാർക്ക്","Gold":"സ്വർണം","Silver":"വെള്ളി","AKGSMA rate":"AKGSMA നിരക്ക്",
 "Last 30 days (22K · 1 pavan)":"കഴിഞ്ഞ 30 ദിവസം (22K · 1 പവൻ)",
 "Range high":"ഉയർന്ന വില",
 "Range low":"കുറഞ്ഞ വില",
@@ -2693,7 +2703,7 @@ load();
 var root=document.documentElement,METAL=root.getAttribute('data-metal')==='silver'?'silver':'gold',TC=null;
 function g(id){return document.getElementById(id)}
 Object.assign(ML,{
-"Gold":"സ്വർണം","Silver":"വെള്ളി",
+"Gold":"സ്വർണം","Silver":"വെള്ളി","AKGSMA rate":"AKGSMA നിരക്ക്",
 "Kerala Silver Rate Today":"ഇന്നത്തെ വെള്ളി വില കേരളം",
 "AKGSMA Board Silver Rate":"AKGSMA ബോർഡ് വെള്ളി നിരക്ക്",
 "Silver (1 gram)":"വെള്ളി (1 ഗ്രാം)",
