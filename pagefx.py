@@ -9,6 +9,8 @@ SKIP = ("index.html", "ml/index.html", "404.html", "embed.html", "explainer.html
 BELL = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8"/>'
         '<path d="M10.3 20a2 2 0 0 0 3.4 0"/><path class="bo" d="M3 3l18 18"/></svg><i class="bd"></i>')
+THEME_JS = "<script>(function(d){var h=d.documentElement,K='kgr_theme';try{var t=localStorage.getItem(K);if(t==='dark'||t==='light')h.setAttribute('data-theme',t)}catch(e){}d.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.thm'))return;var c=h.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';function go(){h.setAttribute('data-theme',n)}try{localStorage.setItem(K,n)}catch(x){}if(d.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.startViewTransition(go);else go()})})(document)</script>"
+THEME_SVG = '<svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
 TXT = {
     "en": ("Turn on rate notifications", "Install app"),
     "ml": ("വില അറിയിപ്പുകൾ ഓണാക്കുക", "ആപ്പ് ഇൻസ്റ്റാൾ"),
@@ -57,6 +59,14 @@ def _header(html, ml):
     return html.replace('</div><div class="zari"', act + '</div><div class="zari"', 1)
 
 
+def _theme(html, ml):
+    if 'class="kthm thm"' in html:
+        return html
+    label = "വെളിച്ചം അല്ലെങ്കിൽ ഇരുണ്ട തീം" if ml else "Light or dark theme"
+    btn = '<button type="button" class="kthm thm" aria-label="%s" title="%s">%s</button>' % (label, label, THEME_SVG)
+    return html.replace('<span class="top-act">', '<span class="top-act">' + btn, 1)
+
+
 def _nav(html, ml, rel):
     """Site-wide Blog link in the header menu of every English inner page (the blog itself marks it current)."""
     if ml or 'href="/blog/"' in html.split("</header>", 1)[0]:
@@ -67,6 +77,8 @@ def _nav(html, ml, rel):
 
 def _head(html, ml, rel=""):
     pre = "../" if ml else ("/" if rel.startswith("blog/") else "")
+    if "kgr_theme" not in html:
+        html = html.replace("</head>", THEME_JS + "\n</head>", 1)
     if 'rel="manifest"' not in html:
         html = html.replace('<link rel="stylesheet" href="%spages.css">' % pre,
                             '<link rel="manifest" href="/manifest.webmanifest?v=5">\n<meta name="theme-color" content="#0E3B2E">\n'
@@ -110,6 +122,7 @@ def decorate(rel, html):
     ml = rel.startswith("ml/")
     html = _hero(html)
     html = _header(html, ml)
+    html = _theme(html, ml)
     html = _nav(html, ml, rel)
     html = _head(html, ml, rel)
     html = _foot(html, ml, rel)

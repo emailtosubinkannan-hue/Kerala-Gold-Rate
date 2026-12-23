@@ -22,7 +22,7 @@
       if (wide) { var n = Math.max(header ? 14 : 22, Math.min(header ? 70 : 120, Math.round(d.w * d.h / density))); L.ps = []; for (var i = 0; i < n; i++) L.ps.push(mk(true)); }
     };
     L.draw = function (t) {
-      var W = L.W, H = L.H, sc = W > 1000 ? 1.6 : W > 700 ? 1.25 : 1, dk = header || md.matches, k = dk ? 1 : .85; cx.clearRect(0, 0, W, H); cx.fillStyle = dk ? '#F3D98B' : '#B07F12';
+      var W = L.W, H = L.H, sc = W > 1000 ? 1.6 : W > 700 ? 1.25 : 1, th = document.documentElement.getAttribute('data-theme'), dk = header || (th ? th === 'dark' : md.matches), k = dk ? 1 : .85; cx.clearRect(0, 0, W, H); cx.fillStyle = dk ? '#F3D98B' : '#B07F12';
       for (var i = 0; i < L.ps.length; i++) {
         var p = L.ps[i]; p.y -= p.v; p.x += Math.sin(t / 2200 * p.s + p.ph) * .12;
         if (p.y < -10) { L.ps[i] = mk(false); continue; }

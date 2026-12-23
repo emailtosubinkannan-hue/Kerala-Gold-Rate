@@ -2,7 +2,7 @@
 /* shared style for About, Contact and Privacy */
 :root{--bg:#F0F3EA;--card:#FBFCF8;--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--hero:#0E3B2E;--hero-ink:#F6EBCB;--hero-mute:#A9C4B5;--zari:#C8962E;--zari2:#EBCB78;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1612;--card:#11231C;--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--hero:#0F3A2C;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1612;--card:#11231C;--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--hero:#0F3A2C;color-scheme:dark}}:root[data-theme="dark"]{--bg:#0A1612;--card:#11231C;--text:#E8EFE6;--muted:#9BAEA2;--gold:#E2BC55;--line:#233A2F;--hero:#0F3A2C;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "KGR Flags",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .top{background:var(--hero);color:var(--hero-ink);padding:calc(18px + env(safe-area-inset-top,0px)) 0 0}
@@ -55,7 +55,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .mnav{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;font-weight:600}
 
 /* jewellery price calculator (same design as the home page) */
-.gcx{--inp:#fff}@media (prefers-color-scheme:dark){.gcx{--inp:#0D1D17}}
+.gcx{--inp:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gcx{--inp:#0D1D17}}:root[data-theme="dark"] .gcx{--inp:#0D1D17}
 .gcx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
 .gcx button{width:100%;margin:0;padding:14px;font:600 16px/1 system-ui,sans-serif;border:0;border-radius:10px;background:var(--hero);color:var(--hero-ink);box-shadow:inset 0 -3px 0 var(--zari);cursor:pointer}
 .gcx input[type=number]{width:100%;padding:13px 12px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--inp);color:var(--text)}
@@ -80,7 +80,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .cx-t b{font:700 28px/1.1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
 /* interactive gold rate chart */
 .lc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 8px;margin-top:10px;--up:#18703A;--dn:#B12A25;--lc:#0e9f6e;--lcb:#0a8a5c;--lci:#fff;--lcbg:#0f2a24}
-@media (prefers-color-scheme:dark){.lc{--up:#6EDC98;--dn:#FF9188;--lc:#1fc58e;--lcb:#19b885;--lci:#04201a;--lcbg:#0b1d1a}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc{--up:#6EDC98;--dn:#FF9188;--lc:#1fc58e;--lcb:#19b885;--lci:#04201a;--lcbg:#0b1d1a}}:root[data-theme="dark"] .lc{--up:#6EDC98;--dn:#FF9188;--lc:#1fc58e;--lcb:#19b885;--lci:#04201a;--lcbg:#0b1d1a}
 .lc-sum{font:600 15px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);padding:0 4px 8px}.lc-sum small{display:block;font:400 12.5px/1.4 system-ui,sans-serif;color:var(--muted)}.lc-sum.lc-up{color:var(--up)}.lc-sum.lc-dn{color:var(--dn)}
 .lc-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px}
 .lc-tabs button{flex:1 1 0;min-width:44px;margin:0;padding:8px 4px;min-height:38px;font:600 13.5px/1 system-ui,sans-serif;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
@@ -235,3 +235,8 @@ h1 .gfl{display:inline-block;vertical-align:-3px;margin-right:12px;border-radius
 .mc-s .cc-f{grid-template-columns:1fr}
 .mc-d{font-weight:600;font-size:1.05rem;margin:8px 0}
 @media(min-width:760px){.mc-grid{grid-template-columns:1fr 1fr}}
+
+/* light / dark button */
+.kthm{width:36px;height:36px;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:rgba(255,255,255,.08);color:var(--hero-ink);border:1px solid rgba(235,203,120,.45);cursor:pointer}
+.kthm svg{width:18px;height:18px}
+.kthm .moon{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kthm .sun{display:none}:root:not([data-theme="light"]) .kthm .moon{display:block}}:root[data-theme="dark"] .kthm .sun{display:none}:root[data-theme="dark"] .kthm .moon{display:block}
