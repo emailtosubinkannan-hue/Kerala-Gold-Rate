@@ -549,6 +549,7 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 @media (prefers-reduced-motion:reduce){.mtog button,.mtog .mt-c{transition:none}}
 /* desktop top bar, like mobile: links scroll if they must, language button stays pinned on the right */
 @media (min-width:1000px){.tabs-in{overflow-x:auto;scrollbar-width:none}.tabs-in::-webkit-scrollbar{display:none}.tabs-in>*{flex-shrink:0}.tabs .tr{position:sticky;right:0;background:var(--bg);box-shadow:-14px 0 10px 2px var(--bg),26px 0 0 0 var(--bg);padding-left:4px}#nbp{white-space:nowrap}}
+@media (max-width:999px){html[lang=ml] #stamp{padding-right:92px}}
 /* Malayalam carat tables: fit narrow phones */
 @media (max-width:480px){html[lang=ml] #rates .wtb{font-size:12.5px}html[lang=ml] #rates .wtb th{font-size:10.5px;padding-left:2px;padding-right:2px}html[lang=ml] #rates .wtb td{padding-left:2px;padding-right:2px}html[lang=ml] #rates .wtb td:first-child{white-space:normal}html[lang=ml] #rates .wtb td:first-child small{display:block;font-size:10px;max-width:92px}}
 /* desktop top bar: fit every tab (English and Malayalam) without sideways scrolling */
@@ -2452,7 +2453,7 @@ function globalSec(){
   var ch=Object.keys(th.counts||{}).slice(0,6);
   if(ch.length)nh+='<div class="chips">'+ch.map(function(c){return'<span class="chip">'+esc(tr(c))+' · '+(Number(th.counts[c])||0)+'</span>'}).join('')+'</div>';
   nh+='<div class="gd">'+tr('Of {0} recent headlines, {1} use rising words, {2} use falling words and {3} use neither. This is a simple word count, not a forecast.',Number(th.n)||nw.length,Number(th.up)||0,Number(th.down)||0,Number(th.flat)||0)+'</div>';
-  nh+='<ul class="nw">'+nw.slice(0,8).map(function(it){var u=/^https?:\/\//.test(it.u||'')?it.u:'',dd=/^\d{4}-\d\d-\d\d/.test(it.d||'')?dshort(it.d.slice(0,10)):'';
+  if(LANG!=='ml')nh+='<ul class="nw">'+nw.slice(0,8).map(function(it){var u=/^https?:\/\//.test(it.u||'')?it.u:'',dd=/^\d{4}-\d\d-\d\d/.test(it.d||'')?dshort(it.d.slice(0,10)):'';
    return'<li>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(it.t||'')+'</a>':esc(it.t||''))+'<small>'+esc(it.s||'')+(it.s&&dd?' · ':'')+dd+'</small></li>'}).join('')+'</ul>'}
  else nh='<div class="gd">'+tr('No recent headlines are available.')+'</div>';
  $('gnews').innerHTML=nh;
@@ -2564,6 +2565,22 @@ function applyStatic(){
  $('hh1').textContent=ml?'ഇന്നത്തെ സ്വർണവില':'Kerala Gold Rate Today';
  setTitle();
  var b=$('lgt');b.textContent=ml?'English':'മലയാളം';b.setAttribute('lang',ml?'en':'ml');b.setAttribute('aria-label',ml?'English - change language':'മലയാളം - ഭാഷ മാറ്റുക')}
+/* ===== Malayalam view: put remaining English words, dates and times into Malayalam ===== */
+var MLW=[[/\b(\d{1,2}):(\d\d) ?AM\b/g,'രാവിലെ $1:$2'],[/\b12:(\d\d) ?PM\b/g,'ഉച്ചയ്ക്ക് 12:$1'],[/\b(\d{1,2}):(\d\d) ?PM\b/g,'ഉച്ചകഴിഞ്ഞ് $1:$2'],[/\bIST\b/g,'ഐഎസ്ടി'],[/Last updated:/g,'അവസാനം പുതുക്കിയത്:'],
+ [/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,function(m,d,n){return d+' '+MON_ML[MON_EN.indexOf(n)]}],
+ [/\bAED\b/g,'ദിർഹം'],[/\b(SAR|QAR|OMR)\b/g,'റിയാൽ'],[/\b(KWD|BHD)\b/g,'ദിനാർ'],[/US\$/g,'യുഎസ് ഡോളർ'],[/\bUSD\b/g,'ഡോളർ'],[/\bINR\b/g,'രൂപ'],
+ [/ vs /g,' / '],[/\bRSI\b/g,'ആർഎസ്ഐ'],[/\bMACD\b/g,'എംഎസിഡി'],[/\bEMA\b/g,'ഇഎംഎ'],[/\bCCI\b/g,'സിസിഐ'],[/\bETF\b/g,'ഇടിഎഫ്'],[/\bBIS\b/g,'ബിഐഎസ്'],[/\bHUID\b/g,'എച്ച്‌യുഐഡി'],[/\bGST\b/g,'ജിഎസ്ടി'],
+ [/Yahoo Finance/g,'യാഹൂ ഫിനാൻസ്'],[/Yahoo gold futures/g,'യാഹൂ സ്വർണ ഫ്യൂച്ചേഴ്സ്'],[/ECB via Frankfurter/g,'യൂറോപ്യൻ സെൻട്രൽ ബാങ്ക് (ഫ്രാങ്ക്ഫർട്ടർ വഴി)'],[/Google News/g,'ഗൂഗിൾ വാർത്തകൾ'],[/\bGoogle\b/g,'ഗൂഗിൾ'],[/\bYahoo\b/g,'യാഹൂ'],[/GoodReturns/g,'ഗുഡ്‌റിട്ടേൺസ്'],[/\bInstagram\b/g,'ഇൻസ്റ്റഗ്രാം'],[/\(English\)/g,'(ഇംഗ്ലീഷ്)'],[/\bSensex\b/g,'സെൻസെക്സ്'],[/\bNifty\b/g,'നിഫ്റ്റി'],[/\bBitcoin\b/g,'ബിറ്റ്കോയിൻ'],[/\bEthereum\b/g,'എതീരിയം']];
+var MLO=null;
+function mlNode(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('.s-en,#lgt,#lm-en,[lang=en]')))return;
+ var s=n.nodeValue,o=s,i;for(i=0;i<MLW.length;i++)o=o.replace(MLW[i][0],MLW[i][1]);
+ if(o!==s){if(n._enT===undefined||n._mlT!==s)n._enT=s;n._mlT=o;n.nodeValue=o}}
+function mlWalk(r){if(r.nodeType===3){mlNode(r);return}var w=document.createTreeWalker(r,4),n,a=[];while((n=w.nextNode()))a.push(n);a.forEach(mlNode)}
+function mlOn(on){
+ if(MLO){MLO.disconnect();MLO=null}
+ if(on){mlWalk(document.body);MLO=new MutationObserver(function(l){l.forEach(function(m){if(m.type==='characterData')mlNode(m.target);else[].forEach.call(m.addedNodes,mlWalk)})});
+  MLO.observe(document.body,{childList:true,subtree:true,characterData:true})}
+ else{var w=document.createTreeWalker(document.body,4),n;while((n=w.nextNode()))if(n._enT!==undefined&&n.nodeValue===n._mlT)n.nodeValue=n._enT}}
 function setLang(l,save){
  LANG=l==='ml'?'ml':'en';MON=LANG==='ml'?MON_ML:MON_EN;
  document.documentElement.setAttribute('lang',LANG);
@@ -2571,7 +2588,8 @@ function setLang(l,save){
  applyStatic();
  if(typeof kgrPushLang==='function')kgrPushLang();
  if(typeof mkRender==='function')mkRender();
- if(DATA){prep(DATA);render(DATA)}}
+ if(DATA){prep(DATA);render(DATA)}
+ mlOn(LANG==='ml')}
 function closeAsk(){document.documentElement.className=document.documentElement.className.replace(/\bask\b/g,'').trim()}
 (function(){
  var st=null;try{st=localStorage.getItem('kgr_lang')}catch(e){}
