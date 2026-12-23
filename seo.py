@@ -302,7 +302,7 @@ def ml_top(out):
     def put(seg, ident, value):
         pat = re.compile(r'(<(\w+)[^>]*\bid="' + ident + r'"[^>]*>)([^<]*)(</\2>)')
         return pat.sub(lambda m: m.group(1) + esc(value) + m.group(4), seg, count=1)
-    seg = put(seg, "hml", "Kerala Gold Rate")
+    seg = put(seg, "hml", "കേരള സ്വർണവില")
     seg = put(seg, "hh1", "ഇന്നത്തെ സ്വർണവില")
     for ident, key in (("vft", "Verified AKGSMA Board Rate"), ("pvl", "{0} Karat Gold (1 pavan / sovereign, 8 g)")):
         if key in ml:
@@ -332,7 +332,7 @@ def ml_copy(text, base, rate, date, updated):
     out = out.replace("fetch('global.json?'", "fetch('../global.json?'").replace("fetch('data.json?'", "fetch('../data.json?'")
     out = out.replace("register('sw.js')", "register('../sw.js')")
     # 2) open in Malayalam, never ask for the language, and make the language button go to the English page
-    out = out.replace('<html lang="en">', '<html lang="ml">', 1)
+    out = out.replace('<html lang="en">', '<html lang="ml" translate="no" class="notranslate">', 1)
     out = re.sub(r"<script>try\{var _l=localStorage\.getItem\(\"kgr_lang\"\).*?</script>",
                  '<script>document.documentElement.lang="ml"</script>', out, count=1, flags=re.S)
     old = "setLang(st==='ml'?'ml':'en',false);"

@@ -123,6 +123,10 @@ MAKING = 0.10   # example making charge
 GST = 0.03
 
 
+def _cbi(en, ml):
+    return f'<span class="bi"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></span>'
+
+
 def inr(n):
     s = str(int(round(n)))
     if len(s) <= 3:
@@ -901,7 +905,7 @@ def home_rates_html(rate, r18, date, days):
             return ""
         return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
 
-    for k, r, tag in ((24, r24, ' <small>24 carat</small>'), (22, rate, ' <small>22 carat \u00b7 916 Hallmark</small>'), (18, r18, ' <small>18 carat</small>')):
+    for k, r, tag in ((24, r24, ' <small>' + _cbi('24 carat', '24 കാരറ്റ്') + '</small>'), (22, rate, ' <small>' + _cbi('22 carat \u00b7 916 Hallmark', '22 കാരറ്റ് \u00b7 916 ഹാൾമാർക്ക്') + '</small>'), (18, r18, ' <small>' + _cbi('18 carat', '18 കാരറ്റ്') + '</small>')):
         cls = ' class="sel"' if k == 22 else ""
         rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}{_chg(k, r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
     gold10 = rate * 10
@@ -913,13 +917,14 @@ def home_rates_html(rate, r18, date, days):
         '<span class="s-ml" lang="ml"><b>ഇന്നത്തെ നിരക്കിൽ 10 ഗ്രാം 22K ആഭരണത്തിന്റെ ഏകദേശ ബിൽ:</b> സ്വർണം \u20b9' + inr(gold10) + ' + പണിക്കൂലി \u20b9' + inr(mk)
         + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ നിരക്കുമായുള്ള വ്യത്യാസമാണ്.</span></p>')
     import month_gen
+    import month_ml_gen
     ms = month_gen.months(days)[::-1][:6]
     import os
     more = [("highest-gold-rate-kerala.html", "Highest gold rate in Kerala"), ("gold-rate-dubai-vs-kerala.html", "Gold rate Dubai vs Kerala"), ("gold-rate-1-pavan-kerala.html", "1 pavan gold rate"), ("gold-guides.html", "Gold buying guides")]
     root = os.path.dirname(os.path.abspath(__file__))
     more_links = ' · '.join(f'<a href="{h}" data-i18n>{t}</a>' for h, t in more if os.path.exists(os.path.join(root, h)))
     more_links = f'<p class="leg">{more_links}</p>' if more_links else ''
-    month_links = ('<p class="leg"><span data-i18n>Daily rates by month</span>: ' + ' · '.join(f'<a href="{month_gen.slug(m)}">{month_gen.name(m)}</a>' for m in ms) + '</p>') if ms else ''
+    month_links = ('<p class="leg"><span data-i18n>Daily rates by month</span>: ' + ' · '.join(f'<a href="{month_gen.slug(m)}">' + _cbi(month_gen.name(m), f"{month_ml_gen.MONTHS_ML[int(m[5:7]) - 1]} {m[:4]}") + '</a>' for m in ms) + '</p>') if ms else ''
     hist = ""
     last = ds[-10:][::-1]
     for i, (d_, v) in enumerate(last):
