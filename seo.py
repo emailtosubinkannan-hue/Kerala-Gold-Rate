@@ -52,7 +52,7 @@ FAQ = [
     ("Is it a good time to buy gold today?",
      "See the purchasing guide, market analysis, global drivers and buying strategy on this page. They use the last year of 22K prices to show the trend, momentum, support and resistance, add international gold, the dollar-rupee rate and recent gold headlines, and suggest whether to buy now, buy in parts or wait. It is a rule-based guide, not financial advice."),
     ("Where do these rates come from?",
-     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
+     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. Other karats are calculated from the 22K rate. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
     ("How much is 10 grams of 22K gold in Kerala?",
      "Multiply the 22K rate per gram by 10. The gold price calculator on this page works out the price for any weight in grams, pavan or tola, and adds making charges and 3% GST if you want them."),
     ("What is a tola, and does Kerala use it?",
