@@ -523,28 +523,41 @@ html[lang=ml] .sum .s-en,html:not([lang=ml]) .sum .s-ml,html[lang=ml] .bi>.s-en,
 @media (max-width:420px){.rng b{font-size:21px}.rng>div{padding:10px 12px}.rtd b{font-size:26px}}
 
 /* ---- Gold / Silver switch and silver theme ---- */
-.mtog{position:relative;z-index:2;display:flex;gap:12px;width:100%;max-width:440px;margin:18px 0 0}
-.mtog button{position:relative;flex:1 1 0;min-width:0;height:66px;margin:0;padding:0 12px 0 14px;display:flex;align-items:center;gap:10px;border:0;border-radius:14px;cursor:pointer;overflow:visible;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation;filter:saturate(.8) brightness(.9);transform:translateZ(0);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.mtog{position:relative;z-index:2;display:flex;gap:2px;padding:2px;width:100%;max-width:300px;margin:16px 0 0;border-radius:16px;background:linear-gradient(180deg,#14663D,#0B3A24);box-shadow:0 5px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.mtog button{position:relative;flex:1 1 0;min-width:0;height:48px;margin:0;padding:0 10px 0 11px;display:flex;align-items:center;gap:8px;border:0;border-radius:4px 13px 13px 4px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation;filter:saturate(.75) brightness(.86);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.mtog .mt-g{border-radius:13px 4px 4px 13px}
 .mtog button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130% 95% at 50% -38%,rgba(255,255,255,.62) 0,rgba(255,255,255,0) 64%),linear-gradient(158deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.3) 58.4%,rgba(255,255,255,.12) 100%)}
 .mtog button>*{position:relative}
-.mtog .mt-g{color:#7A5200;background:linear-gradient(180deg,#F8D61C 0%,#EEBF08 55%,#DDA400 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.35),0 0 0 1px rgba(150,100,0,.5),0 5px 10px rgba(0,0,0,.3)}
-.mtog .mt-s{color:#4D5460;background:linear-gradient(180deg,#F7F9FC 0%,#E3E7EE 55%,#C9CFD9 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(70,80,95,.28),0 0 0 1px rgba(90,100,115,.5),0 5px 10px rgba(0,0,0,.3)}
-.mtog .mt-i{flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mtog .mt-g{color:#7A5200;background:linear-gradient(180deg,#F8D61C 0%,#EEBF08 55%,#DDA400 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.35)}
+.mtog .mt-s{color:#4D5460;background:linear-gradient(180deg,#F7F9FC 0%,#E3E7EE 55%,#C9CFD9 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(70,80,95,.28)}
+.mtog .mt-i{flex:0 0 auto;width:28px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .mtog .mt-d{display:none}
-.mtog .mt-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.mtog b{font:700 24px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.mtog small{font:600 12px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;opacity:.82;white-space:nowrap}
-.mtog .mt-c{position:absolute;top:-10px;right:-6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#2FAE5F,#127038);border:2.5px solid #E7BE55;box-shadow:0 2px 6px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:opacity .25s ease,transform .25s ease}
-.mtog button[aria-selected=true]{z-index:1;filter:none}
-.mtog .mt-g[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(150,95,0,.35),0 0 0 2px #0F5A36,0 0 18px 3px rgba(255,214,70,.65),0 8px 12px -4px rgba(255,200,40,.45)}
-.mtog .mt-s[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(70,80,95,.25),0 0 0 2px #0F5A36,0 0 18px 3px rgba(230,238,248,.65),0 8px 12px -4px rgba(225,233,243,.45)}
+.mtog .mt-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mtog b{font:700 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.mtog small{font:600 10.5px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;opacity:.82;white-space:nowrap}
+.mtog .mt-c{position:absolute;top:-8px;right:-5px;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#2FAE5F,#127038);border:2px solid #E7BE55;box-shadow:0 2px 5px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:opacity .25s ease,transform .25s ease}
+.mtog .mt-c svg{width:11px;height:11px}
+.mtog button[aria-selected=true]{z-index:1;filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2),0 0 14px 2px rgba(255,226,120,.55)}
+.mtog .mt-s[aria-selected=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.16),0 0 14px 2px rgba(235,242,250,.6)}
 .mtog button[aria-selected=true] .mt-c{opacity:1;transform:scale(1)}
+.mtog .mt-s .mt-c{right:-5px}
 .mtog button:active{transform:scale(.97)}
-@media (hover:hover){.mtog button:hover{transform:translateY(-2px);filter:none}.mtog button:active{transform:translateY(0) scale(.98)}}
-.mtog button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (min-width:900px){.hero-in>.mtog{grid-column:2;justify-self:end;width:min(100%,440px)}}
-@media (max-width:380px){.mtog{gap:10px}.mtog button{height:60px;padding:0 8px;gap:7px;border-radius:12px}.mtog b{font-size:19px}.mtog small{font-size:11px}.mtog .mt-i{width:30px;height:24px}}
+@media (hover:hover){.mtog button:hover{filter:none}}
+.mtog button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:1000px){.hero-in{grid-template-rows:auto 1fr}.hero-in>.mtog{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin-top:4px;margin-bottom:104px}.h-title{grid-column:1;grid-row:1;padding-bottom:0}.hero-in>.h-price{grid-column:2;grid-row:1/span 2;max-width:min(540px,52vw);justify-self:end}}
+@media (max-width:380px){.mtog{max-width:270px}.mtog button{height:44px;padding:0 7px 0 8px;gap:6px}.mtog b{font-size:15px}.mtog small{font-size:9.5px}.mtog .mt-i{width:24px;height:19px}}
 @media (prefers-reduced-motion:reduce){.mtog button,.mtog .mt-c{transition:none}}
+/* desktop top bar: fit every tab (English and Malayalam) without sideways scrolling */
+@media (min-width:1000px){.tabs-in{padding:0 24px}.tabs a{padding:16px 10px 13px;font-size:14px}html[lang=ml] .tabs a{font-size:13.5px}.brand b{display:none}.tabs .tr{margin-left:auto}}
+@media (min-width:1000px) and (max-width:1239px){.brand{display:none}}
+/* Malayalam day-history table: steady rows, aligned baselines */
+@media (min-width:1000px){
+html[lang=ml] .dht td,html[lang=ml] .dht th{line-height:1.45;vertical-align:baseline}
+html[lang=ml] .dht th{white-space:normal;vertical-align:bottom;line-height:1.35;padding:6px 4px}
+html[lang=ml] .dht td{padding:9px 4px}
+html[lang=ml] .dht small{line-height:1.3}
+html[lang=ml] .hz div{padding:9px 6px}
+}
 #svhero,#sv,.sva,.sv-vf,.sv-p,.h1l{display:none}
 html[data-metal=silver] #svhero,html[data-metal=silver] #sv{display:block}
 html[data-metal=silver] .sv-vf{display:inline-flex}
