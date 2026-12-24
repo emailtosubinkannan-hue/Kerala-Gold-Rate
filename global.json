@@ -275,7 +275,7 @@
 "2026-12-21": 3635.9,
 "2026-12-22": 3607.3,
 "2026-12-23": 3618.6,
-"2026-12-24": 3668.3
+"2026-12-24": 3651.2
 },
 "usdinr": {
 "2025-11-19": 88.5,
@@ -561,10 +561,16 @@
 },
 "news": [
 {
-"t": "Gold, silver prices gain on softer crude—Will Fed rate hike fears stall the move?",
-"s": "The Financial Express",
-"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOTEZoOHRmdGlpczdzU29UMmYwcHNDbU41Z3FseFVXX2VCNUhpb0FKbmQ1THdJdWowNE1CTDlBZUptNlJhdFhKeTdoSkxNVmYyaEFqbE9FMVJjZjdhendVN1BMbzV2VkFQZkg5MWlncVIxLTl4TTlPdm0wUzdzbzlZNkFWVHpwUV9WbUJuQnN3anJrNmN4VEFGREV4c2t5MTN6bDBlTUN0X1hJVWs0TnRQS2hRZXR0OHlnVTZSd2FBbXVfbE5JZVBIRG1sVGlKV0w2NE9XSC1CNW9UakE0SjhYb9IB5wFBVV95cUxNanA4SDE5azJybjdvTVRTczAtNmVrMnNiZjVGNWt3S2FzRlJzeEZmY1ROYUJONm5sMUpFUmlncEZqT1lKa1hhTHRzaUFBeDBBbndPbXRod21nbmhJZmxCYUZsT1VBVzlvUFJ5UFYzMFFXVUQ1SUVjSU9TNC1uLVZKRGRTdnFycy1HU3VJVXpDdWxRZmlUU0VYaTdYRHJudHZMdmZ6T3dOd2tlY3BnenR0azJ3ZHkzZHBiMV8yZzNYazZZeldOV1dhZUswa0YtNkl1TXBMdlVHQ1JLUXFJSU1rTUxwWXU1ZEU?oc=5",
-"d": "2026-12-24T09:22Z"
+"t": "Gold Rises as Dollar Weakens, Fed Rate Hike Concerns Linger",
+"s": "Fana News -",
+"u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR05OSEtPN3hWbE9rRC1LQmVmM3d5VTJ3RWk0MzIzRV80cDYxZk9Ca1VmY0xUWkYyY2ZWZTM4QzZaR0NxMUo4ZjNlYlJLd05aeEIyODZUSVJHM3JXd3FpN05zTjdmZzd4S0tTVlZKSmVWbXZaaVJHU3M4WE5XaDNLU0NKRHRHZmxOS1JrUU51dDIya1ZUcWtsSFdDemY?oc=5",
+"d": "2026-12-24T10:34Z"
+},
+{
+"t": "Gold rises as dollar eases; Fed rate hike concerns linger",
+"s": "Reuters",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
+"d": "2026-12-24T10:29Z"
 },
 {
 "t": "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook By Investing.com",
@@ -573,10 +579,28 @@
 "d": "2026-12-24T09:17Z"
 },
 {
-"t": "Gold rises as dollar eases; Fed rate hike concerns linger",
-"s": "Reuters",
-"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
-"d": "2026-12-24T08:59Z"
+"t": "Gold, silver prices gain on softer crude—Will Fed rate hike fears stall the move?",
+"s": "The Financial Express",
+"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOTEZoOHRmdGlpczdzU29UMmYwcHNDbU41Z3FseFVXX2VCNUhpb0FKbmQ1THdJdWowNE1CTDlBZUptNlJhdFhKeTdoSkxNVmYyaEFqbE9FMVJjZjdhendVN1BMbzV2VkFQZkg5MWlncVIxLTl4TTlPdm0wUzdzbzlZNkFWVHpwUV9WbUJuQnN3anJrNmN4VEFGREV4c2t5MTN6bDBlTUN0X1hJVWs0TnRQS2hRZXR0OHlnVTZSd2FBbXVfbE5JZVBIRG1sVGlKV0w2NE9XSC1CNW9UakE0SjhYb9IB5wFBVV95cUxNanA4SDE5azJybjdvTVRTczAtNmVrMnNiZjVGNWt3S2FzRlJzeEZmY1ROYUJONm5sMUpFUmlncEZqT1lKa1hhTHRzaUFBeDBBbndPbXRod21nbmhJZmxCYUZsT1VBVzlvUFJ5UFYzMFFXVUQ1SUVjSU9TNC1uLVZKRGRTdnFycy1HU3VJVXpDdWxRZmlUU0VYaTdYRHJudHZMdmZ6T3dOd2tlY3BnenR0azJ3ZHkzZHBiMV8yZzNYazZZeldOV1dhZUswa0YtNkl1TXBMdlVHQ1JLUXFJSU1rTUxwWXU1ZEU?oc=5",
+"d": "2026-12-24T08:04Z"
+},
+{
+"t": "Gold Rate Today December 24: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
+"s": "BusinessLine",
+"u": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOcVViOHp6Q1l3WEs4dHV5aG8wMTEtSnBBU29iamhuYUktTzFVNXdEem1VZ0tKS18yc3lNVkFjYVk0WVJ5Q2Q1TjhPU2hVZGQ4VkE0bzJkeTVFc29HSlNUaDVSMW1oUzAwYmdBdTg0eGJVSngyb0ptYk9YdXJCR2Z0NmdiU1Rrb1ZlSzYyTzEySjNkRkw2eWZhcjVnUm1lSjJNOW5Ia2lvbTgyRllodjZBSjhOWTd3b01wNHNlMjAtUHZSNlpTUmgxejI1SzFQNDFBV2ptRzFMNjFmSE5uLWpiVjhPOWdsV3FHOGxRY2xjWFh5NFZVdVpVc2tNLURiZGxNeFUtZ2hlVll4bE1BU3NpeEF3Tm9BUzZwWUJjRWQ1a0VLeEXSAaoCQVVfeXFMTjNYaFJpbGZjY3JaUXc4TDFLME15RVh4aHY1Mkd5YmtWY08tSFgtaHNvSS1OYzZaRlpzTXBiVWJkNTZBWjI2eUtRb1hZMTlBUEJYdEVURGs0NWJrTl8zODA0UFl6djBYRkEtSV9SM0F5cjY0enpuSGVwcmxteXEyN2JJTjFJN21xUmJjX3ppSnhpNkt2elhGUjFtLUJxeU1ocGc1ZDdnSFRCdzJUZlh2cGJUX19uQTFFNEtRVHdzcExHS2lRYVQzM2I1UDAxZnphNFJlekp1WjBWZ3lGLTZISENUd3hiTUZsVXZEaC04ZjBBUVBmeXZfNElGV0tvU3FEb25BT2xWVHRXYk82R2Yzb1QwRXpILWJkM1MzdTg1RmQ1OWhmS3d5cW03QQ?oc=5",
+"d": "2026-12-24T08:01Z"
+},
+{
+"t": "Gold Slips Amid Strong US Dollar: Will It Fall Further? Should You Buy Now or Wait?",
+"s": "Pragativadi",
+"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUzRYNm83SHUxQXNGNVNaZmZaQm9QU19MdUNwdk9yeDRmeFd3SjRPb0dKby1WSWl5bU9FTXY2TEJsa3ZhWHRHZ3YtRGdKbVdRaFFXLVV1ZVc0eTlzWTlTM0NqOFhYM0E0ODdGU2VscVQxV2gwMGdweHhSWm5MOU9YMTdmTzlxbWREM2pQdG5nUUJZS3hHNmhLS2VtNmZuYU56YU0xWnNPMFY?oc=5",
+"d": "2026-12-24T07:01Z"
+},
+{
+"t": "Rupee Surrenders Early Gains as Rising Dollar Demand and Equity Market Sell-Off Weigh on Indian Currency",
+"s": "Hindusthan Samachar English",
+"u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPV1MzUVRpS2dnWW5fckRHc1RKcVdSd05iX0pwTTV4akRTa2ZuUmRjUHpWTHI3YlNnUk5hQ3E2cFZmUE10TVFQSG9PTFVrNjBQVndKQjU4YnNBdms1Z2RrWXVQel82cGVSY1A2S3hLWmFnMjk2dkhZTUt5NllCUXhwX1VvMzZuckVPT1ZnVVVIOA?oc=5",
+"d": "2026-12-24T06:18Z"
 },
 {
 "t": "Gold Rate Today In Bhubaneswar, December 24: Check 24K, 22K And 18K Gold Prices In Odisha Cities",
@@ -603,46 +627,24 @@
 "d": "2026-12-24T05:24Z"
 },
 {
-"t": "Gold Slips Amid Strong US Dollar: Will It Fall Further? Should You Buy Now or Wait?",
-"s": "Pragativadi",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUzRYNm83SHUxQXNGNVNaZmZaQm9QU19MdUNwdk9yeDRmeFd3SjRPb0dKby1WSWl5bU9FTXY2TEJsa3ZhWHRHZ3YtRGdKbVdRaFFXLVV1ZVc0eTlzWTlTM0NqOFhYM0E0ODdGU2VscVQxV2gwMGdweHhSWm5MOU9YMTdmTzlxbWREM2pQdG5nUUJZS3hHNmhLS2VtNmZuYU56YU0xWnNPMFY?oc=5",
-"d": "2026-12-24T05:16Z"
-},
-{
 "t": "Gold Rate Today In Kolkata, December 24: Check 24K, 22K And 18K Gold Prices In Other West Bengal Cities",
 "s": "NDTV Profit",
 "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaWpTRlhqRnNTU0VEbHZFNXFqU3pNRTRrVktDX19yTnNtVTBXSDBrZWpPaEx0WWNnZmNwXzFidTNWZF9TaXN5TVpCemtOelVWdlM4OFZEQ0t1UE1tODZReDJaMWZpekxXNmVGaXdfVDBhSEd1dldPRVdLSDBydThGT1diYmdPRGswR0RWYV9lQTdsMHJaOC14QlREclhKbVA1cEpVcFEtUFppNXVVbklGMV9TWHY4ZkhwRHlKNVFONmNESjVKSDAtNFA0bm5GaWhkbzZIMVl1VGM1V0dl0gHkAUFVX3lxTFB0T3FGR0J5akZPOW1BQW83ZEtCbldXaWpndEljM2VyYWM2bUVocXFndWFMOGlidXFsdEVNeGQ1Tmd0bHl0T1hodFcycVlxS3Y5eU00Qll0eG5MNC1LZlBiSl8xcldqRDJJRUpfTlNSbDk0clpUd0pqY3g2d3ZFYUFJSVQ3cmo3SjZzLWJjU29YYnFtV2swblVEQVo3c0l1SnRtdVIzSG5TLUFBSHV5Q1pKNUQ4NXNkY0NxSEpVSkUwR01Lc1JFWTRwelJTQ21UNUQyaGpyOERwTVEwMXd5OWhYSjlRbQ?oc=5",
 "d": "2026-12-24T05:12Z"
-},
-{
-"t": "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk",
-"s": "www.stonex.com",
-"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1TR3RrakpFNzF0Zlc5NU1MT0hrc3cwOVpwdHN1Tk1QYXNzcEtnd0xrdF9qTi1hLXpEWEVPQURsbmpOaEljQnRJSWNtVnM4WFBfZGRIR2t5VzNjaHJzaDFzM3JFQXVrQkhvVV9YeW5oREc1dVoxcjNpRzNZcmh0bmVRSURlM0E1TWpxcmhCcERpY2dJalpBQjZGeFIzc0NjNDc0MjFZQU5iNkE3T0hvSmJqRE4?oc=5",
-"d": "2026-12-24T05:10Z"
-},
-{
-"t": "Gold Rate Today In Jaipur, December 24: Check 24K, 22K And 18K Gold Prices In Rajasthan Cities",
-"s": "NDTV Profit",
-"u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRGd2amFGZGlWLUloVF80NWVVempwQzY0a3dTRDFQOHNXSWFva2ZVa2l3UHNHRUhvdk5pdnZnS1NtSzhzMFMyaDFIcV9zTHpOaDhtVlduQXJYamRoT3N0UHlheE9IUG11UXdqTDcyTjZmZ1k2VjlxVU1EUDRtRFJvNHZpb2nSAYwBQVVfeXFMT0RoOUxVbGtBeGhOYmVGMVpYUjRULUJJMUlEOXpUOXRtYjRkNTZIVUI5amVqZlhfeVRpV1dvUTZTM2ZZMFdqay1aYWdnREx5NElWNWY2M2pOOTNHTzlsT2hDa3ZyVHdrUGtQOEZQZktEcnFCTHJEZlU0WHVaR2szNEctYlU1UXJjR3lncE0?oc=5",
-"d": "2026-12-24T05:01Z"
-},
-{
-"t": "Gold rate on December 24: Check how much 22k gold prices cost at Malabar Gold, Kalyan Jewellers, Tanishq across cities",
-"s": "Livemint",
-"u": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQcXNuSnFiM0h2Vm5HLXA1cFVEN3V2NFU0Vko3OGlzc25vaWhMVFVObXlQT1h0LUNqMEVuZFdrWVVXLTVhelloS04zamNhS1IyYWVETnZOdEgtYWZfZnRrYjZGQXBZLW9DeTRPY09xTnJqdlRuYWNqbnk2REpNVE1RZV9CRXI1UVFpLXR4eGZYRGZ1TTkyOHhYa0ZsaG5aY3k2QUNLY3BpZDlRckJvQTBvTHp2dW5meGc0UDZQNlhrbU5Sc1BHOGN2OHpIaV9qRUVyYzFVZFpRVWtkNTRZMUVhcmdVLTdMR1lhNHdvT1ZncVRwcU1mVVZIVFhCZ1ZSek1VOEIxX3lfNDkzUndTUFViLdIBlgJBVV95cUxQYmpxNmlpYUtlU2tJZHhtbVRSdnFyRDhzRUdPUmZQcHhMRUJNYXQtRU8welJ2S1dRcm5hSnJZby1tM0x5R050cmpuTEt5Ul9jSDFja3BNSkN1dGZKU0p5VUZ0dGgycUJLeUlFXzJWQ2didl9abkFQMlBfSHlPZU5UY1U0Slp6TzdvM2V1Vk9pLXhIamtPbVoydm12UmtPLVhzYWRWc0hROUNzMnRQZDlwT2JmY3VkVXdmN1ZfQzlld0tBdXNHYTRWMzkySkh5dGRhNU9nTVQ4VEtGU0JtMTU3Ry1NeTBRM1l6Rzh3MXFIOUlSRTBja1kydGl2anNTb2xKQWVocUc3WXFRSTF0RVRlOFpWYUZsQQ?oc=5",
-"d": "2026-12-24T04:37Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
-"US dollar": 3,
-"Fed and interest rates": 2,
-"Inflation and jobs data": 1
+"US dollar": 5,
+"Fed and interest rates": 3,
+"Inflation and jobs data": 1,
+"Rupee": 1,
+"ETF and demand": 1
 },
-"up": 3,
+"up": 5,
 "down": 1,
-"flat": 8
+"flat": 6
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -657,8 +659,8 @@
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-24T09:56+00:00",
-"updated": "2026-12-24T09:56+00:00",
+"checked": "2026-12-24T13:02+00:00",
+"updated": "2026-12-24T13:02+00:00",
 "gulf": {
 "date": "2026-12-24",
 "src": "GoodReturns",
@@ -680,8 +682,7 @@
 "22": 33.46
 },
 "OM": {
-"24": 46.1,
-"22": 43.2
+"24": 46.1
 },
 "BH": {
 "24": 44.3,
