@@ -584,7 +584,6 @@ def post_making(base, p, rate, date, updated):
         ("GST Council: FAQ on Gems and Jewellery (sectoral series)", "https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf"),
         ("BlueStone: GST on gold jewellery 2026 (cites the CBIC FAQ)", "https://blog.bluestone.com/gst-on-gold-jewellery-2026/"),
         ("BankBazaar: wastage and making charges of gold jewellery", "https://www.bankbazaar.com/gold-rate/making-and-wastage-charges-gold-jewellery.html"),
-        ("BlueStone: gold making charges explained", "https://blog.bluestone.com/gold-making-charges-explained-what-youre-actually-paying-for/"),
         ("Aditya Birla Capital: what are making charges on gold", "https://www.adityabirlacapital.com/abc-of-money/gold-making-charges")]
     related = [("guide-gold-jewellery-price-calculation-kerala.html", "How to calculate gold jewellery price in Kerala"),
                (DIR + SLUG_S + ".html", "Selling old gold in Kerala: how to get a fair price"),
