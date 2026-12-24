@@ -275,7 +275,7 @@
 "2026-12-21": 3635.9,
 "2026-12-22": 3607.3,
 "2026-12-23": 3618.6,
-"2026-12-24": 3651.2
+"2026-12-24": 3654.6
 },
 "usdinr": {
 "2025-11-19": 88.5,
@@ -557,26 +557,27 @@
 "2026-12-18": 92.31,
 "2026-12-21": 92.38,
 "2026-12-22": 92.8,
-"2026-12-23": 92.85
+"2026-12-23": 92.85,
+"2026-12-24": 92.89
 },
 "news": [
+{
+"t": "Gold prices face fresh pressure as Fed rate hike bets rise: Should Indian investors buy, hold or wait?",
+"s": "Livemint",
+"u": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPamk3dDlYSUFxcWdYa1pMMHNBVkRhaEVhMHhsWHk1MXdMMzF4bGFDV0dRdkI4ODBJRExZbUx2cXU5azZ0dGQybjlwUzFrU3dieHlNY2NXaG9ETnN2SHZPU2d3YVpkZnM3dWZ0V3NQWThEWjNaUXdvLUtEOEV1cXA4QUlGX25kWlBlRm5nWERxeTJIYzF5MjJRZlRmci0xWFVtX1NoQjdYSHNhYXgtbm5ZVHNLSnh3dGk0ZGNpRVdRRjZKdnhHTUFsdTVmTUpvQUNqZlN2RzVYZEtkaElxaDRYWWtzdTlTV3ZGX0lDRWV1TzBBZUVMR3c0YVNrQdIBgAJBVV95cUxOWWYxb0NJWG1RQ2U5bFJMSGhrdXB6ZzhRMndyRXJaVTk2MEwxZTdEVkNUanNtbUVLaUFWUmc4MnA3RlFCVk1McWZxeWtBZ19zMWtrNFMyMi15aFZkMDhwOWNic0lqUWFkZmVheFJDUk9JS19hZWVzX3FldlVWVTBmVUJRbXRjQ09tYlpqUWtXMW1JS1Y1YkUxbUpPOEpuMG5WZEtJZm93QnlmZXAycU1WaWNNeXdIZUdBX1NrNElNSTVBUDF2enA4ZnYxdzA4U2w4TGo3bFNzQ096TzJidTRQR2JsMjlicDJJU2xnT1M5anpIWXdmSTBpdk9Pb1VzVlA3?oc=5",
+"d": "2026-12-24T14:50Z"
+},
+{
+"t": "Gold heads for third straight weekly loss on Fed rate hike concerns",
+"s": "Reuters",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
+"d": "2026-12-24T13:48Z"
+},
 {
 "t": "Gold Rises as Dollar Weakens, Fed Rate Hike Concerns Linger",
 "s": "Fana News -",
 "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR05OSEtPN3hWbE9rRC1LQmVmM3d5VTJ3RWk0MzIzRV80cDYxZk9Ca1VmY0xUWkYyY2ZWZTM4QzZaR0NxMUo4ZjNlYlJLd05aeEIyODZUSVJHM3JXd3FpN05zTjdmZzd4S0tTVlZKSmVWbXZaaVJHU3M4WE5XaDNLU0NKRHRHZmxOS1JrUU51dDIya1ZUcWtsSFdDemY?oc=5",
 "d": "2026-12-24T10:34Z"
-},
-{
-"t": "Gold rises as dollar eases; Fed rate hike concerns linger",
-"s": "Reuters",
-"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMm9VQ2lwUVVmdXVrd0h5V0F0aHh0LWVPVjN2S1ljN0pTMVNBdy04YTFiNXpZcDVOVERVbDhqME5qSjkzY2FQQjl2MzEtRFE1ZHJrVllWdGxHWXVFOG9jYmJadVlqM28yeUVFcEhycHZWQzhxaWRpdkxLcTRsSzQtOGdsakZaXzNpdVc3S0tsRGxFNEpqZ1pWODRkU1o2bTZKeFhFbk5oaV9IcW1qY25z?oc=5",
-"d": "2026-12-24T10:29Z"
-},
-{
-"t": "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook By Investing.com",
-"s": "Investing.com",
-"u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOS29tclNmQnNlaHNzR1lDMEtuWVR3LWcyTi1jU2RyM3RsSExuV2JfTEpZVDhQcFFmSkdxUWRlWVFmX25EbV91aVVSTF9JTzAwWFpUNS1lSWw1UVMzWHdSOExFMFhBcTdfVG9BeFg2aFFLRFhpQWZoWjdPb0FITmtTOHU1VENhZWZLb1k2U21jNkNUYmJ3SHAwUkxSWVlXQjRPWUV0SlppTlRZSHdHR3ZldnptUEMtU3lWWXB1OW03OGRaQ3J6TkVWcl9HaS1kLXc?oc=5",
-"d": "2026-12-24T09:17Z"
 },
 {
 "t": "Gold, silver prices gain on softer crude—Will Fed rate hike fears stall the move?",
@@ -591,10 +592,22 @@
 "d": "2026-12-24T08:01Z"
 },
 {
+"t": "Gold drifts higher as dollar rally pauses",
+"s": "Business Day",
+"u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcVMza1UwM0pmTWtxYVFGSF9EdEZwSU1ka2IyZjNxVUdoa0k2SXJNMFBqbDFteW9TOGdLbHo2aHAwVUVLM2FKVlVMYlJSUGg5cHJyb0ZraUVtNFhGcnc4b3NraDQ1YXlud0UtZ2tTZUlLQzJpNDJ6blFKeEJQVVBiSXdadnpSMnZjNThFcjBZanBLZ29rb2c?oc=5",
+"d": "2026-12-24T07:43Z"
+},
+{
 "t": "Gold Slips Amid Strong US Dollar: Will It Fall Further? Should You Buy Now or Wait?",
 "s": "Pragativadi",
 "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUzRYNm83SHUxQXNGNVNaZmZaQm9QU19MdUNwdk9yeDRmeFd3SjRPb0dKby1WSWl5bU9FTXY2TEJsa3ZhWHRHZ3YtRGdKbVdRaFFXLVV1ZVc0eTlzWTlTM0NqOFhYM0E0ODdGU2VscVQxV2gwMGdweHhSWm5MOU9YMTdmTzlxbWREM2pQdG5nUUJZS3hHNmhLS2VtNmZuYU56YU0xWnNPMFY?oc=5",
 "d": "2026-12-24T07:01Z"
+},
+{
+"t": "Asian gold prices rebounded, boosted by the strengthening US dollar.",
+"s": "Vietnam.vn",
+"u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSHZENWp2UkNBS2NsZG15U0xhSXVLVTJrRGxxS0x4QjdLY0o0WUNEbU9ySVZQUVRndkhHazlVem1aa0RObG45QVBOamlja1BPbEJWTDdpN0FEaVlISmZvNERqdTc3RUNBZ0c0dEVzNG1xZ2poMW9KcEhiUnU2R3ZRdw?oc=5",
+"d": "2026-12-24T06:48Z"
 },
 {
 "t": "Rupee Surrenders Early Gains as Rising Dollar Demand and Equity Market Sell-Off Weigh on Indian Currency",
@@ -619,32 +632,19 @@
 "s": "Livemint",
 "u": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQTVpCQkRvQ2RHdmtKVmFTNjBoX1pXUUY3YWU5bkpZamtPamJBZ00yNE9DZDczRWkzZUU1MlV3bnVSMFRyUWNYMlZfaS1Nd2Q4bDhsc0tCdHRqdnZpM3BXMzFjUTQ1RmtHdG81QXdYbUtVX194aV8wZ3poMkNRMEJ1Vmt5SjFsLXREMEdOSVEzbzN5d1JqRGxENGxLLVJqWllQZlo0SHg0X1V4eTA2U19SZy13TTJOLTk0c1N3ZkNlb1FvNXc2SW9JTlAxb21FNDJ4Nk9tamo2TjY5Q3pwUWI0bFZxQ3lRSlYyWnBoOFdhUE5Obk0zdC1IZtIB_gFBVV95cUxQWkJoNFc0WG52T3JkYzFKYTFmaTFYSXdDYmYxSGlUUERFbmYtZ19JSWJMblJEeHpGQnduY1B2WElpMU9VdXl6ZkZpeTJrbUtPZTN2U05vb0JjNHU4NFVxR1JXal82eFhMbVhnTUU4UmFvTXplMThHbFoyYkZ2RGQxVmVBRjJ0YW5GYndZYnR0QjlYRHVtQU0yVXJZeHUzbl8tSHdDYWxsX25kZUdkRWFFQVM2YkRnazR5cXlEYzBnYjJKLXZIaG9MVXd3eE54SmVwcjVkM1RKZlBzZl9ldjZqbk1pYlhOQVJHQnJzX042VTE2aDN0dW1udUZlbXNuQQ?oc=5",
 "d": "2026-12-24T05:40Z"
-},
-{
-"t": "Gold Rate Today In Patna, December 24: Check 24K, 22K And 18K Gold Prices In Bihar Cities",
-"s": "NDTV Profit",
-"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQb0x4anBrNHVKUUJQMjBHYW93bmdFdzdIdlBIX1FBeTlSdG1LR1dncVFNaHlDdmI2QThETkNqaEQtbHgyRnhYWjRzeTljMXJiODlIVUdkbnZNWDJkeVpSOXpwMU5MXzRPbUR2dm9panhKbi14bWt0SjN2azgwSEpqR2s1QdIBiwFBVV95cUxNb2Eyb2RsODFIM29Ha0NWby1ONEN4R2Y3ajZKOUVTZktZTm1nMmV0QmxmX3RwY05VaGhmYWZDYllZSFAyQUQ4UncyN2pYX1p0VGhBcVB0SjlvYzVuRTB0YkVzd296MXJTQmVEUU5pOUplbUx4VW9xNnpzVEpOVk1FWV95bUNFaVJKbThn?oc=5",
-"d": "2026-12-24T05:24Z"
-},
-{
-"t": "Gold Rate Today In Kolkata, December 24: Check 24K, 22K And 18K Gold Prices In Other West Bengal Cities",
-"s": "NDTV Profit",
-"u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaWpTRlhqRnNTU0VEbHZFNXFqU3pNRTRrVktDX19yTnNtVTBXSDBrZWpPaEx0WWNnZmNwXzFidTNWZF9TaXN5TVpCemtOelVWdlM4OFZEQ0t1UE1tODZReDJaMWZpekxXNmVGaXdfVDBhSEd1dldPRVdLSDBydThGT1diYmdPRGswR0RWYV9lQTdsMHJaOC14QlREclhKbVA1cEpVcFEtUFppNXVVbklGMV9TWHY4ZkhwRHlKNVFONmNESjVKSDAtNFA0bm5GaWhkbzZIMVl1VGM1V0dl0gHkAUFVX3lxTFB0T3FGR0J5akZPOW1BQW83ZEtCbldXaWpndEljM2VyYWM2bUVocXFndWFMOGlidXFsdEVNeGQ1Tmd0bHl0T1hodFcycVlxS3Y5eU00Qll0eG5MNC1LZlBiSl8xcldqRDJJRUpfTlNSbDk0clpUd0pqY3g2d3ZFYUFJSVQ3cmo3SjZzLWJjU29YYnFtV2swblVEQVo3c0l1SnRtdVIzSG5TLUFBSHV5Q1pKNUQ4NXNkY0NxSEpVSkUwR01Lc1JFWTRwelJTQ21UNUQyaGpyOERwTVEwMXd5OWhYSjlRbQ?oc=5",
-"d": "2026-12-24T05:12Z"
 }
 ],
 "themes": {
 "n": 12,
 "counts": {
 "US dollar": 5,
-"Fed and interest rates": 3,
-"Inflation and jobs data": 1,
+"Fed and interest rates": 4,
 "Rupee": 1,
 "ETF and demand": 1
 },
-"up": 5,
+"up": 6,
 "down": 1,
-"flat": 6
+"flat": 5
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -655,12 +655,12 @@
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
 "gold: Yahoo gold futures ok (504 days, latest 2026-12-24)",
-"usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-23)",
+"usdinr: ECB via Frankfurter ok (281 days, latest 2026-12-24)",
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-24T13:02+00:00",
-"updated": "2026-12-24T13:02+00:00",
+"checked": "2026-12-24T15:54+00:00",
+"updated": "2026-12-24T15:54+00:00",
 "gulf": {
 "date": "2026-12-24",
 "src": "GoodReturns",
