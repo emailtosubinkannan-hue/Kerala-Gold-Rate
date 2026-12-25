@@ -50,6 +50,7 @@ window.addEventListener("load",function(){setTimeout(function(){if(window.reques
 <script>document.documentElement.lang="ml"</script>
 <script>(function(d){var h=d.documentElement,K='kgr_theme';try{var t=localStorage.getItem(K);if(t==='dark'||t==='light')h.setAttribute('data-theme',t)}catch(e){}d.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.thm'))return;var c=h.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';function go(){h.setAttribute('data-theme',n)}try{localStorage.setItem(K,n)}catch(x){}if(d.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.startViewTransition(go);else go()})})(document)</script>
 <script>try{if(location.hash==="#silver"||localStorage.getItem("kgr_metal")==="silver")document.documentElement.setAttribute("data-metal","silver")}catch(e){}</script>
+<link rel="preload" as="image" href="/hero-pattern.webp" type="image/webp" fetchpriority="high">
 <style>
 :root{--rd:#B12A25;--gn:#18703A;--gt:#76520A;--bg:#F0F3EA;--card:#FBFCF8;--glass:rgba(251,252,248,.90);--glow1:rgba(200,150,46,.16);--glow2:rgba(30,120,90,.12);--text:#18261F;--muted:#5B695F;--gold:#8F6608;--line:#D9DFD0;--inp:#fff;
 --hero:#0E3B2E;--hero-ink:#F6EBCB;--hero-mute:#A9C4B5;--zari:#C8962E;--zari2:#EBCB78;
