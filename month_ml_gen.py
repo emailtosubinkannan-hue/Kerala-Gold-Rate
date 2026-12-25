@@ -67,7 +67,7 @@ def build(base, ym, days, rate, date, updated):
             f"പവന് {R(hi_v * 8)}. ശരാശരി പവന് {R(mg._ap(avg))}. "
             + (f"{D(first_d)}-ലെ {R(first_v * 8)}-ൽ നിന്ന് {D(last_d)}-ന് {R(last_v * 8)} ആയി; വില {_pct(last_v, first_v) + ' ' if last_v != first_v else ''}{trend}." if len(pts) > 1 else ""))
 
-    rows = [("തുടക്കം", D(first_d), first_v), ("ഇപ്പോഴത്തെ" if partial else "അവസാനം", D(last_d), last_v),
+    rows = [("തുടക്കം", D(first_d), first_v), ("ഏറ്റവും പുതിയ നിരക്ക്" if partial else "അവസാനം", D(last_d), last_v),
             ("ഏറ്റവും ഉയർന്ന വില", D(hi_d), hi_v), ("ഏറ്റവും കുറഞ്ഞ വില", D(lo_d), lo_v)]
     sum_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{R(v)}</td><td>{R(v * 8)}</td></tr>" for a, b, v in rows)
     sum_rows += f"<tr><td>ശരാശരി</td><td>{len(pts)} ദിവസം</td><td>{R(avg)}</td><td>{R(mg._ap(avg))}</td></tr>"

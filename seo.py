@@ -389,6 +389,9 @@ ML_BY_ID = [("svh1", "Kerala Silver Rate Today", ()), ("svvft", "AKGSMA Board Si
             ("svpl", "Silver (1 gram)", ()), ("cx-uu", "pav", ()), ("cx-t0", "{0} rate per gram", ("22K",)),
             ("cx-t1", "Gold value ({0})", ("22K",)), ("cx-t2", "Making ({0}%)", ("10",)), ("cx-t3", "GST (3%)", ())]
 ML_STATIC = [
+    ('style="font-size:13px">8g</span>', 'style="font-size:13px">8</span>'),
+    ('<span class="m-only" data-i18n>ദിവസേനയുള്ള ചാർട്ടുകൾ</span><span class="d-only" data-i18n>ദിവസേനയുള്ള ചാർട്ടുകൾ</span>',
+     '<span data-i18n>ദിവസേനയുള്ള ചാർട്ടുകൾ</span>'),
     ("Today's rates are written in plain text on this page. Turn on JavaScript for the live charts, market analysis and calculator.",
      "ഇന്നത്തെ നിരക്കുകൾ ഈ പേജിൽ എഴുതി നൽകിയിട്ടുണ്ട്. തത്സമയ ചാർട്ടുകൾക്കും വിപണി വിശകലനത്തിനും കാൽക്കുലേറ്ററിനും ജാവാസ്ക്രിപ്റ്റ് ഓണാക്കുക."),
 ]

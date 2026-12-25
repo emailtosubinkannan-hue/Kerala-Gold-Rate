@@ -124,6 +124,26 @@ ML_LABELS = {"Pages": "പേജുകൾ", "Karat": "കാരറ്റ്", "M
              "Kuwait flag": "കുവൈറ്റ് പതാക", "Oman flag": "ഒമാൻ പതാക", "Bahrain flag": "ബഹ്റൈൻ പതാക"}
 
 
+_ML_CH = re.compile("[\u0d00-\u0d7f]")
+_GST = re.compile(r"(?<![A-Za-z])GST(?![A-Za-z])(?:-(?=[\u0d00-\u0d7f]))?")
+
+
+def _ml_gst(html):
+    """Malayalam pages say ജിഎസ്ടി. English source titles and scripts are left as they are."""
+    def fix(t):
+        if _ML_CH.search(t) or re.fullmatch(r"\s*GST(\s*\(3%\))?\s*", t):
+            return _GST.sub("ജിഎസ്ടി", t)
+        return t
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", html, flags=re.S)
+    for i, p in enumerate(parts):
+        if not i % 2:
+            parts[i] = re.sub(r"(^|>)([^<]+)", lambda m: m.group(1) + fix(m.group(2)), p)
+            parts[i] = re.sub(r'((?:content|alt|title|aria-label)=")([^"]*)', lambda m: m.group(1) + fix(m.group(2)), parts[i])
+        elif "application/ld+json" in p[:60]:
+            parts[i] = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: fix(m.group(0)), p)
+    return "".join(parts)
+
+
 def _ml_text(html):
     """Malayalam pages: put shared labels and the links to the English page into Malayalam."""
     html = re.sub(r'\b(aria-label|alt)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), ML_LABELS.get(m.group(2), m.group(2))), html)
@@ -135,6 +155,7 @@ def _ml_text(html):
         part = "രാവിലെ" if 4 <= h < 12 else "ഉച്ചയ്ക്ക്" if 12 <= h < 16 else "വൈകിട്ട്" if 16 <= h < 19 else "രാത്രി"
         return f"{part} {m.group(1)}:{m.group(2)} (ഇന്ത്യൻ സമയം)"
     html = re.sub(r"\b(\d{1,2}):(\d\d)[ \u00a0]?(AM|PM) IST\b", when, html)
+    html = _ml_gst(html)
     return html.replace("ഗൾഫ് vs കേരള", "ഗൾഫ്–കേരള").replace(" vs കേരള", " – കേരള")
 
 
