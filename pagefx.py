@@ -137,7 +137,7 @@ def _ml_gst(html):
     parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", html, flags=re.S)
     for i, p in enumerate(parts):
         if not i % 2:
-            parts[i] = re.sub(r"(^|>)([^<]+)", lambda m: m.group(1) + fix(m.group(2)), p)
+            parts[i] = re.sub(r"(^|>)([^<>]+)", lambda m: m.group(1) + fix(m.group(2)), p)
             parts[i] = re.sub(r'((?:content|alt|title|aria-label)=")([^"]*)', lambda m: m.group(1) + fix(m.group(2)), parts[i])
         elif "application/ld+json" in p[:60]:
             parts[i] = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: fix(m.group(0)), p)
