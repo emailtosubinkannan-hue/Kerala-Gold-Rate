@@ -1,15 +1,15 @@
 {
- "date": "2026-12-21",
- "rate": 11645,
+ "date": "2026-12-25",
+ "rate": 11665,
  "fixes": 0,
- "sent_at": "2026-12-21T11:15+05:30",
+ "sent_at": "2026-12-25T13:14+05:30",
  "sent": {
   "en": {
-   "id": "f8d9a02c-7810-46f7-94a0-bd7c28ff630d",
+   "id": "c480c811-3fc4-4d60-972e-38e852dbe9ad",
    "recipients": null
   },
   "ml": {
-   "id": "",
+   "id": "c89096d5-d5f6-415d-94fa-4f8b7268654b",
    "recipients": null
   }
  }
