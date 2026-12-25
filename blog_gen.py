@@ -10,6 +10,7 @@ import blog_covers
 import extra_gen as eg
 import month_gen as mg
 import pages_gen as pg
+import ratecalc as rc
 
 AUTHOR = "Kerala Gold Rates Research Team"
 DIR = "blog/"
@@ -23,6 +24,8 @@ SLUG_M = "making-charge-gold-jewellery-kerala"
 PUB_M = "2026-12-19"
 SLUG_F = "gold-rate-onam-akshaya-tritiya-2026-kerala"
 PUB_F = "2026-12-19"
+SLUG_18 = "18-carat-gold-rate-kerala"
+PUB_18 = "2026-12-25"
 AT26 = "2026-04-19"
 ONAM26 = "2026-08-26"
 PUBLISHED = "2026-12-17"
@@ -107,6 +110,11 @@ def posts(rate, date, days, g):
             cover="Gold rate on Onam and Akshaya Tritiya 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart" if len(win) >= 5 else "coins", series=win or None,
             desc=f"22K was ₹{pg.inr(days[AT26])} per gram on Akshaya Tritiya (19 Apr 2026) and ₹{pg.inr(days[ONAM26])} on Thiruvonam (26 Aug). The weeks around both, from our saved data.",
             published=PUB_F, modified=PUB_F, alt="Line chart of the Kerala 22K gold rate from late July to September 2026, around Onam"))
+    out.append(dict(
+        seo_title="18 Carat Gold Rate in Kerala: Price per Gram and Pavan", slug=SLUG_18, title="18 Carat Gold Rate in Kerala: What You Pay and What You Get",
+        cover="18 carat gold rate in Kerala", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
+        desc=f"18 carat gold rate in Kerala on {_d(date)}: ₹{pg.inr(rc.gram(rate, 18))} a gram. Compare with 22K, see a sample pavan bill and what to check.",
+        published=PUB_18, modified=max(date, PUB_18), alt="Stack of gold coins"))
     return out
 
 
@@ -193,6 +201,58 @@ def _post_page(base, p, lead, keys, body, faqs, sources, related, updated):
             "author": _author(base), "publisher": _publisher(base), "mainEntityOfPage": url, "articleSection": p["cat"],
             "wordCount": _words(lead + body), "isAccessibleForFree": True}
     return _page(base, p, "post", [node, post], p["cover"], main)
+
+
+# ---------------------------------------------------------------- 18 carat
+def post_18k(base, p, rate, date, updated):
+    k18 = rc.gram(rate, 18)
+    day, src = _d(date), "the AKGSMA board rate" if rc.board18()[2] == k18 else "worked out from the 22K board rate"
+    r = lambda v: f"₹{pg.inr(v)}"
+
+    def bill(gold):
+        mk = round(gold * 0.10)
+        total = round((gold + mk) * 1.03)
+        return mk, total - gold - mk, total
+
+    b18, b22 = bill(k18 * 8), bill(rate * 8)
+    pure18, pure22 = round(k18 / 0.75, -2), round(rate / 0.916, -2)
+    pure = (f"both come to about {r(int(pure18))}" if pure18 == pure22
+            else f"they come to about {r(int(pure18))} and {r(int(pure22))}")
+    lead = (f"On {day}, 18 carat gold in Kerala is {r(k18)} a gram, or {r(k18 * 8)} a pavan (8 grams). This is {src}. "
+            f'The rate changes, so check <a href="./">today\'s Kerala gold rate</a> before you buy.')
+    keys = [f"18 carat (750) is 75% gold; 22 carat (916) is about 91.6% gold.",
+            f"One pavan of 18K gold is {r(k18 * 8)} against {r(rate * 8)} for 22K, before making charge and GST.",
+            "18K costs less per gram because each gram holds less gold.",
+            "A hallmarked 18 carat piece is marked 18K750."]
+    rows = [f"<tr><td>{n}</td><td>{r(round(k18 * w))}</td><td>{r(round(rate * w))}</td><td>{r(round((rate - k18) * w))}</td></tr>"
+            for n, w in (("1 gram", 1), ("Half pavan (4 g)", 4), ("1 pavan (8 g)", 8), ("10 grams", 10))]
+    bill_rows = [f"<tr><td>{n}</td><td>{r(a)}</td><td>{r(b)}</td></tr>" for n, a, b in
+                 (("Gold value (8 g)", k18 * 8, rate * 8), ("Making charge, 10% assumed", b18[0], b22[0]),
+                  ("GST, 3% of the total", b18[1], b22[1]), ("Total", b18[2], b22[2]))]
+    body = f"""<h2>18K and 22K side by side</h2>
+{eg._table(rows, ["Weight", "18K", "22K", "Difference"], "sm")}
+
+<h2>Cheaper does not mean cheaper gold</h2>
+<p>Divide each rate by its purity and, for a gram of pure gold, {pure}. You pay less for 18K because each gram holds less gold, not because the gold itself is cheaper.</p>
+
+<h2>A sample bill for one pavan</h2>
+{eg._table(bill_rows, ["Item", "18K", "22K"], "sm")}
+<p>The 10% making charge is an example. Charges differ by shop and design, so ask for yours. Stones are usually priced separately: ask the jeweller to show their weight and value apart from the gold.</p>
+
+<h2>When 18K makes sense</h2>
+<p>18 carat has more alloy, so it is harder than 22 carat. It suits diamond and stone-set pieces and light daily wear. For jewellery bought mainly to hold its gold value, 22K gives more gold in each gram.</p>
+
+<h2>What to check on the piece</h2>
+<p>Look for the BIS logo, the purity mark 18K750 and the six-character HUID. Our <a href="{DIR}{SLUG_H}.html">hallmark and HUID guide</a> shows how to verify it.</p>"""
+    faqs = [("What is 1 pavan of 18 carat gold today?", f"On {day}, {r(k18 * 8)} for the gold alone, before making charge and GST."),
+            ("Is 18 carat the same as 750?", "Yes. 750 means 750 parts gold in 1,000."),
+            ("Is 18K or 22K better?", "18K for strength and stone settings, 22K for more gold content.")]
+    sources = [("AKGSMA: Kerala board rate", "https://www.akgsma.com/"),
+               ("PIB / BIS: hallmarking note, November 2026 (PDF)", "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10390_20261105_13595101.pdf")]
+    related = [("guide-22k-916-vs-24k-vs-18k-gold-kerala.html", "22K, 916, 24K and 18K: which should you buy?"),
+               (DIR + SLUG_M + ".html", "Making charge on gold jewellery in Kerala"),
+               (PAVAN, "1 pavan gold rate today in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
 
 
 # ---------------------------------------------------------------- post 1: hallmark and HUID
@@ -727,6 +787,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_F:
             out[DIR + p["slug"] + ".html"] = post_festivals(base, p, rate, date, days, g, updated)
+        elif p["slug"] == SLUG_18:
+            out[DIR + p["slug"] + ".html"] = post_18k(base, p, rate, date, updated)
         elif p["slug"] == SLUG_M:
             out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:

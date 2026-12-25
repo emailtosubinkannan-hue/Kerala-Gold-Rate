@@ -183,8 +183,8 @@ def g3(base, rate, date, updated):
          "Pure gold content decides what you get back. A 22K ornament is bought back on its 22K content at the day's rate, usually after deducting for the purity check. Coins and bars carry no making charge, so they lose less on resale."),
         ("How can I check purity?",
          "Look for the BIS hallmark with the purity (for example 22K916) and the 6-character HUID, and keep the invoice. Any jeweller can verify a hallmarked piece."),
-        ("How is the 24K and 18K rate worked out from the 22K rate?",
-         f"Multiply by the purity ratio. 24K = 22K rate × 24 ÷ 22 and 18K = 22K rate × 18 ÷ 22. At ₹{pg.inr(rate)} for 22K, that gives about ₹{pg.inr(rc.gram(rate, 24))} for 24K and ₹{pg.inr(rc.gram(rate, 18))} for 18K."),
+        ("Where do the 24K and 18K rates come from?",
+         f"24K is the 22K rate × 24 ÷ 22: at ₹{pg.inr(rate)} for 22K, about ₹{pg.inr(rc.gram(rate, 24))}. For 18K we show the AKGSMA board rate when available, today ₹{pg.inr(rc.gram(rate, 18))}; otherwise 22K × 18 ÷ 22."),
     ]
     node, faq_html = eg._faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › <a href="{HUB}">Gold guides</a> › 22K, 916, 24K and 18K</p>
@@ -194,7 +194,7 @@ def g3(base, rate, date, updated):
 
 <h2>Price by karat today</h2>
 {table}
-<p class="small">The 24K, 18K and 14K prices are worked out from the {esc(pg.dlabel(date, 'en'))} 22K rate by purity. Making charges and GST are extra.</p>
+<p class="small">The 24K and 14K prices are worked out from the {esc(pg.dlabel(date, 'en'))} 22K rate by purity; 18K is the AKGSMA board rate when available. Making charges and GST are extra.</p>
 
 <h2>What the numbers mean</h2>
 <p>Karat is a count of parts out of 24. 24K is 24 parts of gold in 24, so it is almost pure. 22K is 22 parts gold and 2 parts other metal, which is the 91.6% in "916". 18K is 18 parts gold, which is 75%.</p>
@@ -205,7 +205,7 @@ def g3(base, rate, date, updated):
 <h3>24K for coins and bars</h3>
 <p>Nearly pure and sold with little or no making charge, so more of your money goes into gold itself. It is the usual choice for saving, not for wearing.</p>
 <h3>18K for diamond and studded pieces</h3>
-<p>The extra alloy makes it strong enough to hold stones securely, and it costs less per gram. Remember that you pay for 18K at the 18K rate, not the 22K rate.</p>
+<p>The extra alloy makes it strong enough to hold stones securely, and it costs less per gram. Remember that you pay for 18K at the 18K rate, not the 22K rate. See the <a href="blog/18-carat-gold-rate-kerala.html">18 carat gold rate in Kerala</a>.</p>
 
 <h2>Check before you pay</h2>
 <ul class="list"><li>Look for the BIS hallmark, the purity (22K916, 18K750) and the 6-character HUID on every piece.</li>

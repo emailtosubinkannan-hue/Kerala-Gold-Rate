@@ -28,8 +28,10 @@ def _pct(a, b):
 def csv(days):
     """Every saved day as a CSV file that anyone can download and use."""
     lines = ["date,22k_per_gram_inr,22k_per_pavan_inr,24k_per_gram_inr,18k_per_gram_inr"]
+    board_day = rc.board18()[0]
     for d, v in sorted(days.items()):
-        lines.append(f"{d},{v},{v * 8},{rc.gram(v, 24)},{rc.gram(v, 18)}")
+        g18 = rc.gram(v, 18) if d == board_day else rc.computed(v, 18)
+        lines.append(f"{d},{v},{v * 8},{rc.gram(v, 24)},{g18}")
     return "\n".join(lines) + "\n"
 
 

@@ -323,7 +323,7 @@ TX = {
         "h_note": "About this rate",
         "city_note": "{c} is in {dist} district and follows the single daily rate announced by AKGSMA for all of Kerala. Compare the making charge and the final bill, not only the rate.",
         "home_note": "Most jewellers in Kerala follow the one daily rate announced by the All Kerala Gold & Silver Merchants Association (AKGSMA), so the rate is usually the same across the state. What differs from shop to shop is the making charge, discounts and offers, so compare the final bill and not only the rate.",
-        "src": "The 22K rate is the official AKGSMA board rate; 24K and 18K are calculated from it. Rates are indicative. See <a href=\"{p}about.html#sources\">data sources</a>.",
+        "src": "The 22K and 18K rates are the official AKGSMA board rates; 24K is calculated from 22K. Rates are indicative. See <a href=\"{p}about.html#sources\">data sources</a>.",
         "cta": "Open the full Kerala gold rate page",
         "cta_sub": "Charts, buying guide, international gold, Gulf rates and a price calculator.",
         "h_faq": "Questions",
@@ -375,7 +375,7 @@ TX = {
         "h_note": "ഈ വിലയെക്കുറിച്ച്",
         "city_note": "{c} {dist} ജില്ലയിലാണ്, കേരളത്തിനാകെ AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് ഇവിടെയും. വില മാത്രമല്ല, പണിക്കൂലിയും അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
-        "src": "22K നിരക്ക് AKGSMA ബോർഡിന്റെ ഔദ്യോഗിക നിരക്കാണ്; 24K, 18K എന്നിവ അതിൽ നിന്ന് കണക്കാക്കുന്നു. ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
+        "src": "22K, 18K നിരക്കുകൾ AKGSMA ബോർഡിന്റെ ഔദ്യോഗിക നിരക്കുകളാണ്; 24K 22K-ൽ നിന്ന് കണക്കാക്കുന്നു. ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
         "cta": "പൂർണ്ണ കേരള സ്വർണവില പേജ് തുറക്കുക",
         "cta_sub": "ചാർട്ടുകൾ, വാങ്ങൽ ഗൈഡ്, അന്താരാഷ്ട്ര സ്വർണവില, ഗൾഫ് വിലകൾ, വില കണക്കാക്കുന്ന കാൽക്കുലേറ്റർ.",
         "h_faq": "സംശയങ്ങൾ",
@@ -672,13 +672,13 @@ def build_page(base, lang, city, rate, date, updated, days):
                      '<div class="row"><span id="cx-t0"></span><span id="cx-v0"></span></div><div class="row"><span id="cx-t1"></span><span id="cx-v1"></span></div>'
                      '<div class="row"><span id="cx-t2"></span><span id="cx-v2"></span></div><div class="row"><span id="cx-t3"></span><span id="cx-v3"></span></div>'
                      f'<div class="cx-t"><span>{C["tot"]}</span><b id="cx-v4" aria-live="polite"></b></div></div></div>'
-                     '<script>(function(){var R=' + str(int(round(rate))) + ',PG=' + json.dumps(C["pav"], ensure_ascii=False) + ',L=' + json.dumps({"rate": C["rate"], "gold": C["gold"], "making": C["making"], "gst": C["gst"]}, ensure_ascii=False) + ';'
+                     '<script>(function(){var R=' + str(int(round(rate))) + ',R18=' + str(rc.gram(rate, 18)) + ',PG=' + json.dumps(C["pav"], ensure_ascii=False) + ',L=' + json.dumps({"rate": C["rate"], "gold": C["gold"], "making": C["making"], "gst": C["gst"]}, ensure_ascii=False) + ';'
                      'var CX={k:22,u:"p",m:10,g:true},U={g:[1,"g"],p:[8,PG],t:[11.66,"tola"]},Q={g:[1,5,10,20,50],p:[1,2,3,4,5],t:[1,2,3,5,10]},S={g:1,p:.5,t:.5};'
                      'if(lang0()==="ml")U.g[1]="ഗ്രാം",U.t[1]="തോല";function lang0(){return document.documentElement.lang.slice(0,2)}'
                      'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c){if([18,21,22,24].indexOf(c.k)>-1)CX.k=c.k;if(U[c.u])CX.u=c.u;if(c.m>=0&&c.m<=100)CX.m=c.m;CX.g=c.g!==false}}catch(e){}'
                      'function $(i){return document.getElementById(i)}function fm(v){return"₹"+Math.round(v).toLocaleString("en-IN")}function T(s,a){return s.replace("{0}",a)}'
                      'function quick(){var q=$("cx-qp"),a=Q[CX.u],w=parseFloat($("cx-w").value),h="",i;for(i=0;i<a.length;i++)h+=\'<button type="button" data-qw="\'+a[i]+\'" aria-pressed="\'+(w===a[i])+\'">\'+a[i]+"</button>";q.innerHTML=h}'
-                     'function calc(){var pg=Math.round(R*CX.k/22),w=parseFloat($("cx-w").value),u=U[CX.u],m=parseFloat($("cx-m").value),gold=pg*(w>0?w:0)*u[0],mk=gold*(m>0?m:0)/100,gs=CX.g?(gold+mk)*.03:0,K=CX.k+"K",b=document.querySelectorAll("#gcx .sg button"),i,d;'
+                     'function calc(){var pg=CX.k===18?R18:Math.round(R*CX.k/22),w=parseFloat($("cx-w").value),u=U[CX.u],m=parseFloat($("cx-m").value),gold=pg*(w>0?w:0)*u[0],mk=gold*(m>0?m:0)/100,gs=CX.g?(gold+mk)*.03:0,K=CX.k+"K",b=document.querySelectorAll("#gcx .sg button"),i,d;'
                      'for(i=0;i<b.length;i++){d=b[i].getAttribute("data-cx");b[i].setAttribute("aria-pressed",String(d==="k"+CX.k||d==="u"+CX.u||(d==="gy"&&CX.g)||(d==="gn"&&!CX.g)))}'
                      '$("cx-uu").textContent=u[1];quick();$("cx-t0").textContent=T(L.rate,K);$("cx-v0").textContent=fm(pg);$("cx-t1").textContent=T(L.gold,K);$("cx-v1").textContent=fm(gold);'
                      '$("cx-t2").textContent=T(L.making,m>0?m:0);$("cx-v2").textContent=fm(mk);$("cx-t3").textContent=L.gst;$("cx-v3").textContent=CX.g?fm(gs):"–";$("cx-v4").textContent=fm(gold+mk+gs)}'
@@ -700,9 +700,9 @@ def build_page(base, lang, city, rate, date, updated, days):
                     f'<div class="row"><span>{K3[1]}</span><b id="kp-p">₹{inr(rate * 8)}</b></div>'
                     f'<div class="row"><span>{K3[2]}</span><b id="kp-t">₹{inr(rate * 10)}</b></div></div>'
                     f'<p>{t["pur_note"]}</p>'
-                    '<script>(function(){var R=' + str(int(round(rate))) + ',b=document.querySelectorAll("#kp .sg button"),n=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});'
+                    '<script>(function(){var R=' + str(int(round(rate))) + ',R18=' + str(rc.gram(rate, 18)) + ',b=document.querySelectorAll("#kp .sg button"),n=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});'
                     'function s(k){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(+b[i].getAttribute("data-k")===k));'
-                    'var g=Math.round(R*k/22);document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
+                    'var g=k===18?R18:Math.round(R*k/22);document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
                     'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"null");if(c&&(c.k===24||c.k===18))s(c.k)}catch(e){}'
                     'document.getElementById("kp").addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("button");if(!x)return;var k=+x.getAttribute("data-k");s(k);'
                     'try{var c=JSON.parse(localStorage.getItem("kgr_cx")||"{}")||{};c.k=k;localStorage.setItem("kgr_cx",JSON.stringify(c))}catch(e){}})})();</script>')
@@ -902,7 +902,7 @@ def home_rates_html(rate, r18, date, days):
         """small up/down note against the previous saved day (same rounding as today's rate)"""
         if pv22 is None:
             return ""
-        df = r - rc.gram(pv22, k)
+        df = rc.computed(rate, k) - rc.computed(pv22, k)  # same method on both days
         if df == 0:
             return ""
         return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'

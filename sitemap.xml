@@ -621,7 +621,7 @@
   </url>
   <url>
     <loc>https://keralagoldrates.in/blog/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -666,5 +666,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://keralagoldrates.in/img/blog/gold-rate-onam-akshaya-tritiya-2026-kerala.jpg</image:loc><image:title>Kerala Gold Rate on Onam and Akshaya Tritiya 2026: What Our Daily Data Shows</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://keralagoldrates.in/blog/18-carat-gold-rate-kerala.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://keralagoldrates.in/img/blog/18-carat-gold-rate-kerala.jpg</image:loc><image:title>18 Carat Gold Rate in Kerala: What You Pay and What You Get</image:title></image:image>
   </url>
 </urlset>

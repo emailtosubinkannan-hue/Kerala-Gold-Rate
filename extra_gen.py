@@ -265,7 +265,7 @@ def methodology(base, rate, date, updated):
 <p class="lead">This page explains, in plain steps, where each number on the site comes from, how the 24K, 18K and pavan figures are worked out, what the dates on a page mean, and what to do if you find a mistake. For the full list of sources see <a href="about.html#sources">About</a>.</p>
 
 <h2>1. One source rate: the 22K board rate</h2>
-<p>The Kerala 22K rate per gram is the daily board rate announced by the All Kerala Gold &amp; Silver Merchants Association (AKGSMA; see <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>). When the AKGSMA page shows today's date, we use it and mark the rate as verified. Until then we show the latest rate reported by public Kerala gold-rate websites, and replace it when AKGSMA posts. Every other karat and weight is worked out from this one number, so all pages use the same rate.</p>
+<p>The Kerala 22K rate per gram is the daily board rate announced by the All Kerala Gold &amp; Silver Merchants Association (AKGSMA; see <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>). When the AKGSMA page shows today's date, we use it and mark the rate as verified. Until then we show the latest rate reported by public Kerala gold-rate websites, and replace it when AKGSMA posts. 24K and other karats are worked out from this number. For 18K, today’s figure is the board’s own 18K rate when the page has been read; past days are worked out from 22K. All pages use the same figures.</p>
 
 <h2>2. Karats, grams and pavan</h2>
 <ol class="list">
@@ -347,7 +347,7 @@ def akgsma(base, rate, date, updated, days):
         ("What if AKGSMA has not posted today's rate yet?",
          "Until AKGSMA posts its board rate for the day, this site shows the latest rate from public Kerala gold-rate websites and says so. When the AKGSMA rate appears it replaces that figure, and the day's history is updated."),
         ("Does AKGSMA publish a 24K rate?",
-         "The board rate we track is the 22K (916) rate. The 24K and 18K values on this site are worked out from it with the formula on the method page, so they are estimates, not AKGSMA quotes."),
+         "The board rate we track is the 22K (916) rate. Today’s 18K value is the board’s own figure when available. 24K values and past 18K values are worked out from 22K, so they are estimates."),
     ]
     node, faq_html = _faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › AKGSMA gold rate today</p>
@@ -357,7 +357,7 @@ def akgsma(base, rate, date, updated, days):
 
 <h2>Today's AKGSMA board rate (22K)</h2>
 {_table([f"<tr><td>1 gram</td><td>₹{pg.inr(rate)}</td></tr>", f"<tr><td>1 pavan (8 g)</td><td>₹{pg.inr(g8)}</td></tr>", f"<tr><td>10 grams</td><td>₹{pg.inr(g10)}</td></tr>"], ["Weight", "22K rate"])}
-<p class="small">Per-gram rate rounded to the whole rupee; pavan and 10 g are the per-gram rate times 8 and 10. 24K and 18K are worked out from 22K, see <a href="{METHOD_SLUG}">how we calculate</a>.</p>
+<p class="small">Per-gram rate rounded to the whole rupee; pavan and 10 g are the per-gram rate times 8 and 10. 24K is worked out from 22K; today’s 18K is the AKGSMA figure when available, see <a href="{METHOD_SLUG}">how we calculate</a>.</p>
 
 <h2>AKGSMA gold rate, last 10 days</h2>
 {_table(rows, ["Date", "Before noon", "12 to 5 pm", "After 5 pm", "Pavan at last check"], "sm m")}
@@ -415,7 +415,7 @@ def yesterday(base, rate, date, updated, days):
            f"{dl(prev)} was ₹{pg.inr(days[hi_d] - y)} below that high and ₹{pg.inr(y - days[lo_d])} above that low.")
     faqs = [
         ("What was the gold rate in Kerala yesterday?",
-         f"On {dl(prev)} the 22K rate was ₹{pg.inr(y)} per gram and ₹{pg.inr(y8)} per pavan (8 g). 24K and 18K are worked out from the 22K rate on the method page."),
+         f"On {dl(prev)} the 22K rate was ₹{pg.inr(y)} per gram and ₹{pg.inr(y8)} per pavan (8 g). 24K and past 18K values are worked out from the 22K rate; see the method page."),
         ("Did the gold rate go up or down yesterday?", mvtxt + " Rates can also move inside a day; the table shows the last rate we saved for each day."),
         ("Why is yesterday's rate different from today's?", tcmp + " Kerala jewellers follow a daily board rate that follows world gold and the dollar-rupee rate, so it can change from one day to the next, and sometimes within the day."),
         ("Is yesterday's rate the final rate of the day?",
