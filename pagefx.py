@@ -138,6 +138,24 @@ def _ml_text(html):
     return html.replace("ഗൾഫ് vs കേരള", "ഗൾഫ്–കേരള").replace(" vs കേരള", " – കേരള")
 
 
+# Google Tag Manager, exactly as Google gives it, straight after <head> on every page.
+GTM_ID = "GTM-P8LR787T"
+GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>""" % GTM_ID
+NO_TAG = {"embed.html", "explainer.html"}   # the widget runs inside other people's sites; the explainer is only filmed
+
+
+def tag(rel, html):
+    rel = rel.replace("\\", "/")
+    if not rel.endswith(".html") or rel in NO_TAG or rel.startswith("google") or GTM_ID in html:
+        return html
+    return html.replace("<head>", "<head>\n" + GTM, 1)
+
+
 def decorate(rel, html):
     rel = rel.replace("\\", "/")
     if not eligible(rel) or '<header class="top">' not in html:

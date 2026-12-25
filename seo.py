@@ -387,7 +387,8 @@ def swap(text, name, new):
 
 def write_if_changed(path, content):
     if path.endswith('.html'):
-        content = pagefx.decorate(os.path.relpath(path, ROOT), content)
+        rel_ = os.path.relpath(path, ROOT)
+        content = pagefx.tag(rel_, pagefx.decorate(rel_, content))
     old = None
     try:
         with open(path, encoding="utf-8") as f:
@@ -559,6 +560,19 @@ def refresh(data=None):
     changed |= write_if_changed(os.path.join(ROOT, "robots.txt"),
         f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n")
     changed |= write_if_changed(os.path.join(ROOT, "llms.txt"), llms_txt(base, data.get("days", {})))
+    # pages written by hand (about, privacy, contact and the like) get the same tag
+    for folder in ("", "ml", "blog"):
+        d_ = os.path.join(ROOT, folder)
+        for name in sorted(os.listdir(d_)):
+            if name.endswith(".html"):
+                p_ = os.path.join(d_, name)
+                with open(p_, encoding="utf-8") as f:
+                    old_ = f.read()
+                new_ = pagefx.tag(os.path.relpath(p_, ROOT), old_)
+                if new_ != old_:
+                    with open(p_, "w", encoding="utf-8") as f:
+                        f.write(new_)
+                    changed = True
     return changed
 
 
