@@ -282,7 +282,8 @@ def ml_dict(text):
     """The Malayalam strings from the page script (English text -> Malayalam)."""
     m = re.search(r"\nvar ML=\{(.*?)\n\};", text, re.S)
     d = {}
-    for k, v in re.findall(r'"((?:[^"\\]|\\.)*)":"((?:[^"\\]|\\.)*)"', m.group(1) if m else ""):
+    more = re.findall(r"Object\.assign\(ML,\{(.*?)\}\)", text, re.S)
+    for k, v in re.findall(r'"((?:[^"\\]|\\.)*)":"((?:[^"\\]|\\.)*)"', "\n".join(([m.group(1)] if m else []) + more)):
         try:
             d[json.loads('"' + k + '"')] = json.loads('"' + v + '"')
         except ValueError:
@@ -317,6 +318,91 @@ def ml_top(out):
     seg = seg.replace('<button type="button" class="lgt" id="lgt" lang="ml" aria-label="ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക">മലയാളം</button>',
                       '<button type="button" class="lgt" id="lgt" lang="en" aria-label="Change language to English">English</button>')
     return out[:a] + seg + out[b + 6:]
+
+
+def _close(seg, start, name):
+    """Index of the closing tag that matches the element opened just before `start`."""
+    depth = 1
+    for m in re.compile(r"<(/?)%s(?=[\s/>])[^>]*>" % name).finditer(seg, start):
+        depth += -1 if m.group(1) else 1
+        if not depth:
+            return m.start(), m.end()
+    return None
+
+
+def _ml_segment(seg, ml, labels):
+    # English halves of the bilingual text are not needed on the Malayalam page
+    while True:
+        m = re.search(r'<(\w+) class="s-en"[^>]*>', seg)
+        if not m:
+            break
+        c = _close(seg, m.end(), m.group(1))
+        if not c:
+            break
+        seg = seg[:m.start()] + seg[c[1]:]
+    out, pos = [], 0
+    for m in re.finditer(r'<(\w+)\b[^<>]*?\sdata-i18n-html="([^"]+)"[^<>]*>', seg):
+        c = _close(seg, m.end(), m.group(1))
+        v = ml.get("#" + m.group(2))
+        if c and v and m.start() >= pos:
+            out.append(seg[pos:m.end()] + v)
+            pos = c[0]
+    seg = "".join(out) + seg[pos:]
+
+    def plain(m):
+        k = html.unescape(m.group(3).strip())
+        return m.group(1) + (esc(ml[k]) if k in ml else m.group(3)) + m.group(4)
+    seg = re.sub(r"(<(\w+)\b[^<>]*?\sdata-i18n(?![-\w])[^<>]*>)([^<]+)(</\2>)", plain, seg)
+
+    def holder(m):
+        k = html.unescape(m.group(2))
+        return m.group(1) + (esc(ml[k]) if k in ml else m.group(2)) + m.group(3)
+    seg = re.sub(r'(<[^<>]*\sdata-i18n-ph\b[^<>]*?\splaceholder=")([^"]*)(")', holder, seg)
+    seg = re.sub(r'(<[^<>]*?\splaceholder=")([^"]*)("[^<>]*\sdata-i18n-ph\b)', holder, seg)
+    for ident, key, args in ML_BY_ID:
+        if key in ml:
+            v = ml[key]
+            for n, a in enumerate(args):
+                v = v.replace("{%d}" % n, a)
+            seg = re.sub(r'(<(\w+)[^<>]*?\sid="%s"[^<>]*>)([^<]*)(</\2>)' % ident,
+                         lambda m, v=v: m.group(1) + esc(v) + m.group(4), seg, count=1)
+    for en, m_ in ML_STATIC:
+        seg = seg.replace(en, m_)
+
+    def attr(m):
+        k = html.unescape(m.group(2))
+        return '%s="%s"' % (m.group(1), esc(labels[k]) if k in labels else m.group(2))
+    seg = re.sub(r'\b(aria-label|alt|title)="([^"]*)"', attr, seg) if labels else seg
+
+    def words(m):
+        t = m.group(0)
+        for n, (a, b) in enumerate(zip(MON_EN3, MON_ML)):
+            t = re.sub(r"\b(\d{1,2}) %s\b" % a, lambda x, b=b: x.group(1) + " " + b, t)
+        return pagefx._ml_text(t)
+    return re.sub(r">[^<]+<", words, seg)
+
+
+MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MON_ML = ["ജനു", "ഫെബ്", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"]
+# elements the page script fills later: id, dictionary key, values
+ML_BY_ID = [("svh1", "Kerala Silver Rate Today", ()), ("svvft", "AKGSMA Board Silver Rate", ()),
+            ("svpl", "Silver (1 gram)", ()), ("cx-uu", "pav", ()), ("cx-t0", "{0} rate per gram", ("22K",)),
+            ("cx-t1", "Gold value ({0})", ("22K",)), ("cx-t2", "Making ({0}%)", ("10",)), ("cx-t3", "GST (3%)", ())]
+ML_STATIC = [
+    ("Today's rates are written in plain text on this page. Turn on JavaScript for the live charts, market analysis and calculator.",
+     "ഇന്നത്തെ നിരക്കുകൾ ഈ പേജിൽ എഴുതി നൽകിയിട്ടുണ്ട്. തത്സമയ ചാർട്ടുകൾക്കും വിപണി വിശകലനത്തിനും കാൽക്കുലേറ്ററിനും ജാവാസ്ക്രിപ്റ്റ് ഓണാക്കുക."),
+]
+
+
+def ml_static(out):
+    """Write Malayalam into the HTML of ml/index.html, so it is Malayalam before (and without) the script."""
+    ml = ml_dict(out)
+    if not ml:
+        return out
+    m = re.search(r"\nvar MLA=(\{.*?\});\n", out, re.S)
+    labels = json.loads(m.group(1)) if m else {}
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", out, flags=re.S)
+    return "".join(p if i % 2 else _ml_segment(p, ml, labels) for i, p in enumerate(parts))
 
 
 def ml_copy(text, base, rate, date, updated):
@@ -361,6 +447,7 @@ def ml_copy(text, base, rate, date, updated):
     out = swap(out, "DISTRICTS", pages_gen.districts_grid("ml"))
     out = swap(out, "GUIDES", guides_nav("ml"))
     out = ml_top(out)
+    out = ml_static(out)
     return out
 
 
