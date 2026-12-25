@@ -210,7 +210,7 @@ GUIDE_LINKS = [
     ("guide-22k-916-vs-24k-vs-18k-gold-kerala.html", "22K vs 24K vs 18K", "22K, 24K, 18K വ്യത്യാസം", False),
     ("guide-gold-jewellery-price-calculation-kerala.html", "How jewellery price is calculated", "ആഭരണ വില കണക്കാക്കുന്ന വിധം", False),
     ("guide-who-controls-gold-price-buyers-sellers.html", "Who controls the gold price", "സ്വർണവില ആരാണ് നിയന്ത്രിക്കുന്നത്", True),
-    ("guide-world-gold-price-to-kerala-rate.html", "World gold price to Kerala rate", "ലോക സ്വർണവിലയും കേരള നിരക്കും", True),
+    ("guide-world-gold-price-to-kerala-rate.html", "World gold price to Kerala rate", "അന്താരാഷ്ട്ര സ്വർണവിലയും കേരള നിരക്കും", True),
     ("guide-festival-wedding-demand-kerala-gold-rate.html", "Festival and wedding demand", "ഉത്സവ, വിവാഹ ഡിമാൻഡ്", True),
     ("gulf-gold-rate-today.html", "Gulf gold rate today", "ഗൾഫ് സ്വർണവില ഇന്ന്", True),
     ("uae-gold-rate-today.html", "UAE gold rate today", "യുഎഇ സ്വർണവില ഇന്ന്", True),
@@ -235,6 +235,13 @@ GULF_SHORT = [("uae-gold-rate-today.html", "UAE", "യുഎഇ"), ("saudi-gold-
 
 def guides_nav(lang="en"):
     """Short link lines on the home page (static HTML so crawlers and visitors find them): a few guides, then the Gulf country pages."""
+    if lang == "bi":   # root home page: English links, wording follows the language switch
+        both = lambda e, m: f'<span class="bi"><span class="s-en">{e}</span><span class="s-ml" lang="ml">{m}</span></span>'
+        names = {h: (e, m) for h, e, m, _ in GUIDE_LINKS}
+        a = [f'<a href="{h}">{both(*names[h])}</a>' for h in HOME_GUIDES]
+        g = [f'<a href="{h}">{both(e, m)}</a>' for h, e, m in GULF_SHORT]
+        return (f'<b>{both("Read more:", "വായിക്കാം:")}</b> ' + " · ".join(a) + "<br>" +
+                f'<b>{both("Gulf gold rates:", "ഗൾഫ് സ്വർണവില:")}</b> ' + " · ".join(g))
     ml = lang == "ml"
     by = {h: (e, m, loc) for h, e, m, loc in GUIDE_LINKS}
     def href(h, loc):
@@ -502,8 +509,8 @@ def refresh(data=None):
     for _k in ("CHART", "DAY", "CALC", "MA", "ST"):
         text = swap(text, "SUM_" + _k, _sm.get(_k.lower(), ""))
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
-    text = swap(text, "DISTRICTS", pages_gen.districts_grid("en"))
-    text = swap(text, "GUIDES", guides_nav())
+    text = swap(text, "DISTRICTS", pages_gen.districts_grid("bi"))
+    text = swap(text, "GUIDES", guides_nav("bi"))
     text = ssr_hero(text, rate)
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)

@@ -115,6 +115,29 @@ def _foot(html, ml, rel=""):
     return head + "<footer" + foot
 
 
+ML_LABELS = {"Pages": "പേജുകൾ", "Karat": "കാരറ്റ്", "Metal": "ലോഹം", "Close": "അടയ്ക്കുക", "Sections": "വിഭാഗങ്ങൾ", "More": "കൂടുതൽ",
+             "Live market": "തത്സമയ വിപണി", "Making charge (%)": "പണിക്കൂലി (%)", "Share and calculate": "പങ്കിടുക, കണക്കാക്കുക",
+             "Calculate your bill": "ബിൽ കണക്കാക്കുക", "Language": "ഭാഷ", "Notifications": "അറിയിപ്പുകൾ",
+             "Kerala Gold Rate app icon": "കേരള സ്വർണവില ആപ്പ് ചിഹ്നം", "Kerala Gold Rate logo": "കേരള സ്വർണവില ലോഗോ",
+             "Kerala Gold Rate coin": "കേരള സ്വർണവില നാണയം", "Kerala Gold Rate gold coin logo": "കേരള സ്വർണവില സ്വർണനാണയ ലോഗോ",
+             "UAE flag": "യുഎഇ പതാക", "Saudi Arabia flag": "സൗദി അറേബ്യ പതാക", "Qatar flag": "ഖത്തർ പതാക",
+             "Kuwait flag": "കുവൈറ്റ് പതാക", "Oman flag": "ഒമാൻ പതാക", "Bahrain flag": "ബഹ്റൈൻ പതാക"}
+
+
+def _ml_text(html):
+    """Malayalam pages: put shared labels and the links to the English page into Malayalam."""
+    html = re.sub(r'\b(aria-label|alt)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), ML_LABELS.get(m.group(2), m.group(2))), html)
+    for en, ml_ in (("Read this page in English", "ഈ പേജ് ഇംഗ്ലീഷിൽ വായിക്കുക"), ("Read this guide in English", "ഈ ഗൈഡ് ഇംഗ്ലീഷിൽ വായിക്കുക"),
+                    ("How we calculate (English)", "ഞങ്ങൾ കണക്കാക്കുന്ന രീതി (ഇംഗ്ലീഷിൽ)")):
+        html = re.sub(r'<a ([^>]*)lang="en-IN">%s</a>' % re.escape(en), lambda m: '<a %slang="ml">%s</a>' % (m.group(1).replace('hreflang="ml"', 'hreflang="en-IN"'), ml_), html)
+    def when(m):
+        h = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
+        part = "രാവിലെ" if 4 <= h < 12 else "ഉച്ചയ്ക്ക്" if 12 <= h < 16 else "വൈകിട്ട്" if 16 <= h < 19 else "രാത്രി"
+        return f"{part} {m.group(1)}:{m.group(2)} (ഇന്ത്യൻ സമയം)"
+    html = re.sub(r"\b(\d{1,2}):(\d\d)[ \u00a0]?(AM|PM) IST\b", when, html)
+    return html.replace("ഗൾഫ് vs കേരള", "ഗൾഫ്–കേരള").replace(" vs കേരള", " – കേരള")
+
+
 def decorate(rel, html):
     rel = rel.replace("\\", "/")
     if not eligible(rel) or '<header class="top">' not in html:
@@ -126,4 +149,4 @@ def decorate(rel, html):
     html = _nav(html, ml, rel)
     html = _head(html, ml, rel)
     html = _foot(html, ml, rel)
-    return html
+    return _ml_text(html) if ml else html

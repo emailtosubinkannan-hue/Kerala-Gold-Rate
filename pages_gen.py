@@ -365,14 +365,14 @@ TX = {
         "where_home": "കേരളത്തിലെ", "where_city": "{cl}",
         "per_g": "ഗ്രാമിന്", "per_p": "പവന് (8 ഗ്രാം)",
         "up": "{d}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് ₹{n} കൂടി.", "down": "{d}-നെ അപേക്ഷിച്ച് ഗ്രാമിന് ₹{n} കുറഞ്ഞു.", "same": "{d}-നെ അപേക്ഷിച്ച് മാറ്റമില്ല.",
-        "h_pur": "പരിശുദ്ധി അനുസരിച്ചുള്ള വില", "pur_cols": ["പരിശുദ്ധി", "ഗ്രാമിന്", "പവന് (8 ഗ്രാം)"],
+        "h_pur": "കാരറ്റ് അനുസരിച്ചുള്ള സ്വർണവില", "pur_cols": ["പരിശുദ്ധി", "ഗ്രാമിന്", "പവന് (8 ഗ്രാം)"],
         "pur_note": "ആഭരണങ്ങൾക്ക് കേരളത്തിലെ ജ്വല്ലറികൾ 22K ആണ് ഉപയോഗിക്കുന്നത്. 24K ഏതാണ്ട് ശുദ്ധ സ്വർണമാണ് (നാണയങ്ങളും ബാറുകളും). കല്ലുകൾ പതിച്ച ആഭരണങ്ങൾക്ക് 18K ഉപയോഗിക്കുന്നു.",
         "h_wt": "വിവിധ തൂക്കത്തിലെ 22K സ്വർണവില",
         "wt_cols": ["തൂക്കം", "സ്വർണത്തിന്റെ വില", "ഉദാഹരണ ബിൽ*"],
         "wt_lbl": {"": "{n} ഗ്രാം", "p1": "8 ഗ്രാം (1 പവൻ)", "p2": "16 ഗ്രാം (2 പവൻ)", "p3": "24 ഗ്രാം (3 പവൻ)", "p5": "40 ഗ്രാം (5 പവൻ)"},
         "wt_note": "*ഉദാഹരണം മാത്രം: സ്വർണത്തിന്റെ വിലയും 10% പണിക്കൂലിയും കൂട്ടി, രണ്ടിനും 3% ജിഎസ്ടി ചേർത്തത്. യഥാർത്ഥ പണിക്കൂലി ഡിസൈനും കടയും അനുസരിച്ച് മാറും; ഹാൾമാർക്കിങ് ഫീസ് വേറെ.",
         "h_hist": "കഴിഞ്ഞ 10 ദിവസം", "hist_cols": ["തീയതി", "22K ഗ്രാമിന്", "മാറ്റം"],
-        "h_note": "ഈ വിലയെക്കുറിച്ച്",
+        "h_note": "ഈ നിരക്കിനെക്കുറിച്ച്",
         "city_note": "{c} {dist} ജില്ലയിലാണ്, കേരളത്തിനാകെ AKGSMA പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് ഇവിടെയും. വില മാത്രമല്ല, പണിക്കൂലിയും അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "home_note": "കേരളത്തിലെ മിക്ക ജ്വല്ലറികളും ഓൾ കേരള ഗോൾഡ് ആൻഡ് സിൽവർ മർച്ചന്റ്സ് അസോസിയേഷൻ (AKGSMA) പ്രഖ്യാപിക്കുന്ന ഒരേ ദിവസ വിലയാണ് പിന്തുടരുന്നത്, അതിനാൽ സാധാരണയായി സംസ്ഥാനത്ത് എല്ലായിടത്തും വില ഒന്നുതന്നെയാണ്. കടകൾ തമ്മിൽ വ്യത്യാസം വരുന്നത് പണിക്കൂലി, ഡിസ്കൗണ്ട്, ഓഫറുകൾ എന്നിവയിലാണ്; അതിനാൽ വില മാത്രമല്ല, അന്തിമ ബില്ലും താരതമ്യം ചെയ്യുക.",
         "src": "22K, 18K നിരക്കുകൾ AKGSMA ബോർഡിന്റെ ഔദ്യോഗിക നിരക്കുകളാണ്; 24K 22K-ൽ നിന്ന് കണക്കാക്കുന്നു. ഇത് ഏകദേശ വിലയാണ്. <a href=\"{p}about.html#sources\">ഡാറ്റ സ്രോതസ്സുകൾ</a> കാണുക.",
@@ -540,6 +540,8 @@ def build_page(base, lang, city, rate, date, updated, days):
         hist += f"<tr><td>{dlabel(d_, lang)}</td><td>₹{inr(v)}</td><td>{ch}</td></tr>"
 
     note = (t["city_note"] if city else t["home_note"]).format(**f)
+    if city and lang == "ml" and f["c"] == f["dist"]:   # no doubled place name where town and district match
+        note = note.replace(f"{f['c']} {f['dist']} ജില്ലയിലാണ്,", f"{f['dist']} ജില്ലയിൽ", 1).replace("ഒരേ ദിവസ വിലയാണ് ഇവിടെയും", "ഒരേ ദിവസ വിലയാണ് ബാധകം")
     local_html = ""
     if city and slug in LOCAL:
         _l = LOCAL[slug][lang]
@@ -591,8 +593,8 @@ def build_page(base, lang, city, rate, date, updated, days):
                        h_ch="Gold rate chart", ch_lab="22K gold rate per gram. Touch or hover the chart to see 24K and 1 pavan.", h_yr="Gold rate a year ago",
                        h_calc="Gold price calculator", c_w="Weight (grams)", c_p="Purity", c_m="Making charge (%)", c_g="Add 3% GST",
                        r_gold="Gold value", r_mk="Making charge", r_gst="GST (3%)", r_tot="Total"),
-            "ml": dict(h_pw="തൂക്കവും പരിശുദ്ധിയും അനുസരിച്ചുള്ള സ്വർണവില", pw_cols=["തൂക്കം", "22K", "24K", "18K"], pw_note="സ്വർണത്തിന്റെ വില മാത്രം. പണിക്കൂലിയും ജിഎസ്ടിയും അധികമാണ്.",
-                       h_ch="സ്വർണവില ചാർട്ട്", ch_lab="22K സ്വർണം ഗ്രാമിന്. 24K, പവൻ വില കാണാൻ ചാർട്ടിൽ തൊടുക.", h_yr="ഒരു വർഷം മുമ്പത്തെ സ്വർണവില",
+            "ml": dict(h_pw="തൂക്കത്തിനും കാരറ്റിനും അനുസരിച്ചുള്ള സ്വർണവില", pw_cols=["തൂക്കം", "22K", "24K", "18K"], pw_note="സ്വർണത്തിന്റെ വില മാത്രം. പണിക്കൂലിയും ജിഎസ്ടിയും അധികമാണ്.",
+                       h_ch="സ്വർണവില ചാർട്ട്", ch_lab="22K സ്വർണം ഗ്രാമിന്. 24K, പവൻ വില കാണാൻ ചാർട്ടിൽ തൊടുക.", h_yr="ഒരു വർഷം മുമ്പുള്ള സ്വർണവില",
                        h_calc="സ്വർണവില കാൽക്കുലേറ്റർ", c_w="തൂക്കം (ഗ്രാം)", c_p="പരിശുദ്ധി", c_m="പണിക്കൂലി (%)", c_g="3% ജിഎസ്ടി ചേർക്കുക",
                        r_gold="സ്വർണത്തിന്റെ വില", r_mk="പണിക്കൂലി", r_gst="ജിഎസ്ടി (3%)", r_tot="ആകെ"),
         }[lang]
@@ -642,7 +644,7 @@ def build_page(base, lang, city, rate, date, updated, days):
                       f'<text x="{W_ - 4}" y="{H_ - mb_}" text-anchor="end" font-size="18" fill="var(--muted)">₹{inr(lo_)}</text></svg>')
             cfg = {"url": ("../" if lang == "ml" else "") + "data.json", "loc": "ml-IN" if lang == "ml" else "en-IN",
                    "k24": "24K", "k22": "22K", "pav": "പവൻ (22K)" if lang == "ml" else "1 pavan (22K)",
-                   "lbl": L["ch_lab"], "tabs": ["1W", "1M", "3M", "6M", "1Y", "ALL"]}
+                   "lbl": L["ch_lab"], "tabs": ["1W", "1M", "3M", "6M", "1Y", "എല്ലാം" if lang == "ml" else "ALL"]}
             chart_html = (f'<h2>{L["h_ch"]}</h2><div class="lc" id="lc">{static}</div><p class="small">{esc(L["ch_lab"])}</p>'
                           '<script>(function(){var box=document.getElementById("lc");if(!box||!window.fetch||!window.Date)return;var C=' + json.dumps(cfg, ensure_ascii=False) + ';' + LIVE_CHART_JS + '})();</script>')
         # E) calculator: same design and behaviour as the home page calculator
@@ -830,8 +832,16 @@ def districts_grid(lang="en", exclude=None):
            'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>')
     arr = ('<svg class="da" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
+    if lang == "bi":   # the root home page switches language in the browser
+        both = lambda e, m: f'<span class="bi"><span class="s-en">{e}</span><span class="s-ml" lang="ml">{m}</span></span>'
+        cards = "".join(
+            f'<a class="dc" href="gold-rate-{c[0]}.html"><span class="dp">{pin}</span>{arr}<span class="sr">{both("Gold rate in ", "")}</span>'
+            f'<span class="dn">{both(c[1], c[2])}</span><span class="sr">{both("", " സ്വർണവില")}</span>'
+            f'<span class="dt">{both("Today\u2019s rate", "ഇന്നത്തെ വില")}</span></a>' for c in CITIES if c[0] != exclude)
+        return (f'<section class="blk b-dist" id="districts" aria-labelledby="s-dist"><h2 id="s-dist">{both("Gold rate across Kerala", "കേരളത്തിലെ വിവിധ ജില്ലകളിലെ സ്വർണവില")}</h2>'
+                f'<p class="dsub">{both("Today\u2019s rate in every district", "എല്ലാ ജില്ലകളിലെയും ഇന്നത്തെ വില")}</p><div class="dg">{cards}</div></section>')
     if lang == "ml":
-        h, sub, tag, idx = "കേരളത്തിലെ ജില്ലകളിലെ സ്വർണവില", "എല്ലാ ജില്ലകളിലെയും ഇന്നത്തെ വില", "ഇന്നത്തെ വില", 2
+        h, sub, tag, idx = "കേരളത്തിലെ വിവിധ ജില്ലകളിലെ സ്വർണവില", "എല്ലാ ജില്ലകളിലെയും ഇന്നത്തെ വില", "ഇന്നത്തെ വില", 2
     else:
         h, sub, tag, idx = "Gold rate across Kerala", "Today\u2019s rate in every district", "Today\u2019s rate", 1
     pre, post = ('', '<span class="sr"> സ്വർണവില</span>') if lang == "ml" else ('<span class="sr">Gold rate in </span>', '')
@@ -873,14 +883,14 @@ def home_months_block(days, date):
         mn_en = month_gen.name(ym)
         mn_ml = f"{month_ml_gen.MONTHS_ML[int(ym[5:7]) - 1]} {ym[:4]}"
         items += (
-            f'<details class="wtb-d mv"><summary>{bi(f"Gold price movement in Kerala, {mn_en}", f"{mn_ml}: കേരളത്തിലെ സ്വർണവില മാറ്റം")} '
+            f'<details class="wtb-d mv"><summary>{bi(f"Gold price movement in Kerala, {mn_en}", f"{mn_ml}: കേരളത്തിലെ സ്വർണവിലയിലെ മാറ്റം")} '
             f'<small class="{"u" if tr > 0 else "d" if tr < 0 else "z"}">{arrow} {abs(tr):.1f}%</small></summary>'
             '<table class="wtb">'
             f'<tr><td>{bi("First rate", "ആദ്യ നിരക്ക്")} ({dd(first[0], "en")})</td><td>{R(first[1])}</td></tr>'
             f'<tr><td>{bi("Last rate", "അവസാന നിരക്ക്")} ({dd(last[0], "en")})</td><td>{R(last[1])}</td></tr>'
-            f'<tr><td>{bi("Highest rate", "ഏറ്റവും ഉയർന്നത്")} ({dd(hi[0], "en")})</td><td>{R(hi[1])}</td></tr>'
-            f'<tr><td>{bi("Lowest rate", "ഏറ്റവും കുറഞ്ഞത്")} ({dd(lo[0], "en")})</td><td>{R(lo[1])}</td></tr>'
-            f'<tr><td>{bi("Price trend", "വില പ്രവണത")}</td><td>{bi(word_en, word_ml)} ({"+" if tr > 0 else "\u2212" if tr < 0 else ""}{abs(tr):.2f}%)</td></tr>'
+            f'<tr><td>{bi("Highest rate", "ഏറ്റവും ഉയർന്ന വില")} ({dd(hi[0], "en")})</td><td>{R(hi[1])}</td></tr>'
+            f'<tr><td>{bi("Lowest rate", "ഏറ്റവും കുറഞ്ഞ വില")} ({dd(lo[0], "en")})</td><td>{R(lo[1])}</td></tr>'
+            f'<tr><td>{bi("Price trend", "വിലയിലെ പ്രവണത")}</td><td>{bi(word_en, word_ml)} ({"+" if tr > 0 else "\u2212" if tr < 0 else ""}{abs(tr):.2f}%)</td></tr>'
             f'</table><p class="leg"><a href="{month_gen.slug(ym)}">{bi(f"Daily rates for {mn_en}", f"{mn_ml}: ദിവസ നിരക്കുകൾ")}</a></p></details>')
     return (
         '<details class="wtb-d" id="monthly"><summary>' + bi("Kerala gold rate by month (22K per gram)", "മാസംതോറുമുള്ള കേരള സ്വർണവില (22K ഗ്രാമിന്)") + '</summary>'
@@ -917,7 +927,7 @@ def home_rates_html(rate, r18, date, days):
         '<p class="sum"><span class="s-en"><b>Example bill, 10 g of 22K today:</b> gold \u20b9' + inr(gold10) + ' + making charge \u20b9' + inr(mk)
         + ' (10% assumed; each jeweller sets its own) + GST \u20b9' + inr(gs) + ' (3%) = about \u20b9' + inr(gold10 + mk + gs) + '. Change arrows compare with the previous day.</span>'
         '<span class="s-ml" lang="ml"><b>ഇന്നത്തെ നിരക്കിൽ 10 ഗ്രാം 22K ആഭരണത്തിന്റെ ഏകദേശ ബിൽ:</b> സ്വർണം \u20b9' + inr(gold10) + ' + പണിക്കൂലി \u20b9' + inr(mk)
-        + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ നിരക്കുമായുള്ള വ്യത്യാസമാണ്.</span></p>')
+        + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ വിലയുമായുള്ള വർധനയോ കുറവോ സൂചിപ്പിക്കുന്നു.</span></p>')
     import month_gen
     import month_ml_gen
     ms = month_gen.months(days)[::-1][:6]
@@ -957,7 +967,7 @@ def home_jump_index():
     items = [
         ("rates", "Kerala gold rate today by carat (22K, 24K, 18K)", "ഇന്നത്തെ കേരള സ്വർണവില കാരറ്റ് അനുസരിച്ച്"),
         ("update", "Latest update on the Kerala gold rate", "കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം"),
-        ("monthly", "Gold price movement in Kerala by month", "മാസംതോറുമുള്ള സ്വർണവില മാറ്റം"),
+        ("monthly", "Gold price movement in Kerala by month", "മാസംതോറുമുള്ള സ്വർണവിലയിലെ മാറ്റം"),
         ("b30", "Kerala gold rate chart: 7 days to all time", "കേരള സ്വർണവില ചാർട്ട്"),
         ("dh", "Gold rate in Kerala day by day", "ദിവസേനയുള്ള സ്വർണവില"),
         ("gcx", "Gold jewellery price calculator", "സ്വർണാഭരണ വില കാൽക്കുലേറ്റർ"),
@@ -1014,7 +1024,7 @@ def home_daily_update(rate, date, days, gdata=None):
         f"Over the last {len(last7)} saved days the 22K rate averaged {R(avg7)} per gram, so today is {R(abs(rate - avg7))} {'above' if rate >= avg7 else 'below'} that average. "
         f"In the last {len(last30)} days it has been as high as {R(hi[1])} ({dm(hi[0], 'en')}) and as low as {R(lo[1])} ({dm(lo[0], 'en')}); today sits {pos:.0f}% of the way up that range.",
         f"കഴിഞ്ഞ {len(last7)} ദിവസത്തെ 22K ശരാശരി ഗ്രാമിന് {R(avg7)}; ഇന്നത്തെ നിരക്ക് അതിനേക്കാൾ {R(abs(rate - avg7))} {'കൂടുതലാണ്' if rate >= avg7 else 'കുറവാണ്'}. "
-        f"കഴിഞ്ഞ {len(last30)} ദിവസത്തിൽ ഉയർന്നത് {R(hi[1])} ({dm(hi[0], 'ml')}), കുറഞ്ഞത് {R(lo[1])} ({dm(lo[0], 'ml')}); ഇന്ന് ആ പരിധിയുടെ {pos:.0f}% ഭാഗത്താണ്.")
+        f"കഴിഞ്ഞ {len(last30)} ദിവസത്തിൽ ഏറ്റവും ഉയർന്ന വില {R(hi[1])} ({dm(hi[0], 'ml')}), ഏറ്റവും കുറഞ്ഞ വില {R(lo[1])} ({dm(lo[0], 'ml')}); കഴിഞ്ഞ {len(last30)} ദിവസത്തെ ഏറ്റവും കുറഞ്ഞതും കൂടിയതുമായ വിലകൾക്കിടയിൽ ഇന്നത്തെ വില {pos:.0f}% സ്ഥാനത്താണ്.")
     p3 = ""
     g = (gdata or {}).get("gold") or {}
     gk = sorted(g)
@@ -1072,22 +1082,24 @@ def home_summary_lines(rate, date, days):
         return f'<p class="sum"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></p>'
 
     day_en = "unchanged from" if dd == 0 else f"{'up' if dd > 0 else 'down'} {R(abs(dd))} from"
-    day_ml = "മാറ്റമില്ല," if dd == 0 else f"{R(abs(dd))} {'കൂടി' if dd > 0 else 'കുറഞ്ഞു'},"
+    full_ml = ["ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"]
+    prev_ml = f"{full_ml[int(pd_[5:7]) - 1]} {int(pd_[8:10])}-ലെ {R(pv)}"
+    day_ml = f"{prev_ml}-ൽ നിന്ന് മാറ്റമില്ല." if dd == 0 else f"{prev_ml}-നെ അപേക്ഷിച്ച് {R(abs(dd))} {'വർധിച്ചു' if dd > 0 else 'കുറഞ്ഞു'}."
     chg_en = "unchanged" if chg == 0 else f"{'up' if chg > 0 else 'down'} {R(abs(chg))} ({pct})"
     chg_ml = "മാറ്റമില്ല" if chg == 0 else f"{R(abs(chg))} {'കൂടുതൽ' if chg > 0 else 'കുറവ്'} ({pct})"
     return {
         "chart": both(
             f"30 days, per gram: high {B(R(hi[1]))} ({dm(hi[0], 'en')}) \u00b7 low {B(R(lo[1]))} ({dm(lo[0], 'en')}) \u00b7 7-day average {B(R(avg7))}",
-            f"30 ദിവസം, ഗ്രാമിന്: ഉയർന്നത് {B(R(hi[1]))} ({dm(hi[0], 'ml')}) \u00b7 കുറഞ്ഞത് {B(R(lo[1]))} ({dm(lo[0], 'ml')}) \u00b7 7 ദിവസ ശരാശരി {B(R(avg7))}"),
+            f"30 ദിവസം, ഗ്രാമിന്: ഏറ്റവും ഉയർന്ന വില {B(R(hi[1]))} ({dm(hi[0], 'ml')}) \u00b7 ഏറ്റവും കുറഞ്ഞ വില {B(R(lo[1]))} ({dm(lo[0], 'ml')}) \u00b7 7 ദിവസത്തെ ശരാശരി {B(R(avg7))}"),
         "day": both(
             f"Today {R(rate)} per gram, {day_en} {R(pv)} on {dm(pd_, 'en')} \u00b7 {ups} rises and {downs} falls in 30 days",
-            f"ഇന്ന് ഗ്രാമിന് {R(rate)}; {dm(pd_, 'ml')}-ലെ {R(pv)}-നേക്കാൾ {day_ml.rstrip(',')} \u00b7 30 ദിവസത്തിൽ {ups} തവണ കൂടി, {downs} തവണ കുറഞ്ഞു"),
+            f"ഇന്ന് ഒരു ഗ്രാമിന് {R(rate)} ആണ്. {day_ml} കഴിഞ്ഞ 30 ദിവസത്തിനിടെ {ups} ദിവസം വില ഉയർന്നു; {downs} ദിവസം വില കുറഞ്ഞു."),
         "calc": both(
             f"Example: 10 g with 10% making charge and 3% GST \u2248 {B(R(total))} (gold alone {R(gold)})",
-            f"ഉദാഹരണം: 10 ഗ്രാം, 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും \u2248 {B(R(total))} (സ്വർണം മാത്രം {R(gold)})"),
+            f"ഉദാഹരണം: 10 ഗ്രാം, 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും \u2248 {B(R(total))} (സ്വർണത്തിന്റെ വില മാത്രം {R(gold)})"),
         "ma": both(
             f"Since {dm(first[0], 'en')}: {B(chg_en)} per gram \u00b7 {R(da)} {'above' if rate >= avg30 else 'below'} the 30-day average",
-            f"{dm(first[0], 'ml')} മുതൽ ഗ്രാമിന് {B(chg_ml)} \u00b7 30 ദിവസ ശരാശരിയേക്കാൾ {R(da)} {'മുകളിൽ' if rate >= avg30 else 'താഴെ'}"),
+            f"{dm(first[0], 'ml')} മുതൽ ഗ്രാമിന് {B(chg_ml)} \u00b7 30 ദിവസത്തെ ശരാശരിയേക്കാൾ {R(da)} {'മുകളിൽ' if rate >= avg30 else 'താഴെ'}"),
         "st": both(
             f"Today sits {B(f'{pos:.0f}%')} of the way from the 30-day low to the 30-day high",
             f"ഇന്നത്തെ വില 30 ദിവസത്തെ കുറഞ്ഞ വിലയിൽ നിന്ന് ഉയർന്ന വിലയിലേക്കുള്ള ദൂരത്തിന്റെ {B(f'{pos:.0f}%')} ആണ്"),

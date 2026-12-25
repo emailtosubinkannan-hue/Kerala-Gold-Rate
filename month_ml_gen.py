@@ -68,7 +68,7 @@ def build(base, ym, days, rate, date, updated):
             + (f"{D(first_d)}-ലെ {R(first_v * 8)}-ൽ നിന്ന് {D(last_d)}-ന് {R(last_v * 8)} ആയി; വില {_pct(last_v, first_v) + ' ' if last_v != first_v else ''}{trend}." if len(pts) > 1 else ""))
 
     rows = [("തുടക്കം", D(first_d), first_v), ("ഇപ്പോഴത്തെ" if partial else "അവസാനം", D(last_d), last_v),
-            ("ഏറ്റവും കൂടിയത്", D(hi_d), hi_v), ("ഏറ്റവും കുറഞ്ഞത്", D(lo_d), lo_v)]
+            ("ഏറ്റവും ഉയർന്ന വില", D(hi_d), hi_v), ("ഏറ്റവും കുറഞ്ഞ വില", D(lo_d), lo_v)]
     sum_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{R(v)}</td><td>{R(v * 8)}</td></tr>" for a, b, v in rows)
     sum_rows += f"<tr><td>ശരാശരി</td><td>{len(pts)} ദിവസം</td><td>{R(avg)}</td><td>{R(mg._ap(avg))}</td></tr>"
     if up and down:
@@ -141,7 +141,7 @@ def build(base, ym, days, rate, date, updated):
         paras.append(f"{label} മാസത്തെ ശരാശരി പവൻ വില {R(mg._ap(avg))} ആണ്; {name(prev_ym)} മാസത്തെ ശരാശരിയായ {R(mg._ap(pa))}-നേക്കാൾ "
                      f"{_pct(avg, pa)} {'കൂടുതൽ' if avg > pa else 'കുറവ്' if avg < pa else 'ഒപ്പം'}.")
     if len(ms) > 2:
-        paras.append(f"ഈ സൈറ്റിൽ സൂക്ഷിച്ചിരിക്കുന്ന {len(ms)} മാസങ്ങളിൽ ശരാശരി വിലയിൽ {label} {rank}-ാം സ്ഥാനത്താണ് (1 ഏറ്റവും ഉയർന്നത്).")
+        paras.append(f"ഈ സൈറ്റിൽ സൂക്ഷിച്ചിരിക്കുന്ന {len(ms)} മാസങ്ങളിൽ ശരാശരി വിലയിൽ {label} {rank}-ാം സ്ഥാനത്താണ് (1 എന്നാൽ ഏറ്റവും ഉയർന്ന വില).")
     story = ""
     if len(pts) > 1:
         story = (f"<h2>{esc(label)}: വില എങ്ങനെ മാറി</h2>" + "".join(f"<p>{esc(x)}</p>" for x in paras)

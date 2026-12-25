@@ -24,7 +24,7 @@ A = {
     "guide-22k-916-vs-24k-vs-18k-gold-kerala.html": ("22K (916) vs 24K vs 18K gold", "22K, 24K, 18K വ്യത്യാസം"),
     "guide-gold-jewellery-price-calculation-kerala.html": ("How jewellery price is calculated", "ആഭരണ വില കണക്കാക്കുന്ന വിധം"),
     "guide-who-controls-gold-price-buyers-sellers.html": ("Who controls the gold price", "സ്വർണവില ആരാണ് നിയന്ത്രിക്കുന്നത്"),
-    "guide-world-gold-price-to-kerala-rate.html": ("World gold price to Kerala rate", "ലോക സ്വർണവിലയും കേരള നിരക്കും"),
+    "guide-world-gold-price-to-kerala-rate.html": ("World gold price to Kerala rate", "അന്താരാഷ്ട്ര സ്വർണവിലയും കേരള നിരക്കും"),
     "guide-festival-wedding-demand-kerala-gold-rate.html": ("Festival and wedding demand", "ഉത്സവ, വിവാഹ ഡിമാൻഡ്"),
     "gold-guides.html": ("All gold buying guides", "എല്ലാ ഗൈഡുകളും"),
     "akgsma-gold-rate-today.html": ("AKGSMA gold rate today", "AKGSMA സ്വർണവില ഇന്ന് (English)"),

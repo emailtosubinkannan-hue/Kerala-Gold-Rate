@@ -114,8 +114,8 @@ def _spark(pts, dec, lang="en", cur=""):
     xy = [(X(i), Y(v)) for i, v in enumerate(vs)]
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
     area = f"{xy[0][0]:.1f},{H - PB} " + line + f" {xy[-1][0]:.1f},{H - PB}"
-    out = [f'<svg id="wcs" viewBox="0 0 {W} {H}" role="img" tabindex="0" aria-label="{"ലോക സ്വർണവില" if ml else "World gold price"} {cur}: '
-           f'{"ഉയർന്നത്" if ml else "high"} {_nd(hi, dec)}, {"താഴ്ന്നത്" if ml else "low"} {_nd(lo, dec)}, {"ഇപ്പോൾ" if ml else "latest"} {_nd(vs[-1], dec)}">',
+    out = [f'<svg id="wcs" viewBox="0 0 {W} {H}" role="img" tabindex="0" aria-label="{"അന്താരാഷ്ട്ര സ്വർണവില" if ml else "World gold price"} {cur}: '
+           f'{"ഏറ്റവും ഉയർന്ന വില" if ml else "high"} {_nd(hi, dec)}, {"ഏറ്റവും കുറഞ്ഞ വില" if ml else "low"} {_nd(lo, dec)}, {"ഇപ്പോൾ" if ml else "latest"} {_nd(vs[-1], dec)}">',
            '<defs><linearGradient id="wcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--lc)" stop-opacity=".42"/>'
            '<stop offset="100%" stop-color="var(--lc)" stop-opacity="0"/></linearGradient></defs>']
     for k in range(5):
@@ -133,9 +133,9 @@ def _spark(pts, dec, lang="en", cur=""):
         ty = y - 12 if above else y + 24
         return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="lc-dot"/>'
                 f'<text x="{x:.1f}" y="{ty:.1f}" text-anchor="{anc}" class="lc-m">{text}</text>')
-    out.append(mark(ih, f'{"ഉയർന്നത്" if ml else "High"} {_nd(hi, dec)}', True))
+    out.append(mark(ih, f'{"ഏറ്റവും ഉയർന്ന വില" if ml else "High"} {_nd(hi, dec)}', True))
     if il != ih:
-        out.append(mark(il, f'{"താഴ്ന്നത്" if ml else "Low"} {_nd(lo, dec)}', False))
+        out.append(mark(il, f'{"ഏറ്റവും കുറഞ്ഞ വില" if ml else "Low"} {_nd(lo, dec)}', False))
     lx, ly = xy[-1]
     if n - 1 not in (ih, il):
         out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5" class="lc-dot"/>'
@@ -228,9 +228,9 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
         lo = min(wp, key=lambda x: x[1])
         spark = _spark(wp, dec, lang, cur)
         if ml:
-            wtxt = (f"ലോക സ്വർണവില {cur}-ൽ (24K, ഗ്രാമിന്): {pg.dlabel(wp[0][0], 'ml')}-ന് {_nd(a, dec)} → {pg.dlabel(wp[-1][0], 'ml')}-ന് {_nd(b, dec)} "
-                    f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). ഉയർന്നത് {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'ml')}), താഴ്ന്നത് {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'ml')}).")
-            wnote = f"ഇത് ലോക സ്വർണവില ({cur} ഒരു യുഎസ് ഡോളറിന് {peg:g} എന്ന സ്ഥിര നിരക്കിൽ) മാറ്റിയതാണ്, കടയിലെ വിലയല്ല. കടകൾ ഇതിന് മുകളിൽ അവരുടെ മാർജിൻ ചേർക്കുന്നതിനാൽ കടവില ഇതിൽ നിന്ന് വ്യത്യസ്തമാണ്."
+            wtxt = (f"അന്താരാഷ്ട്ര സ്വർണവില {cur}-ൽ (24K, ഗ്രാമിന്): {pg.dlabel(wp[0][0], 'ml')}-ന് {_nd(a, dec)} → {pg.dlabel(wp[-1][0], 'ml')}-ന് {_nd(b, dec)} "
+                    f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). ഏറ്റവും ഉയർന്ന വില {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'ml')}), ഏറ്റവും കുറഞ്ഞ വില {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'ml')}).")
+            wnote = f"ഇത് അന്താരാഷ്ട്ര സ്വർണവില ({cur} ഒരു യുഎസ് ഡോളറിന് {peg:g} എന്ന സ്ഥിര നിരക്കിൽ) മാറ്റിയതാണ്, കടയിലെ വിലയല്ല. കടകൾ ഇതിന് മുകളിൽ അവരുടെ മാർജിൻ ചേർക്കുന്നതിനാൽ കടവില ഇതിൽ നിന്ന് വ്യത്യസ്തമാണ്."
         else:
             wtxt = (f"World gold price in {cur} (24K, per gram): {_nd(a, dec)} on {pg.dlabel(wp[0][0], 'en')} to {_nd(b, dec)} on {pg.dlabel(wp[-1][0], 'en')} "
                     f"({'+' if wchg >= 0 else '−'}{abs(wchg):.1f}%). High {_nd(hi[1], dec)} ({pg.dlabel(hi[0], 'en')}), low {_nd(lo[1], dec)} ({pg.dlabel(lo[0], 'en')}).")
@@ -265,7 +265,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
         kerala_txt = (f"{gd}-ന് {locx} 22K ഗ്രാമിന് {t22} ആണ്, ഏകദേശം ₹{pg.inr(inr22)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)}. "
                       f"പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}. ഇതിൽ ഇറക്കുമതി തീരുവ, ജിഎസ്ടി, പണിക്കൂലി എന്നിവ ഇല്ല; "
                       "കേരള വിലയിൽ ഇന്ത്യയുടെ ഇറക്കുമതി തീരുവ ഉൾപ്പെട്ടിരിക്കുന്നു.")
-        h_hist, h_world = f"{nm}: ദിവസേനയുള്ള ജ്വല്ലറി നിരക്ക്", f"ലോക സ്വർണവില {cur}-ൽ: 30 ദിവസം"
+        h_hist, h_world = f"{nm}: ദിവസേനയുള്ള ജ്വല്ലറി നിരക്ക്", f"അന്താരാഷ്ട്ര സ്വർണവില {cur}-ൽ: 30 ദിവസം"
         h_local = f"{loc} വാങ്ങും മുമ്പ്"
         local = [("വാറ്റ്:", vat),
                  ("നഗരങ്ങൾ:", f"ഈ പേജ് {locx} ഒരു റഫറൻസ് ജ്വല്ലറി നിരക്കാണ്. {cities} എന്നിവിടങ്ങളിലെ ഓരോ കടയും അവരുടെ സ്വന്തം വിലയും പണിക്കൂലിയും നിശ്ചയിക്കുന്നു."),
