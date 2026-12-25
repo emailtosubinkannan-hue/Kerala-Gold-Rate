@@ -902,7 +902,7 @@ def home_rates_html(rate, r18, date, days):
         """small up/down note against the previous saved day (same rounding as today's rate)"""
         if pv22 is None:
             return ""
-        df = rc.computed(rate, k) - rc.computed(pv22, k)  # same method on both days
+        df = r - rc.computed(pv22, k)  # today's shown figure minus the previous day's shown figure
         if df == 0:
             return ""
         return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
