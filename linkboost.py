@@ -32,6 +32,7 @@ A = {
     "gold-rate-916-kerala.html": ("916 gold rate today in Kerala", "916 സ്വർണവില (English)"),
     "gold-rate-24-carat-kerala.html": ("24 carat gold rate today in Kerala", "24 കാരറ്റ് സ്വർണവില (English)"),
     "gold-rate-yesterday-kerala.html": ("Gold rate yesterday in Kerala", "ഇന്നലത്തെ സ്വർണവില (English)"),
+    "gold-rate-news-kerala.html": ("Kerala gold price news", "സ്വർണവില വാർത്ത (English)"),
     "silver-rate-kerala-today.html": ("Silver rate today in Kerala", "വെള്ളി വില ഇന്ന് (English)"),
 }
 GUIDES = [s for s in A if s.startswith("guide-")]
@@ -71,9 +72,9 @@ def _picks(kind, name, n):
     sv = "silver-rate-kerala-today.html"
     g24 = "gold-rate-24-carat-kerala.html"
     if kind == "district":
-        return [pavan, ak, mc, sv, g9, g24, ye, hi, g[n % 6], g[(n + 2) % 6], hub, COUNTRIES[n % 4]]
+        return [pavan, ak, mc, sv, g9, g24, "gold-rate-news-kerala.html", ye, hi, g[n % 6], g[(n + 2) % 6], hub, COUNTRIES[n % 4]]
     if kind == "month":
-        return [hi, mc, ak, sv, g24, ye, pavan, will, g[n % 6], "gold-rate-dubai-vs-kerala.html", "gold-rate-history.html"]
+        return [hi, mc, ak, sv, g24, "gold-rate-news-kerala.html", ye, pavan, will, g[n % 6], "gold-rate-dubai-vs-kerala.html", "gold-rate-history.html"]
     if kind == "guide":
         mine = g.index(name) if name in g else 0
         others = [x for x in g if x != name]
@@ -83,7 +84,7 @@ def _picks(kind, name, n):
     if kind == "dubai":
         return [hub] + COUNTRIES + [g[4], g[2], hi]
     if kind == "qa":
-        return [x for x in (pavan, ak, sv, g9, g24, gram, hi, will) if x != name] + [g[2], g[1], hub, "gold-rate-dubai-vs-kerala.html"]
+        return [x for x in (pavan, ak, sv, "gold-rate-news-kerala.html", g9, g24, gram, hi, will) if x != name] + [g[2], g[1], hub, "gold-rate-dubai-vs-kerala.html"]
     return []
 
 

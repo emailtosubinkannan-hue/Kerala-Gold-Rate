@@ -1,5 +1,6 @@
 """Two search-landing pages built from real saved data:
 highest-gold-rate-kerala.html (record highs from data.json) and gold-rate-dubai-vs-kerala.html (Gulf shop rates and USD/INR from global.json)."""
+import datetime as dt
 import html
 import os
 import ratecalc as rc
@@ -787,9 +788,80 @@ def silver(base, updated):
     return _page(base, SILVER_SLUG, title, desc, updated, [node], "Silver rate today", main)
 
 
+NEWS_SLUG = "gold-rate-news-kerala.html"
+
+
+def news(base, rate, date, updated, days, slots):
+    """One 'gold price news' page: a dated summary for each of the last 30 days, written only from saved rates (no guessed reasons)."""
+    keys = sorted(k for k in days if k <= date)
+    if len(keys) < 31:
+        return None
+    val = lambda d: rate if d == date else days[d]
+    dl = lambda d: pg.dlabel(d, "en")
+    money = lambda v: f"₹{pg.inr(v)}"
+
+    def move(diff, what="per pavan"):
+        return "unchanged" if not diff else f"{'up' if diff > 0 else 'down'} {money(abs(diff) * 8)} {what}"
+
+    def on_or_before(d, back):
+        cut = (dt.date.fromisoformat(d) - dt.timedelta(days=back)).isoformat()
+        prev = [k for k in keys if k <= cut]
+        return prev[-1] if prev else None
+
+    def entry(i):
+        d, p = keys[i], keys[i - 1]
+        v, diff = val(d), val(d) - val(p)
+        if diff:
+            head = f"Gold price {'rises' if diff > 0 else 'falls'} {money(abs(diff) * 8)} to {money(v * 8)} per pavan"
+        else:
+            head = f"Gold price unchanged at {money(v * 8)} per pavan"
+        text = [f"The 22K rate in Kerala on {dl(d)} was {money(v)} per gram, or {money(v * 8)} per pavan, {move(diff)} from {dl(p)}."]
+        sl = slots.get(d, {})
+        seq = []
+        for k in ("m", "a", "e"):
+            x = sl.get(k)
+            if x and (not seq or seq[-1] != x):
+                seq.append(x)
+        if len(seq) > 1:
+            text.append("It changed during the day, from " + " to ".join(money(x * 8) for x in seq) + " per pavan.")
+        window = [val(k) for k in keys[max(0, i - 29):i + 1]]
+        if diff > 0 and v == max(window):
+            text.append("This was the highest in 30 recorded days.")
+        elif diff < 0 and v == min(window):
+            text.append("This was the lowest in 30 recorded days.")
+        return d, head, " ".join(text)
+
+    items = [entry(i) for i in range(len(keys) - 1, len(keys) - 31, -1)]
+    d0, head0, text0 = items[0]
+    compare = []
+    for label, back in (("A week earlier", 7), ("A month earlier", 30), ("A year earlier", 365)):
+        k = on_or_before(date, back)
+        if k:
+            compare.append(f"<tr><td>{label} ({dl(k)})</td><td>{money(val(k) * 8)}</td><td>{move(rate - val(k), '')}</td></tr>")
+    title = f"Kerala Gold Price News: {money(rate * 8)} per Pavan on {dl(date)}"
+    desc = f"Kerala gold price news for {dl(date)}: 22K {money(rate)} per gram, {money(rate * 8)} per pavan, with daily updates for the last 30 days."
+    older = "".join(f'<h3 id="d{d}">{dl(d)}: {esc(h)}</h3><p>{esc(t)}</p>' for d, h, t in items[1:])
+    main = f"""<p class="crumb"><a href="./">Home</a> › Gold price news</p>
+<h1>Kerala Gold Price News</h1>
+{pg.stamp_html(updated, "en")}
+
+<h2 id="d{d0}">{dl(d0)}: {esc(head0)}</h2>
+<p class="lead">{esc(text0)} In 24K that is {money(rc.gram(rate, 24))} per gram and in 18K {money(rc.gram(rate, 18))} per gram.</p>
+
+<h2>Today against earlier dates</h2>
+{_table(compare, ["Compared with", "22K per pavan", "Change since then"])}
+
+<h2>Earlier updates</h2>
+{older}
+
+<p class="small">These updates are written automatically from the rates saved on this site. They report what the price did, not why. 3% GST and making charges are extra.</p>
+<p class="small">More: <a href="gold-rate-history.html">Gold rate history</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a> · <a href="blog/">Blog: analysis and guides</a></p>"""
+    return _page(base, NEWS_SLUG, title, desc, updated, [], "Gold price news", main)
+
+
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (G24_SLUG, gold24(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (G24_SLUG, gold24(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated)), (NEWS_SLUG, news(base, rate, date, updated, days, DATA.get("slots", {}) or {}))):
         if page:
             out[slug] = page
     return out
