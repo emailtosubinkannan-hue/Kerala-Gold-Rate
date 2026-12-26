@@ -26,6 +26,8 @@ SLUG_F = "gold-rate-onam-akshaya-tritiya-2026-kerala"
 PUB_F = "2026-12-19"
 SLUG_18 = "18-carat-gold-rate-kerala"
 PUB_18 = "2026-12-25"
+SLUG_L = "gold-loan-vs-selling-gold-kerala"
+PUB_L = "2026-12-26"
 AT26 = "2026-04-19"
 ONAM26 = "2026-08-26"
 PUBLISHED = "2026-12-17"
@@ -115,6 +117,11 @@ def posts(rate, date, days, g):
         cover="18 carat gold rate in Kerala", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
         desc=f"18 carat gold rate in Kerala on {_d(date)}: ₹{pg.inr(rc.gram(rate, 18))} a gram. Compare with 22K, see a sample pavan bill and what to check.",
         published=PUB_18, modified=max(date, PUB_18), alt="Stack of gold coins"))
+    out.append(dict(
+        seo_title="Gold Loan vs Selling Gold in Kerala: Which Is Better?", slug=SLUG_L, title="Gold Loan or Selling Gold in Kerala: Which Suits You? (RBI Rules and Examples)",
+        cover="Gold loan or selling gold: which suits you", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
+        desc="Gold loan vs selling gold: RBI loan-to-value limits, how lenders value your gold, return and auction rules, interest examples and questions to ask first.",
+        published=PUB_L, modified=PUB_L, alt="Stack of gold coins"))
     return out
 
 
@@ -551,10 +558,77 @@ def post_selling(base, p, rate, date, updated):
          "No. You can sell to any buyer. Comparing offers from at least two shops is the simplest way to check you are getting a fair price."),
         ("Is exchange better than selling for cash?",
          "It depends on the terms. Compare the final bill for the exchange with the cash you would receive plus the cost of buying the new piece separately.")]
-    related = [(DIR + SLUG_H + ".html", "BIS hallmark and HUID: how to check before you buy"),
+    related = [(DIR + SLUG_L + ".html", "Gold loan or selling gold: which suits you"),
+               (DIR + SLUG_H + ".html", "BIS hallmark and HUID: how to check before you buy"),
                ("guide-gold-jewellery-price-calculation-kerala.html", "How to calculate gold jewellery price in Kerala"),
                (PAVAN, "1 pavan gold rate today in Kerala")]
     return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
+
+
+# ---------------------------------------------------------------- gold loan vs selling
+def post_loan(base, p, rate, date, updated):
+    lead = ("Need money and have gold at home? A gold loan lets you get the jewellery back if you repay. Selling ends the matter, with no interest to pay. "
+            "Which is better depends mostly on whether you can repay, and on time.")
+    keys = ["Choose a loan only if you want the same jewellery back and know where the repayment will come from.",
+            "RBI caps a consumption loan at 85%, 80% or 75% of the gold's value, depending on the amount borrowed.",
+            "A lender values your gold by its own RBI rule, not at the Kerala board rate of the day.",
+            "Compare the total interest and fees with what you would lose by selling and buying again later."]
+    ltv = [f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in (("Up to ₹2.5 lakh", "85%"), ("Above ₹2.5 lakh, up to ₹5 lakh", "80%"), ("Above ₹5 lakh", "75%"))]
+    ints = [f"<tr><td>{r}%</td><td>₹{pg.inr(1000 * r)}</td><td>₹{pg.inr(100000 + 1000 * r)}</td></tr>" for r in (9, 12, 18)]
+    body = f"""<h2>The short answer</h2>
+<ul class="list">
+<li><strong>A loan may suit you</strong> if the need is short, the jewellery matters to your family and you have a clear source of repayment.</li>
+<li><strong>Selling may suit you</strong> if you do not expect to repay, or you no longer want the piece. See our <a href="{DIR}{SLUG_S}.html">checklist for selling old gold</a>.</li>
+</ul>
+
+<h2>How much can you borrow?</h2>
+<p>The Reserve Bank of India limits the loan-to-value (LTV) ratio: the loan outstanding as a share of the value of the pledged gold. For consumption loans the ceiling per borrower is:</p>
+{eg._table(ltv, ["Total loan", "Maximum LTV"], "sm")}
+<p>These are ceilings. A lender can offer less. Lenders had to follow these rules by 1 April 2026 at the latest; a loan sanctioned before the lender adopted them stays under the earlier rules.</p>
+
+<h2>How the lender values your gold</h2>
+<p>Only the gold content counts, not stones or gems. The price used is the lower of the average closing price of the last 30 days and the previous day's closing price for that purity, as published by IBJA or a SEBI-regulated commodity exchange. So the value on your loan can differ from the Kerala board rate, which is ₹{pg.inr(rate)} per gram of 22K on {_d(date)}.</p>
+<p><strong>Example of the limit:</strong> if the lender values your gold at ₹2,00,000, the most it can lend is ₹1,70,000 (85%). If it values the gold at ₹8,00,000, the ceiling is ₹6,00,000 (75%).</p>
+
+<h2>What a loan costs</h2>
+<p>Here is simple interest on ₹1,00,000 for one year. The rates are examples only, not any lender's offer. Ask each lender for its yearly rate, how interest is added and every fee.</p>
+{eg._table(ints, ["Yearly rate", "Interest for a year", "Total to repay"], "sm")}
+<p>A bullet loan, where you pay everything at the end, can run for at most 12 months before it must be renewed. For these loans the LTV limit applies to the total due at the end, including interest, so the cash you get at the start is lower.</p>
+
+<h2>Your protections</h2>
+<ul class="list">
+<li><strong>Return of gold:</strong> the same day you repay in full where possible, and within seven working days at the latest. If the lender is at fault for a later return, it owes ₹5,000 for each day of delay.</li>
+<li><strong>Before an auction:</strong> the lender must give you adequate notice to repay.</li>
+<li><strong>Auction price:</strong> the reserve price is at least 90% of current value (85% after two failed auctions).</li>
+<li><strong>Surplus:</strong> money left after your dues must be refunded within seven working days of the lender receiving the full auction proceeds.</li>
+<li><strong>Weight limits:</strong> per borrower, up to 1 kg of gold ornaments and 50 g of gold coins can be pledged.</li>
+</ul>
+
+<h2>Ask before you sign</h2>
+<ul class="list">
+<li>What weight, purity and value have you recorded for each piece?</li>
+<li>What is the yearly interest rate, and what fees apply?</li>
+<li>What happens if the gold price falls and the loan goes over the limit?</li>
+<li>Can I repay early, and is there a charge?</li>
+<li>Will I get a written statement of the terms and the auction process?</li>
+</ul>
+
+<h2>Check the lender</h2>
+<p>Borrow from a bank, co-operative bank or finance company that RBI regulates, and keep the receipt that lists your pieces. Informal lenders may not follow these protections.</p>"""
+    faqs = [
+        ("How much gold loan can I get against my gold in India?",
+         "For consumption loans the ceiling is 85% of the gold's value up to ₹2.5 lakh, 80% above ₹2.5 lakh up to ₹5 lakh, and 75% above ₹5 lakh. A lender may offer less."),
+        ("Is a gold loan calculated at today's Kerala gold rate?",
+         "No. The lender uses the lower of the 30-day average and the previous day's closing price for that purity, from IBJA or a SEBI-regulated exchange, and counts only the gold content."),
+        ("How soon must the lender return my gold after I repay?",
+         "The same day where possible, and no later than seven working days. A delay caused by the lender carries compensation of ₹5,000 a day."),
+        ("Is it better to sell gold or take a gold loan?",
+         "A loan is usually the choice if you want the jewellery back and can repay. If you cannot repay, selling avoids interest and the risk of auction.")]
+    sources = [("Reserve Bank of India: Lending Against Gold and Silver Collateral Directions, 2025", "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859")]
+    related = [(DIR + SLUG_S + ".html", "Selling old gold in Kerala: how to get a fair price"),
+               (DIR + SLUG_H + ".html", "BIS hallmark and HUID: how to check before you buy"),
+               (PAVAN, "1 pavan gold rate today in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
 
 
 def post_making(base, p, rate, date, updated):
@@ -789,6 +863,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_festivals(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_18:
             out[DIR + p["slug"] + ".html"] = post_18k(base, p, rate, date, updated)
+        elif p["slug"] == SLUG_L:
+            out[DIR + p["slug"] + ".html"] = post_loan(base, p, rate, date, updated)
         elif p["slug"] == SLUG_M:
             out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:

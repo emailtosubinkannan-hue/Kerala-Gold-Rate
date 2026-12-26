@@ -42,7 +42,7 @@ def _more(cur):
             f'<p class="small">Live numbers: <a href="./">Kerala gold rate today</a> · <a href="{PAVAN}">1 pavan gold rate</a> · <a href="gold-rate-history.html">rate history</a> · '
             f'<a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>. Not financial advice; rates are indicative.</p>'
             f'<p class="small">From the <a href="blog/">blog</a>: <a href="blog/{bg.SLUG_H}.html">BIS hallmark and HUID check</a> · '
-            f'<a href="blog/{bg.SLUG_N}.html">why the rate fell in November 2026</a> · <a href="blog/{bg.SLUG_S}.html">selling old gold in Kerala</a> · <a href="blog/{bg.SLUG_M}.html">making charges in Kerala</a> · <a href="blog/{bg.SLUG_F}.html">gold rate on Onam and Akshaya Tritiya</a>.</p>')
+            f'<a href="blog/{bg.SLUG_N}.html">why the rate fell in November 2026</a> · <a href="blog/{bg.SLUG_S}.html">selling old gold in Kerala</a> · <a href="blog/{bg.SLUG_M}.html">making charges in Kerala</a> · <a href="blog/{bg.SLUG_F}.html">gold rate on Onam and Akshaya Tritiya</a> · <a href="blog/{bg.SLUG_L}.html">gold loan or selling gold</a>.</p>')
 
 
 def g1(base, rate, date, updated):
@@ -558,7 +558,8 @@ def hub(base, rate, date, updated):
 <li><a href="blog/{bg.SLUG_J}.html"><strong>Bank of Japan rate hike: what it means for the Kerala gold rate</strong></a></li>
 <li><a href="blog/{bg.SLUG_H}.html"><strong>BIS hallmark and HUID: how to check before you buy</strong></a></li>
 <li><a href="blog/{bg.SLUG_N}.html"><strong>Why the Kerala gold rate fell in November 2026</strong></a></li>
-<li><a href="blog/{bg.SLUG_S}.html"><strong>Selling old gold in Kerala: how to get a fair price</strong></a></li></ul>
+<li><a href="blog/{bg.SLUG_S}.html"><strong>Selling old gold in Kerala: how to get a fair price</strong></a></li>
+<li><a href="blog/{bg.SLUG_L}.html"><strong>Gold loan or selling gold in Kerala: which suits you</strong></a></li></ul>
 <p class="small">All posts: <a href="blog/">Kerala Gold Rate Blog</a>.</p>
 <p class="small">See also <a href="./">today's Kerala gold rate</a>, <a href="gold-rate-history.html">rate history</a> and <a href="gold-rate-dubai-vs-kerala.html">Dubai vs Kerala</a>.</p>"""
     node = {"@type": "CollectionPage", "@id": base + HUB + "#collection", "name": title, "description": desc, "url": base + HUB}
