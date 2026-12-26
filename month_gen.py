@@ -4,6 +4,7 @@ import ratecalc as rc
 import json
 from datetime import date as _date, timedelta
 
+import os
 import pages_gen as pg
 
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -68,6 +69,24 @@ def link_list(days, newest_first=True):
     if newest_first:
         ms = ms[::-1]
     return "".join(f'<li><a href="{slug(ym)}">{esc(name(ym))}</a></li>' for ym in ms)
+
+
+def intraday(ym, label):
+    """Table of the days in this month when the 22K rate changed within the day (morning / afternoon / evening)."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"), encoding="utf-8") as f:
+        slots = json.load(f).get("slots", {})
+    rows = []
+    for d in sorted(slots, reverse=True):
+        s = slots[d]
+        if d[:7] != ym or len({s[k] for k in ("m", "a", "e") if s.get(k)}) < 2:
+            continue
+        cells = "".join(f"<td>₹{pg.inr(s[k] * 8)}</td>" if s.get(k) else "<td>–</td>" for k in ("m", "a", "e"))
+        rows.append(f"<tr><td>{pg.dlabel(d, 'en')}</td>{cells}</tr>")
+    if not rows:
+        return ""
+    return (f'<h2>Days the gold rate changed within the day, {esc(label)}</h2>'
+            '<div style="overflow-x:auto"><table class="rt sm m"><tr><th>Date</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr>'
+            + "".join(rows) + '</table></div><p class="small">22K price per pavan (8 g), as recorded by this site. Records within the day start on 27 November 2026.</p>')
 
 
 def build(base, ym, days, rate, date, updated):
@@ -254,6 +273,7 @@ def build(base, ym, days, rate, date, updated):
 <h2>Daily Kerala gold rate, {esc(label)}</h2>
 {table(day_rows, ["Date", "Per gram", "Per pavan", "Change per gram"], "sm m")}
 
+{intraday(ym, label)}
 {day_html}
 {nav_html}
 

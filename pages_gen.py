@@ -870,7 +870,7 @@ def home_months_block(days, date):
     """Collapsed 'gold price movement by month' list for the home page: for each of the last 6 months the first and last
     saved 22K rate, the highest and lowest day and the change in %, with a link to that month's page. Worked out from saved days only."""
     import month_gen, month_ml_gen
-    ms = month_gen.months(days)[::-1][:6]
+    ms = month_gen.months(days)[::-1]
     if not ms:
         return ""
     R = lambda n: "\u20b9" + inr(n)
@@ -937,7 +937,7 @@ def home_rates_html(rate, r18, date, days):
         + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ വിലയുമായുള്ള വർധനയോ കുറവോ സൂചിപ്പിക്കുന്നു.</span></p>')
     import month_gen
     import month_ml_gen
-    ms = month_gen.months(days)[::-1][:6]
+    ms = month_gen.months(days)[::-1]
     import os
     more = [("highest-gold-rate-kerala.html", "Highest gold rate in Kerala"), ("gold-rate-dubai-vs-kerala.html", "Gold rate Dubai vs Kerala"), ("gold-rate-1-pavan-kerala.html", "1 pavan gold rate"), ("gold-guides.html", "Gold buying guides")]
     root = os.path.dirname(os.path.abspath(__file__))
