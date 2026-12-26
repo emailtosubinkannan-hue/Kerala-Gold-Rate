@@ -1,6 +1,5 @@
 {
 "gold": {
-"2025-11-20": 4060.0,
 "2025-11-21": 4079.5,
 "2025-11-24": 4094.2,
 "2025-11-25": 4140.0,
@@ -277,7 +276,6 @@
 "2026-12-24": 3646.7
 },
 "usdinr": {
-"2025-11-20": 88.71,
 "2025-11-21": 89.64,
 "2025-11-24": 89.15,
 "2025-11-25": 89.2,
@@ -560,6 +558,30 @@
 },
 "news": [
 {
+"t": "Gold Rate Today In Maharashtra, December 26: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
+"s": "NDTV Profit",
+"u": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPMHBneUNUQ0xTSkdMb09zQWhmN29GWjJHQVZWYlNaQ1AycV94ck5DZnR1ODNRbm94aVVySWkwUk4yV29FMmRvcHM5VTl2cGxlV1BzUTdtclZ6cHNzMkJYS0s1NHpoV1plSmRCNjhEbHZJQjBxVzhzNFhGM3NmTGRqeVREbEFRQTRnZ3AzM3BHSXpMaWlGRk9xV3MzazhrYml2Znhfa1FtYTZheE5EeEp5bkllSkk4NUdMd2w0OXBaa3J5UnROR2FUQktWWU5VSjBSNnYzeHRQUmxJV1VHTkQwLURZd1Vfc2g0bkhFWWVpY1nSAfgBQVVfeXFMT05GQUtuWGNOUHJMUENyaGlnNUJsN2NiZXJHMUVMVXpIU0NSeWE3bm1pNnNCS1JGYjY3b3IwaGtYNEVWdThzUkU0aXR4bkQ3SE5zbU5JU1pjR1l6VS1nWjMyeU9YQ3BKMFFhTElmeXBqM1R0MGlkQmtBOURxelV4ZEpGdmVpbTZPVXU3RFZGN2V0MzFLN3RPWXNQTnlhdXlMdk1sV2tsbW9lZmpXRnNlRmlKaG9OcjBWa3ZYd2ZDZHdFN3hleXR5RnhNZ1g1dFozRHFIZkJyTjRoYU9ZM05xRkZWaUlyNGl1QkRwNnRGVHFwdTRwYVRENF8?oc=5",
+"d": "2026-12-26T01:44Z"
+},
+{
+"t": "Gold Rate Today, December 26: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi",
+"s": "NDTV Profit",
+"u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbmhnd0UwUmVrSlBOMS1lc2NuTGgxQzdoaUl0djJxNTJHVVF3U25fOGJYX3J3cHY0SHJmNXlVbXlqNUhBVTdZdHlpZFlmUDVJR3JFNXYxQ2czN3R6aFkzZWZIdGFvSTRJOWg1VkxHS21MT3NHeDhxTFVCcWlnWndGVkdBbEpSTFhrNjYtd0wyLXRGandVLWU0YkpDTjZEWWRBT1VPQVRhWXlLWEZsQ1JaU0JCWW94Q05tbVFiOUJKUk83Mm4wYy1BNG1aS19kXzV4LVlWcHRlQ2JraW05NGfSAeYBQVVfeXFMUE5UMllFaXU4U2NMNFFMM19uV3lLcHFnUWxocHBCNU85U1FlOURnM01ZZmZfOWZZU1p5b01uT09ERDUyUEtNaGg1XzJlRVJpZWNRejhFRnQ0QTJsSGo2MjdTQzE0cE1IY2o5YVVuclpkOFNEZDdid3pPZElkQlNlR0ZoT2JVYjUzclRjcHlLajR3OGlqcThBVnEzU19KME40dTY4VzhBaldyWUdaeGdDZkNTUTdjRXUyU2FqWmlfeFpFY19nbGpNNnFuOGhTdlJncWRGRk5mQmR3Qk9zM2I3WFlneFJEYkE?oc=5",
+"d": "2026-12-26T01:43Z"
+},
+{
+"t": "What will influence gold prices the most in 2027? The biggest factor to watch",
+"s": "The Financial Express",
+"u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNGZQUEJYNTZwa0ZTQWxMbWZFSWh2dzJDcTBGWWFqMWNuSHNaYmVuYV93dmVTRDRNZkNsNWVJZmxYVnJFVDNBU1dNVVlPcUFMN0JGQVJPWENVeXpUSTE2SnJiaVlTZ3ljLVFRNnhhV1ZtUkpDYndkdHJkU2hsbkRTV2dQYkN2bUxEWkhhSUc4MUV0bHpXQVloRXMtdkVfT1J0S1JEOW5UNDIxTmtpVFUwZWlWbmhaZ3VjOGlWVFJzb29DUzZETng4TUoteS1UUDgtMHfSAdgBQVVfeXFMT29YVENZQjJRYS00WXprUHBXbTBZRi1pbDllWkNVYmNXdy1Ea05GbGhlZlBQM01ISTVvMEZJNktOVmg5cUViWWRKRmtsYzd6ZXJlNDV4TFBPM3g3dDdpRmdsZnlWanRENjZCaXVDM1NiWGt0OGt0VGU5Q1YzdTE4V1VBWDhORmlCMVN0ZHB1U25pWnRvMGtfVFdrdUE2WFJUQ3VQWGR2R1JiZl9xNjRvOUVONHp1MDVjWEtsMlMwdVEweGhsbWctVjRHbnZYR25wWXpNMmpETmNm?oc=5",
+"d": "2026-12-26T01:37Z"
+},
+{
+"t": "Gold Price Forecast 2027: More Downside Risk Before the Next Rally",
+"s": "FXEmpire",
+"u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcEdLejBDdl94dXhSX2VYenlTQnk4dVMtdUhrRFREV19ia2FIWFNvVnM3X0RnSWNuR3h6R2hMQ05Ha2RlRnQtYnZacHo1WkFlVlBSVUxZUmxLdVJqaWtnSWdoRTVyb1E3a2s0Vng3WEdfMnU2b1ZwQVV4cmxEeUhhRXY0cDJnVjNsa1VJMFc0Yml5LXpMM1hPakJUa0d4Tm82OHNEM0V5U0R0eWFvUkk2c2hLR0ViT0k?oc=5",
+"d": "2026-12-26T00:26Z"
+},
+{
 "t": "Gold price forecast: UBS sees $3,500 support as two more Fed rate hikes threaten bullion in 2027",
 "s": "Business Upturn",
 "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaUl4amJJT09GckhTbFVjRzZhWC04dUlBSGx1SjVxZjBjSnk0OVlpZFpPYm1LZlNtdHhZT25xMTcyZHdENFlla2dxSUpSWVJMQWNzbHRzb3FES25PNHRVRnAwT1U0djJjRVdWdkEwdk5tZkVKM2doNkRDSVJKSExZdTAyVHJWZGhlbk5BcVBtRzBMeFNjaERCWFd2R3NYQVZ5X1REWko4d1poZTR2cWJXX3Q2czBCRTdRdTZjbi1ESmpyQTlvMzZRaUJ4dURDcnZxdXp1NWx5cmZyTmM?oc=5",
@@ -584,6 +606,12 @@
 "d": "2026-12-25T08:41Z"
 },
 {
+"t": "Gold, silver prices | AI bubble burst: Where are MCX gold, silver rates in India headed in 2027? Experts' views, targets",
+"s": "Livemint",
+"u": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQVi0tVDFhMzh5eDZHajNRYlVIci11eDlQWW5vV3pNUGRpSFpqbFJJdjR6UkJwcV8tMHktamNlZnpKX1VTd3BpMHBKc2dCcUNWcnZLTkxod1JBWmNQYURRMjBNOGlBRVVQNm9DcGlxSF96c1lraVozTWE4YmE0UC1OM0MzejhpVkRWTy1LejZxSzZNSm5QOXhzSG9qdkVKYllFVmRiOWtvb2V1OFQtYnRiMzlLYWhfLThqamptZ2Y2MUN2TEQ0bzQ3RUxjcDB1Rm8zT1l5VVdvdlVKMXVMSXREdjJ0RWJWUlc1bGZ5YW5mZHpNOFlndjBidFpObEpqMWN3NDJma3dwNNIBjAJBVV95cUxOWGZVQ0VJeDM5ZjF3c0hWSHgweUJBa18zZEsyeTVES1NnbW12bmpHQmlaZnhNQ0NMRUUwMzRzdE9RZDRFRmpYdnI2Zy1HemNjY01tdllWbndqTkx0WWNONGpvMV9TVjBYNU96VXFjNkN2NExuclVjU0plaGxqTGFITE9XSWhuSnpkVjNGbGdzaVJpNkNlT2FzZUduemtGMTlQcFhWcmMyeGdMR0FMajBzRDRxdC1peGVjZEFMRWRXLWpUejFFaUhxeHZCVkR5ckEtQ2Z4WThXV1NFMHUySXNiTDdsWjM3akl0bmhEQTBUMVpaYWtGeC1EMGpaV0dTdFdINm96SGZxWTZyNzJE?oc=5",
+"d": "2026-12-25T08:26Z"
+},
+{
 "t": "Gold, silver forecast 2027: Government debt, not US Fed rate moves, could become bigger price driver for yellow metal",
 "s": "Livemint",
 "u": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNR29qWFVoTFJ1WUVLN0NHNVZreFBXYXBZZzNVcEdJZWNTbzg0RGE2SE43bXVocnNyRUd5Z29mN1VEaUcxdFdpLTUtMHRvdERzUnRYMlg3bXhyRU9EYzNuRXlTc3IxQ1Z1QV9mN3BhckpLMkZiLTVDTHJpbkZsblE2TmpYVjRfY252cGpxdWczRURmTm0tZlFIeFpwcWNTcDBSajMyNFFxV3lZMGwtc2lONnYyUWcxcXhVd1JRa01neHFDWUwxQ2xsUEVCWjdxLVFKNmlaaVlDX2tQRkNYWEEydlhBYWU0Yl9qdXZlVS11eHFHakxqd1hsR3RhRWxveDNuRG14TUV2U1NjZ1lGNlHSAZMCQVVfeXFMUEhweDVzckdNY1ROcFhPUi1mcU9vZS1XajJLZkNVODNLMTQ3Ujh4M3JaYkVOM1pha29JMnQ1Z1l3NEJaQ2xGaVdjTnZVZFJtXzl1eE5ZYVZZNmhpV0xmRlhaNWJRV1J1QnBlYXBMenpjUGRldmszSkoxdEZ5RS1tXzZGUUJfZmRodVNCbkZIVWFmVkZLUDQ4Q3ZwSDhzSlNwaXhLY2QzbUhldVlYSjhzMklPSEFJWjRHczNiT2RvYjlHSnRtUnpwZWhsemtCZU5naW1Qa3JRbk8tWGlaWno4N0gxd0hJMVJ4bnBkNHVuTDllX3ZXbGoyR2J2TE1vVDYzcEo5cDVOR1VGYzBSLUtRZ0c5Vms?oc=5",
@@ -600,36 +628,6 @@
 "s": "The Financial Express",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNOGpHRzhVS05QRnBaeGl2cGhYRVE4UVd6dk5mTFQwNnc2SlN0N3dNUC1MZGFZemIzMmlGejJiRHlDZV92YXBSMU5LYzRLMWZTTm9uTmdwYW1kMmlxN2lib0NPdUlmT20xMlZZbVdnVjE3T1JqTDNyMkduRWVvTXR5X0VXWXZWWUZLY2tEY2FuaEZYYWUzZlZ1NFdVRFpKTng2eHhKSzg5cmZBVXBRMzZVSmgtZl9FWlE4TlBJZ1dldUZhUkI1VGNDcmh4Qk1Zc3E1SjF5bDZpWGE2azZORmVz0gHmAUFVX3lxTFBSdnZwWkhlaWdXZXJoelRsQWk1eFJydk1HTDlTWG5vbFBZYUI5Y2E3Rng2eEFNenUtaTBGaTVYamx6cE1Cd2JnS1JNZnRMcmNvRFhYUVgwSXlrTW4ydktVMjA4MVd6aERYVWZpUTFRZjFRVUJYREFHWTlVUUNQUFpGWHhpeEt6WlhGc2FCbVBHUW1KdnZNc3NuTzN1TnAwYVhFaXN1MW4yRU1KZGg5UTBra1FVcm1ETllVeXJ4TTNidjRFVUFTUWZIOWZnSnhia3hjQXZld0JQN29EcTJUWU9mLVpRR2NB?oc=5",
 "d": "2026-12-25T07:54Z"
-},
-{
-"t": "Gold rate in Hyderabad today, December 25: 24K gold remains above ₹1.29 lakh per 10 grams; check 22K, 20K and 18K prices",
-"s": "Livemint",
-"u": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNcm5SdzRCOTd1cXFjY0pYeXBQdjdia3VuSGIyVTJZVVh1TS1KSDBWdlhnNTZyOUhNb2RxdFVCQ3FKbzZQckVaUzhyOU5sNjhueDN0YUN0UkMydm9hckNrNDNIY1hqZEhPdGdqTTRCQWhtVmpRNUtxSzFSYlJxeVJ3NzNEa3EtdElEWVFQX2pwclhUNFo4UXV1ZlI4Tm9xNVNsalF3b2RUU1J1RHBkdkExLW11cWRwdWd0MW5UMzFqc3FJWV9kS0x0SVQycEJsdkhudDlIVGxUSTJINFM2RDVBMk1pcGhPbVZkZDNmRG9WT1dlV2xidHJSSjJrQnk3UlFSelljaFNqaW9lS2tiSHFobtIBlgJBVV95cUxNbXNYUzdCU0JkbXh4RzRnUWR0ZjNRNlljN0toekNNN3lSSU9pZHV4NDlOWVg0R0o2VzAzdUdDRmMtVzE2R1hDNWlnRzdaeUZ3ZlhzNy1MdEptcHYxVFJ1YmwzWmJ2dzRFTlh0NllZRUlfcjdWS1BhMGxIWndCUndhOWUzdkZmaUswM1ZSSndCNlYxZUFqQjBoWEhLVlJ6NFJIWkxoYlV3cm1wN2VHUXBsbjNsSUZxMFNwSVpiOUpoYTNjcms5SW5YbFE0TFpGdzBlTS0tZjB5dkhBWnhpV2xSQks1ZnhONDZHek1XTG1kb0V5dXlVQzFNbEc5cGNzRlhCSmdiWVZMRjQwOHBoWUpaREtldnk1QQ?oc=5",
-"d": "2026-12-25T06:42Z"
-},
-{
-"t": "Gold rate today Tanishq vs Malabar vs Kalyan Jewellers December 25, Christmas: How much does 22k gold cost in your city?",
-"s": "Livemint",
-"u": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPaHdycDlTRWw0dmI2N3ZZckUwVjdlMlVUeHdSeGhSOThDaXVEeER2TkpJTGdXQ1FBd2txTG5xUmVoSGVRSHh0ZmFLaTluN2t6elE2blJyaklKLXZpWmFZdHBkOUg3UmdLbEp5TEFFQVBscUlyOG9oQkZ5Q1pZN1JDMVpfMTZpUGZMblhPNFY4bWpZdFlDV003NmM5Y3N0alZoci1qdmFJV2VmQ21jSlRXTmJ6REFZWlhoSU9ySnBURXhLRnQtTVV0TXNubnVLNXcyRUZKaThwTUViRkgzQkQ1b3hUWkJnbFdOeVFIYk0xYzJzbGRISzRhakpweEM5aE5Mc2hUTmpMSnhWQVNYUUkwNENn0gGXAkFVX3lxTFBsMl9HcHpSdjd2MUd5OGJZQU9BTUFCcTY2Z1pOODhvRmZCLW5McnM3M3ZLTWtOcG9rS1YteWQtdWR5N2s2RWtKYUN0YUpMZDFPS01PMksyVWpxekFBTFU0ZHppcVo3MEo5c1FVSkprMVRmTFA0Y2tCeTh4d0JELU8wZjl1bEVGTVVYNEVVZWVvOVJwcXBkb3lJbTRpOHdzWlMxX2RodHA5OXJHQmMwS1RneXFBMm8tcjZZWFUxTW5UOUlvQ2lKdXkyNXFPWnN4Smlva05VQUVLV3JpWUJkRUpteTY1cHJrQXdOSVFkaUxDOThCaURFb1FxY0NXX3BnLWpSaF9kcFNMSGZsTVpoOFlvWlUzTDk5NA?oc=5",
-"d": "2026-12-25T05:29Z"
-},
-{
-"t": "Gold, silver prices today 25 December, Friday: 24K, 22K gold rates, 999 silver in Delhi, Mumbai, Kolkata on Christmas",
-"s": "Livemint",
-"u": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMjl6cF9JdTQ1c1ltT0kyOVNMUTJHanNYTVJwQVc0OWwzckhISVJ6MWZxZXBlcHlFcVFKLXllQ0hsc2NFYUM1QTk4MjhtX3FFdUMwTGhZOTFOaGlnaGE2cm1haFJPWWdzSk81QkZhUW9qNFFNbzNJYWlvM0U4bXRvX2JVMEFoWm5leFZrZ3pwV0szT084bC12NkU3MkJzYjN4aEVXYjZrOUM1QXNjcDZseGl6WlJTc2o5TXRZOEJWbmJaVm80aHRPVlZ3emZiV010YVNQRm1YZVBraWFXTlpyV1gxYXltVTNHamxMeUhUdXVWSUZMX1ZHMmthUlhORnlqZDdQa2E3MEFYQdIBjwJBVV95cUxPR19STERBU3pGbm52STB4Z0dJSDY2YUYwZFNrUXdSX2RYdU53LWppVEdvSFdybXd4MnJmaGU5SG5Ydmw3RFVDdjVUXzhZclVBLTFjVHhtRF9LNDdwTEVWUmJLdVBkQ0pWZFVTN1JNVmhMRGdnYXVVS2h1dzEwMWhLZFljaGY0NEVuXzZ1b0dwTHNha3hWclc5U290WWJkZE5JZVJaZlZtQzk2LU9jTS1oWUF1UzRJMFctZzJnbEtHUHFSOGlNY2p0Y2NEd092anA1YUo4eVhCbTlwUEszYmtYZXlabURPNUFoNHZqczcxdGdvODE3SnUtVWpqLXAtbXRORTdkMjRJc2o1MVRZLWE4?oc=5",
-"d": "2026-12-25T02:54Z"
-},
-{
-"t": "Gold Rate Today, December 25: Check 18, 22 and 24 carat gold prices in Chennai, Mumbai, Delhi, Kolkata and other cities",
-"s": "The Indian Express",
-"u": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPbEFkVzIxSGN6OE9oeTUweGNzMWJ0SDh0R2hmeVlndkIzYXZqNjlveGhDVHB4aFR4dTJtQjRiV0xYelowN0JTelJhMW00aUlrUF9IVldneTNabWRSY1RwaEJJdkZ6UDhWQXF6Qi1Fa2IzZTRBVGp1ZW1QUURfb29NQ2k4ekcyLVM5d2R4RnpaS2tnYVlHUU1GUjNHNTlLSDZYODhpZXNUbnZVVkw0RW44bGpBSGNQTU8yMTVmbUdkQUxpQ3ZnM1ZWRWtiTXBiSEFzbmJ0TDY0R2RNa1Z3MVNxQWFvV0kzMXVfOEdZcnd5TU1tVUxQT3fSAfwBQVVfeXFMTlBqZ0g1dXJHcXgyaTNyMlNIelVVcEk0dlhHQUxyS3BkMHJCQVdCY2JleE5rTWd1R0prZGhrWW9XQWlNbkRLRHVtU2xRVEJrRUg5R1pSNk10a1NiT2NQa2d3ekg4bUUyNE5MZzlFRWxpeE5RYmFYX0Jxd0ZzQWYtWVF2bWhOVTc4Tk1VZElHak5WcUFIR2NJQ1V4QW1LWThvaU90dEVrd1JIall1cWlsVVhUY2hQN0tDNFlQQUFLejd4WDFCQlZpRmpIZS1lRWd5elpLSDhfQ1daTm1zMXh5czh2dS1pUGxKZkI0MndQMWFSUHdETnUzeDhOVmQx?oc=5",
-"d": "2026-12-25T02:44Z"
-},
-{
-"t": "Gold Rate Today In Maharashtra, December 25: Check 18K, 22K And 24K Gold Prices In Mumbai, Pune, Nagpur And Other Cities",
-"s": "NDTV Profit",
-"u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTXFQejVuYjFZUVBCb2o1cE9Qa0lDYW5BLTNjZVNCTS1KaVRVbC1sRzdLTkJQdHBtbHRpY09NTWc3X09KeF96eE5ObFJmNnBuTGI5ZXUxa2hINDNjR1lMaFhnc1NtVjdoQzFkZk81ano2WnRia29aQkFlTmVhazIzNjdXeF8xMnUwaFM00gGTAUFVX3lxTE5WYVY0UTlNUFZmNnNUSjZmMlk5dU52a3d3cFhzUUd5UGJubEp1UHl1LXRtZE1TU0c2bXc3YXRwWnI2V042NTJUaVRuNjNmWXZmaGxTMmFHYTFlRFZMa3lza0RXQnQ5T0lSdFdlODdBSkZDWkFnWXNsNjNVcnFTeXBvUW9abVdmdzdkT0hKaXdLX2FBNA?oc=5",
-"d": "2026-12-25T01:13Z"
 }
 ],
 "themes": {
@@ -637,9 +635,9 @@
 "counts": {
 "Fed and interest rates": 4
 },
-"up": 0,
+"up": 1,
 "down": 1,
-"flat": 11
+"flat": 10
 },
 "sources": {
 "gold": "Yahoo gold futures",
@@ -650,39 +648,38 @@
 "gold: Stooq failed (unexpected reply: <!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=)",
 "gold: Yahoo XAUUSD failed (HTTP Error 404: Not Found)",
 "gold: Yahoo gold futures ok (503 days, latest 2026-12-24)",
-"usdinr: ECB via Frankfurter ok (280 days, latest 2026-12-24)",
+"usdinr: ECB via Frankfurter ok (279 days, latest 2026-12-24)",
 "news: 3 of 3 searches ok, 12 headlines",
 "gulf: 6 of 6 countries read"
 ],
-"checked": "2026-12-25T15:49+00:00",
-"updated": "2026-12-25T15:49+00:00",
+"checked": "2026-12-26T03:40+00:00",
+"updated": "2026-12-26T03:40+00:00",
 "gulf": {
-"date": "2026-12-25",
+"date": "2026-12-26",
 "src": "GoodReturns",
 "r": {
 "AE": {
-"24": 438.5,
-"22": 406.0
+"24": 438.25,
+"22": 405.75
 },
 "SA": {
 "24": 452.0,
 "22": 414.0
 },
 "QA": {
-"24": 440.0,
+"24": 440.5,
 "22": 402.5
 },
 "KW": {
 "24": 36.8,
-"22": 33.76
+"22": 33.86
 },
 "OM": {
-"24": 46.55,
-"22": 40.0
+"24": 46.5
 },
 "BH": {
-"24": 44.8,
-"22": 41.9
+"24": 44.7,
+"22": 41.8
 }
 }
 }
