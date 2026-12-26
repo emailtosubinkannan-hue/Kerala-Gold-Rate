@@ -521,8 +521,75 @@ def gold916(base, rate, date, updated, days):
 
 <h2>Questions about 916 gold</h2>
 <div class="faq">{faq_html}</div>
-<p class="small">More: <a href="guide-22k-916-vs-24k-vs-18k-gold-kerala.html">22K, 916, 24K and 18K compared</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-1-gram-22k-today.html">1 gram gold rate</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
+<p class="small">More: <a href="gold-rate-24-carat-kerala.html">24 carat gold rate today</a> · <a href="guide-22k-916-vs-24k-vs-18k-gold-kerala.html">22K, 916, 24K and 18K compared</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-1-gram-22k-today.html">1 gram gold rate</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
     return _page(base, G916_SLUG, title, desc, updated, [node], "916 gold rate today", main)
+
+
+G24_SLUG = "gold-rate-24-carat-kerala.html"
+
+
+def gold24(base, rate, date, updated, days):
+    """'24 carat gold rate today' page: 24K worked out from the 22K board rate (999 purity), by weight, 30-day position, coins and bars."""
+    keys = sorted(k for k in days if k <= date)
+    if len(keys) < 7:
+        return None
+    r24 = rc.gram(rate, 24)
+    k24 = lambda d: r24 if d == date else rc.gram(days[d], 24)
+    g8, g10 = r24 * 8, r24 * 10
+    dl = lambda d: pg.dlabel(d, "en")
+    win = keys[-30:]
+    avg = round(sum(k24(d) for d in win) / len(win))
+    hi_d = max(win, key=lambda d: (k24(d), d)); lo_d = min(win, key=lambda d: (k24(d), d))
+    vs = r24 - avg
+    vs_txt = "the same as" if vs == 0 else f"₹{pg.inr(abs(vs))} per gram {'above' if vs > 0 else 'below'}"
+    title = f"24 Carat Gold Rate Today in Kerala: ₹{pg.inr(r24)}/g"
+    desc = (f"24 carat gold rate in Kerala today ({dl(date)}): ₹{pg.inr(r24)} per gram, ₹{pg.inr(g8)} per 8 g, ₹{pg.inr(g10)} per 10 g. "
+            "999 purity, coins and bars, and how 24K is worked out.")
+    lead = (f"The 24 carat gold rate in Kerala on {dl(date)} works out to ₹{pg.inr(r24)} per gram, ₹{pg.inr(g8)} for 8 g (one pavan weight) and ₹{pg.inr(g10)} for 10 g. "
+            "It is calculated from the 22K board rate; the board itself does not quote 24K.")
+    wts = [("1 gram", 1), ("2 grams", 2), ("4 grams", 4), ("8 grams", 8), ("10 grams", 10), ("50 grams", 50), ("100 grams", 100)]
+    rows_w = [f"<tr><td>{n}</td><td>₹{pg.inr(r24 * k)}</td><td>₹{pg.inr(rate * k)}</td></tr>" for n, k in wts]
+    last7 = keys[-7:][::-1]
+    rows7 = [f"<tr><td>{dl(d)}{' (today)' if d == date else ''}</td><td>₹{pg.inr(k24(d))}</td><td>₹{pg.inr(k24(d) * 10)}</td></tr>" for d in last7]
+    gst = round(g8 * 0.03)
+    faqs = [
+        ("What is the 24 carat gold rate in Kerala today?",
+         f"About ₹{pg.inr(r24)} per gram on {dl(date)}, which is ₹{pg.inr(g10)} for 10 g. It is worked out from the 22K board rate, so a seller's quoted price for a coin or bar can differ."),
+        ("Is 24K gold the same as 999 gold?",
+         "24 carat is the name for pure gold, and coins and bars are commonly marked 999, meaning 999 parts gold in 1,000. Check the mark on the piece and on the bill."),
+        ("Can jewellery be made in 24K gold?",
+         "Pure gold is soft, so everyday jewellery is usually made in 22K (916) or 18K. 24K is mostly bought as coins and bars."),
+        ("Why is 24K gold costlier than 22K?",
+         f"It has more gold in it. Today 24K is ₹{pg.inr(r24 - rate)} per gram more than 22K, which is ₹{pg.inr(rate)}."),
+        ("Is GST added to 24K gold coins?",
+         "Yes. 3% GST is charged on gold, so add it to the price above. A seller may also add a making or packing charge."),
+    ]
+    node, faq_html = _faq(faqs)
+    main = f"""<p class="crumb"><a href="./">Home</a> › 24 carat gold rate today</p>
+<h1>24 Carat Gold Rate Today in Kerala</h1>
+<p class="lead">{esc(lead)}</p>
+{pg.stamp_html(updated, "en")}
+
+<h2>24K gold price by weight today</h2>
+{_table(rows_w, ["Weight", "24K rate", "22K rate"])}
+<p class="small">Gold value only. 24K per gram is rounded to the whole rupee; other weights are that rate times the grams. 3% GST and any making charge are extra.</p>
+
+<h2>How the 24K rate is worked out</h2>
+<p>22 carat means 22 parts gold in 24. So the 24K rate is the 22K board rate × 24 ÷ 22: today ₹{pg.inr(rate)} × 24 ÷ 22 = ₹{pg.inr(r24)} per gram. See the <a href="guide-22k-916-vs-24k-vs-18k-gold-kerala.html">22K, 24K and 18K comparison</a>.</p>
+
+<h2>24K gold rate against the last 30 days</h2>
+<p>Today's 24K rate is {vs_txt} the {len(win)}-day average of ₹{pg.inr(avg)} per gram. The highest in that period was ₹{pg.inr(k24(hi_d))} on {dl(hi_d)} and the lowest was ₹{pg.inr(k24(lo_d))} on {dl(lo_d)}.</p>
+{_table(rows7, ["Date", "24K per gram", "24K per 10 g"], "sm m")}
+
+<h2>Buying 24K coins and bars</h2>
+<p>An 8 g gold coin has a gold value of about ₹{pg.inr(g8)} today; 3% GST on that is ₹{pg.inr(gst)}, so about ₹{pg.inr(g8 + gst)} before any coin charge. Before paying, check the purity and weight on the bill and ask what price the seller will give if you sell it back.</p>
+
+<div class="box"><a class="btn" href="./">See today's full gold rate</a><p class="small">22K, 24K and 18K rates, charts and the calculator.</p></div>
+
+<h2>Questions about 24 carat gold</h2>
+<div class="faq">{faq_html}</div>
+<p class="small">More: <a href="gold-rate-916-kerala.html">916 (22K) gold rate</a> · <a href="gold-rate-1-gram-22k-today.html">1 gram gold rate</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-history.html">Gold rate history</a>. Rates are indicative; your jeweller's final price can differ.</p>"""
+    return _page(base, G24_SLUG, title, desc, updated, [node], "24 carat gold rate today", main)
 
 
 MAKING_SLUG = "making-charge-calculator-kerala.html"
@@ -722,7 +789,7 @@ def silver(base, updated):
 
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (G24_SLUG, gold24(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated))):
         if page:
             out[slug] = page
     return out

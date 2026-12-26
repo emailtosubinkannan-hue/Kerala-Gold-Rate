@@ -536,6 +536,7 @@ def llms_txt(base, days):
         L("ml/", "Malayalam version", "ഇന്നത്തെ സ്വർണവില"),
         L("gold-rate-1-pavan-kerala.html", "1 pavan gold rate today", "price by weight, from a quarter pavan to 50 pavan"),
         L("gold-rate-1-gram-22k-today.html", "1 gram gold rate today", "22K per gram and by weight"),
+        L("gold-rate-24-carat-kerala.html", "24 carat gold rate today", "999 gold per gram, 8 g and 10 g, worked out from the 22K board rate"),
         L("gold-rate-history.html", "Kerala gold rate history", "monthly average, highest and lowest 22K price since 2025"),
         L("highest-gold-rate-kerala.html", "Highest gold rate in Kerala", "record 22K price and date"),
         L("will-gold-rate-increase-in-kerala.html", "Will the gold rate increase in Kerala?"),

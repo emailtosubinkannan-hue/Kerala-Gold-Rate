@@ -35,6 +35,25 @@ def csv(days):
     return "\n".join(lines) + "\n"
 
 
+def chart(ds):
+    """Inline SVG line chart of every saved 22K per-gram rate, spaced by date."""
+    W, H, L, R, T, B = 340, 200, 46, 8, 10, 24
+    d0, span = _ymd(ds[0][0]), max(1, (_ymd(ds[-1][0]) - _ymd(ds[0][0])).days)
+    lo = min(v for _, v in ds) // 1000 * 1000
+    hi = -(-max(v for _, v in ds) // 1000) * 1000
+    x = lambda d: L + (W - L - R) * (_ymd(d) - d0).days / span
+    y = lambda v: T + (H - T - B) * (hi - v) / max(1, hi - lo)
+    pts = " ".join(f"{x(d):.1f},{y(v):.1f}" for d, v in ds)
+    grid = "".join(f'<line x1="{L}" y1="{y(v):.1f}" x2="{W - R}" y2="{y(v):.1f}" stroke="currentColor" opacity=".18"/>'
+                   f'<text x="{L - 5}" y="{y(v) + 3.5:.1f}" text-anchor="end">₹{pg.inr(v)}</text>'
+                   for v in (lo, (lo + hi) // 2, hi))
+    label = f"Line chart of the Kerala 22K gold rate per gram from {pg.dlabel(ds[0][0], 'en')} to {pg.dlabel(ds[-1][0], 'en')}"
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}" style="display:block;width:100%;max-width:680px;height:auto;font-size:10px;fill:currentColor">{grid}'
+            f'<polyline points="{pts}" fill="none" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>'
+            f'<text x="{L}" y="{H - 7}">{pg.dlabel(ds[0][0], "en")}</text>'
+            f'<text x="{W - R}" y="{H - 7}" text-anchor="end">{pg.dlabel(ds[-1][0], "en")}</text></svg>')
+
+
 def build(base, rate, date, updated, days):
     ds = sorted(days.items())
     first_d, first_v = ds[0]
@@ -84,7 +103,7 @@ def build(base, rate, date, updated, days):
 
     full_start = pg.dlabel(months[full[0][0]][0][0], "en") if full else ""
     g_now, p_now = pg.inr(rate), pg.inr(rate * 8)
-    title = f"Kerala Gold Rate History since {MONTHS_LONG[int(first_d[5:7]) - 1][:3]} {first_d[:4]}: 22K per Gram, Pavan"
+    title = f"Kerala Gold Rate History Chart since {MONTHS_LONG[int(first_d[5:7]) - 1][:3]} {first_d[:4]}: Gram, Pavan"
     desc = (f"Kerala gold rate history, month by month since {MONTHS_LONG[int(first_d[5:7])-1][:3]} {first_d[:4]}: average, high, low per gram and pavan, "
             f"record ₹{pg.inr(hi_v * 8)} per pavan.")
     h1 = "Kerala Gold Rate History (22K, per gram and per pavan)"
@@ -159,6 +178,10 @@ def build(base, rate, date, updated, days):
 
 <h2>Kerala gold rate history: highlights</h2>
 {table([hl_rows + mv], ["Record", "Date", "Per gram", "Per pavan"])}
+
+<h2>Kerala gold rate chart (22K per gram)</h2>
+{chart(ds)}
+<p class="small">Every rate saved on this site, spaced by date. Before {esc(full_start)} only the rate on the 15th of each month was saved.</p>
 
 <h2>Monthly Kerala gold rate since {esc(full_start)}</h2>
 {table(rows_full, ["Month", "Avg per gram", "Avg per pavan", "High per pavan", "Low per pavan"], "sm m")}

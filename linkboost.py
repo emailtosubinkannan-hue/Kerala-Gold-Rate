@@ -30,6 +30,7 @@ A = {
     "akgsma-gold-rate-today.html": ("AKGSMA gold rate today", "AKGSMA സ്വർണവില ഇന്ന് (English)"),
     "making-charge-calculator-kerala.html": ("Making charge calculator", "പണിക്കൂലി കാൽക്കുലേറ്റർ (English)"),
     "gold-rate-916-kerala.html": ("916 gold rate today in Kerala", "916 സ്വർണവില (English)"),
+    "gold-rate-24-carat-kerala.html": ("24 carat gold rate today in Kerala", "24 കാരറ്റ് സ്വർണവില (English)"),
     "gold-rate-yesterday-kerala.html": ("Gold rate yesterday in Kerala", "ഇന്നലത്തെ സ്വർണവില (English)"),
     "silver-rate-kerala-today.html": ("Silver rate today in Kerala", "വെള്ളി വില ഇന്ന് (English)"),
 }
@@ -68,20 +69,21 @@ def _picks(kind, name, n):
     g9 = "gold-rate-916-kerala.html"
     mc = "making-charge-calculator-kerala.html"
     sv = "silver-rate-kerala-today.html"
+    g24 = "gold-rate-24-carat-kerala.html"
     if kind == "district":
-        return [pavan, ak, mc, sv, g9, ye, hi, g[n % 6], g[(n + 2) % 6], hub, COUNTRIES[n % 4]]
+        return [pavan, ak, mc, sv, g9, g24, ye, hi, g[n % 6], g[(n + 2) % 6], hub, COUNTRIES[n % 4]]
     if kind == "month":
-        return [hi, mc, ak, sv, ye, pavan, will, g[n % 6], "gold-rate-dubai-vs-kerala.html", "gold-rate-history.html"]
+        return [hi, mc, ak, sv, g24, ye, pavan, will, g[n % 6], "gold-rate-dubai-vs-kerala.html", "gold-rate-history.html"]
     if kind == "guide":
         mine = g.index(name) if name in g else 0
         others = [x for x in g if x != name]
-        return [pavan, mc, ak, sv, g9, gram, hi, others[(mine) % 5], others[(mine + 2) % 5], COUNTRIES[mine % 4], "gold-guides.html"]
+        return [pavan, mc, ak, sv, g9, g24, gram, hi, others[(mine) % 5], others[(mine + 2) % 5], COUNTRIES[mine % 4], "gold-guides.html"]
     if kind == "gulf":
         return ["gold-rate-dubai-vs-kerala.html", g[4], g[2], pavan, hi, hub if name != hub else COUNTRIES[0]] + [c for c in COUNTRIES if c != name]
     if kind == "dubai":
         return [hub] + COUNTRIES + [g[4], g[2], hi]
     if kind == "qa":
-        return [x for x in (pavan, ak, sv, g9, gram, hi, will) if x != name] + [g[2], g[1], hub, "gold-rate-dubai-vs-kerala.html"]
+        return [x for x in (pavan, ak, sv, g9, g24, gram, hi, will) if x != name] + [g[2], g[1], hub, "gold-rate-dubai-vs-kerala.html"]
     return []
 
 
