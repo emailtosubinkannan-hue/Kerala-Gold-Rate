@@ -696,6 +696,24 @@ def silver(base, updated):
 
 <div class="box"><a class="btn" href="./">See today's gold rate</a><p class="small">22K, 24K and 18K gold from the same AKGSMA board, with charts and the calculator.</p></div>
 
+<h2>Silver buying guide: purity and hallmark</h2>
+<p>Two silver pieces of the same weight can hold very different amounts of silver. The hallmark tells you how much. The Indian standard, IS 2112:2025, has seven purity grades:</p>
+<ul class="list">
+<li><strong>999, 990, 970:</strong> 99.9%, 99% and 97% silver.</li>
+<li><strong>958 and 925:</strong> 95.8% and 92.5% silver. 925 is called sterling.</li>
+<li><strong>835 and 800:</strong> 83.5% and 80% silver.</li>
+</ul>
+<p>Most hallmarked anklets are 800 grade, so do not assume an anklet is sterling. Ask which grade you are paying for.</p>
+<h3>How to check a hallmarked piece</h3>
+<p>Silver hallmarking is voluntary. Since 1 September 2025, a silver article that is hallmarked must carry a six-character HUID code, along with the BIS mark with the word SILVER and the purity grade. Enter the code in the BIS Care app (Verify HUID) and compare the article type and purity with the piece in your hand.</p>
+<h3>Pure silver content: a quick calculation</h3>
+<p>Multiply the weight by the grade. A 100 g piece marked 925 holds 92.5 g of silver; marked 800, it holds 80 g. Use this when you compare two quotes.</p>
+<h3>Looking after silver</h3>
+<p>Silver darkens with air, moisture, sweat and perfume. Wipe it dry after wearing, keep it in a closed pouch away from damp, and clean it with a soft cloth. Ask your jeweller before using a chemical dip on pieces with stones or enamel.</p>
+<h3>Can you borrow against silver?</h3>
+<p>Yes, from lenders regulated by the Reserve Bank of India that offer it. RBI rules cap pledged silver ornaments at 10 kg and silver coins at 500 g per borrower. The same loan-to-value limits as for gold apply: see <a href="blog/gold-loan-vs-selling-gold-kerala.html">gold loan or selling gold</a>.</p>
+<p class="note">Sources: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2198764" rel="noopener">Press Information Bureau on silver hallmarking</a> and <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859" rel="noopener">RBI lending directions, 2025</a>.</p>
+
 <h2>Questions about the silver rate</h2>
 <div class="faq">{faq_html}</div>
 <p class="small">More: <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a> · <a href="gold-rate-1-pavan-kerala.html">1 pavan gold rate</a> · <a href="gold-rate-yesterday-kerala.html">Gold rate yesterday</a> · <a href="gold-guides.html">All gold guides</a></p>"""
