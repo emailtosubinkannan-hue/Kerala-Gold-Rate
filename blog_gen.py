@@ -19,6 +19,8 @@ SLUG_H = "hallmark-huid-gold-jewellery-kerala"
 SLUG_N = "why-kerala-gold-rate-fell-november-2026"
 SLUG_S = "selling-old-gold-kerala-fair-price"
 SLUG_J = "japan-rate-hike-gold-rate-kerala-december-2026"
+SLUG_27 = "gold-rate-2027-kerala-what-to-watch"
+PUB_27 = "2026-12-27"
 PUB_J = "2026-12-18"
 SLUG_M = "making-charge-gold-jewellery-kerala"
 PUB_M = "2026-12-19"
@@ -89,6 +91,13 @@ def posts(rate, date, days, g):
             cover="Why the Kerala gold rate fell in November", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=nov,
             desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
             modified=PUBLISHED, alt="Line chart of the Kerala 22K gold rate in November 2026, from a peak on 5 November to a low on 25 November"))
+    y26 = [(k, v) for k, v in sorted(days.items()) if k[:4] == "2026"]
+    if y26:
+        out.append(dict(
+            seo_title="Gold Rate 2027 in Kerala: What Could Move It", slug=SLUG_27, title="Gold Rate 2027 in Kerala: What Could Move It, and What 2026 Showed",
+            cover="Gold rate 2027: what to watch", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=y26,
+            desc="What could move the Kerala gold rate in 2027: world gold, the rupee, US interest rates and import duty, with our daily 2026 data. No price prediction.",
+            published=PUB_27, modified=max(date, PUB_27), alt="Line chart of the Kerala 22K gold rate through 2026"))
     dec = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-12"]
     out.append(dict(
         seo_title="Bank of Japan Rate Hike: Effect on Kerala Gold Rate", slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
@@ -401,6 +410,83 @@ def post_november(base, p, rate, date, days, g, updated):
                ("guide-world-gold-price-to-kerala-rate.html", "From London to Kerala: how the world gold price becomes your rate"),
                ("gold-rate-history.html", "Kerala gold rate history since 2025")]
     return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
+
+
+# ---------------------------------------------------------------- 2027: what to watch
+def post_2027(base, p, rate, date, days, g, updated):
+    gold, fx = (g or {}).get("gold") or {}, (g or {}).get("usdinr") or {}
+    ks = [k for k in sorted(days) if k[:4] == "2026"]
+    first, last = ks[0], ks[-1]
+    hi = max(ks, key=lambda k: (days[k], k))
+    lo = min(ks, key=lambda k: (days[k], k))
+    rows = []
+    for m in range(1, 13):
+        mk = [k for k in ks if int(k[5:7]) == m]
+        if mk:
+            v = [days[k] for k in mk]
+            rows.append(f'<tr><td><a href="{mg.slug(mk[0][:7])}">{pg.dlabel(mk[0], "en").split(" ", 1)[1]}</a></td><td>₹{_fmt(days[mk[0]])}</td><td>₹{_fmt(max(v))}</td><td>₹{_fmt(min(v))}</td><td>₹{_fmt(days[mk[-1]])}</td></tr>')
+    pct = lambda a, b: f"{'up' if a >= b else 'down'} {abs(a - b) / b * 100:.1f}%"
+    inputs = ""
+    a, b = _near(gold, "2025-12-31"), _near(gold, "2026-12-31")
+    fa, fb = _near(fx, "2025-12-31"), _near(fx, "2026-12-31")
+    ka = _near(days, a) if a else None
+    if a and b and fa and fb and ka:
+        kb = _near(days, b)
+        both = (gold[b] * fx[fb]) / (gold[a] * fx[fa])
+        inputs = f"""<h2>The surprise in the 2026 numbers</h2>
+{eg._table([f"<tr><td>Gold futures, US$ per ounce</td><td>${gold[a]:,.0f}</td><td>${gold[b]:,.0f}</td><td>{pct(gold[b], gold[a])}</td></tr>",
+            f"<tr><td>Rupees per US dollar</td><td>₹{fx[fa]:.2f}</td><td>₹{fx[fb]:.2f}</td><td>{pct(fx[fb], fx[fa])} (higher means a weaker rupee)</td></tr>",
+            f"<tr><td>Kerala 22K per gram</td><td>₹{_fmt(days[ka])}</td><td>₹{_fmt(days[kb])}</td><td>{pct(days[kb], days[ka])}</td></tr>"],
+           ["", _d(a), _d(b), "Change"])}
+<p>Put the dollar price and the rupee together and gold in rupee terms is {pct(both, 1)}. The Kerala board rate is {pct(days[kb], days[ka])} over the same dates. So the two market inputs do not explain everything: import duty, the local premium and the association's own pricing also count, and our gold figures are futures saved once a day. Anyone who turns a world gold forecast straight into a Kerala price can be far off.</p>"""
+    def sc(label, f):
+        v = round(rate * f)
+        return f"<tr><td>{label}</td><td>₹{_fmt(v * 8)}</td><td>{'+' if v >= rate else '−'}₹{_fmt(abs(v - rate) * 8)}</td></tr>"
+    lead = (f"Nobody knows the Kerala gold rate for 2027, and we do not forecast it. What can be said is which things move it and when to look. "
+            f"On {_d(date)} the 22K rate is ₹{_fmt(rate)} per gram (₹{_fmt(rate * 8)} per pavan).")
+    keys = [f"In 2026 the 22K rate ranged from ₹{_fmt(days[lo])} ({_d(lo)}) to ₹{_fmt(days[hi])} ({_d(hi)}) per gram.",
+            "Four things to watch in 2027: the world gold price, the rupee, US interest rates and import duty.",
+            "The US Federal Reserve has eight scheduled meetings in 2027, starting 26–27 January.",
+            "If you have a wedding or festival date, plan around your budget, not around a predicted price."]
+    body = f"""<h2>What 2026 looked like in Kerala</h2>
+<p>The year opened at ₹{_fmt(days[first])} per gram and stood at ₹{_fmt(days[last])} on {_d(last)}, {pct(days[last], days[first])}. That small net change hides a wide swing: ₹{_fmt((days[hi] - days[lo]) * 8)} per pavan between the highest and lowest day.</p>
+{eg._table(rows, ["Month (2026)", "First", "High", "Low", "Last"])}
+<p class="small">22K per gram, AKGSMA board rate as saved by this site. Each month links to its daily table.</p>
+{inputs}
+<h2>Four things to watch in 2027</h2>
+<h3>1. World gold price</h3>
+<p>Kerala's rate starts from the dollar price of gold. Central-bank buying, demand for gold funds, conflicts and worries about government debt can lift it. A strong dollar and high returns on bonds and deposits can pull it down. See <a href="guide-world-gold-price-to-kerala-rate.html">how the world price becomes the Kerala rate</a>.</p>
+<h3>2. The rupee</h3>
+<p>Gold is imported and priced in dollars. If the rupee weakens, Kerala pays more even when the dollar price stands still. A stronger rupee does the reverse.</p>
+<h3>3. US interest rates</h3>
+<p>On 9 December 2026 the Federal Reserve raised its target range by a quarter point to 4–4.25%, saying inflation remains elevated. Gold pays no interest, so higher US rates usually weigh on it, though other events can outweigh that. The 2027 meetings, as published by the Fed (dates can change):</p>
+{eg._table(["<tr><td>26–27 January</td><td>27–28 July</td></tr>", "<tr><td>16–17 March</td><td>14–15 September</td></tr>", "<tr><td>27–28 April</td><td>26–27 October</td></tr>", "<tr><td>8–9 June</td><td>16–17 November</td></tr>"], ["First half", "Second half"])}
+<p>Decisions are announced in the US afternoon, late at night in India, so any effect usually reaches the Kerala rate the next morning.</p>
+<h3>4. Import duty and government rules</h3>
+<p>A change in duty on imported gold can move the Indian price with no change in the world price. The Union Budget, usually presented on 1 February, is one time to check, but duty can also be changed on other days. Rely on <a href="https://www.indiabudget.gov.in/" rel="noopener">official Budget documents</a> and government notifications, not forwarded messages.</p>
+
+<h2>What a move would mean for one pavan</h2>
+{eg._table([sc("World gold 10% lower", 0.90), sc("World gold 5% lower", 0.95), sc("World gold 5% higher", 1.05), sc("World gold 10% higher", 1.10), sc("Rupee 5% weaker, gold unchanged", 1.05)], ["If this happened", "22K, 8 grams", "Change"])}
+<p class="small">Simple arithmetic on today's rate, not a forecast. It ignores duty, local premium and rounding. Making charge and 3% GST come on top of the gold value.</p>
+
+<h2>How to plan a purchase in 2027</h2>
+<ul class="list">
+<li><strong>Set the date and budget first.</strong> Then watch the <a href="./">daily Kerala rate</a> as the date gets closer.</li>
+<li><strong>Consider buying in parts.</strong> It avoids putting the whole budget on one day's price.</li>
+<li><strong>Read a jeweller's advance booking terms.</strong> Ask what happens if the rate falls, if you cancel, and how making charge is applied.</li>
+<li><strong>Compare the full bill.</strong> Use the <a href="guide-gold-jewellery-price-calculation-kerala.html">price calculation guide</a>.</li>
+</ul>"""
+    faqs = [
+        ("Will the gold rate go down in Kerala in 2027?", "It could move either way. It depends on the world gold price, the rupee, interest rates and duty, and none of these can be known in advance."),
+        ("What was the highest gold rate in Kerala in 2026?", f"₹{_fmt(days[hi])} per gram of 22K (₹{_fmt(days[hi] * 8)} per pavan) on {_d(hi)}, in our saved data."),
+        ("What was the lowest gold rate in Kerala in 2026?", f"₹{_fmt(days[lo])} per gram of 22K (₹{_fmt(days[lo] * 8)} per pavan) on {_d(lo)}, in our saved data."),
+        ("Does the US Federal Reserve set the Kerala gold rate?", "No. Its decisions can move the dollar gold price and the rupee, which then feed into the Kerala rate.")]
+    sources = [("Federal Reserve: FOMC statement, 9 December 2026", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"),
+               ("Federal Reserve: FOMC meeting calendar", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")]
+    related = [("will-gold-rate-increase-in-kerala.html", "Will the Kerala gold rate increase?"),
+               (DIR + SLUG_N + ".html", "Why the Kerala gold rate fell in November 2026"),
+               ("gold-rate-history.html", "Kerala gold rate history since 2025")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
 
 
 # ---------------------------------------------------------------- post 4: Bank of Japan rate hike
@@ -857,6 +943,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_hallmark(base, p, rate, date, updated)
         elif p["slug"] == SLUG_J:
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
+        elif p["slug"] == SLUG_27:
+            out[DIR + p["slug"] + ".html"] = post_2027(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_N:
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_F:
