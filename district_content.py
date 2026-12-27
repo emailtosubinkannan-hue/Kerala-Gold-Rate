@@ -192,9 +192,9 @@ LOCAL_FACTS.update({
                [("ദി വയർ", "https://thewire.in/culture/pandalur-devala-gold-rush-british-mining"), ("ഡെക്കാൻ ക്രോണിക്കിൾ", "https://deccanchronicle.com/nation/in-other-news/210117/wayanad-sits-on-gold-mine.html")])},
     "malappuram": {
         "en": ("The Chaliyar river at Nilambur has long been known for gold in its sand. William Logan's Malabar Manual records that the river was also called Kanakavahini, the channel of gold, and Suvarna Nadi, the golden river, and describes people panning for it. Some still do, although sifting inside reserve forest is illegal and has led to arrests.",
-               [("Onmanorama: 2025 arrests", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")]),
+               [("Onmanorama: River of gold", "https://www.onmanorama.com/travel/kerala/2019/02/24/tracing-the-river-of-gold-across-nilambur.html"), ("Onmanorama: 2025 arrests", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")]),
         "ml": ("നിലമ്പൂരിലെ ചാലിയാർ പുഴയുടെ മണലിൽ സ്വർണമുണ്ടെന്നത് പണ്ടുമുതലേ അറിയപ്പെടുന്നു. പുഴയെ കനകവാഹിനി, സുവർണ നദി എന്നീ പേരുകളിലും വിളിച്ചിരുന്നതായും ആളുകൾ മണൽ അരിച്ച് സ്വർണമെടുത്തിരുന്നതായും വില്യം ലോഗന്റെ മലബാർ മാനുവലിൽ പറയുന്നു. ഇന്നും ചിലർ ഇത് ചെയ്യുന്നുണ്ട്; എന്നാൽ സംരക്ഷിത വനത്തിനുള്ളിലെ മണലരിക്കൽ നിയമവിരുദ്ധമാണ്, അറസ്റ്റും ഉണ്ടായിട്ടുണ്ട്.",
-               [("ഓൺമനോരമ: 2025-ലെ അറസ്റ്റ്", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")])},
+               [("ഓൺമനോരമ: സ്വർണനദി", "https://www.onmanorama.com/travel/kerala/2019/02/24/tracing-the-river-of-gold-across-nilambur.html"), ("ഓൺമനോരമ: 2025-ലെ അറസ്റ്റ്", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")])},
     "palakkad": {
         "en": ("Attappadi in Palakkad district, like the neighbouring Nilambur valley, is known for natural gold. The area's gold has drawn geological study, though it is not a commercial mining centre.",
                [("Wikipedia: Attappadi", _W + "Attappadi")]),
