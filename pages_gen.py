@@ -271,12 +271,7 @@ def city_extras(lang, city, cname, rate, date, ds, pre):
                 f'<p class="small"><a href="{pre}gold-guides.html">കേരള സ്വർണം വാങ്ങൽ ഗൈഡുകൾ</a> (English)</p>')
         else:
             drivers_html = (
-                f"<h2>What moves the gold rate in {esc(cname)}</h2>"
-                f"<p>{esc(cname)} has no gold rate of its own. It follows the daily AKGSMA rate for Kerala, and that rate follows the world gold price, the dollar-rupee rate, import duty and local demand. The guides explain each one.</p>"
-                f"<p>Recent movement: in the last {n} saved days the rate changed on {k} days. "
-                + (f"The biggest one-day move was ₹{inr(abs(bv))} per gram (₹{inr(abs(bv) * 8)} per pavan) {'up' if bv > 0 else 'down'} on {dlabel(bd, lang)}. " if bv else "")
-                + f"Today’s ₹{g} per gram is {pct:.1f}% {'above' if rate > avg else 'below' if rate < avg else 'equal to'} the {n}-day average of ₹{inr(avg)}.</p>"
-                f'<p class="small">Planning a purchase? See the <a href="{pre}gold-guides.html">Kerala gold buying guides</a>.</p>')
+                f'<p class="small"><a href="{pre}gold-guides.html">Kerala gold buying guides</a></p>')
     # ---- buyer questions (these also go into the FAQ structured data)
     one_pct = inr(rate * 8 * 0.01)
     if ml:
@@ -465,28 +460,8 @@ def build_page(base, lang, city, rate, date, updated, days):
     lead = t["lead"].format(where=where, **{k: v for k, v in f.items() if k != "where"})
     _fb = t["faq_city"] if city else t["faq_home"]
     if city:
-        _fb = [_fb[0], _fb[2]]   # the other generic questions are the same on every district page; they live on the guide pages
+        _fb = [_fb[0]]   # the other generic questions are the same on every district page; they live on the guide pages
     faqs = [(q.format(**f), a.format(**f)) for q, a in _fb]
-    if city and slug in NEARBY:
-        _nm = {c_[0]: (c_[1] if lang == "en" else c_[2]) for c_ in CITIES}
-        n1, n2 = _nm[NEARBY[slug][0]], _nm[NEARBY[slug][1]]
-        b1 = inr(bill(rate, 1)[1])
-        if lang == "en":
-            faqs += [
-                (f"What is the gold rate per gram in {ft['c']} today?",
-                 f"On {f['d']}, 1 gram of 22K gold in {ft['c']} is ₹{g}, for the gold alone. With a 10% making charge and 3% GST an example bill for 1 gram is about ₹{b1}."),
-                (f"Is the gold rate in {cname} the same as in {n1} and {n2}?",
-                 f"Usually yes. Kerala jewellers mostly follow the one daily AKGSMA rate, so the 22K rate in {cname}, {n1} and {n2} is the same on a given day. Making charges, discounts and offers differ between shops."),
-            ]
-        else:
-            faqs += [
-                (f"{city[6]} ഇന്ന് 1 ഗ്രാം 22K സ്വർണത്തിന് എത്രയാണ് വില?",
-                 f"{f['d']}-ന് {city[6]} 1 ഗ്രാം 22K സ്വർണത്തിന് ₹{g} ആണ് (സ്വർണത്തിന്റെ വില മാത്രം). 10% പണിക്കൂലിയും 3% ജിഎസ്ടിയും ചേർത്താൽ 1 ഗ്രാമിന് ഏകദേശം ₹{b1}."),
-                (f"{cname}, {n1}, {n2} എന്നിവിടങ്ങളിലെ സ്വർണവില ഒന്നുതന്നെയാണോ?",
-                 f"സാധാരണയായി അതെ. കേരളത്തിലെ ജ്വല്ലറികൾ AKGSMA-യുടെ ഒരേ ദിവസ നിരക്കാണ് പിന്തുടരുന്നത്; അതിനാൽ ഒരു ദിവസം ഈ സ്ഥലങ്ങളിൽ 22K വില ഒന്നുതന്നെ. പണിക്കൂലിയും ഓഫറുകളും കടകൾ തമ്മിൽ വ്യത്യാസപ്പെടും."),
-            ]
-        faqs = faqs[:-2] + faqs[-1:]   # the per-gram question repeats the first one
-
     # change versus the previous saved day
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
@@ -582,7 +557,7 @@ def build_page(base, lang, city, rate, date, updated, days):
     if city and lang == "en" and slug in NEARBY:
         nm = {c_[0]: c_[1] for c_ in CITIES}
         near = ", ".join(f'<a href="gold-rate-{s_}.html">{nm[s_]}</a>' for s_ in NEARBY[slug])
-        near_html = f"<p>Buying near {esc(cname)}? The same daily rate applies in {near}. Compare the making charge and the final bill there as well.</p>"
+        near_html = f"<p>Nearby: {near}</p>"
     if city and lang == "en":
         recent = [(d_, v) for d_, v in ds if d_ <= date][-30:]
         if len(recent) >= 10:
@@ -590,14 +565,11 @@ def build_page(base, lang, city, rate, date, updated, days):
             avg = sum(v for _, v in recent) / len(recent)
             c_ = ft["c"]
             range_html = (f"<h2>{esc(c_)} gold rate: last {len(recent)} days</h2>"
-                          f"<p>Over the last {len(recent)} saved days, 22K gold in {esc(c_)} was between ₹{inr(lo[1])} and ₹{inr(hi[1])} per gram "
-                          f"(₹{inr(lo[1] * 8)} to ₹{inr(hi[1] * 8)} per pavan). The average was ₹{inr(avg)} per gram, or ₹{inr(avg * 8)} per pavan. "
-                          f"The highest rate was on {dlabel(hi[0], lang)} and the lowest on {dlabel(lo[0], lang)}. "
-                          f"Today’s rate of ₹{g} per gram is {'above' if rate > avg else 'below' if rate < avg else 'equal to'} that average.</p>")
+                          f"<p>22K per gram: low ₹{inr(lo[1])} ({dlabel(lo[0], lang)}), high ₹{inr(hi[1])} ({dlabel(hi[0], lang)}), average ₹{inr(avg)}.</p>")
     purwt_html = chart_html = year_html = calc_html = ""
     if city:
         L = {
-            "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Gold value only. Making charge and GST are extra. For prices in pavan, see the <a href=\"gold-rate-1-pavan-kerala.html\">1 pavan gold rate today</a>.",
+            "en": dict(h_pw="Gold price by weight and purity", pw_cols=["Weight", "22K", "24K", "18K"], pw_note="Without making charge or GST. <a href=\"gold-rate-1-pavan-kerala.html\">1 pavan rate</a>",
                        h_ch="Gold rate chart", ch_lab="22K gold rate per gram. Touch or hover the chart to see 24K and 1 pavan.", h_yr="Gold rate a year ago",
                        h_calc="Gold price calculator", c_w="Weight (grams)", c_p="Purity", c_m="Making charge (%)", c_g="Add 3% GST",
                        r_gold="Gold value", r_mk="Making charge", r_gst="GST (3%)", r_tot="Total"),
@@ -709,7 +681,6 @@ def build_page(base, lang, city, rate, date, updated, days):
                     f'<div class="row"><span>{K3[0]}</span><b id="kp-g">₹{inr(rate)}</b></div>'
                     f'<div class="row"><span>{K3[1]}</span><b id="kp-p">₹{inr(rate * 8)}</b></div>'
                     f'<div class="row"><span>{K3[2]}</span><b id="kp-t">₹{inr(rate * 10)}</b></div></div>'
-                    f'<p>{t["pur_note"]}</p>'
                     '<script>(function(){var R=' + str(int(round(rate))) + ',R18=' + str(rc.gram(rate, 18)) + ',b=document.querySelectorAll("#kp .sg button"),n=new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});'
                     'function s(k){for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(+b[i].getAttribute("data-k")===k));'
                     'var g=k===18?R18:Math.round(R*k/22);document.getElementById("kp-g").textContent="₹"+n.format(Math.round(g));document.getElementById("kp-p").textContent="₹"+n.format(Math.round(g*8));document.getElementById("kp-t").textContent="₹"+n.format(Math.round(g*10))}'
@@ -789,10 +760,9 @@ def build_page(base, lang, city, rate, date, updated, days):
 {range_html}
 {month_html}
 
-<div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a><p class="small">{t["cta_sub"]}</p></div>
+<div class="box"><a class="btn" href="{pre or './'}" onclick="{setlang}">{t["cta"]}</a>{"" if city else '<p class="small">' + t["cta_sub"] + '</p>'}</div>
 
-<h2>{t["h_note"]}</h2>
-<p>{esc(note)}</p>
+{"" if city else "<h2>" + t["h_note"] + "</h2><p>" + esc(note) + "</p>"}
 {local_html}
 {near_html}
 {more_html}

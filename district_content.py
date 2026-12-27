@@ -115,7 +115,7 @@ LOCAL = {
                 ("മലയോരത്ത് നിന്ന് യാത്ര ചെയ്യും മുമ്പ് ജ്വല്ലറിയിൽ വിളിക്കണോ?", "വേണം. ഇന്നത്തെ 22K നിരക്ക്, ആവശ്യമുള്ള ഡിസൈനിന്റെ പണിക്കൂലി, ആഭരണം സ്റ്റോക്കുണ്ടോ ഓർഡർ ചെയ്യണോ എന്നിവ ചോദിക്കുക. വെറുതെയുള്ള യാത്ര ഒഴിവാക്കാം.")]),
     },
     "pathanamthitta": {
-        "en": ("Pathanamthitta is in south-central Kerala and is known for Sabarimala, the Aranmula Parthasarathy Temple and a large community of families living and working abroad. Each year before Makaravilakku, the Thiruvabharanam, the sacred ornaments for Lord Ayyappa, is carried from Pandalam in this district to Sabarimala.",
+        "en": ("Pathanamthitta is in south-central Kerala and is known for Sabarimala, the Aranmula Parthasarathy Temple and a large community of families living and working abroad.",
                "Weddings and church and temple festivals drive local buying. Buyers often compare Pathanamthitta shops with Kottayam, Kollam and Thiruvananthapuram; the gold rate is the same everywhere in Kerala.",
                [("Which towns in Pathanamthitta have the same gold rate?", "Thiruvalla, Adoor, Ranni, Pandalam, Konni and Kozhencherry all use the same daily Kerala rate. Shops differ only in making charge and offers."),
                 ("Does the Sabarimala season change the gold rate?", "No. The pilgrim season does not change the gold rate. The rate follows world prices, the dollar-rupee rate and taxes.")]),
@@ -181,7 +181,7 @@ LOCAL_FACTS.update({
         "ml": ("എറണാകുളം ജില്ലയ്ക്ക് സ്വർണവുമായി വളരെ പഴയ ബന്ധമുണ്ട്. കോട്ടുവള്ളി പഞ്ചായത്തിലെ വള്ളുവള്ളിയിൽനിന്ന് നീറോ, ഹാഡ്രിയൻ തുടങ്ങിയ റോമൻ ചക്രവർത്തിമാരുടെ സ്വർണനാണയങ്ങൾ കണ്ടെടുത്തിട്ടുണ്ട്.",
                [("വിക്കിപീഡിയ", _W + "Valluvalli")])},
     "thiruvananthapuram": {
-        "en": ("In 2011, vaults of the Sree Padmanabhaswamy Temple were opened on the orders of the Supreme Court and found to hold a great collection of gold coins, ornaments and precious stones. In 2020 the court upheld the Travancore royal family's right to manage the temple.",
+        "en": ("The capital's best-known gold story dates from 2011. A Supreme Court order led to the Padmanabhaswamy Temple's underground chambers being checked, and huge quantities of gold coins and jewellery came to light. A 2020 ruling left the temple's management with the former royal house of Travancore.",
                [("Wikipedia: Temple treasure", _W + "Padmanabhaswamy_Temple_treasure"), ("Al Jazeera", "https://www.aljazeera.com/news/2020/7/14/indian-royal-family-to-keep-control-of-temple-with-20bn-riches")]),
         "ml": ("സുപ്രീം കോടതിയുടെ നിർദേശപ്രകാരം 2011-ൽ ശ്രീ പത്മനാഭസ്വാമി ക്ഷേത്രത്തിലെ നിലവറകൾ തുറന്നപ്പോൾ സ്വർണനാണയങ്ങളുടെയും ആഭരണങ്ങളുടെയും രത്നങ്ങളുടെയും വലിയ ശേഖരം കണ്ടെത്തി. ക്ഷേത്രഭരണത്തിൽ തിരുവിതാംകൂർ രാജകുടുംബത്തിനുള്ള അവകാശം 2020-ൽ കോടതി ശരിവച്ചു.",
                [("വിക്കിപീഡിയ", _W + "Padmanabhaswamy_Temple_treasure"), ("അൽ ജസീറ", "https://www.aljazeera.com/news/2020/7/14/indian-royal-family-to-keep-control-of-temple-with-20bn-riches")])},
@@ -206,7 +206,7 @@ LOCAL_FACTS.update({
         "ml": ("ഇന്നത്തെ കണ്ണൂർ ജില്ലയിലെ കോട്ടയം എന്ന സ്ഥലത്തിനടുത്തുനിന്ന് (കോട്ടയം ജില്ലയല്ല) 1847-ഓടെ റോമൻ സ്വർണനാണയങ്ങളുടെ വലിയൊരു നിധി കണ്ടെത്തി. ദക്ഷിണേന്ത്യയിലെ ഏറ്റവും വലിയ റോമൻ നാണയശേഖരങ്ങളിലൊന്നായി ഇതിനെ കണക്കാക്കുന്നു.",
                [("വിക്കിപീഡിയ", _W + "Kottayam_coin_hoard")])},
     "pathanamthitta": {
-        "en": ("Pathanamthitta is home to the Thiruvabharanam, the sacred gold ornaments of Lord Ayyappa. They are kept at Pandalam Palace and carried in procession to Sabarimala every January for the Makaravilakku festival.",
+        "en": ("Gold has a ritual place here. Lord Ayyappa's ornaments, called the Thiruvabharanam, stay in the care of Pandalam Palace for most of the year and travel on foot to Sabarimala for Makaravilakku in January.",
                [("Wikipedia: Thiruvabharanam", _W + "Thiruvabharanam"), ("Onmanorama", "https://www.onmanorama.com/news/kerala/2025/01/13/thiruvabharanam-procession-sets-off-sabarimala.html")]),
         "ml": ("അയ്യപ്പന്റെ തിരുവാഭരണം എന്ന പവിത്രമായ സ്വർണാഭരണങ്ങൾ പത്തനംതിട്ട ജില്ലയിലാണ്. പന്തളം കൊട്ടാരത്തിൽ സൂക്ഷിക്കുന്ന ഇവ എല്ലാ ജനുവരിയിലും മകരവിളക്ക് ഉത്സവത്തിന് ഘോഷയാത്രയായി ശബരിമലയിലേക്ക് കൊണ്ടുപോകുന്നു.",
                [("വിക്കിപീഡിയ", _W + "Thiruvabharanam"), ("ഓൺമനോരമ", "https://www.onmanorama.com/news/kerala/2025/01/13/thiruvabharanam-procession-sets-off-sabarimala.html")])},

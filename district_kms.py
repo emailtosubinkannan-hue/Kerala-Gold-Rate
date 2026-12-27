@@ -116,8 +116,8 @@ def build(slug, lang, dist_en, dist_ml, inr):
                 f"which ranks {ORD_EN.get(rk, str(rk) + 'th')} of Kerala's 14 districts by number of emigrants.")
         p1 = (f"The Kerala Migration Survey 2023 estimates that about {inr(e23)} people from {dist_en} district were living abroad, "
               f"{mv} {inr(e18)} in 2018, {tail} It also counts {inr(r23)} return emigrants "
-              f"({inr(r18)} in 2018). The survey covers every country, not only the Gulf.")
-        p2 = x["en"] + " If someone in your family works abroad, the Gulf gold rates page lets you compare their local price with the Kerala rate."
+              f"({inr(r18)} in 2018).")
+        p2 = x["en"] + " See the Gulf gold rates page."
         h = f"Overseas families and gold in {dist_en}"
         q = f"How many people from {dist_en} district live abroad?"
         a = (f"The Kerala Migration Survey 2023 estimates about {inr(e23)} emigrants from {dist_en} district ({mv} {inr(e18)} in 2018) "
@@ -128,7 +128,7 @@ def build(slug, lang, dist_en, dist_ml, inr):
         p1 = (f"കേരള മൈഗ്രേഷൻ സർവേ 2023 പ്രകാരം {dist_ml} ജില്ലയിൽ നിന്ന് ഏകദേശം {inr(e23)} പേർ വിദേശത്താണ് (2018-ൽ {inr(e18)}; "
               f"എണ്ണത്തിൽ {mv}). എണ്ണത്തിൽ സംസ്ഥാനത്തെ 14 ജില്ലകളിൽ ജില്ല {rks}. തിരിച്ചെത്തിയ പ്രവാസികൾ {inr(r23)} (2018-ൽ {inr(r18)}). "
               f"സർവേയിൽ ഗൾഫ് മാത്രമല്ല, എല്ലാ രാജ്യങ്ങളും ഉൾപ്പെടുന്നു.")
-        p2 = x["ml"] + " കുടുംബത്തിൽ ആരെങ്കിലും വിദേശത്താണെങ്കിൽ അവിടത്തെ വില കേരള നിരക്കുമായി താരതമ്യം ചെയ്യാൻ ഗൾഫ് സ്വർണവില പേജ് ഉപയോഗിക്കാം."
+        p2 = x["ml"] + " ഗൾഫ് സ്വർണവില പേജ് കാണുക."
         h = "പാലക്കാടും പ്രവാസി കുടുംബങ്ങളും സ്വർണവും" if slug == "palakkad" else f"{dist_ml} ജില്ലയിലെ പ്രവാസി കുടുംബങ്ങളും സ്വർണവും"
         q = f"{dist_ml} ജില്ലയിൽ നിന്ന് എത്ര പേർ വിദേശത്തുണ്ട്?"
         a = (f"കേരള മൈഗ്രേഷൻ സർവേ 2023 പ്രകാരം {dist_ml} ജില്ലയിൽ നിന്ന് ഏകദേശം {inr(e23)} പേർ വിദേശത്താണ് (2018-ൽ {inr(e18)}). "
