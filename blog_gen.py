@@ -433,7 +433,7 @@ def post_2027(base, p, rate, date, days, g, updated):
     if a and b and fa and fb and ka:
         kb = _near(days, b)
         both = (gold[b] * fx[fb]) / (gold[a] * fx[fa])
-        inputs = f"""<h2>The surprise in the 2026 numbers</h2>
+        inputs = f"""<h2>World gold and the rupee against the Kerala rate</h2>
 {eg._table([f"<tr><td>Gold futures, US$ per ounce</td><td>${gold[a]:,.0f}</td><td>${gold[b]:,.0f}</td><td>{pct(gold[b], gold[a])}</td></tr>",
             f"<tr><td>Rupees per US dollar</td><td>₹{fx[fa]:.2f}</td><td>₹{fx[fb]:.2f}</td><td>{pct(fx[fb], fx[fa])} (higher means a weaker rupee)</td></tr>",
             f"<tr><td>Kerala 22K per gram</td><td>₹{_fmt(days[ka])}</td><td>₹{_fmt(days[kb])}</td><td>{pct(days[kb], days[ka])}</td></tr>"],
@@ -442,14 +442,14 @@ def post_2027(base, p, rate, date, days, g, updated):
     def sc(label, f):
         v = round(rate * f)
         return f"<tr><td>{label}</td><td>₹{_fmt(v * 8)}</td><td>{'+' if v >= rate else '−'}₹{_fmt(abs(v - rate) * 8)}</td></tr>"
-    lead = (f"Nobody knows the Kerala gold rate for 2027, and we do not forecast it. What can be said is which things move it and when to look. "
+    lead = (f"We do not forecast the 2027 rate. This page lists what moves it and the dates to check. "
             f"On {_d(date)} the 22K rate is ₹{_fmt(rate)} per gram (₹{_fmt(rate * 8)} per pavan).")
     keys = [f"In 2026 the 22K rate ranged from ₹{_fmt(days[lo])} ({_d(lo)}) to ₹{_fmt(days[hi])} ({_d(hi)}) per gram.",
             "Four things to watch in 2027: the world gold price, the rupee, US interest rates and import duty.",
             "The US Federal Reserve has eight scheduled meetings in 2027, starting 26–27 January.",
             "If you have a wedding or festival date, plan around your budget, not around a predicted price."]
     body = f"""<h2>What 2026 looked like in Kerala</h2>
-<p>The year opened at ₹{_fmt(days[first])} per gram and stood at ₹{_fmt(days[last])} on {_d(last)}, {pct(days[last], days[first])}. That small net change hides a wide swing: ₹{_fmt((days[hi] - days[lo]) * 8)} per pavan between the highest and lowest day.</p>
+<p>The year opened at ₹{_fmt(days[first])} per gram and stood at ₹{_fmt(days[last])} on {_d(last)}, {pct(days[last], days[first])}. The highest and lowest days were ₹{_fmt((days[hi] - days[lo]) * 8)} per pavan apart.</p>
 {eg._table(rows, ["Month (2026)", "First", "High", "Low", "Last"])}
 <p class="small">22K per gram, AKGSMA board rate as saved by this site. Each month links to its daily table.</p>
 {inputs}
@@ -521,7 +521,7 @@ def post_japan(base, p, rate, date, days, g, updated):
     if gnow:
         gap = f" Our latest saved gold futures price is ${gnow:,.0f} per ounce, so that year-end target would need a rise of about {(4250 / gnow - 1) * 100:.0f}% in under two weeks."
     lead = (f"The Bank of Japan raised its key interest rate to 1.5% from 1.25% on 18 December 2026, its third increase of the year. "
-            f"Markets had expected it. For Kerala buyers the 22K rate is ₹{_fmt(rate)} per gram today (₹{_fmt(rate * 8)} per pavan): here is how a Japanese rate decision can and cannot reach that number.")
+            f"Markets had expected it. For Kerala buyers the 22K rate is ₹{_fmt(rate)} per gram today (₹{_fmt(rate * 8)} per pavan). A Japanese rate decision reaches that number only indirectly, as explained below.")
     keys = ["The Bank of Japan voted 7–2 to raise its rate to 1.5%, a level last seen in 1995. The hike was widely expected before the decision.",
             "A Japanese hike affects Kerala gold only indirectly: through bond yields, the dollar and the yen, and investor mood. It does not set the Kerala rate.",
             "The Kerala rate follows two things: gold in US dollars and the dollar–rupee rate. Watch those, not one central bank.",
