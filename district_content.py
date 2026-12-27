@@ -171,3 +171,48 @@ LOCAL_FACTS = {
                [("ദി ന്യൂസ് മിനിറ്റ്", _SRC_NM)]),
     },
 }
+
+# District gold history (added Dec 2026). Each entry: paragraph and sources. No entry where no solid record was found.
+_W = "https://en.wikipedia.org/wiki/"
+LOCAL_FACTS.update({
+    "kochi": {
+        "en": ("Ernakulam district has a very old link with gold. Gold coins of Roman emperors, including Nero and Hadrian, have been excavated at Valluvally in Kottuvally panchayat.",
+               [("Wikipedia: Valluvalli", _W + "Valluvalli")]),
+        "ml": ("എറണാകുളം ജില്ലയ്ക്ക് സ്വർണവുമായി വളരെ പഴയ ബന്ധമുണ്ട്. കോട്ടുവള്ളി പഞ്ചായത്തിലെ വള്ളുവള്ളിയിൽനിന്ന് നീറോ, ഹാഡ്രിയൻ തുടങ്ങിയ റോമൻ ചക്രവർത്തിമാരുടെ സ്വർണനാണയങ്ങൾ കണ്ടെടുത്തിട്ടുണ്ട്.",
+               [("വിക്കിപീഡിയ", _W + "Valluvalli")])},
+    "thiruvananthapuram": {
+        "en": ("In 2011, vaults of the Sree Padmanabhaswamy Temple were opened on the orders of the Supreme Court and found to hold a great collection of gold coins, ornaments and precious stones. In 2020 the court upheld the Travancore royal family's right to manage the temple.",
+               [("Wikipedia: Temple treasure", _W + "Padmanabhaswamy_Temple_treasure"), ("Al Jazeera", "https://www.aljazeera.com/news/2020/7/14/indian-royal-family-to-keep-control-of-temple-with-20bn-riches")]),
+        "ml": ("സുപ്രീം കോടതിയുടെ നിർദേശപ്രകാരം 2011-ൽ ശ്രീ പത്മനാഭസ്വാമി ക്ഷേത്രത്തിലെ നിലവറകൾ തുറന്നപ്പോൾ സ്വർണനാണയങ്ങളുടെയും ആഭരണങ്ങളുടെയും രത്നങ്ങളുടെയും വലിയ ശേഖരം കണ്ടെത്തി. ക്ഷേത്രഭരണത്തിൽ തിരുവിതാംകൂർ രാജകുടുംബത്തിനുള്ള അവകാശം 2020-ൽ കോടതി ശരിവച്ചു.",
+               [("വിക്കിപീഡിയ", _W + "Padmanabhaswamy_Temple_treasure"), ("അൽ ജസീറ", "https://www.aljazeera.com/news/2020/7/14/indian-royal-family-to-keep-control-of-temple-with-20bn-riches")])},
+    "wayanad": {
+        "en": ("Wayanad had a gold rush in British times. Planters noticed old gold workings in the 1860s, and after a hopeful expert report in 1879, British and Indian mining companies poured into the Wayanad and Nilgiri region. The mines did not pay, and the rush collapsed.",
+               [("The Wire", "https://thewire.in/culture/pandalur-devala-gold-rush-british-mining"), ("Deccan Chronicle", "https://deccanchronicle.com/nation/in-other-news/210117/wayanad-sits-on-gold-mine.html")]),
+        "ml": ("ബ്രിട്ടീഷ് കാലത്ത് വയനാട് ഒരു സ്വർണവേട്ടയ്ക്ക് സാക്ഷിയായി. 1860-കളിൽ തോട്ടമുടമകൾ പഴയ സ്വർണഖനനത്തിന്റെ അടയാളങ്ങൾ ശ്രദ്ധിച്ചു. 1879-ലെ അനുകൂലമായ ഒരു വിദഗ്ധ റിപ്പോർട്ടിനു ശേഷം ബ്രിട്ടീഷ്, ഇന്ത്യൻ ഖനന കമ്പനികൾ വയനാട്-നീലഗിരി മേഖലയിലെത്തി. ഖനികൾ ലാഭകരമാകാതെ വന്നതോടെ ആ ആവേശം തകർന്നു.",
+               [("ദി വയർ", "https://thewire.in/culture/pandalur-devala-gold-rush-british-mining"), ("ഡെക്കാൻ ക്രോണിക്കിൾ", "https://deccanchronicle.com/nation/in-other-news/210117/wayanad-sits-on-gold-mine.html")])},
+    "malappuram": {
+        "en": ("The Chaliyar river at Nilambur has long been known for gold in its sand. William Logan's Malabar Manual records that the river was also called Kanakavahini, the channel of gold, and describes people panning for it. Some still do, although sifting inside reserve forest is illegal and has led to arrests.",
+               [("Onmanorama: River of gold", "https://onmanorama.com/travel/kerala/2019/02/24/tracing-the-river-of-gold-across-nilambur.html"), ("Onmanorama: 2025 arrests", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")]),
+        "ml": ("നിലമ്പൂരിലെ ചാലിയാർ പുഴയുടെ മണലിൽ സ്വർണമുണ്ടെന്നത് പണ്ടുമുതലേ അറിയപ്പെടുന്നു. പുഴയെ കനകവാഹിനി എന്നും വിളിച്ചിരുന്നതായും ആളുകൾ മണൽ അരിച്ച് സ്വർണമെടുത്തിരുന്നതായും വില്യം ലോഗന്റെ മലബാർ മാനുവലിൽ പറയുന്നു. ഇന്നും ചിലർ ഇത് ചെയ്യുന്നുണ്ട്; എന്നാൽ സംരക്ഷിത വനത്തിനുള്ളിലെ മണലരിക്കൽ നിയമവിരുദ്ധമാണ്, അറസ്റ്റും ഉണ്ടായിട്ടുണ്ട്.",
+               [("ഓൺമനോരമ: സ്വർണനദി", "https://onmanorama.com/travel/kerala/2019/02/24/tracing-the-river-of-gold-across-nilambur.html"), ("ഓൺമനോരമ: 2025-ലെ അറസ്റ്റ്", "https://www.onmanorama.com/news/kerala/2025/12/29/illegal-gold-sifting-arrest-nilambur.amp.html")])},
+    "palakkad": {
+        "en": ("Attappadi in Palakkad district, like the neighbouring Nilambur valley, is known for natural gold. The area's gold has drawn geological study, though it is not a commercial mining centre.",
+               [("Wikipedia: Attappadi", _W + "Attappadi")]),
+        "ml": ("അയൽപ്രദേശമായ നിലമ്പൂർ താഴ്‌വര പോലെ, പാലക്കാട് ജില്ലയിലെ അട്ടപ്പാടിയും പ്രകൃതിദത്ത സ്വർണത്തിന് അറിയപ്പെടുന്നു. ഇവിടത്തെ സ്വർണസാന്നിധ്യം ഭൂശാസ്ത്ര പഠനങ്ങൾക്ക് വിഷയമായിട്ടുണ്ട്; എന്നാൽ ഇതൊരു വാണിജ്യ ഖനന കേന്ദ്രമല്ല.",
+               [("വിക്കിപീഡിയ", _W + "Attappadi")])},
+    "kannur": {
+        "en": ("Around 1847, a large hoard of Roman gold coins was found near Kottayam, a place in present-day Kannur district (not Kottayam district). It is counted among the largest finds of Roman coins in southern India.",
+               [("Wikipedia: Kottayam coin hoard", _W + "Kottayam_coin_hoard")]),
+        "ml": ("ഇന്നത്തെ കണ്ണൂർ ജില്ലയിലെ കോട്ടയം എന്ന സ്ഥലത്തിനടുത്തുനിന്ന് (കോട്ടയം ജില്ലയല്ല) 1847-ഓടെ റോമൻ സ്വർണനാണയങ്ങളുടെ വലിയൊരു നിധി കണ്ടെത്തി. ദക്ഷിണേന്ത്യയിലെ ഏറ്റവും വലിയ റോമൻ നാണയശേഖരങ്ങളിലൊന്നായി ഇതിനെ കണക്കാക്കുന്നു.",
+               [("വിക്കിപീഡിയ", _W + "Kottayam_coin_hoard")])},
+    "pathanamthitta": {
+        "en": ("Pathanamthitta is home to the Thiruvabharanam, the sacred gold ornaments of Lord Ayyappa. They are kept at Pandalam Palace and carried in procession to Sabarimala every January for the Makaravilakku festival.",
+               [("Wikipedia: Thiruvabharanam", _W + "Thiruvabharanam"), ("Onmanorama", "https://www.onmanorama.com/news/kerala/2025/01/13/thiruvabharanam-procession-sets-off-sabarimala.html")]),
+        "ml": ("അയ്യപ്പന്റെ തിരുവാഭരണം എന്ന പവിത്രമായ സ്വർണാഭരണങ്ങൾ പത്തനംതിട്ട ജില്ലയിലാണ്. പന്തളം കൊട്ടാരത്തിൽ സൂക്ഷിക്കുന്ന ഇവ എല്ലാ ജനുവരിയിലും മകരവിളക്ക് ഉത്സവത്തിന് ഘോഷയാത്രയായി ശബരിമലയിലേക്ക് കൊണ്ടുപോകുന്നു.",
+               [("വിക്കിപീഡിയ", _W + "Thiruvabharanam"), ("ഓൺമനോരമ", "https://www.onmanorama.com/news/kerala/2025/01/13/thiruvabharanam-procession-sets-off-sabarimala.html")])},
+    "kottayam": {
+        "en": ("Roman coins have been found at Poonjar in Kottayam district, one of several places in Kerala where they have turned up. Such finds point to Kerala's old role as a trading hub.",
+               [("Wikipedia: Roman coin finds", _W + "Kottayam_coin_hoard")]),
+        "ml": ("കോട്ടയം ജില്ലയിലെ പൂഞ്ഞാറിൽനിന്ന് റോമൻ നാണയങ്ങൾ കണ്ടെത്തിയിട്ടുണ്ട്. കേരളത്തിൽ അത്തരം നാണയങ്ങൾ ലഭിച്ച പല സ്ഥലങ്ങളിലൊന്നാണിത്. പഴയകാലത്ത് കേരളം ഒരു പ്രധാന വ്യാപാര കേന്ദ്രമായിരുന്നു എന്നതിന്റെ സൂചനയാണ് ഈ കണ്ടെത്തലുകൾ.",
+               [("വിക്കിപീഡിയ", _W + "Kottayam_coin_hoard")])},
+})

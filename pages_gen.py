@@ -557,7 +557,8 @@ def build_page(base, lang, city, rate, date, updated, days):
         if slug in LOCAL_FACTS:
             _ft, _fs = LOCAL_FACTS[slug][lang]
             _sl = " · ".join(f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>' for n, u in _fs)
-            local_html += f'<p>{esc(_ft)}</p><p class="small">{"ഉറവിടം" if lang == "ml" else "Sources"}: {_sl}</p>'
+            _hh = f"{city[5]} സ്വർണ ചരിത്രം" if lang == "ml" else f"Gold history of {cname}"
+            local_html += f'<h2>{esc(_hh)}</h2><p>{esc(_ft)}</p><p class="small">{"ഉറവിടം" if lang == "ml" else "Sources"}: {_sl}</p>'
         if slug in district_kms.KMS:
             _kh, _kp, _ks, _kf = district_kms.build(slug, lang, city[3], city[4], inr)
             _kp = [esc(x_) for x_ in _kp]
