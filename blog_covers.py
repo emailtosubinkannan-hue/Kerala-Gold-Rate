@@ -110,7 +110,7 @@ def _chart(d, series, hi, lo):
         x, y = pts[idx]
         d.ellipse([((x - 9) * S, (y - 9) * S), ((x + 9) * S, (y + 9) * S)], fill=INK, outline=GOLD, width=3 * S)
         val = f"₹{(hi if up else lo):,}"
-        bx = x - 70 if up else x - 20
+        bx = min(x - 70 if up else x - 20, x1 - 150)
         by = y - 58 if up else y + 22
         d.rounded_rectangle([(bx * S, by * S), ((bx + 150) * S, (by + 40) * S)], radius=10 * S, fill=INK)
         d.text(((bx + 75) * S, (by + 20) * S), val, font=_f("Inter-Bold.otf", 24), fill=(26, 66, 50), anchor="mm")
