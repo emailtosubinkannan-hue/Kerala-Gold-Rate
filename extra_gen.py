@@ -791,7 +791,42 @@ def silver(base, updated):
 NEWS_SLUG = "gold-rate-news-kerala.html"
 
 
-def news(base, rate, date, updated, days, slots):
+ART = {
+    "gold": ("Gold", "#3a2c08", "#8F6608", '<g fill="#EBCB78" stroke="#8F6608" stroke-width="2"><path d="M118 78l12-26h44l12 26z"/><path d="M186 78l12-26h44l12 26z"/><path d="M152 50l12-26h44l12 26z"/></g>'),
+    "silver": ("Silver", "#232a31", "#66727e", '<g fill="#DDE3E9" stroke="#66727e" stroke-width="2"><path d="M118 78l12-26h44l12 26z"/><path d="M186 78l12-26h44l12 26z"/><path d="M152 50l12-26h44l12 26z"/></g>'),
+    "markets": ("Markets", "#08241b", "#1c5c45", '<path d="M70 74l40-18 34 10 46-34 36 14 62-30" fill="none" stroke="#EBCB78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'),
+}
+NEWS_CSS = """<style>.nf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.nf button{font:600 14px/1 inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.nf button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink)}
+.nc{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:12px 0;text-decoration:none;color:var(--text)}.nc[hidden]{display:none}.nc svg{display:block;width:100%;height:110px}.nc div{padding:10px 14px 14px}.nc small{display:block;color:var(--gold);font-weight:700;font-size:12px}.nc b{display:block;margin-top:4px;line-height:1.4}</style>"""
+
+
+def headline_cards(g):
+    """Cards for other publishers' headlines: title, source and link only, with our own drawings (no copied text or photos)."""
+    import update_global as ug
+    out = []
+    for n in (g or {}).get("cards") or (g or {}).get("news") or []:
+        t, u = n.get("t", ""), n.get("u", "")
+        if not t or not u.startswith("https://") or ug.SKIP.search(t):
+            continue
+        low = t.lower()
+        cat = "silver" if "silver" in low else "gold" if ("gold" in low or "bullion" in low) else "markets"
+        label, c1, c2, art = ART[cat]
+        when = pg.dlabel(n["d"][:10], "en") if n.get("d") else ""
+        svg = (f'<svg viewBox="0 0 360 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="100" fill="{c1}"/>'
+               f'<circle cx="300" cy="8" r="90" fill="{c2}" opacity=".55"/>{art}</svg>')
+        out.append(f'<a class="nc" data-c="{cat}" href="{esc(u)}" rel="noopener nofollow" target="_blank">{svg}<div><small>{esc(n.get("s", ""))} · {when} · {label}</small><b>{esc(t)}</b></div></a>')
+    if not out:
+        return ""
+    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>'
+                   for k, v in (("all", "All"), ("gold", "Gold"), ("silver", "Silver"), ("markets", "Markets")))
+    return (NEWS_CSS + f'<h2>Gold, silver and market headlines</h2><div class="nf" id="nf">{btns}</div><div id="nl">{"".join(out[:24])}</div>'
+            '<p class="small">Headlines belong to their publishers and open on their sites. We have not checked their claims.</p>'
+            '<script>document.getElementById("nf").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var f=b.getAttribute("data-f");'
+            'this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});'
+            'document.querySelectorAll("#nl .nc").forEach(function(c){c.hidden=f!=="all"&&c.getAttribute("data-c")!==f})})</script>')
+
+
+def news(base, rate, date, updated, days, slots, g=None):
     """One 'gold price news' page: a dated summary for each of the last 30 days, written only from saved rates (no guessed reasons)."""
     keys = sorted(k for k in days if k <= date)
     if len(keys) < 31:
@@ -848,6 +883,8 @@ def news(base, rate, date, updated, days, slots):
 <h2 id="d{d0}">{dl(d0)}: {esc(head0)}</h2>
 <p class="lead">{esc(text0)} In 24K that is {money(rc.gram(rate, 24))} per gram and in 18K {money(rc.gram(rate, 18))} per gram.</p>
 
+{headline_cards(g)}
+
 <h2>Today against earlier dates</h2>
 {_table(compare, ["Compared with", "22K per pavan", "Change since then"])}
 
@@ -861,7 +898,7 @@ def news(base, rate, date, updated, days, slots):
 
 def all_pages(base, rate, date, updated, days, g):
     out = {}
-    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (G24_SLUG, gold24(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated)), (NEWS_SLUG, news(base, rate, date, updated, days, DATA.get("slots", {}) or {}))):
+    for slug, page in ((HIGH_SLUG, highest(base, rate, date, updated, days)), (DUBAI_SLUG, dubai(base, rate, date, updated, g, days)), (METHOD_SLUG, methodology(base, rate, date, updated)), (AKGSMA_SLUG, akgsma(base, rate, date, updated, days)), (YESTERDAY_SLUG, yesterday(base, rate, date, updated, days)), (G916_SLUG, gold916(base, rate, date, updated, days)), (G24_SLUG, gold24(base, rate, date, updated, days)), (MAKING_SLUG, making(base, rate, date, updated)), (SILVER_SLUG, silver(base, updated)), (NEWS_SLUG, news(base, rate, date, updated, days, DATA.get("slots", {}) or {}, g))):
         if page:
             out[slug] = page
     return out

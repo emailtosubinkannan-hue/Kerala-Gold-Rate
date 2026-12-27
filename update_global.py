@@ -210,9 +210,11 @@ THEMES = [
 ]
 UP_WORDS = r"\b(rise|rises|rising|rose|jump|jumps|surge|surges|climb|climbs|gain|gains|rally|rallies|record|higher|soar|soars|up)\b"
 DOWN_WORDS = r"\b(fall|falls|falling|fell|drop|drops|slip|slips|slide|slides|tumble|tumbles|decline|declines|lose|loses|dip|dips|slump|slumps|retreat|retreats|lower|down|plunge|plunges|cheaper)\b"
-RELEVANT = re.compile(r"gold|bullion|rupee|dollar|\bfed\b|federal reserve", re.I)
+RELEVANT = re.compile(r"gold|silver|bullion|rupee|dollar|\bfed\b|federal reserve", re.I)
+# left out: other sites' daily price-list pages, and crime stories
+SKIP = re.compile(r"rates? today|today'?s? (gold|silver)|(gold|silver) (rate|price)s? (today )?(in [A-Z]\w+ )?\(|18k|22k|24k|smuggl|seized|arrest|apprehend|held with|theft|stolen|robb|murder|cheat|fraud|scam", re.I)
 
-QUERIES = ["gold price", "gold price Fed dollar", "rupee dollar gold India"]
+QUERIES = ["gold price", "gold price Fed dollar", "rupee dollar gold India", "silver price", "gold loan jewellery India"]
 
 
 def fetch_news(diag):
@@ -237,7 +239,7 @@ def fetch_news(diag):
                 continue
             if src and title.endswith(" - " + src):
                 title = title[: -len(" - " + src)].strip()
-            if not title or not link.startswith("http") or not RELEVANT.search(title):
+            if not title or not link.startswith("http") or not RELEVANT.search(title) or SKIP.search(title):
                 continue
             key = re.sub(r"[^a-z0-9]", "", title.lower())[:60]
             if key in seen:
@@ -246,7 +248,7 @@ def fetch_news(diag):
             items.append({"t": title[:170], "s": src[:40], "u": link,
                           "d": when.strftime("%Y-%m-%dT%H:%MZ")})
     items.sort(key=lambda x: x["d"], reverse=True)
-    items = items[:12]
+    items = items[:30]
     diag.append("news: %d of %d searches ok, %d headlines" % (ok, len(QUERIES), len(items)))
     return items if ok else None
 
@@ -322,8 +324,9 @@ def main():
         new["usdinr"] = merge(old.get("usdinr") or {}, fx, 0.04)
         sources["usdinr"] = fsrc
     if news is not None:
-        new["news"] = news
-        new["themes"] = themes(news)
+        new["cards"] = news
+        new["news"] = news[:12]
+        new["themes"] = themes(news[:12])
         sources["news"] = "Google News"
     if gulf:
         new["gulf"] = {"date": d_str(now), "src": "GoodReturns", "r": gulf}
@@ -334,7 +337,7 @@ def main():
         print(line)
 
     same = all(json.dumps(new.get(k), sort_keys=True) == json.dumps(old.get(k), sort_keys=True)
-               for k in ("gold", "usdinr", "news", "themes", "gulf", "sources", "diag"))
+               for k in ("gold", "usdinr", "news", "cards", "themes", "gulf", "sources", "diag"))
     new["checked"] = now.isoformat(timespec="minutes")
     if same and old.get("checked"):
         # nothing new: remember the check time only when the diagnostics changed anyway
