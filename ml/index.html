@@ -2862,11 +2862,17 @@ apply(METAL,false);
 var n=document.getElementById('bnav'),r=document.documentElement,a=n.querySelectorAll('a[data-k]');
 function sv(){return r.getAttribute('data-metal')==='silver'}
 function el(k){return document.getElementById(k==='day'?(sv()?'svh':'s-day'):(sv()?'svc':'s-calc'))}
+/* The rate, news and charts load after the page and push sections down, so check the position again until it holds */
+var run=0;
+function settle(e){var id=++run,stop=function(){run++};['touchstart','wheel','keydown'].forEach(function(v){addEventListener(v,stop,{passive:true,once:true})});
+ if(window.openFor)openFor(e);e.scrollIntoView({behavior:'smooth'});
+ [700,1500,2600,4000,6000].forEach(function(ms){setTimeout(function(){if(id===run&&Math.abs(e.getBoundingClientRect().top-56)>12)e.scrollIntoView({behavior:'smooth'})},ms)})}
+if(/^#(s-day|s-calc)$/.test(location.hash)&&!sv())addEventListener('load',function(){var e=document.getElementById(location.hash.slice(1));if(e)settle(e)});
 function mark(){var on='home',y=innerHeight*.4;['day','calc'].forEach(function(k){var e=el(k);if(!e)return;var b=(e.closest('section')||e).getBoundingClientRect(),h=e.getBoundingClientRect();if(h.top<y&&Math.max(b.bottom,h.top+innerHeight*.6)>y)on=k});
  if(scrollY>innerHeight&&on==='home')on='';a.forEach(function(x){x.classList.toggle('on',x.dataset.k===on)})}
 a.forEach(function(x){x.addEventListener('click',function(ev){ev.preventDefault();var k=x.dataset.k;
  if(k==='home'){scrollTo({top:0,behavior:'smooth'})}
- else{var e=el(k),t=document.getElementById('tabs');if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-(t?t.offsetHeight:0)-8,behavior:'smooth'})}
+ else{var e=el(k);if(e){history.replaceState(null,'','#'+e.id);settle(e)}}
  mark()})});
 addEventListener('scroll',mark,{passive:true});addEventListener('kgrsec',mark);
 })();
