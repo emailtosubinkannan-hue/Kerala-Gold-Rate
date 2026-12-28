@@ -119,10 +119,10 @@
   if (document.getElementById('bnav')) return;
   var ml = /^ml/i.test(document.documentElement.lang || ''), home = ml ? '/ml/' : '/';
   var p = location.pathname.replace(/^.*\//, '');
-  var on = /news/.test(p) ? 3 : /^silver-/.test(p) ? 4 : /calculator|price-calculation/.test(p) ? 2 : /history|yesterday|gold-rate-kerala-[a-z]+-\d{4}/.test(p) ? 1 : -1;
-  var IC = ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4.5l3 2"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1.5M14.500 12H16M8 16.5h1.5M14.500 16.5H16"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg></i>'];
+  var on = location.pathname.indexOf('/blog/') >= 0 ? 4 : /news/.test(p) ? 3 : /calculator|price-calculation/.test(p) ? 2 : /history|yesterday|gold-rate-kerala-[a-z]+-\d{4}/.test(p) ? 1 : -1;
+  var IC = ['<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4.5l3 2"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1.5M14.500 12H16M8 16.5h1.5M14.500 16.5H16"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></i>', '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg></i>'];
   var items = [[home, 'Home', 'ഹോം'], [home + '#s-day', 'History', 'ചരിത്രം'], [home + '#s-calc', 'Calculator', 'കണക്ക്'],
-    ['/gold-rate-news-kerala.html', 'News', 'വാർത്ത'], [home + '#silver', 'Silver', 'വെള്ളി']];
+    ['/gold-rate-news-kerala.html', 'News', 'വാർത്ത'], ['/blog/', 'Blog', 'ബ്ലോഗ്']];
   var css = document.createElement('style');
   css.textContent = '#bnav{display:none}@media (max-width:759px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}' +
     '#bnav{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 2px;box-shadow:0 6px 24px rgba(0,0,0,.18)}' +
