@@ -21,6 +21,8 @@ SLUG_S = "selling-old-gold-kerala-fair-price"
 SLUG_J = "japan-rate-hike-gold-rate-kerala-december-2026"
 SLUG_27 = "gold-rate-2027-kerala-what-to-watch"
 PUB_27 = "2026-12-27"
+SLUG_W = "wedding-gold-budget-2027-kerala"
+PUB_W = "2026-12-29"
 PUB_J = "2026-12-18"
 SLUG_M = "making-charge-gold-jewellery-kerala"
 PUB_M = "2026-12-19"
@@ -98,6 +100,11 @@ def posts(rate, date, days, g):
             cover="Gold rate 2027: what to watch", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=y26,
             desc="What could move the Kerala gold rate in 2027: world gold, the rupee, US interest rates and import duty, with our daily 2026 data. No price prediction.",
             published=PUB_27, modified=max(date, PUB_27), alt="Line chart of the Kerala 22K gold rate through 2026"))
+    out.append(dict(
+        seo_title="Wedding Gold Budget 2027 in Kerala: 5 to 30 Pavan", slug=SLUG_W, title="Wedding Gold Budget for 2027 in Kerala: What 5 to 30 Pavan Costs, and How to Plan",
+        cover="Wedding gold in 2027: plan your budget", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
+        desc="The full bill for 5, 10, 20 and 30 pavan with making charge and 3% GST, how many grams your budget buys, and what buying in parts did in 2026.",
+        published=PUB_W, modified=max(date, PUB_W), alt="Stack of gold coins"))
     dec = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-12"]
     out.append(dict(
         seo_title="Bank of Japan Rate Hike: Effect on Kerala Gold Rate", slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
@@ -487,6 +494,77 @@ def post_2027(base, p, rate, date, days, g, updated):
                (DIR + SLUG_N + ".html", "Why the Kerala gold rate fell in November 2026"),
                ("gold-rate-history.html", "Kerala gold rate history since 2025")]
     return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
+
+
+# ---------------------------------------------------------------- wedding gold budget
+def _inr(v):
+    n = str(int(round(v)))
+    head, tail = n[:-3], n[-3:]
+    head = re.sub(r"(?<=\d)(?=(\d\d)+$)", ",", head)
+    return f"{head},{tail}" if head else tail
+
+
+def post_wedding(base, p, rate, date, days, updated):
+    def bill(grams, m, r=rate):
+        return round(grams * r * (1 + m) * 1.03)
+    cost = [f"<tr><td>{n} pavan</td>" + "".join(f"<td>₹{_inr(bill(n * 8, m))}</td>" for m in (0.08, 0.12, 0.18)) + "</tr>"
+            for n in (1, 5, 10, 20, 30)]
+    budget = [f"<tr><td>₹{_inr(b)}</td><td>{b / (rate * 1.12 * 1.03):.1f} g</td><td>{b / (rate * 1.12 * 1.03) / 8:.1f}</td></tr>" for b in (200000, 500000, 1000000, 2000000)]
+    ks = [k for k in sorted(days) if k[:4] == "2026"]
+    hi = max(ks, key=lambda k: (days[k], k))
+    lo = min(ks, key=lambda k: (days[k], k))
+    firsts = [days[min(k for k in ks if k[5:7] == m)] for m in sorted({k[5:7] for k in ks})]
+    avg = round(sum(firsts) / len(firsts))
+    parts = [f"<tr><td>All at once on {_d(ks[0])}</td><td>₹{_inr(days[ks[0]])}</td><td>₹{_inr(days[ks[0]] * 80)}</td></tr>",
+             f"<tr><td>Equal grams each month (first saved day)</td><td>₹{_inr(avg)}</td><td>₹{_inr(avg * 80)}</td></tr>",
+             f"<tr><td>All at once on the highest day, {_d(hi)}</td><td>₹{_inr(days[hi])}</td><td>₹{_inr(days[hi] * 80)}</td></tr>",
+             f"<tr><td>All at once on the lowest day, {_d(lo)}</td><td>₹{_inr(days[lo])}</td><td>₹{_inr(days[lo] * 80)}</td></tr>"]
+    ten = bill(80, 0.12)
+    lead = (f"At the {_d(date)} rate of ₹{_inr(rate)} per gram (22K), 10 pavan of jewellery costs about ₹{_inr(ten)} with a 12% making charge and 3% GST. "
+            f"The gold alone is ₹{_inr(rate * 80)}.")
+    keys = [f"1 pavan is 8 grams. Its gold value today is ₹{_inr(rate * 8)}, before making charge and GST.",
+            f"For 10 pavan, the gold value at 2026's highest and lowest daily rates differed by ₹{_inr((days[hi] - days[lo]) * 80)}.",
+            "Making charge differs by shop and design, so ask for the percentage or per-gram figure in writing.",
+            "Plan from your budget and the wedding date. Nobody knows the rate on the day you will buy."]
+    body = f"""<h2>What 5 to 30 pavan costs today</h2>
+{eg._table(cost, ["Weight", "8% making", "12% making", "18% making"])}
+<p class="small">Full bill for 22K jewellery (1 pavan = 8 g). Bill = gold value + making charge, then 3% GST on the total. The 8%, 12% and 18% are examples, not a Kerala standard. Stones, hallmarking fees and offers are not included. Try your own figures in the <a href="making-charge-calculator-kerala.html">making charge calculator</a>.</p>
+
+<h2>How much gold your budget buys</h2>
+{eg._table(budget, ["Budget", "Weight of jewellery", "Pavan"])}
+<p class="small">At today's rate with 12% making charge and 3% GST.</p>
+
+<h2>What buying in parts did in 2026</h2>
+<p>Here is the gold value of 10 pavan (80 g) under four ways of buying, using our saved 2026 rates. Making charge and GST are left out.</p>
+{eg._table(parts, ["How it was bought", "Rate per gram", "10 pavan gold value"])}
+<p>In 2026, buying in parts cost more than buying everything on {_d(ks[0])} and less than buying everything on the highest day. Buying in parts gives an average price. It protects you from putting everything on a high day, and it also means you miss putting everything on a low one. A year with a different price path would give a different result.</p>
+
+<h2>Plan in five steps</h2>
+<ol class="list">
+<li><strong>Write down the date and the most you can spend.</strong> Keep a margin in case the rate rises.</li>
+<li><strong>Count the gold you already have.</strong> If you will exchange old pieces, first read <a href="blog/selling-old-gold-kerala-fair-price.html">how to get a fair price for old gold</a>.</li>
+<li><strong>List the pieces and their weights.</strong> Heavy and plain designs often carry a different making charge from light, detailed ones.</li>
+<li><strong>Get written quotes from more than one shop.</strong> Compare rate per gram, making charge, stone weight and GST line by line.</li>
+<li><strong>Check each piece before paying.</strong> Look for the <a href="blog/hallmark-huid-gold-jewellery-kerala.html">BIS hallmark and HUID</a> and take an itemised bill.</li>
+</ol>
+
+<h2>Questions to ask about advance booking</h2>
+<ul class="list">
+<li>Is the rate fixed on the day you pay, and for how long?</li>
+<li>If the rate falls before delivery, do you pay the lower rate?</li>
+<li>What is refunded if you cancel, and when?</li>
+<li>Does the making charge offer apply to the designs you want?</li>
+<li>Is everything above printed on the receipt?</li>
+</ul>"""
+    faqs = [
+        ("How much does 10 pavan gold cost in Kerala today?", f"The gold value of 10 pavan (80 g, 22K) on {_d(date)} is ₹{_inr(rate * 80)}. With an example 12% making charge and 3% GST the bill is about ₹{_inr(ten)}."),
+        ("Is it better to buy wedding gold now or later?", "No one can know that. Buying in parts, or booking with written terms, reduces the risk of paying for everything on a high day."),
+        ("Is GST charged on the making charge?", "For a jewellery purchase, 3% GST applies to the total value, including the making charge."),
+        ("How many grams is one pavan?", "8 grams.")]
+    related = [("guide-gold-jewellery-price-calculation-kerala.html", "How a gold jewellery bill is calculated"),
+               (DIR + SLUG_M + ".html", "Making charge on gold jewellery in Kerala"),
+               (DIR + SLUG_27 + ".html", "Gold rate 2027: what could move it")]
+    return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
 
 
 # ---------------------------------------------------------------- post 4: Bank of Japan rate hike
@@ -945,6 +1023,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_27:
             out[DIR + p["slug"] + ".html"] = post_2027(base, p, rate, date, days, g, updated)
+        elif p["slug"] == SLUG_W:
+            out[DIR + p["slug"] + ".html"] = post_wedding(base, p, rate, date, days, updated)
         elif p["slug"] == SLUG_N:
             out[DIR + p["slug"] + ".html"] = post_november(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_F:
