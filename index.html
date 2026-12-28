@@ -615,7 +615,8 @@ html[data-metal=silver] .m-s{display:inline}
 @media (max-width:759px){
  .tabs-in>a,html[data-metal=silver] .tabs-in>a.sva{display:none}
  .tabs .tr{margin-left:auto}
- .tabs .brand{display:flex;margin-right:auto;white-space:nowrap}
+ .tabs .brand{display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap;align-self:center;line-height:1;font:600 17px var(--serif);color:var(--text)}
+ .tabs .brand img{display:block;flex:none}
  .tabs #nbp{display:none}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
  #bnav{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 2px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
