@@ -141,6 +141,20 @@ def posts(rate, date, days, g):
     return out
 
 
+# Supplied cover art keeps its own shape, so nothing gets cropped. (width, height) of each img/blog/<slug>.jpg.
+COVER_SIZE = {
+    "18-carat-gold-rate-kerala": (1012, 676), "japan-rate-hike-gold-rate-kerala-december-2026": (1012, 670),
+    "hallmark-huid-gold-jewellery-kerala": (1018, 678), "gold-loan-vs-selling-gold-kerala": (1200, 675),
+    "making-charge-gold-jewellery-kerala": (1018, 670), "gold-rate-2027-kerala-what-to-watch": (1018, 676),
+    "why-kerala-gold-rate-fell-november-2026": (1018, 678), "gold-rate-onam-akshaya-tritiya-2026-kerala": (1018, 670),
+    "selling-old-gold-kerala-fair-price": (1012, 678), "wedding-gold-budget-2027-kerala": (1018, 676),
+}
+
+
+def _size(slug):
+    return COVER_SIZE.get(slug, (1200, 630))
+
+
 # ---------------------------------------------------------------- page shell
 def _head(base, p, kind):
     url = base + DIR + ("" if kind == "index" else p["slug"] + ".html")
@@ -148,6 +162,7 @@ def _head(base, p, kind):
     title = (p.get("seo_title") or p["title"]) if kind == "post" else "Kerala Gold Rate Blog: Rate Analysis and Gold Buying Guides"
     desc = p["desc"]
     mod = p["modified"]
+    iw, ih = _size(p["slug"]) if kind == "post" else (1200, 630)
     head = [
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
         f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{url}">',
@@ -155,7 +170,7 @@ def _head(base, p, kind):
         f'<meta property="og:type" content="{"article" if kind == "post" else "website"}">', '<meta property="og:site_name" content="Kerala Gold Rate">',
         f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{img}">',
-        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:width" content="{iw}">', f'<meta property="og:image:height" content="{ih}">',
         '<meta property="og:locale" content="en_IN">',
     ]
     if kind == "post":
@@ -216,7 +231,7 @@ def _post_page(base, p, lead, keys, body, faqs, sources, related, updated):
 <h1>{esc(p["title"])}</h1>
 <p class="lead">{lead}</p>
 <p class="stamp">By <a href="about.html">{AUTHOR}</a> · Published {pub}{modline} · {mins} min read</p>
-<figure class="bcover"><img src="img/blog/{p["slug"]}.jpg" width="1200" height="630" alt="{esc(p["alt"])}" fetchpriority="high" decoding="async"></figure>
+<figure class="bcover"><img src="img/blog/{p["slug"]}.jpg" width="{_size(p["slug"])[0]}" height="{_size(p["slug"])[1]}" alt="{esc(p["alt"])}" fetchpriority="high" decoding="async"></figure>
 <div class="bkey"><strong>Key points</strong><ul>{key_html}</ul></div>
 {core}"""
     post = {"@type": "BlogPosting", "@id": url + "#article", "headline": p["title"][:110], "description": p["desc"], "inLanguage": "en-IN",
@@ -985,11 +1000,12 @@ def index(base, plist, updated):
     cards = ""
     for i, q in enumerate(first):
         cards += (f'<article class="bcard{" feat" if i == 0 else ""}"><a class="bimg" href="{DIR}{q["slug"]}.html" tabindex="-1" aria-hidden="true">'
-                  f'<img src="img/blog/{q["slug"]}.webp" width="600" height="315" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></a>'
+                  f'<img src="img/blog/{q["slug"]}.webp" width="600" height="{round(600 * _size(q["slug"])[1] / _size(q["slug"])[0])}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></a>'
                   f'<div class="bcard-b"><p class="bmeta">{esc(q["cat"])} · {pg.dlabel(q.get("published", PUBLISHED), "en")}</p>'
                   f'<h2><a href="{DIR}{q["slug"]}.html">{esc(q["title"])}</a></h2><p>{esc(q["desc"])}</p>'
                   f'<a class="bmore" href="{DIR}{q["slug"]}.html">Read the article</a></div></article>')
     main = f"""<p class="crumb"><a href="./">Home</a> › Blog</p>
+<figure class="bcover bhead"><img src="img/blog/blog-header.webp" width="1000" height="534" alt="Kerala Gold Rates Blog" fetchpriority="high" decoding="async"></figure>
 <h1>Kerala Gold Rate Blog</h1>
 <p class="lead">Rate analysis built from the Kerala gold rates we have saved (every day since 1 December 2025, mid-month rates before that), and plain guides for people who buy, check and sell gold in Kerala.</p>
 <p class="stamp">By <a href="about.html">{AUTHOR}</a></p>
