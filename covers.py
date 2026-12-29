@@ -14,6 +14,13 @@ PAGES = {
     "will-gold-rate-increase-in-kerala.html": ("will-gold-rate-increase-in-kerala", "Will the gold rate increase in Kerala? Stacks of gold coins, a question mark and a rising arrow"),
     "silver-rate-kerala-today.html": ("silver-rate-today-kerala", "Silver rate today in Kerala: 999 silver bars and silver bangles"),
     "gold-rate-yesterday-kerala.html": ("yesterday-gold-rate-kerala", "Yesterday's gold rate in Kerala: a calendar marked Yesterday beside gold bangles"),
+    "gulf-gold-rate-today.html": ("gulf-gold-rate-today", "Gulf gold rate today: UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain flags with gold bars and bangles"),
+    "uae-gold-rate-today.html": ("uae-gold-rate-today", "UAE gold rate today: UAE flag, Dubai skyline, 24K gold bars and bangles"),
+    "saudi-gold-rate-today.html": ("saudi-gold-rate-today", "Saudi gold rate today: Saudi flag, city skyline, 24K gold bars and bangles"),
+    "qatar-gold-rate-today.html": ("qatar-gold-rate-today", "Qatar gold rate today: Qatar flag, Doha skyline, 24K gold bars and bangles"),
+    "kuwait-gold-rate-today.html": ("kuwait-gold-rate-today", "Kuwait gold rate today: Kuwait flag, Kuwait Towers, 24K gold bars and bangles"),
+    "oman-gold-rate-today.html": ("oman-gold-rate-today", "Oman gold rate today: Oman flag, fort and mosque, 24K gold bars and bangles"),
+    "bahrain-gold-rate-today.html": ("bahrain-gold-rate-today", "Bahrain gold rate today: Bahrain flag, World Trade Center towers, 24K gold bars and bangles"),
 }
 
 
