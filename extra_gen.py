@@ -25,7 +25,8 @@ def _pct(a, b):
     return f"{(a - b) / b * 100:+.1f}%".replace("-", "−")
 
 
-def _page(base, slug, title, desc, updated, nodes, crumb, main, alt=None):
+def _page(base, slug, title, desc, updated, nodes, crumb, main, alt=None, image=None):
+    img_url, img_alt = image or ("og-image.png", "Kerala Gold Rate: today's 22K gold price")
     url = base + slug
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-IN",
@@ -43,7 +44,7 @@ def _page(base, slug, title, desc, updated, nodes, crumb, main, alt=None):
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="theme-color" content="#0E3B2E">',
         '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Kerala Gold Rate">',
         f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(desc)}">',
-        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{base}og-image.png">',
+        f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{base}{img_url}">', f'<meta property="og:image:alt" content="{esc(img_alt)}">',
         '<meta property="og:locale" content="en_IN">', f'<meta property="og:updated_time" content="{esc(updated)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
@@ -796,8 +797,10 @@ ART = {
     "silver": ("Silver", "#232a31", "#66727e", '<g fill="#DDE3E9" stroke="#66727e" stroke-width="2"><path d="M118 78l12-26h44l12 26z"/><path d="M186 78l12-26h44l12 26z"/><path d="M152 50l12-26h44l12 26z"/></g>'),
     "markets": ("Markets", "#08241b", "#1c5c45", '<path d="M70 74l40-18 34 10 46-34 36 14 62-30" fill="none" stroke="#EBCB78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'),
 }
+NEWS_IMG = {"gold": "Kerala gold news: newspaper with fine gold bars and coins",
+            "silver": "Kerala silver news: newspaper with fine silver bars and coins"}
 NEWS_CSS = """<style>.nf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.nf button{font:600 14px/1 inherit;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.nf button[aria-pressed=true]{background:var(--hero);color:var(--hero-ink)}
-.nc{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:12px 0;text-decoration:none;color:var(--text)}.nc[hidden]{display:none}.nc svg{display:block;width:100%;height:110px}.nc div{padding:10px 14px 14px}.nc small{display:block;color:var(--gold);font-weight:700;font-size:12px}.nc b{display:block;margin-top:4px;line-height:1.4}</style>"""
+.nc{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:12px 0;text-decoration:none;color:var(--text)}.nc[hidden]{display:none!important}.nc{display:flex;gap:12px;align-items:flex-start;padding:10px}.nc svg,.nc img{flex:none;width:92px;height:92px;border-radius:10px}.nc div{min-width:0}.nc small{display:block;color:var(--gold);font-weight:700;font-size:12px}.nc b{display:block;margin-top:4px;line-height:1.4}</style>"""
 
 
 def headline_cards(g):
@@ -814,6 +817,8 @@ def headline_cards(g):
         when = pg.dlabel(n["d"][:10], "en") if n.get("d") else ""
         svg = (f'<svg viewBox="0 0 360 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="100" fill="{c1}"/>'
                f'<circle cx="300" cy="8" r="90" fill="{c2}" opacity=".55"/>{art}</svg>')
+        if cat in NEWS_IMG:
+            svg = f'<img src="img/news/kerala-{cat}-news.webp" width="320" height="320" alt="{NEWS_IMG[cat]}" loading="lazy" decoding="async">'
         out.append(f'<a class="nc" data-c="{cat}" href="{esc(u)}" rel="noopener nofollow" target="_blank">{svg}<div><small>{esc(n.get("s", ""))} · {when} · {label}</small><b>{esc(t)}</b></div></a>')
     if not out:
         return ""
@@ -893,7 +898,8 @@ def news(base, rate, date, updated, days, slots, g=None):
 
 <p class="small">These updates are written automatically from the rates saved on this site. They report what the price did, not why. 3% GST and making charges are extra.</p>
 <p class="small">More: <a href="gold-rate-history.html">Gold rate history</a> · <a href="akgsma-gold-rate-today.html">AKGSMA gold rate today</a> · <a href="blog/">Blog: analysis and guides</a></p>"""
-    return _page(base, NEWS_SLUG, title, desc, updated, [], "Gold price news", main)
+    return _page(base, NEWS_SLUG, title, desc, updated, [], "Gold price news", main,
+                 image=("img/news/kerala-gold-news.jpg", NEWS_IMG["gold"]))
 
 
 def all_pages(base, rate, date, updated, days, g):

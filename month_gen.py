@@ -10,7 +10,7 @@ import pages_gen as pg
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MIN_DAYS = 7  # a month page needs at least this many saved days
 
-HEADER = ('<header class="top"><div class="top-in"><a class="brand" href="./"><img src="logo-mark.svg" width="30" height="30" alt="">'
+HEADER = ('<header class="top"><div class="top-in"><a class="brand" href="./"><img src="logo-mark.svg" width="30" height="30" alt="Kerala Gold Rate logo">'
           '<span>Kerala Gold Rate</span></a><nav aria-label="Pages"><a href="./">Home</a><a href="about.html">About</a>'
           '<a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav></div><div class="zari" aria-hidden="true"></div></header>')
 FOOTER = ('<footer><div class="foot-in"><p>Kerala Gold Rate is an independent, free site with no ads. Not financial advice. '

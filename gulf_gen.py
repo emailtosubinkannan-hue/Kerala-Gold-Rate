@@ -106,7 +106,7 @@ def _notify_card(lang, rows, pre=None):
 <div class="gp-n"><div class="gp-chips" role="group" aria-label="{T["h"]}">{chips}</div>
 <div class="gp-act"><button type="button" class="btn gp-go">{T["on"]}</button><button type="button" class="gp-off" hidden>{T["off"]}</button></div>
 <p class="gp-msg" role="status" aria-live="polite"></p><p class="small">{T["note"]}</p></div>
-<div class="gp-a"><img src="/icon-gulf-192.png" width="44" height="44" alt="" class="gp-ic"><button type="button" class="gp-inst">{T["app"]}</button><span class="small gp-ih"></span></div>
+<div class="gp-a"><img src="/icon-gulf-192.png" width="44" height="44" alt="Gulf Gold Rate app icon" class="gp-ic"><button type="button" class="gp-inst">{T["app"]}</button><span class="small gp-ih"></span></div>
 </section>'''
 
 

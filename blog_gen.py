@@ -83,7 +83,7 @@ def posts(rate, date, days, g):
         dict(seo_title="BIS Hallmark and HUID: How to Check Gold in Kerala", slug=SLUG_H, title="BIS Hallmark and HUID on Gold Jewellery: How to Check Before You Buy in Kerala",
              cover="Hallmark and HUID: how to check before you buy", tag="GOLD JEWELLERY", cat="Buying guide", motif="hallmark",
              desc="What the three hallmark marks on gold jewellery mean, how to verify a HUID with the BIS Care app, and what to do if a piece is below its marked purity.",
-             modified=PUBLISHED, alt="Gold badge marked 916, 22 carat, with a six-character HUID tag"),
+             modified=PUBLISHED, alt="How to check BIS hallmark and HUID: a 916 gold mark under a magnifying glass"),
     ]
     nv = _nov(days)
     if nv:
@@ -92,52 +92,52 @@ def posts(rate, date, days, g):
             seo_title="Why the Kerala Gold Rate Fell in November 2026", slug=SLUG_N, title=f"Why the Kerala Gold Rate Fell in November 2026: ₹{_fmt(hi[1])} to ₹{_fmt(lo[1])} per Gram in 20 Days",
             cover="Why the Kerala gold rate fell in November", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=nov,
             desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
-            modified=PUBLISHED, alt="Line chart of the Kerala 22K gold rate in November 2026, from a peak on 5 November to a low on 25 November"))
+            modified=PUBLISHED, alt="Why the Kerala gold rate fell in November 2026: falling red line, gold bars and a calendar"))
     y26 = [(k, v) for k, v in sorted(days.items()) if k[:4] == "2026"]
     if y26:
         out.append(dict(
             seo_title="Gold Rate 2027 in Kerala: What Could Move It", slug=SLUG_27, title="Gold Rate 2027 in Kerala: What Could Move It, and What 2026 Showed",
             cover="Gold rate 2027: what to watch", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=y26,
             desc="What could move the Kerala gold rate in 2027: world gold, the rupee, US interest rates and import duty, with our daily 2026 data. No price prediction.",
-            published=PUB_27, modified=max(date, PUB_27), alt="Line chart of the Kerala 22K gold rate through 2026"))
+            published=PUB_27, modified=max(date, PUB_27), alt="Gold rate 2027 in Kerala: gold bars with dollar and rupee signs and a rising arrow"))
     out.append(dict(
         seo_title="Wedding Gold Budget 2027 in Kerala: 5 to 30 Pavan", slug=SLUG_W, title="Wedding Gold Budget for 2027 in Kerala: What 5 to 30 Pavan Costs, and How to Plan",
         cover="Wedding gold in 2027: plan your budget", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
         desc="The full bill for 5, 10, 20 and 30 pavan with making charge and 3% GST, how many grams your budget buys, and what buying in parts did in 2026.",
-        published=PUB_W, modified=max(date, PUB_W), alt="Stack of gold coins"))
+        published=PUB_W, modified=max(date, PUB_W), alt="Wedding gold budget 2027 in Kerala: a bride in gold jewellery with bangles and a calculator"))
     dec = [(k, v) for k, v in sorted(days.items()) if k[:7] == "2026-12"]
     out.append(dict(
         seo_title="Bank of Japan Rate Hike: Effect on Kerala Gold Rate", slug=SLUG_J, title="Bank of Japan Raises Rates to 1.5%: What It Means for the Kerala Gold Rate",
         cover="Japan rate hike and the Kerala gold rate", tag="GOLD MARKET NEWS", cat="Market news", motif="chart" if len(dec) >= 5 else "coins", series=dec or None,
         desc="The Bank of Japan raised its rate to 1.5% on 18 December 2026. How it can reach the Kerala 22K rate, what UBS forecasts, and what buyers should check.",
-        published=PUB_J, modified=date, alt="Line chart of the Kerala 22K gold rate in December 2026"))
+        published=PUB_J, modified=date, alt="Bank of Japan rate hike and Kerala gold: the Bank of Japan building with yen and rupee signs"))
     out.append(dict(
         seo_title="Selling Old Gold in Kerala: How to Get a Fair Price", slug=SLUG_S, title="Selling Old Gold in Kerala: How to Get a Fair Price (Checklist and Worked Example)",
         cover="Selling old gold in Kerala: get a fair price", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
         desc="Before you sell or exchange old gold jewellery in Kerala: compare with the day's board rate, ask about deductions, get the test result and an itemised bill.",
-        modified=date, alt="Stack of gold coins"))
+        modified=date, alt="Selling old gold in Kerala: old jewellery on a weighing scale with a purchase receipt"))
     out.append(dict(
         seo_title="Making Charge on Gold Jewellery in Kerala: What Is Normal", slug=SLUG_M, title="Making Charge on Gold Jewellery in Kerala: What Is Normal and How to Compare Shops",
         cover="Making charge in Kerala: what is normal", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
         desc="Making charges are quoted as a percentage or per gram. How GST applies, how to convert quotes and compare shops, with worked examples.",
-        published=PUB_M, modified=date, alt="Stack of gold coins"))
+        published=PUB_M, modified=date, alt="Making charges on gold jewellery in Kerala: a goldsmith working on a necklace beside a calculator"))
     if AT26 in days and ONAM26 in days:
         win = [(k, v) for k, v in sorted(days.items()) if "2026-08-14" <= k <= "2026-09-10"]
         out.append(dict(
             seo_title="Gold Rate on Onam and Akshaya Tritiya 2026 in Kerala", slug=SLUG_F, title="Kerala Gold Rate on Onam and Akshaya Tritiya 2026: What Our Daily Data Shows",
             cover="Gold rate on Onam and Akshaya Tritiya 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart" if len(win) >= 5 else "coins", series=win or None,
             desc=f"22K was ₹{pg.inr(days[AT26])} per gram on Akshaya Tritiya (19 Apr 2026) and ₹{pg.inr(days[ONAM26])} on Thiruvonam (26 Aug). The weeks around both, from our saved data.",
-            published=PUB_F, modified=PUB_F, alt="Line chart of the Kerala 22K gold rate from late July to September 2026, around Onam"))
+            published=PUB_F, modified=PUB_F, alt="Onam and Akshaya Tritiya gold rate 2026 in Kerala: pookalam, lamp and gold coins"))
     out.append(dict(
         seo_title="18 Carat Gold Rate in Kerala: Price per Gram and Pavan", slug=SLUG_18, title="18 Carat Gold Rate in Kerala: What You Pay and What You Get",
         cover="18 carat gold rate in Kerala", tag="BUYING GUIDE", cat="Buying guide", motif="coins",
         desc=f"18 carat gold rate in Kerala on {_d(date)}: ₹{pg.inr(rc.gram(rate, 18))} a gram. Compare with 22K, see a sample pavan bill and what to check.",
-        published=PUB_18, modified=max(date, PUB_18), alt="Stack of gold coins"))
+        published=PUB_18, modified=max(date, PUB_18), alt="18 carat gold rate in Kerala: two 18K rings and a 750 gold tag"))
     out.append(dict(
         seo_title="Gold Loan vs Selling Gold in Kerala: Which Is Better?", slug=SLUG_L, title="Gold Loan or Selling Gold in Kerala: Which Suits You? (RBI Rules and Examples)",
         cover="Gold loan or selling gold: which suits you", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
         desc="Gold loan vs selling gold: RBI loan-to-value limits, how lenders value your gold, return and auction rules, interest examples and questions to ask first.",
-        published=PUB_L, modified=PUB_L, alt="Stack of gold coins"))
+        published=PUB_L, modified=PUB_L, alt="Gold loan or selling gold in Kerala: a necklace, a loan form and a bangle held over rupee notes"))
     return out
 
 
@@ -1000,12 +1000,12 @@ def index(base, plist, updated):
     cards = ""
     for i, q in enumerate(first):
         cards += (f'<article class="bcard{" feat" if i == 0 else ""}"><a class="bimg" href="{DIR}{q["slug"]}.html" tabindex="-1" aria-hidden="true">'
-                  f'<img src="img/blog/{q["slug"]}.webp" width="600" height="{round(600 * _size(q["slug"])[1] / _size(q["slug"])[0])}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></a>'
+                  f'<img src="img/blog/{q["slug"]}.webp" width="600" height="{round(600 * _size(q["slug"])[1] / _size(q["slug"])[0])}" alt="{esc(q["alt"])}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></a>'
                   f'<div class="bcard-b"><p class="bmeta">{esc(q["cat"])} · {pg.dlabel(q.get("published", PUBLISHED), "en")}</p>'
                   f'<h2><a href="{DIR}{q["slug"]}.html">{esc(q["title"])}</a></h2><p>{esc(q["desc"])}</p>'
                   f'<a class="bmore" href="{DIR}{q["slug"]}.html">Read the article</a></div></article>')
     main = f"""<p class="crumb"><a href="./">Home</a> › Blog</p>
-<figure class="bcover bhead"><img src="img/blog/blog-header.webp" width="1000" height="534" alt="Kerala Gold Rates Blog" fetchpriority="high" decoding="async"></figure>
+<figure class="bcover bhead"><img src="img/blog/blog-header.webp" width="1000" height="534" alt="Kerala Gold Rates Blog: open book with gold coins and a pen" fetchpriority="high" decoding="async"></figure>
 <h1>Kerala Gold Rate Blog</h1>
 <p class="lead">Rate analysis built from the Kerala gold rates we have saved (every day since 1 December 2025, mid-month rates before that), and plain guides for people who buy, check and sell gold in Kerala.</p>
 <p class="stamp">By <a href="about.html">{AUTHOR}</a></p>

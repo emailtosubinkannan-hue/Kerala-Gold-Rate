@@ -51,7 +51,7 @@ def _page(base, slug, title, desc, updated, nodes, crumb, main):
     nav_names = T["nav"]
     nav = (f'<a href="./">{nav_names[0]}</a><a href="../about.html">{nav_names[1]}</a><a href="../contact.html">{nav_names[2]}</a>'
            f'<a href="../privacy.html">{nav_names[3]}</a><a href="../{slug}" hreflang="en-IN" lang="en-IN">{T["other"]}</a>')
-    header = (f'<header class="top"><div class="top-in"><a class="brand" href="./"><img src="../logo-mark.svg" width="30" height="30" alt="">'
+    header = (f'<header class="top"><div class="top-in"><a class="brand" href="./"><img src="../logo-mark.svg" width="30" height="30" alt="Kerala Gold Rate logo">'
               f'<span>{T["brand"]}</span></a><nav aria-label="Pages">{nav}</nav></div><div class="zari" aria-hidden="true"></div></header>')
     footer = (f'<footer><div class="foot-in"><p>{T["foot"]} <a href="https://www.instagram.com/keralagoldrates.in/" rel="me noopener" '
               f'target="_blank">Instagram</a></p></div></footer>')
