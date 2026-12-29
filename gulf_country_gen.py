@@ -17,6 +17,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TOLA = 11.6638          # grams in one tola
 OZ = 31.1035            # grams in one troy ounce
 
+# Standard VAT per cent used to pre-fill the bill calculator (sources as in vat_en); the visitor can change it
+VAT_PCT = {"AE": 5, "SA": 15, "QA": 0, "KW": 0, "OM": 5, "BH": 10}
+
 # Facts below were read at the source named in "src" (checked December 2026). If a rule changes, edit it here.
 COUNTRIES = [
     dict(code="AE", slug="uae-gold-rate-today.html", en="UAE", ml="യുഎഇ", cur="AED", dec=2, peg=3.6725,
@@ -157,6 +160,35 @@ def _spark(pts, dec, lang="en", cur=""):
     return f'<div class="lc"><div class="lc-wrap">{"".join(out)}<div class="lc-tip" id="wcb" hidden></div></div></div><script>{js}</script>'
 
 
+def _bill(c, lang, kt, inr_per_unit):
+    """Jewellery bill estimate in the country's currency and rupees."""
+    ml = lang == "ml"
+    cur, dec, vat = c["cur"], c["dec"], VAT_PCT[c["code"]]
+    t = (dict(h="ആഭരണ ബിൽ കാൽക്കുലേറ്റർ", sub="തൂക്കവും കാരറ്റും പണിക്കൂലിയും നൽകൂ.", g="തൂക്കം (ഗ്രാം)", k="കാരറ്റ്", mt="പണിക്കൂലി രീതി", pg=f"ഗ്രാമിന് ({cur})", pc="ശതമാനം (%)",
+              mv="പണിക്കൂലി", v="വാറ്റ് (%)", gv="സ്വർണവില", mc="പണിക്കൂലി", va="വാറ്റ്", tot="ആകെ",
+              note="ഏകദേശ കണക്ക്. കല്ലുകളുടെ വിലയും ഓഫറുകളും ഇതിൽ ഇല്ല. കടയുടെ ബിൽ നോക്കി ഉറപ്പാക്കൂ.") if ml else
+         dict(h="Jewellery bill calculator", sub="Enter the weight, karat and the shop's making charge.", g="Weight (g)", k="Karat", mt="Making charge quoted", pg=f"Per gram ({cur})", pc="Percent (%)",
+              mv="Making charge", v="VAT (%)", gv="Gold value", mc="Making charge", va="VAT", tot="Total bill",
+              note="Estimate only. Stones and offers are not included. Check how your shop charges VAT on the invoice."))
+    opts = "".join(f'<option value="{kt[k][0]:.6f}"{" selected" if k == 22 else ""}>{k}K</option>' for k in (24, 22, 21, 18))
+    out = lambda i, label, cls="": f'<div{cls}><span>{label}</span><b id="{i}">–</b></div>'
+    js = ('(function(){var $=function(i){return document.getElementById(i)},C="%s",D=%d,R=%.6f;'
+          'function m(v){return C+" "+v.toLocaleString("en-US",{minimumFractionDigits:D,maximumFractionDigits:D})}'
+          'function c(){var g=Math.max(0,+$("jb-g").value||0),r=+$("jb-k").value,x=Math.max(0,+$("jb-m").value||0),p=Math.max(0,+$("jb-v").value||0),'
+          'gv=g*r,mk=$("jb-t").value==="g"?g*x:gv*x/100,va=(gv+mk)*p/100,t=gv+mk+va;'
+          '$("jb-gv").textContent=m(gv);$("jb-mc").textContent=m(mk);$("jb-va").textContent=m(va);'
+          '$("jb-tot").textContent=m(t)+" ≈ ₹"+Math.round(t*R).toLocaleString("en-IN")}'
+          '["jb-g","jb-k","jb-t","jb-m","jb-v"].forEach(function(i){$(i).addEventListener("input",c)});c()})();') % (cur, dec, inr_per_unit)
+    return (f'<section class="cc" id="jewellery-calc"><h2>{t["h"]}</h2><p class="small">{t["sub"]}</p>\n<div class="cc-f">'
+            f'<label>{t["g"]}<input id="jb-g" type="number" inputmode="decimal" min="0" step="0.1" value="8"></label>'
+            f'<label>{t["k"]}<select id="jb-k">{opts}</select></label>'
+            f'<label>{t["mt"]}<select id="jb-t"><option value="p">{t["pc"]}</option><option value="g">{t["pg"]}</option></select></label>'
+            f'<label>{t["mv"]}<input id="jb-m" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></label>'
+            f'<label>{t["v"]}<input id="jb-v" type="number" inputmode="decimal" min="0" step="0.5" value="{vat}"></label></div>\n'
+            f'<div class="cc-o" aria-live="polite">{out("jb-gv", t["gv"])}{out("jb-mc", t["mc"])}{out("jb-va", t["va"])}{out("jb-tot", t["tot"], ' class="cc-t"')}</div>\n'
+            f'<p class="small">{t["note"]}</p><script>{js}</script></section>')
+
+
 def _build(c, lang, base, rate, date, updated, calc, g, hist):
     ml = lang == "ml"
     code, cur, dec, peg = c["code"], c["cur"], c["dec"], c["peg"]
@@ -183,14 +215,13 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
 
     # ---- rate table: karat x (gram, pavan, tola)
     def cell(v):
-        return (f'<span style="white-space:nowrap">{cur} {_nd(v, dec)}</span><br>'
-                f'<small style="white-space:nowrap">≈ ₹{pg.inr(to_inr(v))}</small>')
+        return (f'<span style="white-space:nowrap">{_nd(v, dec)}</span><br>'
+                f'<small style="white-space:nowrap">₹{pg.inr(to_inr(v))}</small>')
     trs = []
-    for k in (24, 22, 21, 18):
-        v, calc_flag = kt[k]
-        tag = (" <small>(കണക്കാക്കിയത്)</small>" if ml else " <small>(calculated)</small>") if calc_flag else ""
-        trs.append(f"<tr><td><b>{k}K</b>{tag}</td><td>{cell(v)}</td><td>{cell(v * 8)}</td><td>{cell(v * TOLA)}</td></tr>")
-    th = (["കാരറ്റ്", "ഗ്രാമിന്", "പവന് (8 ഗ്രാം)", f"തോല (11.66 ഗ്രാം)"] if ml else ["Karat", "Per gram", "Per pavan (8 g)", "Per tola (11.66 g)"])
+    for label, grams in ((("1 ഗ്രാം", 1), ("1 പവൻ", 8), ("10 ഗ്രാം", 10), ("1 തോല", TOLA)) if ml else (("1 g", 1), ("8 g", 8), ("10 g", 10), ("1 tola", TOLA))):
+        tds = "".join(f"<td>{cell(kt[k][0] * grams)}</td>" for k in (24, 22, 21, 18))
+        trs.append(f'<tr><td style="white-space:nowrap"><b>{label}</b></td>{tds}</tr>')
+    th = ["തൂക്കം" if ml else "Weight"] + [f"{k}K" + ("*" if kt[k][1] else "") for k in (24, 22, 21, 18)]
     t_rates = eg._table(trs, th, "sm m")
 
     # ---- the country's own saved shop-rate record
@@ -259,7 +290,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
                  f"സ്വർണവില മാത്രം നോക്കിയാൽ ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവ്' if cheaper else 'കൂടുതൽ'}.")
         rk1, rk2 = f"{nm} 22K ഗ്രാമിന്", "കേരളം 22K ഗ്രാമിന്"
         hero_note = "സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, തീരുവ എന്നിവ അധികമാണ്."
-        h_rates, n_rates = f"{nm}: കാരറ്റ് അനുസരിച്ച് ഇന്നത്തെ വില", (f"ജ്വല്ലറി നിരക്ക് ({esc(gd)}); ₹ കണക്ക് ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ. "
+        h_rates, n_rates = f"{nm}: കാരറ്റ് അനുസരിച്ച് ഇന്നത്തെ വില", (f"തുക {cur}-ൽ, താഴെ രൂപയിൽ. * = കണക്കാക്കിയത്. 1 തോല = 11.66 ഗ്രാം. ജ്വല്ലറി നിരക്ക് ({esc(gd)}); ₹ കണക്ക് ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ. "
                                                                   "21K, 18K എന്നിവ 24K നിരക്കിൽ നിന്ന് കണക്കാക്കിയതാണ്. പണിക്കൂലിയും നികുതിയും ഉൾപ്പെടുന്നില്ല.")
         h_kerala = f"{nm} vs കേരളം"
         kerala_txt = (f"{gd}-ന് {locx} 22K ഗ്രാമിന് {t22} ആണ്, ഏകദേശം ₹{pg.inr(inr22)}. {kd}-ലെ കേരള നിരക്ക് ഗ്രാമിന് ₹{pg.inr(rate)}. "
@@ -275,6 +306,8 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
             (f"{loc} ഇന്ന് സ്വർണവില എത്രയാണ്?", f"{gd}-ന് 24K ഗ്രാമിന് {t24}, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}."),
             (f"{nm} സ്വർണവില ഇന്ത്യൻ രൂപയിൽ എത്രയാണ്?", f"22K ഗ്രാമിന് ഏകദേശം ₹{pg.inr(inr22)}, പവന് (8 ഗ്രാം) ഏകദേശം ₹{pg.inr(inr22 * 8)} (ഒരു ഡോളറിന് ₹{usd:.2f} എന്ന നിരക്കിൽ)."),
             (f"{loc} സ്വർണം കേരളത്തേക്കാൾ വിലകുറവാണോ?", f"{gd}-ന് 22K പവന് ഏകദേശം ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'കുറവാണ്' if cheaper else 'കൂടുതലാണ്'}. ഇത് സ്വർണത്തിന്റെ വില മാത്രമാണ്; നികുതി, പണിക്കൂലി, കസ്റ്റംസ് എന്നിവ കൂടി നോക്കണം."),
+            (f"{loc} 24K സ്വർണം ഒരു ഗ്രാമിന് എത്രയാണ്?", f"{gd}-ന് 24K ഗ്രാമിന് {t24}, ഏകദേശം ₹{pg.inr(to_inr(l24))}."),
+            (f"{loc} 10 ഗ്രാം 22K സ്വർണത്തിന് എത്ര?", f"{gd}-ന് {cur} {_nd(l22 * 10, dec)}, ഏകദേശം ₹{pg.inr(inr22 * 10)}. പണിക്കൂലിയും നികുതിയും പുറമേ."),
             (f"{loc} ഒരു തോല സ്വർണത്തിന് എത്ര?", f"22K ഒരു തോല (11.66 ഗ്രാം) {cur} {_nd(l22 * TOLA, dec)}, 24K {cur} {_nd(l24 * TOLA, dec)}."),
         ]
         crumb = f"{nm} സ്വർണവില"
@@ -300,7 +333,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
                  f"about ₹{pg.inr(abs(diff8))} ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'}.")
         rk1, rk2 = f"{nm} 22K per gram", "Kerala 22K per gram"
         hero_note = "Gold value only. Making charges, VAT, GST and duties are extra."
-        h_rates, n_rates = f"{nm} gold rate by karat, today", (f"Shop rates ({esc(gd)}); rupee amounts at ₹{usd:.2f} to the US dollar. 21K and 18K are worked out from the 24K rate"
+        h_rates, n_rates = f"{nm} gold rate by karat, today", (f"Amounts in {cur}, rupees below. * means calculated. 8 g is 1 pavan; 1 tola = 11.66 g. Shop rates ({esc(gd)}); rupee amounts at ₹{usd:.2f} to the US dollar. 21K and 18K are worked out from the 24K rate"
                                                                   f"{', and 22K from the 24K rate' if kt[22][1] else ''}. Making charges and taxes are not included.")
         h_kerala = f"{nm} against Kerala"
         kerala_txt = (f"On {gd}, 22K gold in {nm} is {t22} per gram, about ₹{pg.inr(inr22)}. Kerala's rate on {kd} is ₹{pg.inr(rate)} per gram. "
@@ -316,6 +349,8 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
             (f"What is the gold rate in {nm} today?", f"On {gd}: 24K {t24} per gram, 22K {t22}, 21K {cur} {_nd(kt[21][0], dec)}, 18K {cur} {_nd(kt[18][0], dec)}. 21K and 18K are worked out from the 24K rate."),
             (f"What is the {nm} gold rate in Indian rupees?", f"22K is about ₹{pg.inr(inr22)} per gram and ₹{pg.inr(inr22 * 8)} per pavan (8 g), at ₹{usd:.2f} to the US dollar. 24K is about ₹{pg.inr(to_inr(l24))} per gram."),
             (f"Is gold cheaper in {nm} than in Kerala?", f"On {gd} the 22K rate in {nm} is about ₹{pg.inr(abs(diff8))} per pavan ({pct:.1f}%) {'cheaper' if cheaper else 'costlier'} than Kerala's. That compares the gold only; making charges, taxes and Indian customs duty on gold brought home change the real cost."),
+            (f"What is the 24K gold price per gram in {'Dubai' if code == 'AE' else nm} today?", f"On {gd} the reference shop rate is {t24} per gram, about ₹{pg.inr(to_inr(l24))}." + (" It is one rate for the UAE; Dubai shops add their own making charge." if code == 'AE' else "")),
+            (f"How much is 10 grams of 22K gold in {nm}?", f"On {gd}: {cur} {_nd(l22 * 10, dec)}, about ₹{pg.inr(inr22 * 10)}, before making charge and tax."),
             (f"How much is one tola of gold in {nm}?", f"One tola is 11.66 g. In {nm}, 22K is {cur} {_nd(l22 * TOLA, dec)} per tola and 24K is {cur} {_nd(l24 * TOLA, dec)}."),
             (f"Is there VAT on gold in {nm}?", vat),
         ]
@@ -342,6 +377,7 @@ def _build(c, lang, base, rate, date, updated, calc, g, hist):
     main = (f"{crumb_home}\n"
             f"<h2>{h_rates}</h2>{t_rates}<p class=\"small\">{n_rates}</p>\n"
             f"{gg._compare_card(lang, calc['rows'], rate, usd, fk, gd, pre=cur)}\n"
+            f"{_bill(c, lang, kt, to_inr(1))}\n"
             f"{cta}\n"
             f"<h2>{h_kerala}</h2><p>{esc(kerala_txt)}</p>\n"
             f"{gg._notify_card(lang, calc['rows'], pre=code)}\n"
