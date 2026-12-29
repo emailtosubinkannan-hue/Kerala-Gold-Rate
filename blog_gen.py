@@ -147,7 +147,7 @@ COVER_SIZE = {
     "hallmark-huid-gold-jewellery-kerala": (1018, 678), "gold-loan-vs-selling-gold-kerala": (1200, 675),
     "making-charge-gold-jewellery-kerala": (1018, 670), "gold-rate-2027-kerala-what-to-watch": (1018, 676),
     "why-kerala-gold-rate-fell-november-2026": (1018, 678), "gold-rate-onam-akshaya-tritiya-2026-kerala": (1018, 670),
-    "selling-old-gold-kerala-fair-price": (1012, 678), "wedding-gold-budget-2027-kerala": (1018, 676),
+    "selling-old-gold-kerala-fair-price": (1012, 678), "wedding-gold-budget-2027-kerala": (1200, 675),
 }
 
 
