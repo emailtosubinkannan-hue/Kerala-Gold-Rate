@@ -24,6 +24,7 @@ import history_gen
 import month_gen
 import month_ml_gen
 import linkboost
+import covers
 import pagefx
 import blog_gen
 import extra_gen
@@ -613,11 +614,11 @@ def refresh(data=None):
     for rel, content in pages_gen.all_pages(base, rate, date, updated, data.get("days", {})).items():
         full = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
-        changed |= write_if_changed(full, linkboost.block(rel, content))
+        changed |= write_if_changed(full, covers.apply(rel, linkboost.block(rel, content)))
     changed |= write_if_changed(os.path.join(ROOT, history_gen.SLUG), history_gen.build(base, rate, date, updated, data.get("days", {})))
     changed |= write_if_changed(os.path.join(ROOT, history_gen.CSV), history_gen.csv(data.get("days", {})))
     for rel, content in month_gen.all_pages(base, rate, date, updated, data.get("days", {})).items():
-        changed |= write_if_changed(os.path.join(ROOT, rel), linkboost.block(rel, content))
+        changed |= write_if_changed(os.path.join(ROOT, rel), covers.apply(rel, linkboost.block(rel, content)))
     try:
         with open(os.path.join(ROOT, "global.json"), encoding="utf-8") as f:
             gdata = json.load(f)
@@ -633,7 +634,7 @@ def refresh(data=None):
     extra.update(gulf_gen.all_pages(base, rate, date, updated, gdata))
     extra.update(gulf_country_gen.all_pages(base, rate, date, updated, gdata))
     for rel, content in extra.items():
-        changed |= write_if_changed(os.path.join(ROOT, rel), linkboost.block(rel, content))
+        changed |= write_if_changed(os.path.join(ROOT, rel), covers.apply(rel, linkboost.block(rel, content)))
     os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
     for rel, content in blog_gen.all_pages(base, rate, date, updated, data.get("days", {}), gdata).items():
         changed |= write_if_changed(os.path.join(ROOT, rel), content)
