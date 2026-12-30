@@ -21,6 +21,13 @@ PAGES = {
     "kuwait-gold-rate-today.html": ("kuwait-gold-rate-today", "Kuwait gold rate today: Kuwait flag, Kuwait Towers, 24K gold bars and bangles"),
     "oman-gold-rate-today.html": ("oman-gold-rate-today", "Oman gold rate today: Oman flag, fort and mosque, 24K gold bars and bangles"),
     "bahrain-gold-rate-today.html": ("bahrain-gold-rate-today", "Bahrain gold rate today: Bahrain flag, World Trade Center towers, 24K gold bars and bangles"),
+    "guide-festival-wedding-demand-kerala-gold-rate.html": ("festival-wedding-gold-demand", "Festival and wedding gold demand: a woman in a Kerala saree with gold bangles, a lamp, a couple and a rising chart"),
+    "guide-world-gold-price-to-kerala-rate.html": ("world-gold-price-to-kerala-rate", "World gold price to Kerala rate: gold bars and a globe, then currency conversion, import costs and taxes"),
+    "guide-gold-jewellery-price-calculation-kerala.html": ("gold-jewellery-price-calculation", "How gold jewellery price is calculated: gold price, making charges, wastage and GST beside bangles"),
+    "guide-how-kerala-gold-rate-is-decided.html": ("how-kerala-gold-rate-is-decided", "How the Kerala gold rate is decided: world price, rupee exchange rate, local demand and import taxes"),
+    "gold-guides.html": ("kerala-gold-buying-guides", "Kerala gold buying guides: a woman in a Kerala saree checking a gold necklace by the backwaters"),
+    "guide-22k-916-vs-24k-vs-18k-gold-kerala.html": ("22k-916-vs-24k-vs-18k-gold", "22K (916) vs 24K vs 18K gold: three marked gold bars"),
+    "guide-who-controls-gold-price-buyers-sellers.html": ("who-controls-the-gold-price", "Who controls the gold price: global markets, central banks, bullion traders and government policies"),
 }
 
 
