@@ -25,6 +25,7 @@ import month_gen
 import month_ml_gen
 import linkboost
 import covers
+import fxcard
 import pagefx
 import blog_gen
 import extra_gen
@@ -606,6 +607,7 @@ def refresh(data=None):
     text = swap(text, "DISTRICTS", pages_gen.districts_grid("bi"))
     text = swap(text, "GUIDES", guides_nav("bi"))
     text = ssr_hero(text, rate)
+    text = fxcard.apply(text, int(round(rate)))
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
     if mltext:

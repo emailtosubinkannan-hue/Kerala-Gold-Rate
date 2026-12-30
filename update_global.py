@@ -86,6 +86,24 @@ def from_frankfurter(start, end):
     raise last
 
 
+def fetch_fx_units(start, end, diag):
+    """Units of each currency per US$ for the home page converter. The other Gulf currencies are pegged."""
+    out = {}
+    try:
+        data = json.loads(get("https://api.frankfurter.dev/v1/latest?base=USD&symbols=GBP,EUR,SGD,AUD,CAD"))
+        out = {k: float(v) for k, v in data["rates"].items() if 0.3 < float(v) < 3}
+    except Exception as exc:
+        diag.append("fx failed (%s)" % str(exc)[:60])
+    try:
+        series = from_yahoo("KWD=X")
+        kwd = float(series[max(series)])
+        if 0.28 < kwd < 0.34:
+            out["KWD"] = round(kwd, 4)
+    except Exception as exc:
+        diag.append("KWD failed (%s)" % str(exc)[:60])
+    return out
+
+
 def from_goldapi_spot():
     data = json.loads(get("https://api.gold-api.com/price/XAU"))
     return {d_str(datetime.now(TZ)): float(data["price"])}
@@ -331,13 +349,17 @@ def main():
     if gulf:
         new["gulf"] = {"date": d_str(now), "src": "GoodReturns", "r": gulf}
         save_gulf_history(d_str(now), gulf)
+    rates = fetch_fx_units(start, end, diag)
+    if rates:
+        new["fx"] = {"date": d_str(now), "r": {**((old.get("fx") or {}).get("r") or {}), **rates}}
+        sources["fx"] = "ECB via Frankfurter; KWD from Yahoo"
     new["sources"] = sources
     new["diag"] = diag
     for line in diag:
         print(line)
 
     same = all(json.dumps(new.get(k), sort_keys=True) == json.dumps(old.get(k), sort_keys=True)
-               for k in ("gold", "usdinr", "news", "cards", "themes", "gulf", "sources", "diag"))
+               for k in ("gold", "usdinr", "news", "cards", "themes", "gulf", "sources", "diag")) and (old.get("fx") or {}).get("r") == (new.get("fx") or {}).get("r")
     new["checked"] = now.isoformat(timespec="minutes")
     if same and old.get("checked"):
         # nothing new: remember the check time only when the diagnostics changed anyway
