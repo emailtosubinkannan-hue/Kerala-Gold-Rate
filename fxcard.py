@@ -97,12 +97,13 @@ def block(rate):
     return (
         '<section class="fxs" aria-labelledby="fx-t"><div class="card">\n'
         f'<h2 id="fx-t" class="sub-h fxh">{bi("Kerala gold rate in your currency", "കേരള സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ")}</h2>\n'
-        f'<select id="fxsel" aria-label="Choose country or currency">{"".join(opts)}</select>\n'
+        f'<select id="fxsel" aria-label="Choose country or currency"><option value="" data-en="Choose your country" data-ml="രാജ്യം തിരഞ്ഞെടുക്കൂ">Choose your country</option>{"".join(opts)}</select>\n'
+        '<div id="fxbody" hidden>\n'
         f'<div class="fxg">{tile("22K (916)", 0)}{tile("24K", 2)}</div>\n'
         f'<p class="fxn">{bi("Converted from the Kerala board rate. Shop prices abroad differ; making charge and tax are extra.", "കേരള ബോർഡ് നിരക്ക് മറ്റു കറൻസിയിലാക്കിയതാണ്. വിദേശത്തെ കടകളിലെ വില വ്യത്യസ്തമാണ്; പണിക്കൂലിയും നികുതിയും പുറമെ.")}</p>\n'
         + shop +
         f'<p class="fxn" id="fxl"><a id="fxa" href="uae-gold-rate-today.html">{bi("See the <span class=fxe>UAE</span> shop rate", "<span class=fxm>യുഎഇ</span> കടകളിലെ നിരക്ക് കാണുക")}</a></p>\n'
-        f'<script type="application/json" id="fxd">{json.dumps(rows, ensure_ascii=False)}</script>\n'
+        f'</div>\n<script type="application/json" id="fxd">{json.dumps(rows, ensure_ascii=False)}</script>\n'
         "<script>(function(){var s=document.getElementById('fxsel'),d=JSON.parse(document.getElementById('fxd').textContent),h=document.documentElement;"
         "function names(){var k=h.lang==='ml'?'data-ml':'data-en';[].forEach.call(s.options,function(o){o.textContent=o.getAttribute(k)})}"
         "var anim=window.requestAnimationFrame&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);"
@@ -110,13 +111,13 @@ def block(rate):
         "if(!anim||a===b){e.textContent=to;return}"
         "function step(t){t0=t0||t;var p=Math.min((t-t0)/700,1),v=a+(b-a)*(1-Math.pow(1-p,3));e.textContent=p<1?v.toLocaleString(e.id.slice(-1)==='r'||e.id.slice(-1)==='v'?'en-IN':'en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):to;if(p<1)e._r=requestAnimationFrame(step)}"
         "e._r=requestAnimationFrame(step);e._t=setTimeout(function(){e.textContent=to},900)}"
-        "function show(c){var r=d[c];if(!r)return;s.value=c;for(var i=0;i<4;i++)roll(document.getElementById('fx'+i),r[i]);"
+        "function show(c){var r=d[c];document.getElementById('fxbody').hidden=!r;if(!r)return;for(var i=0;i<4;i++)roll(document.getElementById('fx'+i),r[i]);"
         "[].forEach.call(document.querySelectorAll('.fxc'),function(e){e.textContent=c});var l=document.getElementById('fxl');l.hidden=!r[4];var x=r[7];document.getElementById('fxshop').hidden=!x;[].forEach.call(document.querySelectorAll('.fxg1'),function(e){e.hidden=!r[4]});[].forEach.call(document.querySelectorAll('.fxw1'),function(e){e.hidden=!!r[4]});"
         "if(x){for(var k=0;k<4;k++){var o=k*4,p='fs'+k;roll(document.getElementById(p+'l'),x[o]);roll(document.getElementById(p+'r'),x[o+1]);roll(document.getElementById(p+'v'),x[o+2]);document.getElementById(p+'d').className='fxd '+(x[o+3]?'less':'more')}}"
         "if(r[4]){document.getElementById('fxa').href=r[4]+'-gold-rate-today.html';[].forEach.call(document.querySelectorAll('.fxe'),function(e){e.textContent=r[5]});[].forEach.call(document.querySelectorAll('.fxm'),function(e){e.textContent=r[6]})}}"
-        "s.onchange=function(){show(s.value);try{localStorage.setItem('kgr_cur',s.value)}catch(e){}};names();"
+        "s.onchange=function(){show(s.value)};names();"
         "new MutationObserver(names).observe(h,{attributes:true,attributeFilter:['lang']});"
-        "try{show(localStorage.getItem('kgr_cur')||'AED')}catch(e){}})()</script>\n"
+        "s.value=''})()</script>\n"
         "</div></section>"
     )
 
