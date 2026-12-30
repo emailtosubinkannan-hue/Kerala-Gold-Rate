@@ -2,6 +2,9 @@
 import json
 import re
 
+import pages_gen as pg
+from gulf_country_gen import _karats
+
 # code, flag, English, Malayalam, units per US dollar when no live figure (official pegs; others ECB 29 Dec 2026), decimals, Gulf page
 CUR = [
     ("AED", "🇦🇪", "UAE Dirham", "യുഎഇ ദിർഹം", 3.6725, 2, ("uae", "UAE", "യുഎഇ")),
@@ -23,6 +26,26 @@ def bi(en, ml):
     return f'<span class="bi"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></span>'
 
 
+# Gulf currency -> (country code in the shop rate feed, official peg used on that country's page)
+GULF = {"AED": "AE", "SAR": "SA", "QAR": "QA", "KWD": "KW", "OMR": "OM", "BHD": "BH"}
+
+
+def _shop(code, rate, r24, inr, shops):
+    """[local, rupees, difference, cheaper] for 1 g then 8 g, for 22K and 24K, worked out as on the Gulf pages."""
+    p = shops.get(GULF.get(code))
+    if not p:
+        return None
+    _, _, _, _, peg, dec, _ = next(c for c in CUR if c[0] == code)
+    kt, out = _karats(p), []
+    for k, kerala in ((22, rate), (24, r24)):
+        loc = kt[k][0]
+        rup = loc * inr / peg
+        for w in (1, 8):
+            diff = (kerala - rup) * w
+            out += [f"{loc * w:,.{dec}f}", pg.inr(rup * w), pg.inr(abs(diff)), 1 if diff >= 0 else 0]
+    return out
+
+
 def block(rate):
     with open("global.json", encoding="utf-8") as f:
         g = json.load(f)
@@ -30,10 +53,12 @@ def block(rate):
     live = (g.get("fx") or {}).get("r") or {}
     r24 = int(rate * 24 / 22 + 0.5)
     opts, rows = [], {}
+    gulf_feed = g.get("gulf") or {}
+    shops, sdate = gulf_feed.get("r") or {}, gulf_feed.get("date")
     for code, flag, en, ml, fallback, dec, gulf in CUR:
         per = live.get(code, fallback)
         v = [f"{x / inr * per:,.{dec}f}" for x in (rate, rate * 8, r24, r24 * 8)]
-        rows[code] = v + ([gulf[0], gulf[1], gulf[2]] if gulf else [])
+        rows[code] = v + ([gulf[0], gulf[1], gulf[2]] if gulf else ["", "", ""]) + [_shop(code, rate, r24, inr, shops)]
         opts.append(f'<option value="{code}" data-en="{flag} {code} · {en}" data-ml="{flag} {ml}">{flag} {code} · {en}</option>')
     a = rows["AED"]
 
@@ -41,12 +66,33 @@ def block(rate):
         return (f'<div class="fxt"><small>{k}</small><b><i class="fxc">AED</i> <span id="fx{i}">{a[i]}</span></b><small>{bi("per gram", "ഒരു ഗ്രാം")}</small>'
                 f'<em><i class="fxc">AED</i> <span id="fx{i + 1}">{a[i + 1]}</span></em><small>{bi("1 pavan (8 g)", "1 പവൻ (8 ഗ്രാം)")}</small></div>')
 
+    first = a[7] or ["—", "—", "—", 1] * 4
+
+    def stile(k, n):
+        def part(j, unit):
+            x = first[n * 8 + j * 4:n * 8 + j * 4 + 4]
+            i = f"fs{n * 2 + j}"
+            return (f'<b class="fxp{j}"><i class="fxc">AED</i> <span id="{i}l">{x[0]}</span></b><strong>= ₹<span id="{i}r">{x[1]}</span></strong><small>{unit}</small>'
+                    f'<span class="fxd {"less" if x[3] else "more"}" id="{i}d">₹<span id="{i}v">{x[2]}</span> '
+                    f'<span class="fxlo">{bi("less than Kerala", "കേരളത്തേക്കാൾ കുറവ്")}</span><span class="fxhi">{bi("more than Kerala", "കേരളത്തേക്കാൾ കൂടുതൽ")}</span></span>')
+
+        return f'<div class="fxt"><small>{k}</small>{part(0, bi("per gram", "ഒരു ഗ്രാം"))}{part(1, bi("1 pavan (8 g)", "1 പവൻ (8 ഗ്രാം)"))}</div>'
+
+    when = pg.dlabel(sdate, "en") if sdate else ""
+    when_ml = pg.dlabel(sdate, "ml") if sdate else ""
+    shop = ('<div id="fxshop">'
+            f'<p class="fxh2">{bi("Shop rate in <span class=fxe>UAE</span> in rupees", "<span class=fxm>യുഎഇ</span> കടകളിലെ നിരക്ക് രൂപയിൽ")}</p>'
+            f'<div class="fxg">{stile("22K (916)", 0)}{stile("24K", 1)}</div>'
+            f'<p class="fxn">{bi(f"Gulf shop rate: {when} (GoodReturns). VAT, making charge and import duty are extra.", f"ഗൾഫ് കടകളിലെ നിരക്ക്: {when_ml} (GoodReturns). വാറ്റ്, പണിക്കൂലി, ഇറക്കുമതി തീരുവ എന്നിവ പുറമെ.")}</p></div>\n'
+            f'<p class="fxn" id="fxno" hidden>{bi("We do not list a shop rate for this country, so no difference is shown.", "ഈ രാജ്യത്തെ കടകളിലെ നിരക്ക് ഇവിടെയില്ല; അതിനാൽ വ്യത്യാസം കാണിക്കുന്നില്ല.")}</p>\n')
+
     return (
         '<section class="fxs" aria-labelledby="fx-t"><div class="card">\n'
         f'<h2 id="fx-t" class="sub-h fxh">{bi("Kerala gold rate in your currency", "കേരള സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ")}</h2>\n'
         f'<select id="fxsel" aria-label="Choose country or currency">{"".join(opts)}</select>\n'
         f'<div class="fxg">{tile("22K (916)", 0)}{tile("24K", 2)}</div>\n'
         f'<p class="fxn">{bi("Converted from the Kerala board rate. Shop prices abroad differ; making charge and tax are extra.", "കേരള ബോർഡ് നിരക്ക് മറ്റു കറൻസിയിലാക്കിയതാണ്. വിദേശത്തെ കടകളിലെ വില വ്യത്യസ്തമാണ്; പണിക്കൂലിയും നികുതിയും പുറമെ.")}</p>\n'
+        + shop +
         f'<p class="fxn" id="fxl"><a id="fxa" href="uae-gold-rate-today.html">{bi("See the <span class=fxe>UAE</span> shop rate", "<span class=fxm>യുഎഇ</span> കടകളിലെ നിരക്ക് കാണുക")}</a></p>\n'
         f'<script type="application/json" id="fxd">{json.dumps(rows, ensure_ascii=False)}</script>\n'
         "<script>(function(){var s=document.getElementById('fxsel'),d=JSON.parse(document.getElementById('fxd').textContent),h=document.documentElement;"
@@ -54,11 +100,12 @@ def block(rate):
         "var anim=window.requestAnimationFrame&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);"
         "function roll(e,to){cancelAnimationFrame(e._r);clearTimeout(e._t);var a=parseFloat(e.textContent.replace(/,/g,''))||0,b=parseFloat(to.replace(/,/g,'')),n=(to.split('.')[1]||'').length,t0;"
         "if(!anim||a===b){e.textContent=to;return}"
-        "function step(t){t0=t0||t;var p=Math.min((t-t0)/700,1),v=a+(b-a)*(1-Math.pow(1-p,3));e.textContent=p<1?v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):to;if(p<1)e._r=requestAnimationFrame(step)}"
+        "function step(t){t0=t0||t;var p=Math.min((t-t0)/700,1),v=a+(b-a)*(1-Math.pow(1-p,3));e.textContent=p<1?v.toLocaleString(e.id.slice(-1)==='r'||e.id.slice(-1)==='v'?'en-IN':'en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):to;if(p<1)e._r=requestAnimationFrame(step)}"
         "e._r=requestAnimationFrame(step);e._t=setTimeout(function(){e.textContent=to},900)}"
         "function show(c){var r=d[c];if(!r)return;s.value=c;for(var i=0;i<4;i++)roll(document.getElementById('fx'+i),r[i]);"
-        "[].forEach.call(document.querySelectorAll('.fxc'),function(e){e.textContent=c});var l=document.getElementById('fxl');l.hidden=!r[4];"
-        "if(r[4]){document.getElementById('fxa').href=r[4]+'-gold-rate-today.html';l.querySelector('.fxe').textContent=r[5];l.querySelector('.fxm').textContent=r[6]}}"
+        "[].forEach.call(document.querySelectorAll('.fxc'),function(e){e.textContent=c});var l=document.getElementById('fxl');l.hidden=!r[4];var x=r[7];document.getElementById('fxshop').hidden=!x;document.getElementById('fxno').hidden=!!x;"
+        "if(x){for(var k=0;k<4;k++){var o=k*4,p='fs'+k;roll(document.getElementById(p+'l'),x[o]);roll(document.getElementById(p+'r'),x[o+1]);roll(document.getElementById(p+'v'),x[o+2]);document.getElementById(p+'d').className='fxd '+(x[o+3]?'less':'more')}}"
+        "if(r[4]){document.getElementById('fxa').href=r[4]+'-gold-rate-today.html';[].forEach.call(document.querySelectorAll('.fxe'),function(e){e.textContent=r[5]});[].forEach.call(document.querySelectorAll('.fxm'),function(e){e.textContent=r[6]})}}"
         "s.onchange=function(){show(s.value);try{localStorage.setItem('kgr_cur',s.value)}catch(e){}};names();"
         "new MutationObserver(names).observe(h,{attributes:true,attributeFilter:['lang']});"
         "try{show(localStorage.getItem('kgr_cur')||'AED')}catch(e){}})()</script>\n"
