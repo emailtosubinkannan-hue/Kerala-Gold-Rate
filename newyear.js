@@ -37,44 +37,80 @@
   c.className = 'ny-fw';
   c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
-  var W, H, P = [], next = 0, last = 0, start = 0;
-  var COL = ['#FFD23F', '#FF4FA3', '#22D3EE', '#7CFF6B', '#A66BFF', '#FF7A2F', '#FF4444'];
+  var W, H, next = 0, last = 0, start = 0;
+  /* each rocket climbs from the bottom, bursts, and its sparks slow down, droop and crackle out, like the real thing */
+  var HUE = [45, 12, 335, 275, 195, 120, 32], R = [], F = [], quiet = true;
   function size() { var r = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }
   size();
   addEventListener('resize', size);
-  function pick() { return COL[Math.random() * COL.length | 0]; }
-  function burst() {
-    var big = Math.random() < 0.5, cx = W * (0.1 + Math.random() * 0.8), cy = H * (0.08 + Math.random() * 0.45);
-    var n = big ? 70 : 36, reach = Math.min(W, 700) * (big ? 0.55 : 0.3), col = pick(), col2 = pick();
-    for (var i = 0; i < n; i++) {
-      var a = i / n * 6.283 + Math.random() * 0.08, inner = i % 3 === 0, v = reach * (inner ? 0.55 : 1) * (0.85 + Math.random() * 0.3);
-      P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 1.1 + Math.random() * 0.7, c: inner ? col2 : col, r: big ? 3.4 : 2.4 });
-    }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function hue() { return HUE[Math.random() * HUE.length | 0]; }
+  function launch() {
+    var x0 = W * rnd(0.12, 0.88), top = H * rnd(0.1, 0.42), g = 420, vy = -Math.sqrt(2 * g * (H - top));
+    R.push({ x: x0, y: H + 4, vx: rnd(-30, 30), vy: vy, g: g, h: hue() });
   }
+  function explode(k) {
+    var type = Math.random(), willow = type < 0.2, ring = type > 0.85, big = willow || Math.random() < 0.6;
+    var n = (big ? 130 : 75) * (W < 500 ? 0.75 : 1) | 0, sp = Math.min(W, 750) * (big ? 0.95 : 0.65), h2 = Math.random() < 0.4 ? hue() : k.h;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283, v = ring ? sp * rnd(0.92, 1) : sp * Math.sqrt(1 - Math.pow(rnd(-1, 1), 2)) * rnd(0.8, 1.05);
+      F.push({ x: k.x, y: k.y, px: k.x, py: k.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0,
+        life: willow ? rnd(1.8, 2.8) : rnd(1, 1.9), drag: willow ? 0.16 : 0.07, g: willow ? 75 : 60,
+        h: willow ? 42 : (i % 3 ? k.h : h2), tw: Math.random() < (willow ? 0.6 : 0.3), w: big ? rnd(1.6, 2.4) : rnd(1.2, 1.8) });
+    }
+    F.push({ flash: true, x: k.x, y: k.y, t: 0, life: 0.16, r: big ? 42 : 28, h: k.h });
+  }
+  function line(x1, y1, x2, y2, col, w) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); }
   function frame(t) {
     var dt = Math.min((t - (last || t)) / 1000, 0.05);
     last = t;
     if (!start) start = t;
-    /* a lively first few seconds, then an occasional burst so reading is not disturbed */
+    /* a lively first few seconds, then now and again so reading is not disturbed */
     if (t >= next) {
-      burst();
-      next = t + (t - start < 10000 ? 500 : 3500);
+      launch();
+      next = t + (t - start < 12000 ? rnd(350, 800) : rnd(2500, 4500));
       if (!today()) { c.remove(); bar.remove(); return; }
     }
-    x.clearRect(0, 0, W, H);
-    P = P.filter(function (p) { return (p.t += dt) < p.life; });
+    if (!R.length && !F.length) {
+      if (!quiet) { x.clearRect(0, 0, W, H); quiet = true; }
+      requestAnimationFrame(frame); return;
+    }
+    quiet = false;
+    /* fade what is already drawn instead of wiping it: this leaves the light trails */
+    x.globalCompositeOperation = 'destination-out';
+    x.fillStyle = 'rgba(0,0,0,' + (1 - Math.pow(0.0004, dt)) + ')';
+    x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter';
     x.lineCap = 'round';
-    P.forEach(function (p) {
-      var drag = Math.pow(0.12, dt);
-      p.vy += 55 * dt; p.vx *= drag; p.vy *= drag; p.x += p.vx * dt; p.y += p.vy * dt;
-      var f = 1 - p.t / p.life;
-      x.globalAlpha = Math.min(1, f * 1.6);
-      x.strokeStyle = x.fillStyle = p.c;
-      x.lineWidth = p.r * f + 0.6;
-      x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 0.09, p.y - p.vy * 0.09); x.stroke();
-      x.beginPath(); x.arc(p.x, p.y, p.r * (0.45 + 0.55 * f), 0, 6.283); x.fill();
+    R = R.filter(function (k) {
+      var ox = k.x, oy = k.y;
+      k.vy += k.g * dt; k.x += k.vx * dt; k.y += k.vy * dt;
+      line(ox, oy, k.x, k.y, 'hsl(40,100%,72%)', 2.4);
+      if (Math.random() < 0.7) line(k.x, k.y + 6, k.x + rnd(-3, 3), k.y + rnd(9, 18), 'hsla(35,100%,65%,.7)', 1);
+      if (k.vy >= -60) { explode(k); return false; }
+      return true;
     });
-    x.globalAlpha = 1;
+    F = F.filter(function (p) {
+      p.t += dt;
+      if (p.t >= p.life) return false;
+      var q = p.t / p.life;
+      if (p.flash) {
+        var gr = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        gr.addColorStop(0, 'hsla(' + p.h + ',100%,92%,' + (0.45 * (1 - q)) + ')'); gr.addColorStop(1, 'hsla(' + p.h + ',100%,60%,0)');
+        x.fillStyle = gr; x.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        return true;
+      }
+      p.px = p.x; p.py = p.y;
+      var d = Math.pow(p.drag, dt);
+      p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.tw && q > 0.55 && Math.random() < 0.45) return true;           /* crackle */
+      var light = q < 0.12 ? 92 : 68 - q * 18, alpha = q < 0.6 ? 1 : (1 - q) / 0.4;
+      var col = 'hsla(' + p.h + ',100%,' + light + '%,' + alpha + ')';
+      line(p.px, p.py, p.x, p.y, col, p.w * (1 - q * 0.5));
+      x.fillStyle = col; x.fillRect(p.x - 1, p.y - 1, 2, 2);
+      return true;
+    });
+    x.globalCompositeOperation = 'source-over';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
