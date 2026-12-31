@@ -142,4 +142,4 @@
 })();
 
 /* 1 January 2027 only: New Year greeting */
-(function(){var d=new Date();if(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1&&document.head){var s=document.createElement('script');s.src='/newyear.js?v=2';document.head.appendChild(s)}})();
+(function(){var d=new Date();if(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1&&document.head){var s=document.createElement('script');s.src='/newyear.js?v=3';document.head.appendChild(s)}})();
