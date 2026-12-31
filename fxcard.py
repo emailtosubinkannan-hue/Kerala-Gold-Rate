@@ -32,7 +32,7 @@ GULF = {"AED": "AE", "SAR": "SA", "QAR": "QA", "KWD": "KW", "OMR": "OM", "BHD": 
 
 
 WEIGHTS = [(1, "1 gram", "1 ഗ്രാം"), (8, "1 pavan (8 g)", "1 പവൻ (8 ഗ്രാം)"), (10, "10 g", "10 ഗ്രാം"), (16, "2 pavan", "2 പവൻ"),
-           (32, "4 pavan", "4 പവൻ"), (64, "8 pavan", "8 പവൻ"), (100, "100 g", "100 ഗ്രാം")]
+           (20, "20 g", "20 ഗ്രാം"), (30, "30 g", "30 ഗ്രാം"), (32, "4 pavan", "4 പവൻ"), (40, "40 g", "40 ഗ്രാം"), (64, "8 pavan", "8 പവൻ"), (100, "100 g", "100 ഗ്രാം")]
 
 JS = """(function(){var s=document.getElementById('fxsel'),W=document.getElementById('fxw'),d=JSON.parse(document.getElementById('fxd').textContent),D=d.c,h=document.documentElement,k=0;
 function $(i){return document.getElementById(i)}

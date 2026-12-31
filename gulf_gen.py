@@ -63,7 +63,7 @@ def _compare_card(lang, rows, rate, usd, fk, gd, pre=None):
     kerala = [rate, r24]
     opts = "".join(f'<option value="{x["cur"]}"{" selected" if x["cur"] == pre else ""}>{CUR_NAME[x["cur"]][0]} {CUR_NAME[x["cur"]][2 if ml else 1]}</option>' for x in rows)
     wts = [(1, "1 ഗ്രാം" if ml else "1 gram"), (8, "1 പവൻ (8 ഗ്രാം)" if ml else "1 pavan (8 g)"), (10, "10 ഗ്രാം" if ml else "10 g"),
-           (16, "2 പവൻ" if ml else "2 pavan"), (32, "4 പവൻ" if ml else "4 pavan"), (64, "8 പവൻ" if ml else "8 pavan"), (100, "100 ഗ്രാം" if ml else "100 g")]
+           (16, "2 പവൻ" if ml else "2 pavan"), (20, "20 ഗ്രാം" if ml else "20 g"), (30, "30 ഗ്രാം" if ml else "30 g"), (32, "4 പവൻ" if ml else "4 pavan"), (40, "40 ഗ്രാം" if ml else "40 g"), (64, "8 പവൻ" if ml else "8 pavan"), (100, "100 ഗ്രാം" if ml else "100 g")]
     wopts = "".join(f'<option value="{g}"{" selected" if g == 8 else ""}>{t}</option>' for g, t in wts)
     T = (dict(h="ഗൾഫ് vs കേരള സ്വർണവില: താരതമ്യം", c="രാജ്യം", w="തൂക്കം", gulf="ഗൾഫ് ജ്വല്ലറി", ker="കേരളം", diff="വ്യത്യാസം", ch="കുറവ്", co="കൂടുതൽ", inw="ൽ", sel="രാജ്യം, കാരറ്റ്, തൂക്കം",
               note=f"ഗൾഫ് ജ്വല്ലറി നിരക്ക് ({gd}), കേരള ബോർഡ് നിരക്ക് ({pg.dlabel(fk, 'ml')}-ലെ വിനിമയ നിരക്ക്, ₹{usd:.2f} = 1 ഡോളർ). സ്വർണത്തിന്റെ വില മാത്രം: പണിക്കൂലി, വാറ്റ്, ജിഎസ്ടി, ഇറക്കുമതി തീരുവ എന്നിവ ഉൾപ്പെടുന്നില്ല. ഒമാനിൽ 22K വില 24K-യിൽ നിന്ന് കണക്കാക്കിയത്.")
