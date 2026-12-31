@@ -65,3 +65,6 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   if (rm.matches) frame(0); else start();
 })();
+
+/* 1 January 2027 only: New Year greeting */
+(function(){var d=new Date();if(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1&&document.head){var s=document.createElement('script');s.src='/newyear.js';document.head.appendChild(s)}})();
