@@ -7,7 +7,7 @@
   var st = document.createElement('style');
   st.textContent = '@font-face{font-family:NYScript;src:url(/fonts/ny-script.woff2) format("woff2");font-display:swap}' +
     '@font-face{font-family:NYScriptML;src:url(/fonts/ny-script-ml.woff2) format("woff2");font-display:swap}' +
-    '.ny-bar{position:relative;z-index:5;overflow:hidden;text-align:center;padding:10px 14px 14px;color:#fff;border-bottom:2px solid #D8AE45;background:radial-gradient(55% 90% at 12% 10%,rgba(216,174,69,.3),transparent 70%),radial-gradient(55% 90% at 88% 20%,rgba(216,174,69,.24),transparent 70%),linear-gradient(135deg,#07241c,#0f3b2e 50%,#062017)}' +
+    '.ny-bar{position:relative;z-index:5;overflow:hidden;text-align:center;padding:34px 14px 14px;color:#fff;border-bottom:2px solid #D8AE45;background:radial-gradient(55% 90% at 12% 10%,rgba(216,174,69,.3),transparent 70%),radial-gradient(55% 90% at 88% 20%,rgba(216,174,69,.24),transparent 70%),linear-gradient(135deg,#07241c,#0f3b2e 50%,#062017)}' +
     'html[data-metal=silver] .ny-bar{border-bottom-color:#AEB8C2;background:linear-gradient(135deg,#1a242d,#3a4754 50%,#161f27)}' +
     '.ny-bar::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 14px,#fff,transparent),radial-gradient(1px 1px at 70px 52px,#ffe28a,transparent),radial-gradient(1.5px 1.5px at 120px 30px,#f2c85b,transparent),radial-gradient(1px 1px at 160px 70px,#fff3c4,transparent);background-size:180px 84px;animation:nyTw 1.8s ease-in-out infinite alternate}' +
     '.ny-bar b,.ny-bar strong,.ny-bar small{position:relative;display:block}' +
@@ -39,6 +39,46 @@
   var stop = document.createElement('button');
   stop.type = 'button';
   stop.style.cssText = 'position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.25);color:#f6e7b4;border:1px solid rgba(216,174,69,.6);border-radius:20px;font:600 11px system-ui,sans-serif;padding:4px 10px;margin:0;width:auto;min-height:0;cursor:pointer';
+  /* soft sounds made in the browser (no audio file). Off until the visitor taps the Sound button. */
+  var ac = null, out = null, noise = null, sound = false;
+  var snd = document.createElement('button');
+  snd.type = 'button';
+  snd.style.cssText = stop.style.cssText;
+  snd.style.right = 'auto';
+  snd.style.left = '8px';
+  function sndLabel() { var ml = root.lang === 'ml'; snd.textContent = (sound ? '🔊 ' : '🔇 ') + (ml ? 'ശബ്ദം' : 'Sound'); snd.setAttribute('aria-pressed', sound); }
+  function tone(kind) {
+    if (!sound || off || !ac || document.hidden) return;
+    var t = ac.currentTime, g = ac.createGain();
+    g.connect(out);
+    if (kind === 'whistle') {
+      var o = ac.createOscillator();
+      o.frequency.setValueAtTime(500, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.55);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      o.connect(g); o.start(t); o.stop(t + 0.62);
+      return;
+    }
+    function hiss(at, len, type, freq, vol) {
+      var src = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain();
+      src.buffer = noise; f.type = type; f.frequency.value = freq;
+      v.gain.setValueAtTime(vol, at); v.gain.exponentialRampToValueAtTime(0.001, at + len);
+      src.connect(f); f.connect(v); v.connect(g); src.start(at, Math.random() * 0.5, len);
+    }
+    hiss(t, 0.7, 'lowpass', 420, 0.9);                                   /* boom */
+    for (var i = 0; i < 14; i++) hiss(t + 0.35 + Math.random() * 0.8, 0.035, 'highpass', 2500, 0.18);   /* crackle */
+  }
+  snd.onclick = function () {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!ac) {
+      ac = new A(); out = ac.createGain(); out.gain.value = 0.35; out.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate);
+      var d = noise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    sound = !sound;
+    if (sound) { ac.resume(); tone('boom'); }
+    sndLabel();
+  };
   function label() { stop.textContent = root.lang === 'ml' ? (off ? '🎆 വീണ്ടും' : '✕ നിർത്തുക') : (off ? '🎆 Fireworks' : '✕ Stop'); }
   label();
   c.className = 'ny-fw';
@@ -50,7 +90,8 @@
     try { sessionStorage.setItem('kgr_nyoff', off ? '1' : '0'); } catch (e) {}
   };
   bar.appendChild(stop);
-  if (window.MutationObserver) new MutationObserver(function () { label(); bar.appendChild(stop); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (window.AudioContext || window.webkitAudioContext) { sndLabel(); bar.appendChild(snd); }
+  if (window.MutationObserver) new MutationObserver(function () { label(); bar.appendChild(stop); if (window.AudioContext || window.webkitAudioContext) { sndLabel(); bar.appendChild(snd); } }).observe(root, { attributes: true, attributeFilter: ['lang'] });
   var W, H, next = 0, last = 0, start = 0;
   /* each rocket climbs from the bottom, bursts, and its sparks slow down, droop and crackle out, like the real thing */
   var HUE = [45, 12, 335, 275, 195, 120, 32], R = [], F = [], quiet = true;
@@ -62,8 +103,10 @@
   function launch() {
     var x0 = W * rnd(0.12, 0.88), top = H * rnd(0.1, 0.42), g = 420, vy = -Math.sqrt(2 * g * (H - top));
     R.push({ x: x0, y: H + 4, vx: rnd(-30, 30), vy: vy, g: g, h: hue() });
+    tone('whistle');
   }
   function explode(k) {
+    tone('boom');
     var type = Math.random(), willow = type < 0.2, ring = type > 0.85, big = willow || Math.random() < 0.6;
     var n = (big ? 130 : 75) * (W < 500 ? 0.75 : 1) | 0, sp = Math.min(W, 1250) * (big ? 0.85 : 0.6), h2 = Math.random() < 0.4 ? hue() : k.h;
     for (var i = 0; i < n; i++) {
