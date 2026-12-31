@@ -1,0 +1,2 @@
+flags-all.woff2: flag graphics from Twemoji (https://github.com/jdecked/twemoji), CC-BY 4.0,
+subset of TwemojiCountryFlags from country-flag-emoji-polyfill.
