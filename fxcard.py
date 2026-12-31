@@ -56,8 +56,12 @@ var sl=shop[k]*w,is=sl*d.r/x[3],df=ik-is;
 roll($('fxs'),sl,money);roll($('fxsi'),is,function(v){return I?'':'≈ ₹'+inr(v)});
 $('fxdf').className='fxd '+(df>=0?'less':'more');roll($('fxdv'),Math.abs(df),function(v){return'₹'+inr(v)});$('fxdp').textContent='('+(Math.abs(df)/ik*100).toFixed(1)+'%)'}
 s.onchange=W.onchange=show;
+function here(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone,m={INR:'Asia/(Kolkata|Calcutta)',AED:'Asia/Dubai',SAR:'Asia/Riyadh',QAR:'Asia/Qatar',KWD:'Asia/Kuwait',OMR:'Asia/Muscat',BHD:'Asia/Bahrain',GBP:'Europe/(London|Belfast)',SGD:'(Asia/)?Singapore',AUD:'Australia/.+',
+CAD:'America/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Montreal|Regina|St_Johns|Moncton|Whitehorse|Iqaluit)',USD:'America/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Indiana/.+|Kentucky/.+|North_Dakota/.+)|Pacific/Honolulu',
+EUR:'Europe/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Dublin|Lisbon|Athens|Helsinki|Luxembourg|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Malta|Zagreb)|Asia/Nicosia'};
+for(var c in m)if(new RegExp('^('+m[c]+')$').test(z))return c}catch(e){}return''}
 all('.fxk button',function(b){b.onclick=function(){k=+b.getAttribute('data-k');all('.fxk button',function(o){o.className=o===b?'on':''});show()}});
-names();new MutationObserver(names).observe(h,{attributes:true,attributeFilter:['lang']});s.value='';W.value='8';show()})()"""
+names();new MutationObserver(names).observe(h,{attributes:true,attributeFilter:['lang']});W.value='8';s.value=here();show()})()"""
 
 
 def block(rate):
