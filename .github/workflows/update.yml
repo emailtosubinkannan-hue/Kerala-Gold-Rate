@@ -10,6 +10,10 @@ on:
     # Afternoon and evening, India time: 14:47, 15:17, 17:47, 18:17, 20:47, 21:17
     - cron: "17,47 9,12,15 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Refresh world price and news even if recent (the timer service sends false)"
+        default: "true"
 
 permissions:
   contents: write
@@ -36,7 +40,7 @@ jobs:
       - name: Fetch international gold, USD/INR and news
         continue-on-error: true
         # a manual run always refreshes; scheduled runs refresh at most every 2.5 hours
-        run: python update_global.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: python update_global.py ${{ github.event_name == 'workflow_dispatch' && inputs.force != 'false' && '--force' || '' }}
       - name: Fetch market strip
         continue-on-error: true
         run: python update_market.py
