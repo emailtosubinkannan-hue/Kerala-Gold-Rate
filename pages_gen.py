@@ -876,36 +876,8 @@ def home_months_block(days, date):
 
 
 def home_rates_html(rate, r18, date, days):
-    """Static (no JavaScript) tables for the home page: all karats today and the last 10 days of the 22K rate."""
-    # one source value (the 22K rate): 24K and 18K are worked out from it and rounded to a whole-rupee gram rate,
-    # and pavan / 10 g are multiples of that rounded gram rate, so the table agrees with the meta description and JS
-    r24 = round(rc.gram(rate, 24))
-    r18 = round(rc.gram(rate, 18))
-    rows = ""
+    """Static (no JavaScript) tables for the home page: the last 10 days of the 22K rate, monthly movement and history links."""
     ds = sorted(days.items())
-    prev = [v for d_, v in ds if d_ < date]
-    pv22 = prev[-1] if prev else None
-
-    def _chg(k, r):
-        """small up/down note against the previous saved day (same rounding as today's rate)"""
-        if pv22 is None:
-            return ""
-        df = r - rc.computed(pv22, k)  # today's shown figure minus the previous day's shown figure
-        if df == 0:
-            return ""
-        return f'<small class="{"u" if df > 0 else "d"}">{"\u25b2" if df > 0 else "\u25bc"} \u20b9{inr(abs(df))}</small>'
-
-    for k, r, tag in ((24, r24, ' <small>' + _cbi('24 carat', '24 കാരറ്റ്') + '</small>'), (22, rate, ' <small>' + _cbi('22 carat \u00b7 916 Hallmark', '22 കാരറ്റ് \u00b7 916 ഹാൾമാർക്ക്') + '</small>'), (18, r18, ' <small>' + _cbi('18 carat', '18 കാരറ്റ്') + '</small>')):
-        cls = ' class="sel"' if k == 22 else ""
-        rows += (f"<tr{cls}><td>{k}K{tag}</td><td>\u20b9{inr(r)}{_chg(k, r)}</td><td>\u20b9{inr(r * 8)}</td><td>\u20b9{inr(r * 10)}</td></tr>")
-    gold10 = rate * 10
-    mk = round(gold10 * MAKING)
-    gs = round((gold10 + mk) * GST)
-    bill_p = (
-        '<p class="sum"><span class="s-en"><b>Example bill, 10 g of 22K today:</b> gold \u20b9' + inr(gold10) + ' + making charge \u20b9' + inr(mk)
-        + ' (10% assumed; each jeweller sets its own) + GST \u20b9' + inr(gs) + ' (3%) = about \u20b9' + inr(gold10 + mk + gs) + '. Change arrows compare with the previous day.</span>'
-        '<span class="s-ml" lang="ml"><b>ഇന്നത്തെ നിരക്കിൽ 10 ഗ്രാം 22K ആഭരണത്തിന്റെ ഏകദേശ ബിൽ:</b> സ്വർണം \u20b9' + inr(gold10) + ' + പണിക്കൂലി \u20b9' + inr(mk)
-        + ' (10% എന്ന് കണക്കാക്കി; ജ്വല്ലറി അനുസരിച്ച് മാറും) + ജിഎസ്ടി \u20b9' + inr(gs) + ' (3%) = ഏകദേശം \u20b9' + inr(gold10 + mk + gs) + '. അമ്പടയാളങ്ങൾ തലേദിവസത്തെ വിലയുമായുള്ള വർധനയോ കുറവോ സൂചിപ്പിക്കുന്നു.</span></p>')
     import month_gen
     import month_ml_gen
     ms = month_gen.months(days)[::-1]
@@ -927,10 +899,7 @@ def home_rates_html(rate, r18, date, days):
             ch = "\u2013" if df == 0 else ("+" if df > 0 else "\u2212") + "\u20b9" + inr(abs(df))
         hist += f"<tr><td>{dlabel(d_, 'en')}</td><td>\u20b9{inr(v)}</td><td>\u20b9{inr(v * 8)}</td><td>{ch}</td></tr>"
     return (
-        '<div class="card" id="rates">'
-        '<div class="sub-h" style="margin-top:0" data-i18n>Kerala gold rate today by carat (22K, 24K, 18K)</div>'
-        '<table class="wtb"><tr><th data-i18n>Carat</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Per 10 g</th></tr>'
-        f'{rows}</table>' + bill_p +
+        '<div class="card" id="hist">'
         '<details class="wtb-d"><summary data-i18n>Last 10 days (22K)</summary>'
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
         f'{hist}</table></details>'
@@ -943,7 +912,6 @@ def home_jump_index():
     """Collapsed 'On this page' list: keyword links to the sections of the home page (English + Malayalam)."""
     bi = lambda en, ml: f'<span class="bi"><span class="s-en">{en}</span><span class="s-ml" lang="ml">{ml}</span></span>'
     items = [
-        ("rates", "Kerala gold rate today by carat (22K, 24K, 18K)", "ഇന്നത്തെ കേരള സ്വർണവില കാരറ്റ് അനുസരിച്ച്"),
         ("update", "Latest update on the Kerala gold rate", "കേരള സ്വർണവില: ഏറ്റവും പുതിയ വിവരം"),
         ("monthly", "Gold price movement in Kerala by month", "മാസംതോറുമുള്ള സ്വർണവിലയിലെ മാറ്റം"),
         ("b30", "Kerala gold rate chart: 7 days to all time", "കേരള സ്വർണവില ചാർട്ട്"),

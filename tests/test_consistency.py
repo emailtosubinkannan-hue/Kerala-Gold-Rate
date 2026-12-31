@@ -39,7 +39,7 @@ for f in ("index.html", "gold-rate-1-gram-22k-today.html", "gold-rate-1-pavan-ke
     for k, (g, p) in want.items():
         if k == 22 and f == "index.html": continue
         check(f"{f} {k}K gram", f"₹{inr(g)}" in t, inr(g))
-        if f != "gold-rate-kochi.html":      # district pages list per-gram and weight tables, not a 24K/18K pavan line
+        if f not in ("gold-rate-kochi.html", "index.html"):   # district pages and the home page have no 24K/18K pavan line
             check(f"{f} {k}K pavan", f"₹{inr(p)}" in t, inr(p))
     # no near-miss pavan values (off by a few rupees) for 24K/18K
     for k in (24, 18):
