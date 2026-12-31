@@ -18,7 +18,7 @@
     '@keyframes nyTw{from{opacity:.3}to{opacity:1}}@keyframes nyShine{to{background-position:-220% 0}}' +
     '.ny-fw{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60}' +
     'html[data-metal=silver] .ny-bar b{background-image:linear-gradient(100deg,#aeb8c2,#fff 25%,#c9d3dd 50%,#fff 75%,#aeb8c2);filter:none}html[data-metal=silver] .ny-bar strong{color:#e4e9ed;text-shadow:none}' +
-    '@media (prefers-reduced-motion:reduce){.ny-bar::before,.ny-bar b{animation:none}.ny-fw{display:none}}';
+    '@media (prefers-reduced-motion:reduce){.ny-bar::before,.ny-bar b{animation:none}}';
   document.head.appendChild(st);
   var bar = document.createElement('div');
   bar.className = 'ny-bar';
@@ -33,10 +33,24 @@
   document.body.insertBefore(bar, document.body.firstChild);
 
   var c = document.createElement('canvas'), x = c.getContext && c.getContext('2d');
-  if (!x || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (!x) return;
+  var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), off = false;
+  try { off = sessionStorage.getItem('kgr_nyoff') === '1'; } catch (e) {}
+  var stop = document.createElement('button');
+  stop.type = 'button';
+  stop.style.cssText = 'position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.25);color:#f6e7b4;border:1px solid rgba(216,174,69,.6);border-radius:20px;font:600 11px system-ui,sans-serif;padding:4px 10px;margin:0;width:auto;min-height:0;cursor:pointer';
+  function label() { stop.textContent = root.lang === 'ml' ? (off ? '🎆 വീണ്ടും' : '✕ നിർത്തുക') : (off ? '🎆 Fireworks' : '✕ Stop'); }
+  label();
   c.className = 'ny-fw';
   c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
+  if (off) c.hidden = true;
+  stop.onclick = function () {
+    off = !off; c.hidden = off; label();
+    try { sessionStorage.setItem('kgr_nyoff', off ? '1' : '0'); } catch (e) {}
+  };
+  bar.appendChild(stop);
+  if (window.MutationObserver) new MutationObserver(function () { label(); bar.appendChild(stop); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
   var W, H, next = 0, last = 0, start = 0;
   /* each rocket climbs from the bottom, bursts, and its sparks slow down, droop and crackle out, like the real thing */
   var HUE = [45, 12, 335, 275, 195, 120, 32], R = [], F = [], quiet = true;
@@ -51,14 +65,14 @@
   }
   function explode(k) {
     var type = Math.random(), willow = type < 0.2, ring = type > 0.85, big = willow || Math.random() < 0.6;
-    var n = (big ? 130 : 75) * (W < 500 ? 0.75 : 1) | 0, sp = Math.min(W, 750) * (big ? 0.95 : 0.65), h2 = Math.random() < 0.4 ? hue() : k.h;
+    var n = (big ? 130 : 75) * (W < 500 ? 0.75 : 1) | 0, sp = Math.min(W, 1250) * (big ? 0.85 : 0.6), h2 = Math.random() < 0.4 ? hue() : k.h;
     for (var i = 0; i < n; i++) {
       var a = Math.random() * 6.283, v = ring ? sp * rnd(0.92, 1) : sp * Math.sqrt(1 - Math.pow(rnd(-1, 1), 2)) * rnd(0.8, 1.05);
       F.push({ x: k.x, y: k.y, px: k.x, py: k.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0,
         life: willow ? rnd(1.8, 2.8) : rnd(1, 1.9), drag: willow ? 0.16 : 0.07, g: willow ? 75 : 60,
         h: willow ? 42 : (i % 3 ? k.h : h2), tw: Math.random() < (willow ? 0.6 : 0.3), w: big ? rnd(1.6, 2.4) : rnd(1.2, 1.8) });
     }
-    F.push({ flash: true, x: k.x, y: k.y, t: 0, life: 0.16, r: big ? 42 : 28, h: k.h });
+    if (!calm) F.push({ flash: true, x: k.x, y: k.y, t: 0, life: 0.16, r: big ? 42 : 28, h: k.h });
   }
   function line(x1, y1, x2, y2, col, w) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); }
   function frame(t) {
@@ -68,7 +82,8 @@
     /* a lively first few seconds, then now and again so reading is not disturbed */
     if (t >= next) {
       launch();
-      next = t + (t - start < 12000 ? rnd(350, 800) : rnd(2500, 4500));
+      if (W > 900 && !calm) launch();
+      next = t + (calm ? rnd(2500, 4000) : t - start < 12000 ? rnd(350, 800) : rnd(2500, 4500));
       if (!today()) { c.remove(); bar.remove(); return; }
     }
     if (!R.length && !F.length) {
