@@ -90,7 +90,7 @@ def block(rate):
     j = json.dumps({"c": data, "k": [rate, r24], "r": inr}, ensure_ascii=False, separators=(",", ":"))
     return (
         '<section class="blk fxs" aria-labelledby="fx-t">\n'
-        f'<h2 id="fx-t">{bi("Kerala gold rate in your currency", "കേരള സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ")}</h2>\n<div class="card">\n'
+        f'<h2 id="fx-t">{bi("Gold rate in your currency", "സ്വർണവില നിങ്ങളുടെ കറൻസിയിൽ")}</h2>\n<div class="card">\n'
         '<div class="fxbar"><select id="fxsel" aria-label="Country or currency"><option value="" data-en="Choose your country" data-ml="രാജ്യം തിരഞ്ഞെടുക്കൂ">Choose your country</option>'
         f'{"".join(opts)}</select>\n<div class="fxk fxo" role="group" aria-label="Karat" hidden><button type="button" class="on" data-k="0">22K</button><button type="button" data-k="1">24K</button></div>\n'
         f'<select id="fxw" class="fxo" aria-label="Weight" hidden>{wopts}</select></div>\n'
