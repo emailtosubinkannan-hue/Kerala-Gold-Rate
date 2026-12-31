@@ -388,7 +388,7 @@ MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 MON_ML = ["ജനു", "ഫെബ്", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"]
 # elements the page script fills later: id, dictionary key, values
 ML_BY_ID = [("svh1", "Kerala Silver Rate Today", ()), ("svvft", "AKGSMA Board Silver Rate", ()),
-            ("svpl", "Silver (1 gram)", ()), ("cx-uu", "pav", ()), ("cx-t0", "{0} rate per gram", ("22K",)),
+            ("svpl", "Silver (1 kg)", ()), ("cx-uu", "pav", ()), ("cx-t0", "{0} rate per gram", ("22K",)),
             ("cx-t1", "Gold value ({0})", ("22K",)), ("cx-t2", "Making ({0}%)", ("10",)), ("cx-t3", "GST (3%)", ())]
 ML_STATIC = [
     ('style="font-size:13px">8g</span>', 'style="font-size:13px">8</span>'),

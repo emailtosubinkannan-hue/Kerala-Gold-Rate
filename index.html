@@ -665,7 +665,7 @@ html.loading #bnav{visibility:hidden}
 <p class="vn" id="vn"></p>
 </div>
 <div class="h-price sv-p">
-<div class="pv-l" id="svpl">Silver (1 gram)</div>
+<div class="pv-l" id="svpl">Silver (1 kg)</div>
 <div class="pv" id="svp">—</div>
 <div class="gm"><b id="svkg"></b></div>
 <div class="chg" id="svchg"></div>
@@ -2823,8 +2823,8 @@ Object.assign(ML,{
 "Gold":"സ്വർണം","Silver":"വെള്ളി","AKGSMA rate":"AKGSMA നിരക്ക്",
 "Kerala Silver Rate Today":"ഇന്നത്തെ കേരളത്തിലെ വെള്ളിവില",
 "AKGSMA Board Silver Rate":"ബോർഡ് വെള്ളിവില",
-"Silver (1 gram)":"വെള്ളി (1 ഗ്രാം)",
-"{0} per 10 g · {1} per kg":"10 ഗ്രാമിന് {0} · കിലോയ്ക്ക് {1}",
+"Silver (1 kg)":"വെള്ളി (1 കിലോ)",
+"{0} per gram · {1} per 10 g":"ഗ്രാമിന് {0} · 10 ഗ്രാമിന് {1}",
 "No change since the previous rate":"മുൻ നിരക്കിൽ നിന്ന് മാറ്റമില്ല",
 "{0} {1} per gram ({2}%) higher than the previous rate":"{0} മുൻ നിരക്കിനേക്കാൾ ഗ്രാമിന് {1} ({2}%) കൂടുതൽ",
 "{0} {1} per gram ({2}%) lower than the previous rate":"{0} മുൻ നിരക്കിനേക്കാൾ ഗ്രാമിന് {1} ({2}%) കുറവ്",
@@ -2836,11 +2836,11 @@ Object.assign(ML,{
 function sd(){var o=(window.DATA&&DATA.silver_days)||{},k=Object.keys(o).filter(function(x){return Number(o[x])>0}).sort();return{o:o,k:k}}
 function hero(){
  var s=sd(),k=s.k,iso=new Date(Date.now()+19800000).toISOString().slice(0,10);
- g('svh1').textContent=tr('Kerala Silver Rate Today');g('svvft').textContent=tr('AKGSMA Board Silver Rate');g('svpl').textContent=tr('Silver (1 gram)');
+ g('svh1').textContent=tr('Kerala Silver Rate Today');g('svvft').textContent=tr('AKGSMA Board Silver Rate');g('svpl').textContent=tr('Silver (1 kg)');
  if(!k.length){g('svp').textContent='\u2014';g('sv10').textContent='';g('svchg').textContent='';g('svd').textContent=tr('Silver rate not available yet');g('svn').textContent='';return}
  var d=k[k.length-1],r=Number(s.o[d]);
- count(g('svp'),r);g('nbp').textContent=tr('{0} /g · Silver',f0.format(r));
- g('svkg').textContent=tr('{0} per 10 g · {1} per kg',f0.format(r*10),f0.format(r*1000));
+ count(g('svp'),r*1000);g('nbp').textContent=tr('{0} /g · Silver',f0.format(r));
+ g('svkg').textContent=tr('{0} per gram · {1} per 10 g',f0.format(r),f0.format(r*10));
  var c=g('svchg');
  if(k.length>1){var p=Number(s.o[k[k.length-2]]),dv=r-p,pp=dv/p*100;
   c.className='chg '+(dv>0?'up':dv<0?'dn':'');
