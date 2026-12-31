@@ -65,7 +65,6 @@
       src.connect(f); f.connect(v); v.connect(g); src.start(at, Math.random() * 0.5, len);
     }
     hiss(t, 0.7, 'lowpass', 420, 0.9);                                   /* boom */
-    for (var i = 0; i < 14; i++) hiss(t + 0.35 + Math.random() * 0.8, 0.035, 'highpass', 2500, 0.18);   /* crackle */
   }
   snd.onclick = function () {
     var A = window.AudioContext || window.webkitAudioContext;
