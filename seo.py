@@ -154,7 +154,7 @@ def head_block(base, rate, date, updated, lang="en", faqs=None):
          "sameAs": ["https://www.instagram.com/keralagoldrates.in/"]},
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
          "isPartOf": {"@id": base + "#website"}, "inLanguage": inlang, "dateModified": updated, "isBasedOn": pages_gen.BASED_ON,
-         "primaryImageOfPage": {"@type": "ImageObject", "url": base + "img/rate-kerala.jpg", "width": 1200, "height": 630, "caption": img_alt},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": base + "img/home/kerala-gold-rate-today.jpg", "width": 1200, "height": 675},
          "about": {"@type": "Thing", "name": "Gold price in Kerala"}},
         {"@type": "FAQPage", "@id": url + "#faq", "isPartOf": {"@id": url + "#webpage"}, "mainEntity": faq_ld},
     ]}
@@ -673,6 +673,11 @@ def refresh(data=None):
                     with open(p_, "w", encoding="utf-8") as f:
                         f.write(new_)
                     changed = True
+    try:                                   # pictures for search results; never block a rate update
+        import image_seo
+        image_seo.apply(data["days"])
+    except Exception as e:
+        print("image step skipped:", e)
     return changed
 
 
