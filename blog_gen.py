@@ -32,6 +32,8 @@ SLUG_18 = "18-carat-gold-rate-kerala"
 PUB_18 = "2026-12-25"
 SLUG_L = "gold-loan-vs-selling-gold-kerala"
 PUB_L = "2026-12-26"
+SLUG_Y = "kerala-gold-rate-2026-year-review"
+PUB_Y = "2027-01-01"
 AT26 = "2026-04-19"
 ONAM26 = "2026-08-26"
 PUBLISHED = "2026-12-17"
@@ -94,6 +96,12 @@ def posts(rate, date, days, g):
             desc=f"22K gold in Kerala fell {abs((lo[1] - hi[1]) / hi[1] * 100):.1f}% from {_d(hi[0])} to {_d(lo[0])}. Daily data, the dollar price and the rupee, and what it means for buyers.",
             modified=PUBLISHED, alt="Why the Kerala gold rate fell in November 2026: falling red line, gold bars and a calendar"))
     y26 = [(k, v) for k, v in sorted(days.items()) if k[:4] == "2026"]
+    if y26 and date >= PUB_Y and "2025-12-31" in days:
+        out.append(dict(
+            seo_title="Kerala Gold Rate 2026: Highest, Lowest, Biggest Swings", slug=SLUG_Y, title="Kerala Gold Rate in 2026: Highest, Lowest and the Biggest Swings",
+            cover="Kerala gold rate in 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=y26,
+            desc=f"22K gold in Kerala peaked at ₹{pg.inr(max(v for _, v in y26))} a gram in 2026 and bottomed at ₹{pg.inr(min(v for _, v in y26))}. Month by month figures and the biggest one-day moves.",
+            published=PUB_Y, modified=PUB_Y, alt="Kerala gold rate in 2026: line chart of the daily 22K rate with the highest and lowest days marked"))
     if y26:
         out.append(dict(
             seo_title="Gold Rate 2027 in Kerala: What Could Move It", slug=SLUG_27, title="Gold Rate 2027 in Kerala: What Could Move It, and What 2026 Showed",
@@ -582,6 +590,66 @@ def post_wedding(base, p, rate, date, days, updated):
     return _post_page(base, p, lead, keys, body, faqs, [], related, updated)
 
 
+# ---------------------------------------------------------------- 2026 in review
+def post_year(base, p, rate, date, days, updated):
+    ks = [k for k in sorted(days) if k[:4] == "2026"]
+    start = days["2025-12-31"]
+    end = days[ks[-1]]
+    hi = max(ks, key=lambda k: (days[k], k))
+    lo = min(ks, key=lambda k: (days[k], k))
+    moves = [(days[b] - days[a], b) for a, b in zip(["2025-12-31"] + ks, ks)]
+    up = sum(1 for m, _ in moves if m > 0)
+    down = sum(1 for m, _ in moves if m < 0)
+    avg = round(sum(days[k] for k in ks) / len(ks))
+    diff = end - start
+    pct = abs(diff) * 100 / start
+    way = "lower" if diff < 0 else "higher"
+    fall = days[hi] - days[lo]
+
+    def sign(v):
+        return ("+" if v > 0 else "−") + "₹" + _inr(abs(v))
+
+    names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    months, prev = [], start
+    for i, name in enumerate(names, 1):
+        v = [days[k] for k in ks if int(k[5:7]) == i]
+        months.append((name, v[-1], v[-1] - prev, max(v), min(v)))
+        prev = v[-1]
+    rows = [f"<tr><td>{n}</td><td>₹{_inr(e)}</td><td>{sign(c)}</td><td>₹{_inr(h)}</td><td>₹{_inr(l)}</td></tr>" for n, e, c, h, l in months]
+    best, worst = max(months, key=lambda m: m[2]), min(months, key=lambda m: m[2])
+    rises = sorted(moves, reverse=True)[:3]
+    falls = sorted(moves)[:3]
+    mv = lambda lst: [f"<tr><td>{_d(k)}</td><td>{sign(m)}</td><td>{sign(m * 8)}</td><td>₹{_inr(days[k])}</td></tr>" for m, k in lst]
+    lead = (f"The 22K gold rate in Kerala ended 2026 at ₹{_inr(end)} a gram, ₹{_inr(abs(diff))} ({pct:.1f}%) {way} than on 31 December 2025. "
+            f"In between it reached ₹{_inr(days[hi])} on {_d(hi)} and fell to ₹{_inr(days[lo])} on {_d(lo)}.")
+    keys = [f"Highest: ₹{_inr(days[hi])} a gram, ₹{_inr(days[hi] * 8)} a pavan, on {_d(hi)}.",
+            f"Lowest: ₹{_inr(days[lo])} a gram, ₹{_inr(days[lo] * 8)} a pavan, on {_d(lo)}.",
+            f"Biggest one-day rise: {sign(rises[0][0])} a gram on {_d(rises[0][1])}. Biggest fall: {sign(falls[0][0])} on {_d(falls[0][1])}.",
+            f"The rate went up on {up} days, down on {down} and stayed the same on {len(ks) - up - down}."]
+    body = f"""<h2>The year month by month</h2>
+{eg._table(rows, ["Month of 2026", "Month end", "Change in month", "Highest", "Lowest"])}
+<p class="small">22K per gram in rupees, from one saved rate for each day. The rate is sometimes revised during a day, so a passing high or low may not appear.</p>
+<p>The strongest month was {best[0]}, up ₹{_inr(best[2])} a gram. The weakest was {worst[0]}, down ₹{_inr(abs(worst[2]))}. The average of the {len(ks)} daily rates was ₹{_inr(avg)}.</p>
+
+<h2>Biggest one-day rises</h2>
+{eg._table(mv(rises), ["Date", "Change per gram", "Change per pavan", "Rate that day"])}
+
+<h2>Biggest one-day falls</h2>
+{eg._table(mv(falls), ["Date", "Change per gram", "Change per pavan", "Rate that day"])}
+
+<h2>What the swing meant for a buyer</h2>
+<p>From the high on {_d(hi)} to the low on {_d(lo)}, the rate fell ₹{_inr(fall)} a gram, or {fall * 100 / days[hi]:.1f}%. On 10 pavan (80 g) that is a difference of ₹{_inr(fall * 80)} in gold value alone, before making charge and GST. The same 10 pavan was worth ₹{_inr(days[hi] * 80)} at the high and ₹{_inr(days[lo] * 80)} at the low.</p>
+<p>These figures describe what happened. They do not tell you where the rate goes in 2027. If you are buying for a wedding, see the <a href="blog/wedding-gold-budget-2027-kerala.html">2027 budget guide</a>; for daily figures, see the <a href="gold-rate-history.html">rate history</a>.</p>"""
+    faqs = [
+        ("What was the highest gold rate in Kerala in 2026?", f"In our daily record, 22K reached ₹{_inr(days[hi])} a gram (₹{_inr(days[hi] * 8)} a pavan) on {_d(hi)}."),
+        ("What was the lowest gold rate in Kerala in 2026?", f"₹{_inr(days[lo])} a gram (₹{_inr(days[lo] * 8)} a pavan) on {_d(lo)}."),
+        ("Did gold rise or fall in Kerala in 2026?", f"It ended the year {pct:.1f}% {way}: ₹{_inr(start)} a gram on 31 December 2025 and ₹{_inr(end)} on 31 December 2026.")]
+    related = [("highest-gold-rate-kerala.html", "Highest gold rate in Kerala"),
+               (DIR + SLUG_27 + ".html", "Gold rate 2027: what could move it"),
+               (DIR + SLUG_N + ".html", "Why the rate fell in November 2026")]
+    return _post_page(base, p, lead, keys, body, faqs, [("AKGSMA (All Kerala Gold and Silver Merchants Association), which announces the board rate", "https://www.akgsma.com/")], related, updated)
+
+
 # ---------------------------------------------------------------- post 4: Bank of Japan rate hike
 def post_japan(base, p, rate, date, days, g, updated):
     gold, fx = (g or {}).get("gold") or {}, (g or {}).get("usdinr") or {}
@@ -1033,7 +1101,9 @@ def all_pages(base, rate, date, updated, days, g):
     LISTING = [(DIR + p["slug"] + ".html", p["title"], p["modified"], p["slug"]) for p in plist]
     out = {INDEX: index(base, plist, updated)}
     for p in plist:
-        if p["slug"] == SLUG_H:
+        if p["slug"] == SLUG_Y:
+            out[DIR + p["slug"] + ".html"] = post_year(base, p, rate, date, days, updated)
+        elif p["slug"] == SLUG_H:
             out[DIR + p["slug"] + ".html"] = post_hallmark(base, p, rate, date, updated)
         elif p["slug"] == SLUG_J:
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
