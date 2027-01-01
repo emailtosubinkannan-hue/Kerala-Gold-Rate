@@ -54,7 +54,7 @@ FAQ = [
     ("Is it a good time to buy gold today?",
      "See the purchasing guide, market analysis, global drivers and buying strategy on this page. They use the last year of 22K prices to show the trend, momentum, support and resistance, add international gold, the dollar-rupee rate and recent gold headlines, and suggest whether to buy now, buy in parts or wait. It is a rule-based guide, not financial advice."),
     ("Where do these rates come from?",
-     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. The 18K rate is also the board's figure; 24K and other karats are calculated from the 22K rate. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
+     "The 22K rate is the official daily board rate of the All Kerala Gold & Silver Merchants Association (AKGSMA), read from akgsma.com. The 18K rate is the board's own figure once it has posted today's rate, and is calculated from 22K until then. 24K and other karats are calculated from 22K. When AKGSMA has not yet posted the day's rate, the latest rate from public Kerala gold-rate websites is shown until it does. The charts are built from the daily rates saved on this page. International gold and dollar-rupee prices come from public market-data feeds, and headlines from Google News."),
     ("How much is 10 grams of 22K gold in Kerala?",
      "Multiply the 22K rate per gram by 10. The gold price calculator on this page works out the price for any weight in grams, pavan or tola, and adds making charges and 3% GST if you want them."),
     ("What is a tola, and does Kerala use it?",
@@ -70,7 +70,7 @@ FAQ = [
     ('What is the 24 carat gold rate in Kerala today?',
      "24 carat (24K) is 99.9% pure gold, sold mostly as coins and bars. This page works it out from the 22 carat board rate (24 ÷ 22 of the 22 carat price). To see today's rate, tap 24K at the top of this page, or choose 24K in the jewellery price calculator for any weight. Jewellery is priced at 22 carat, so you do not pay the 24 carat rate for ornaments."),
     ('What is the 18 carat gold rate in Kerala today?',
-     "18 carat (18K) is 75% gold and is often used for diamond-studded and lightweight jewellery. This page shows the AKGSMA board rate for 18 carat. Tap 18K at the top of this page to see it, or choose 18K in the jewellery price calculator for any weight. Shops can price 18 carat pieces differently, so check with your jeweller."),
+     "18 carat (18K) is 75% gold and is often used for diamond-studded and lightweight jewellery. This page shows the AKGSMA board's 18 carat rate once it has posted today's figure, and works it out from the 22 carat rate until then. Tap 18K at the top of this page to see it, or choose 18K in the jewellery price calculator for any weight. Shops can price 18 carat pieces differently, so check with your jeweller."),
     ('Is the gold rate the same in every Kerala district?',
      'Usually yes. Kerala jewellers mostly follow one daily AKGSMA rate, so the 22 carat rate is the same in Thiruvananthapuram, Kochi (Ernakulam), Kozhikode, Thrissur, Kannur and every other district on a given day. Making charges, discounts and offers differ from shop to shop. Each district also has its own page on this site.'),
 ]
@@ -314,7 +314,8 @@ def ml_top(out):
         return pat.sub(lambda m: m.group(1) + esc(value) + m.group(4), seg, count=1)
     seg = put(seg, "hml", "കേരള സ്വർണവില")
     seg = put(seg, "hh1", "ഇന്നത്തെ സ്വർണവില")
-    for ident, key in (("vft", "Verified AKGSMA Board Rate"), ("pvl", "{0} Karat Gold (1 pavan / sovereign, 8 g)")):
+    badge = VERIFIED if re.search(r'id="vft">' + VERIFIED + '<', seg) else REPORTED
+    for ident, key in (("vft", badge), ("pvl", "{0} Karat Gold (1 pavan / sovereign, 8 g)")):
         if key in ml:
             seg = put(seg, ident, ml[key].replace("{0}", "22"))
     seg = seg.replace('<button type="button" class="lgt" id="lgt" lang="ml" aria-label="ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക">മലയാളം</button>',
@@ -459,7 +460,10 @@ def ml_copy(text, base, rate, date, updated):
 BRAND_NAMES = ["keralagoldrates.in", "KeralaGoldRates", "Kerala Gold Rates"]
 
 
-def ssr_hero(text, rate):
+VERIFIED, REPORTED = "Verified AKGSMA Board Rate", "Reported rate, awaiting AKGSMA"
+
+
+def ssr_hero(text, rate, verified=False, date=None, days=None):
     """Put today's figures straight into the page HTML (the script keeps them live), so crawlers and AI tools that do not run
     JavaScript read real numbers instead of a dash. data-v matches, so the count-up does not replay on load."""
     r = int(round(rate))
@@ -467,6 +471,18 @@ def ssr_hero(text, rate):
     text, n2 = re.subn(r'(<div class="pv" id="rp")[^>]*>[^<]*(</div>)', lambda m: f'{m.group(1)} data-v="{r * 8}">\u20b9{inr(r * 8)}{m.group(2)}', text, count=1)
     if not (n1 and n2):
         raise SystemExit("hero figures not found in index.html")
+    # the tick and the word "Verified" only when today's rate was read from akgsma.com
+    text = re.sub(r'<div class="vf(?: on)?" id="vf"', '<div class="vf%s" id="vf"' % (" on" if verified else ""), text, count=1)
+    text = re.sub(r'(<span id="vft"[^>]*>)[^<]*(</span>)', lambda m: m[1] + (VERIFIED if verified else REPORTED) + m[2], text, count=1)
+    if date and days:                       # the 30-day figures under the chart (per pavan), same rule as the script
+        start = (datetime.fromisoformat(date) - timedelta(days=29)).date().isoformat()
+        past = {k: v for k, v in days.items() if start <= k < date}
+        vals = [v * 8 for v in past.values()] + [r * 8]
+        prev = days[max(k for k in days if k < date)]
+        d = int(round((r - prev) * 8))
+        note = "No change since yesterday" if not d else f"{'▲' if d > 0 else '▼'} \u20b9{inr(abs(d))} vs previous day"
+        for ident, val in (("r30t", f"\u20b9{inr(r * 8)}"), ("r30h", f"\u20b9{inr(max(vals))}"), ("r30l", f"\u20b9{inr(min(vals))}"), ("r30c", note)):
+            text = re.sub(r'(<(\w+) id="' + ident + r'">)[^<]*(</\2>)', lambda m: m[1] + val + m[3], text, count=1)
     return text
 
 
@@ -606,7 +622,7 @@ def refresh(data=None):
     text = swap(text, "CITIES", pages_gen.cities_nav(base))
     text = swap(text, "DISTRICTS", pages_gen.districts_grid("bi"))
     text = swap(text, "GUIDES", guides_nav("bi"))
-    text = ssr_hero(text, rate)
+    text = ssr_hero(text, rate, bool(today.get("v")) and today.get("date") == date, date, data.get("days", {}))
     text = fxcard.apply(text, int(round(rate)))
     try:                                   # the downloadable rate history
         import pdf_gen
@@ -615,6 +631,9 @@ def refresh(data=None):
         print("history PDF skipped:", e)
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
+    if mltext:                              # the prerendered change note, in Malayalam
+        mltext = re.sub(r'(<small id="r30c">)([^<]*) vs previous day<', r'\1\2 (തലേ ദിവസത്തെ അപേക്ഷിച്ച്)<', mltext)
+        mltext = mltext.replace('<small id="r30c">No change since yesterday<', '<small id="r30c">ഇന്നലെ മുതൽ മാറ്റമില്ല<')
     if mltext:
         os.makedirs(os.path.join(ROOT, "ml"), exist_ok=True)
         changed |= write_if_changed(os.path.join(ROOT, "ml", "index.html"), mltext)
