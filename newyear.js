@@ -39,8 +39,9 @@
   var stop = document.createElement('button');
   stop.type = 'button';
   stop.style.cssText = 'position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.25);color:#f6e7b4;border:1px solid rgba(216,174,69,.6);border-radius:20px;font:600 11px system-ui,sans-serif;padding:4px 10px;margin:0;width:auto;min-height:0;cursor:pointer';
-  /* soft sounds made in the browser (no audio file). Off until the visitor taps the Sound button. */
-  var ac = null, out = null, noise = null, sound = false;
+  /* soft sounds made in the browser (no audio file). On by default; browsers only let it be heard after the visitor's first tap, click or key press. */
+  var ac = null, out = null, noise = null, sound = true;
+  try { sound = sessionStorage.getItem('kgr_nysound') !== '0'; } catch (e) {}
   var snd = document.createElement('button');
   snd.type = 'button';
   snd.style.cssText = stop.style.cssText;
@@ -66,16 +67,30 @@
     }
     hiss(t, 0.7, 'lowpass', 420, 0.9);                                   /* boom */
   }
-  snd.onclick = function () {
+  function ready() { return ac && ac.state === 'running'; }
+  function unlock() {
     var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
     if (!ac) {
       ac = new A(); out = ac.createGain(); out.gain.value = 0.35; out.connect(ac.destination);
       noise = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate);
       var d = noise.getChannelData(0);
       for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
+    ac.resume();
+  }
+  function first(e) {
+    if (e.target === snd || !sound || off || ready()) return;
+    unlock();
+    setTimeout(function () { tone('boom'); }, 60);
+  }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, first, true); });
+  snd.onclick = function () {
+    /* sound is on but not started yet: this tap starts it instead of muting */
+    if (sound && !ready()) { unlock(); setTimeout(function () { tone('boom'); }, 60); return; }
     sound = !sound;
-    if (sound) { ac.resume(); tone('boom'); }
+    try { sessionStorage.setItem('kgr_nysound', sound ? '1' : '0'); } catch (e) {}
+    if (sound) { unlock(); setTimeout(function () { tone('boom'); }, 60); }
     sndLabel();
   };
   function label() { stop.textContent = root.lang === 'ml' ? (off ? '🎆 വീണ്ടും' : '✕ നിർത്തുക') : (off ? '🎆 Fireworks' : '✕ Stop'); }
