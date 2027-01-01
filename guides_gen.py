@@ -420,8 +420,8 @@ def g6(base, rate, date, updated):
 
 def pavan(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
-    title = f"1 Pavan Gold Rate Today in Kerala: ₹{pv} (22K, 8 g)"
-    desc = (f"1 pavan gold rate in Kerala today ({pg.dlabel(date, 'en')}): ₹{pv} for 22K (8 g). Half pavan to 10 pavan, "
+    title = f"1 Pavan Gold Rate Today in Kerala: Price ₹{pv} (22K)"
+    desc = (f"1 pavan gold price in Kerala today ({pg.dlabel(date, 'en')}): ₹{pv} for 22K (8 g). Half pavan to 10 pavan, "
             f"24K and 18K, and the bill with making charge and GST.")
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
@@ -484,8 +484,8 @@ def pavan(base, rate, date, updated, days):
     ]
     node, faq_html = eg._faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › 1 pavan gold rate</p>
-<h1>1 Pavan Gold Rate Today in Kerala</h1>
-<p class="lead">On {esc(pg.dlabel(date, 'en'))}, 1 pavan (8 grams) of 22K gold is ₹{pv} in Kerala. 22K gold is ₹{g} per gram. {esc(chg)}</p>
+<h1>1 Pavan Gold Rate and Price in Kerala Today</h1>
+<p class="lead">On {esc(pg.dlabel(date, 'en'))}, the 1 pavan (8 grams) gold price in Kerala is ₹{pv} for 22K. The 22K gold rate is ₹{g} per gram. {esc(chg)}</p>
 {pg.stamp_html(updated, "en")}
 <p class="small"><a href="ml/{PAVAN}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div></div>

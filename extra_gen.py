@@ -467,10 +467,10 @@ def gold916(base, rate, date, updated, days):
     hi_d = max(win, key=lambda d: (days[d], d)); lo_d = min(win, key=lambda d: (days[d], d))
     vs = rate - avg
     vs_txt = "the same as" if vs == 0 else f"₹{pg.inr(abs(vs))} per gram {'above' if vs > 0 else 'below'}"
-    title = f"916 Gold Rate Today in Kerala: ₹{pg.inr(rate)}/g, Pavan ₹{pg.inr(g8)}"
+    title = f"916 Gold Rate Today in Kerala: Price ₹{pg.inr(rate)}/g, Pavan ₹{pg.inr(g8)}"
     desc = (f"916 gold rate in Kerala today ({dl(date)}): ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} per pavan. "
             "What 916 means, 916 vs 24K, KDM and hallmark gold, and how to check a piece.")
-    lead = (f"The 916 gold rate in Kerala on {dl(date)} is ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} for one pavan (8 g) and ₹{pg.inr(g10)} for 10 g. "
+    lead = (f"The 916 gold rate (price) in Kerala on {dl(date)} is ₹{pg.inr(rate)} per gram, ₹{pg.inr(g8)} for one pavan (8 g) and ₹{pg.inr(g10)} for 10 g. "
             "916 is the purity mark for 22 carat gold, so this is the same rate as the 22K board rate.")
     wts = [("1 gram", 1), ("4 grams (half pavan)", 4), ("8 grams (1 pavan)", 8), ("10 grams", 10), ("16 grams (2 pavan)", 16)]
     rows_w = [f"<tr><td>{n}</td><td>₹{pg.inr(rate * k)}</td></tr>" for n, k in wts]

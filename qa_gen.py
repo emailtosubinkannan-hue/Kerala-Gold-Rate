@@ -44,8 +44,8 @@ def gram(base, rate, date, updated, days):
     g, pv = pg.inr(rate), pg.inr(rate * 8)
     g24, g18 = pg.inr(rc.gram(rate, 24)), pg.inr(rc.gram(rate, 18))
     dl = pg.dlabel(date, "en")
-    title = f"1 Gram Gold Rate in Kerala Today: 22K ₹{g} | 24K ₹{g24}"
-    desc = (f"1 gram gold rate in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g prices and the bill with GST.")
+    title = f"1 Gram Gold Rate Today in Kerala: Price ₹{g} (22K)"
+    desc = (f"1 gram gold price in Kerala today ({dl}): 22K (916) ₹{g}, 24K ₹{g24}, 18K ₹{g18}. 1 gm to 100 g gold rate and the bill with GST.")
     ds = sorted(days.items())
     prev = [(d_, v) for d_, v in ds if d_ < date]
     chg = ""
@@ -91,8 +91,8 @@ def gram(base, rate, date, updated, days):
     ]
     node, faq_html = eg._faq(faqs)
     main = f"""<p class="crumb"><a href="./">Home</a> › 1 gram 22K gold rate</p>
-<h1>1 Gram Gold Rate Today in Kerala (22K, 24K, 18K)</h1>
-<p class="lead">On {esc(dl)}, 1 gram (1 gm) of 22 karat (22K, 916) gold is ₹{g} in Kerala. 24K is ₹{g24} and 18K is ₹{g18} per gram. 1 pavan (8 grams) of 22K is ₹{pv}. {esc(chg)}</p>
+<h1>1 Gram Gold Rate and Price in Kerala Today (22K, 24K, 18K)</h1>
+<p class="lead">On {esc(dl)}, the 1 gram (1 gm) gold price in Kerala is ₹{g} for 22 karat (22K, 916). 24K is ₹{g24} and 18K is ₹{g18} per gram. 1 pavan (8 grams) of 22K is ₹{pv}. {esc(chg)}</p>
 {pg.stamp_html(updated, "en")}
 <p class="small"><a href="ml/{GRAM}" hreflang="ml-IN" lang="ml">മലയാളത്തിൽ വായിക്കുക</a> (read this page in Malayalam)</p>
 <div class="rate-card"><div><span class="rk">22K per gram</span><span class="rv">₹{g}</span></div><div><span class="rk">22K 1 pavan (8 g)</span><span class="rv">₹{pv}</span></div></div>
