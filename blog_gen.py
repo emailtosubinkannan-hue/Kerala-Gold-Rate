@@ -101,7 +101,7 @@ def posts(rate, date, days, g):
             seo_title="Kerala Gold Rate 2026: Highest, Lowest, Biggest Swings", slug=SLUG_Y, title="Kerala Gold Rate in 2026: Highest, Lowest and the Biggest Swings",
             cover="Kerala gold rate in 2026", tag="RATE ANALYSIS", cat="Rate analysis", motif="chart", series=y26,
             desc=f"22K gold in Kerala peaked at ₹{pg.inr(max(v for _, v in y26))} a gram in 2026 and bottomed at ₹{pg.inr(min(v for _, v in y26))}. Month by month figures and the biggest one-day moves.",
-            published=PUB_Y, modified=PUB_Y, alt="Kerala gold rate in 2026: line chart of the daily 22K rate with the highest and lowest days marked"))
+            published=PUB_Y, modified=PUB_Y, alt="Kerala gold rate 2026 year in review: 22K high of ₹16,295 a gram on 29 January and low of ₹11,300 on 25 November, with gold bars and a houseboat"))
     if y26:
         out.append(dict(
             seo_title="Gold Rate 2027 in Kerala: What Could Move It", slug=SLUG_27, title="Gold Rate 2027 in Kerala: What Could Move It, and What 2026 Showed",
@@ -151,6 +151,7 @@ def posts(rate, date, days, g):
 
 # Supplied cover art keeps its own shape, so nothing gets cropped. (width, height) of each img/blog/<slug>.jpg.
 COVER_SIZE = {
+    "kerala-gold-rate-2026-year-review": (1200, 675),
     "18-carat-gold-rate-kerala": (1012, 676), "japan-rate-hike-gold-rate-kerala-december-2026": (1012, 670),
     "hallmark-huid-gold-jewellery-kerala": (1018, 678), "gold-loan-vs-selling-gold-kerala": (1200, 675),
     "making-charge-gold-jewellery-kerala": (1018, 670), "gold-rate-2027-kerala-what-to-watch": (1018, 676),
