@@ -904,6 +904,7 @@ def home_rates_html(rate, r18, date, days):
         '<table class="wtb"><tr><th data-i18n>Date</th><th data-i18n>Per gram</th><th data-i18n>Per pavan (8 g)</th><th data-i18n>Change</th></tr>'
         f'{hist}</table></details>'
         + home_months_block(days, date) +
+        '<p class="leg"><a class="pdfdl" href="gold-rate-kerala-history.pdf" download data-i18n>Download all rates (PDF)</a></p>'
         '<p class="leg"><a href="gold-rate-history.html" data-i18n>Full Kerala gold rate history since 2025</a></p>'
         + month_links + more_links +
         '</div>')

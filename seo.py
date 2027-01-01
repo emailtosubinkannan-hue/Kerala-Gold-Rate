@@ -608,6 +608,11 @@ def refresh(data=None):
     text = swap(text, "GUIDES", guides_nav("bi"))
     text = ssr_hero(text, rate)
     text = fxcard.apply(text, int(round(rate)))
+    try:                                   # the downloadable rate history
+        import pdf_gen
+        pdf_gen.build(data["days"])
+    except Exception as e:                 # reportlab missing: keep the PDF already committed
+        print("history PDF skipped:", e)
     changed = write_if_changed(path, text)
     mltext = ml_copy(text, base, rate, date, updated)
     if mltext:
