@@ -1146,6 +1146,19 @@ def index(base, plist, updated):
     return _page(base, p, "index", [node], "Blog", main)
 
 
+# extra "Keep reading" links, so that no post is left with only one or two links to it
+MORE_READING = {
+    SLUG_27: [SLUG_I, SLUG_Y],
+    SLUG_J: [SLUG_I],
+    SLUG_N: [SLUG_Y, SLUG_J, SLUG_I],
+    SLUG_F: [SLUG_Y, SLUG_W],
+    SLUG_I: [SLUG_J],
+    SLUG_H: [SLUG_18],
+    SLUG_M: [SLUG_18, SLUG_W],
+    SLUG_L: [SLUG_W],
+}
+
+
 def all_pages(base, rate, date, updated, days, g):
     """Return {path: html} for the blog index and every post; also draws any missing cover images."""
     plist = posts(rate, date, days, g)
@@ -1183,6 +1196,14 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:
             out[DIR + p["slug"] + ".html"] = post_selling(base, p, rate, date, updated)
+    titles = {p["slug"]: p["title"] for p in plist}
+    for host, targets in MORE_READING.items():
+        k = DIR + host + ".html"
+        for t in targets:
+            href = f'href="/{DIR}{t}.html"'
+            if k in out and t in titles and href not in out[k]:
+                out[k] = out[k].replace('<h2>Keep reading</h2>\n<ul class="list">',
+                                        f'<h2>Keep reading</h2>\n<ul class="list"><li><a {href}>{esc(titles[t])}</a></li>', 1)
     return {k: _versioned(v) for k, v in out.items()}
 
 
