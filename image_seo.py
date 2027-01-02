@@ -14,6 +14,11 @@ HOME = "img/home/kerala-gold-rate-today"
 HOME_ALT = "Today's gold rate in Kerala, 22K, 24K and 18K: a necklace, bangles, gold bars and coins by the backwaters"
 MONTHS = [m.lower() for m in calendar.month_name]
 MON_ML = ["", "ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"]
+# Supplied cover pictures for single pages: page -> (file without extension, alt text)
+PAGE_ART = {
+    "ml/gold-rate-1-gram-22k-today.html": ("img/ml/gold-rate-1-gram-ml", "ഇന്നത്തെ 1 ഗ്രാം സ്വർണവില, 22K സ്വർണം: സ്വർണക്കട്ടി, നെക്ലേസ്, ജിമിക്കി"),
+    "ml/gold-rate-1-pavan-kerala.html": ("img/ml/gold-rate-1-pavan-ml", "ഇന്നത്തെ 1 പവൻ സ്വർണവില, കേരളം 22K 916: 1 പവൻ 8 ഗ്രാം"),
+}
 MARK = re.compile(r"<!--IMGSEO-->.*?<!--/IMGSEO-->", re.S)
 
 
@@ -128,6 +133,13 @@ def apply(days):
         html = MARK.sub("", old)
         if rel == "index.html":                      # English home only: the picture carries English wording
             html = html.replace('<section class="blk b-faq', figure("", HOME, HOME_ALT) + '<section class="blk b-faq', 1)
+        elif rel in PAGE_ART:
+            stem, alt = PAGE_ART[rel]
+            html = before_first_h2(html, figure("../", stem, alt))
+            # the same picture for search and for shared links, in place of the generic card
+            html = re.sub(r'<meta property="og:image(?::[a-z]+)?" content="[^"]*">', "", html)
+            html = re.sub(r'<meta name="twitter:image" content="[^"]*">', "", html)
+            html = html.replace("</head>", f'<meta property="og:image" content="{BASE}{stem}.jpg"></head>', 1)
         elif rel != "ml/index.html":
             html = chart_figure(rel, html, days)
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', html)
