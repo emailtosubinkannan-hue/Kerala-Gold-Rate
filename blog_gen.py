@@ -154,12 +154,13 @@ def posts(rate, date, days, g):
             seo_title="Iran Strikes and Kerala Gold Rate: What Happened Last Time", slug=SLUG_I, title="US and Israel Strike Iran Again: What Kerala Gold Did Last Time",
             cover="Iran strikes: what Kerala gold did last time", tag="GOLD MARKET NEWS", cat="Market news", motif="chart", series=war,
             desc="The US and Israel struck Iran on 2 January 2027. Our daily data shows what the Kerala 22K gold rate did when the war began on 28 February 2026.",
-            published=PUB_I, modified=PUB_I, alt="Kerala 22K gold rate chart from 20 February to 20 March 2026, when the Iran war began"))
+            published=PUB_I, modified=PUB_I, alt="Iran strikes and the Kerala gold rate, what happened in 2026: a map of Iran, gold bars, a gold bangle and a Kerala houseboat"))
     return out
 
 
 # Supplied cover art keeps its own shape, so nothing gets cropped. (width, height) of each img/blog/<slug>.jpg.
 COVER_SIZE = {
+    "iran-strikes-kerala-gold-rate": (1200, 675),
     "kerala-gold-rate-2026-year-review": (1200, 675),
     "18-carat-gold-rate-kerala": (1012, 676), "japan-rate-hike-gold-rate-kerala-december-2026": (1012, 670),
     "hallmark-huid-gold-jewellery-kerala": (1018, 678), "gold-loan-vs-selling-gold-kerala": (1200, 675),
