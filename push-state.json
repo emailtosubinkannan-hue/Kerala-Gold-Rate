@@ -1,15 +1,15 @@
 {
- "date": "2027-01-01",
- "rate": 11550,
+ "date": "2027-01-02",
+ "rate": 11535,
  "fixes": 0,
- "sent_at": "2027-01-01T09:47+05:30",
+ "sent_at": "2027-01-02T09:47+05:30",
  "sent": {
   "en": {
-   "id": "07536af5-3078-44fd-9e73-1da76e2bf5f1",
+   "id": "b6f46b81-33ad-4810-a76e-2c98d3a92fe4",
    "recipients": null
   },
   "ml": {
-   "id": "d8316af5-b3cb-4d01-b5d0-75cb8c615e65",
+   "id": "25e4a570-ce01-4a68-a104-a62ebf9b2948",
    "recipients": null
   }
  }
