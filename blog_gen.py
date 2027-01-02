@@ -170,6 +170,9 @@ COVER_SIZE = {
 }
 
 
+COVER_VER = {"iran-strikes-kerala-gold-rate": 2}
+
+
 def _size(slug):
     return COVER_SIZE.get(slug, (1200, 630))
 
@@ -1180,7 +1183,15 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_making(base, p, rate, date, updated)
         else:
             out[DIR + p["slug"] + ".html"] = post_selling(base, p, rate, date, updated)
-    return out
+    return {k: _versioned(v) for k, v in out.items()}
+
+
+def _versioned(html):
+    """A replaced cover needs a new address, or phones keep showing the saved copy."""
+    for slug, v in COVER_VER.items():
+        for ext in ("jpg", "webp"):
+            html = html.replace(f"{slug}.{ext}\"", f"{slug}.{ext}?v={v}\"")
+    return html
 
 
 def sitemap_xml(base):
