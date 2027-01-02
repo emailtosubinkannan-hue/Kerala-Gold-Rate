@@ -18,6 +18,7 @@ MON_ML = ["", "ജനുവരി", "ഫെബ്രുവരി", "മാർച
 PAGE_ART = {
     "ml/gold-rate-1-gram-22k-today.html": ("img/ml/gold-rate-1-gram-ml", "ഇന്നത്തെ 1 ഗ്രാം സ്വർണവില, 22K സ്വർണം: സ്വർണക്കട്ടി, നെക്ലേസ്, ജിമിക്കി"),
     "ml/gold-rate-1-pavan-kerala.html": ("img/ml/gold-rate-1-pavan-ml", "ഇന്നത്തെ 1 പവൻ സ്വർണവില, കേരളം 22K 916: 1 പവൻ 8 ഗ്രാം"),
+    "gold-rate-news-kerala.html": ("img/news/gold-rate-news-cover", "Gold rate news in Kerala: gold bars, a bangle, a newspaper and a houseboat"),
 }
 MARK = re.compile(r"<!--IMGSEO-->.*?<!--/IMGSEO-->", re.S)
 
@@ -135,7 +136,7 @@ def apply(days):
             html = html.replace('<section class="blk b-faq', figure("", HOME, HOME_ALT) + '<section class="blk b-faq', 1)
         elif rel in PAGE_ART:
             stem, alt = PAGE_ART[rel]
-            html = before_first_h2(html, figure("../", stem, alt))
+            html = before_first_h2(html, figure("../" if rel.startswith("ml/") else "", stem, alt))
             # the same picture for search and for shared links, in place of the generic card
             html = re.sub(r'<meta property="og:image(?::[a-z]+)?" content="[^"]*">', "", html)
             html = re.sub(r'<meta name="twitter:image" content="[^"]*">', "", html)
