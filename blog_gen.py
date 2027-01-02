@@ -32,6 +32,8 @@ SLUG_18 = "18-carat-gold-rate-kerala"
 PUB_18 = "2026-12-25"
 SLUG_L = "gold-loan-vs-selling-gold-kerala"
 PUB_L = "2026-12-26"
+SLUG_I = "iran-strikes-kerala-gold-rate"
+PUB_I = "2027-01-02"
 SLUG_Y = "kerala-gold-rate-2026-year-review"
 PUB_Y = "2027-01-01"
 AT26 = "2026-04-19"
@@ -146,6 +148,13 @@ def posts(rate, date, days, g):
         cover="Gold loan or selling gold: which suits you", tag="BUYING AND SELLING", cat="Buying guide", motif="coins",
         desc="Gold loan vs selling gold: RBI loan-to-value limits, how lenders value your gold, return and auction rules, interest examples and questions to ask first.",
         published=PUB_L, modified=PUB_L, alt="Gold loan or selling gold in Kerala: a necklace, a loan form and a bangle held over rupee notes"))
+    war = [(k, v) for k, v in sorted(days.items()) if "2026-02-20" <= k <= "2026-03-20"]
+    if war:
+        out.append(dict(
+            seo_title="Iran Strikes and Kerala Gold Rate: What Happened Last Time", slug=SLUG_I, title="US and Israel Strike Iran Again: What Kerala Gold Did Last Time",
+            cover="Iran strikes: what Kerala gold did last time", tag="GOLD MARKET NEWS", cat="Market news", motif="chart", series=war,
+            desc="The US and Israel struck Iran on 2 January 2027. Our daily data shows what the Kerala 22K gold rate did when the war began on 28 February 2026.",
+            published=PUB_I, modified=PUB_I, alt="Kerala 22K gold rate chart from 20 February to 20 March 2026, when the Iran war began"))
     return out
 
 
@@ -248,6 +257,50 @@ def _post_page(base, p, lead, keys, body, faqs, sources, related, updated):
             "author": _author(base), "publisher": _publisher(base), "mainEntityOfPage": url, "articleSection": p["cat"],
             "wordCount": _words(lead + body), "isAccessibleForFree": True}
     return _page(base, p, "post", [node, post], p["cover"], main)
+
+
+# ---------------------------------------------------------------- Iran strikes, January 2027
+def post_iran(base, p, days, updated):
+    r = lambda v: f"₹{pg.inr(v)}"
+    pre = days["2026-02-27"]
+    picks = [("2026-02-27", "Day before the war"), ("2026-02-28", "War begins"), ("2026-03-01", "Highest of the jump"),
+             ("2026-03-06", "Back under the old rate"), ("2026-03-20", "Three weeks in")]
+    rows = [f"<tr><td>{_d(k)}</td><td>{n}</td><td>{r(days[k])}</td><td>{r(days[k] * 8)}</td></tr>" for k, n in picks]
+    up, fall = days["2026-03-01"] - pre, pre - days["2026-03-20"]
+    lead = (f"The US and Israel struck Iran again on the night of 1 to 2 January 2027. When the war began on 28 February 2026, "
+            f"Kerala 22K gold rose {r(up)} a gram by 1 March and was back under its old rate by 6 March.")
+    keys = [f"27 February 2026: {r(pre)} a gram. 1 March: {r(days['2026-03-01'])}, up {up / pre * 100:.1f}%.",
+            f"20 March 2026: {r(days['2026-03-20'])}, {fall / pre * 100:.1f}% below the rate before the war.",
+            "On the morning of 2 January 2027 the reported Kerala rate was ₹11,535, not yet confirmed by AKGSMA.",
+            "One earlier case cannot tell us what happens this time."]
+    body = f"""<h2>What happened overnight</h2>
+<p>Al-Monitor and The Times of Israel report new US and Israeli strikes on Tehran and other Iranian cities, after a pause of more than eight months. Iran fired missiles at Israel. The story is still changing, so check the linked reports for the latest.</p>
+
+<h2>Kerala gold when the war began in 2026</h2>
+{eg._table(rows, ["Date", "Stage", "22K per gram", "1 pavan"], "sm")}
+<p>On one pavan, the jump from 27 February to 1 March was {r(up * 8)}. Someone who bought at the top on 1 March paid {r((days['2026-03-01'] - days['2026-03-20']) * 8)} more per pavan than the 20 March rate, before making charge and GST. These figures show what the rate did. They do not show why it fell.</p>
+
+<h2>Why this time may differ</h2>
+<p>In February 2026 the rate started from {r(pre)} a gram. It now starts from about ₹11,535, and the market already knows this conflict. The first move could be up, down or small, and we do not forecast it.</p>
+
+<h2>What to watch</h2>
+<ul class="list">
+<li><strong>Today.</strong> The Kerala board can revise its rate even though it is a Saturday. Check <a href="./">today's Kerala gold rate</a>.</li>
+<li><strong>Monday 4 January.</strong> International gold markets are closed over the weekend, so Monday gives their first full reaction.</li>
+<li><strong>The rupee.</strong> India imports its gold, so a weaker rupee raises the rupee price. Our <a href="guide-world-gold-price-to-kerala-rate.html">London to Kerala guide</a> explains the chain.</li>
+</ul>
+<p>If you have a wedding purchase soon, ask your jeweller about advance booking terms and read them before paying.</p>"""
+    faqs = [("Will the Kerala gold rate rise because of the Iran strikes?",
+             "It cannot be known. In 2026 it rose for two days and then fell below its earlier level within a week."),
+            ("How much did Kerala gold rise when the war began in 2026?",
+             f"From {r(pre)} a gram on 27 February to {r(days['2026-03-01'])} on 1 March, a rise of {r(up)}.")]
+    sources = [("Al-Monitor: US, Israel launch new strikes against Iran (2 January 2027)", "https://www.al-monitor.com/originals/2027/01/us-israel-launch-new-strikes-against-iran-explosions-heard-nationwide"),
+               ("The Times of Israel: live blog, 2 January 2027", "https://www.timesofisrael.com/liveblog-january-2-2027/"),
+               ("Nasdaq: gold and silver prices spike on US-Iran war (March 2026)", "https://www.nasdaq.com/articles/gold-silver-prices-spike-us-iran-war")]
+    related = [("gold-rate-history.html", "Kerala gold rate history"),
+               (DIR + SLUG_27 + ".html", "Gold rate 2027 in Kerala: what could move it"),
+               ("highest-gold-rate-kerala.html", "Highest gold rate in Kerala")]
+    return _post_page(base, p, lead, keys, body, faqs, sources, related, updated)
 
 
 # ---------------------------------------------------------------- 18 carat
@@ -1106,6 +1159,8 @@ def all_pages(base, rate, date, updated, days, g):
             out[DIR + p["slug"] + ".html"] = post_year(base, p, rate, date, days, updated)
         elif p["slug"] == SLUG_H:
             out[DIR + p["slug"] + ".html"] = post_hallmark(base, p, rate, date, updated)
+        elif p["slug"] == SLUG_I:
+            out[DIR + p["slug"] + ".html"] = post_iran(base, p, days, updated)
         elif p["slug"] == SLUG_J:
             out[DIR + p["slug"] + ".html"] = post_japan(base, p, rate, date, days, g, updated)
         elif p["slug"] == SLUG_27:

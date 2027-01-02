@@ -554,7 +554,7 @@ def hub(base, rate, date, updated):
 <p>If you only want to know why the rate changes each day, start with the board-rate guide. If you are about to visit a jeweller, read the price calculation guide and work out your own bill before you go. If you are choosing between a coin, a bar and jewellery, the purity guide explains 22K, 916, 24K and 18K.</p>
 <p class="small">Malayalam: <a href="ml/{G4}" hreflang="ml-IN" lang="ml">ആരാണ് സ്വർണവില നിർണയിക്കുന്നത്?</a> · <a href="ml/{G5}" hreflang="ml-IN" lang="ml">ലണ്ടനിൽ നിന്ന് കേരളത്തിലേക്ക്</a> · <a href="ml/{G6}" hreflang="ml-IN" lang="ml">ഉത്സവ, വിവാഹ ഡിമാൻഡ്</a></p>
 <h2>From the blog</h2>
-<ul class="list"><li><a href="blog/{bg.SLUG_F}.html"><strong>Gold rate on Onam and Akshaya Tritiya 2026: what our daily data shows</strong></a></li>\n<li><a href="blog/{bg.SLUG_M}.html"><strong>Making charge on gold jewellery in Kerala: what is normal</strong></a></li>
+<ul class="list"><li><a href="blog/{bg.SLUG_I}.html"><strong>Iran strikes: what Kerala gold did last time</strong></a></li>\n<li><a href="blog/{bg.SLUG_F}.html"><strong>Gold rate on Onam and Akshaya Tritiya 2026: what our daily data shows</strong></a></li>\n<li><a href="blog/{bg.SLUG_M}.html"><strong>Making charge on gold jewellery in Kerala: what is normal</strong></a></li>
 <li><a href="blog/{bg.SLUG_J}.html"><strong>Bank of Japan rate hike: what it means for the Kerala gold rate</strong></a></li>
 <li><a href="blog/{bg.SLUG_H}.html"><strong>BIS hallmark and HUID: how to check before you buy</strong></a></li>
 <li><a href="blog/{bg.SLUG_N}.html"><strong>Why the Kerala gold rate fell in November 2026</strong></a></li>
